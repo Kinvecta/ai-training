@@ -33,6 +33,7 @@ async function verify(page, key, lang) {
         .locator('input[name="' + name + '"][value="' + value + '"]')
         .check();
     }
+    assert.equal(await lab.locator(".viz img:visible").getAttribute("data-row"), String(i));
     await lab.locator(".run").click();
     assert.equal(
       await lab.locator("output:not([hidden]):not(.hit)").count(),
@@ -98,6 +99,23 @@ async function verify(page, key, lang) {
     page.on("pageerror", (err) => errors.push(err.message));
     for (const lang of ["", "es/"]) {
       await page.setViewportSize({ width: lang ? 375 : 1280, height: 820 });
+      await page.goto(base + lang + "interactive/");
+      assert.equal(await page.locator(".gallery li").count(), 10);
+      for (const card of await page.locator(".gallery li").all()) {
+        const seen = new Set();
+        for (let i = 0; i < 4; i++) {
+          const preview = card.locator("img:visible");
+          await preview.evaluate(img => img.decode());
+          const row = await preview.getAttribute("data-row");
+          seen.add(row);
+          assert.ok((await card.locator(".enter").getAttribute("href")).endsWith("#run-" + row));
+          await card.locator(".cycle").click();
+        }
+        assert.equal(seen.size, 4);
+      }
+      const selected = await page.locator(".gallery img:visible").first().getAttribute("data-row");
+      await page.locator(".enter").first().click();
+      assert.equal(await page.locator(".simulation img:visible").getAttribute("data-row"), selected);
       for (const key of Object.keys(outcomes)) await verify(page, key, lang);
     }
     assert.deepEqual(errors, []);

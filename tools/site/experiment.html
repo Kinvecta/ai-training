@@ -1,17 +1,28 @@
-{% macro diagram(item) %}
-<picture class="schematic">
-<source media="(max-width: 560px)" srcset="{{ item.compact }}">
-<img src="{{ item.diagram }}" alt="{{ item.case.steps|join(' → ') }}" width="750" height="182">
-</picture>
+{% macro diagram(item, mode='sample') %}
+{% set c = item.case %}
+{% set row = 0 if mode == 'live' else item.preview %}
+<figure class="schematic viz" data-mode="{{ mode }}">
+{% for src in item.visuals %}
+{% set n = loop.index0 %}
+{% if mode != 'sample' or n == row %}
+{% set caption = c.controls[0][1+n//2] ~ ' · ' ~ c.controls[1][1+n%2] %}
+<img src="{{ src }}" alt="{{ caption }}" aria-description="{{ c.results[n][1] }}" width="420" height="210" data-row="{{ n }}" {{ 'hidden' if n != row }}>
+{% endif %}
+{% endfor %}
+<figcaption>
+{% if mode == 'gallery' %}<button type="button" class="cycle" hidden aria-label="{{ t('Change settings','Cambiar configuración') }} · {{ c.title }}"><span aria-hidden="true">↻</span> {{ t('Change','Cambiar') }}</button>{% endif %}
+<span aria-live="polite">{{ c.controls[0][1+row//2] }} · {{ c.controls[1][1+row%2] }}</span>
+</figcaption></figure>
 {% endmacro %}
 
 {% macro experiment(item) %}
 {% set c = item.case %}
 <section class="sec simulation" data-case="{{ item.key }}">
+{% for n in range(4) %}<span id="run-{{ n }}" aria-hidden="true"></span>{% endfor %}
 <h2>{{ c.title }}</h2>
 <p class="muted">{{ t('Ticket desk · Fictional data · Runs in your browser','Mesa de ayuda · Datos ficticios · Simulación en tu navegador') }}</p>
-{{ diagram(item) }}
 <p>{{ c.scenario }}</p>
+{{ diagram(item, 'live') }}
 <form class="controls" hidden>
 <div class="settings">
 {% for control in c.controls %}

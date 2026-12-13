@@ -157,10 +157,9 @@ def load_lessons(es, routes, base):
             thumb.convert("RGB").save(
                 OUT / dest / "thumbnail.jpg", quality=90, optimize=True
             )
-        for compact, filename in [(False, "diagram.svg"), (True, "diagram-small.svg")]:
-            (OUT / dest / filename).write_text(
-                figure(CASES[key], LANGS[es], compact), encoding="utf-8"
-            )
+        diagrams = [figure(key, CASES[key], LANGS[es], row) for row in range(4)]
+        for filename in ("diagram.svg", "diagram-small.svg"):
+            (OUT / dest / filename).write_text(diagrams[0], encoding="utf-8")
         routes[directory] = routes[source] = url
         sections = dict(
             part.split("\n", 1) for part in re.split(r"(?m)^## ", notes)[1:]
@@ -185,8 +184,12 @@ def load_lessons(es, routes, base):
                 ),
                 case=CASES[key][LANGS[es]],
                 examples=worked_pair(CASES[key][LANGS[es]]),
-                diagram=image_data(OUT / dest / "diagram.svg"),
-                compact=image_data(OUT / dest / "diagram-small.svg"),
+                visuals=[
+                    "data:image/svg+xml;base64,"
+                    + base64.b64encode(svg.encode("utf-8")).decode("ascii")
+                    for svg in diagrams
+                ],
+                preview=dict(zip("12345678AB", [3, 3, 0, 1, 3, 2, 1, 2, 2, 1]))[key],
                 thumbnail=image_data(OUT / dest / "thumbnail.jpg", "image/jpeg"),
                 ref=CASES[key],
                 url=url,
@@ -550,7 +553,8 @@ def version_links(base):
     pages = sorted(OUT.rglob("*.html"))
     revisions = {
         p: hashlib.sha256(p.read_bytes()).hexdigest()[:12]
-        for p in OUT.rglob("*") if p.is_file()
+        for p in OUT.rglob("*")
+        if p.is_file()
     }
 
     def rewrite(match):
@@ -558,7 +562,7 @@ def version_links(base):
         url = urlsplit(link)
         if url.scheme or url.netloc or url.query or not url.path.startswith(base):
             return match[0]
-        target = OUT / unquote(url.path[len(base):])
+        target = OUT / unquote(url.path[len(base) :])
         if target.is_dir():
             target /= "index.html"
         revision = revisions.get(target)

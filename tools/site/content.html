@@ -81,9 +81,13 @@
 {% elif page == 'interactive' %}
 <h1>{{ title }}</h1><p>{{ description }}</p>
 <p>{{ t('These simulations use fictional data. No model, API key or installation is required.', 'Los simuladores usan datos ficticios. No necesitas un modelo, una clave de API ni instalar software.') }}</p>
-<ul class="cards">{% for item in lessons %}<li><span class="ep">{{ item.label }}</span>
-<strong><a href="{{ item.url }}playground/">{{ item.case.title }}</a></strong>
-{{ diagram(item) }}<p>{{ item.case.question }}</p><div class="links"><a href="{{ item.url }}playground/">{{ t('Run the experiment','Haz la prueba') }}</a></div></li>{% endfor %}</ul>
+<p class="demo-hint">{{ t('Use Change to compare settings. Open a playground to make a prediction and check it.', 'Usa Cambiar para comparar opciones. Abre el simulador para hacer una predicción y comprobarla.') }}</p>
+<ul class="gallery">{% for item in lessons %}<li>
+<div class="game-head"><span>{{ item.label }}</span><h2><a href="{{ item.url }}playground/">{{ item.case.title }}</a></h2></div>
+{{ diagram(item, 'gallery') }}
+<p>{{ item.case.question }}</p>
+<a class="enter" href="{{ item.url }}playground/">{{ t('Open playground','Abrir simulador') }} <span aria-hidden="true">→</span></a>
+</li>{% endfor %}</ul>
 {% elif page == 'playground' %}
 <h1>{{ t('Playground','Simulador') }} · {{ lesson.label }}</h1>
 {{ watch(lesson) }}

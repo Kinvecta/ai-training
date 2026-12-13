@@ -170,3 +170,42 @@ document.querySelectorAll(".simulation").forEach(function (lab) {
       (es ? " de 4 combinaciones probadas." : " of 4 combinations tested.");
   });
 });
+
+// Swap complete, self-contained SVGs so a preview works without network requests.
+for (const figure of document.querySelectorAll(".viz")) {
+  const images = [...figure.querySelectorAll("[data-row]")];
+  const show = (index) => {
+    for (const image of images) image.hidden = Number(image.dataset.row) !== index;
+    const label = figure.querySelector("figcaption > span");
+    label.textContent = images[index].alt;
+    if (figure.dataset.mode === "gallery") {
+      for (const link of figure.closest("li").querySelectorAll("a")) {
+        link.hash = "run-" + index;
+      }
+    }
+  };
+  const cycle = figure.querySelector(".cycle");
+  if (cycle) {
+    show(images.findIndex(image => !image.hidden));
+    cycle.hidden = false;
+    cycle.addEventListener("click", () => {
+      // Gray code changes just one of the two settings at a time.
+      const next = [1, 3, 0, 2];
+      show(next[images.findIndex(image => !image.hidden)]);
+    });
+  }
+  if (figure.dataset.mode === "live") {
+    const form = figure.closest(".simulation").querySelector("form");
+    const preset = /^#run-([0-3])$/.exec(location.hash);
+    if (preset) {
+      form.elements["setting-0"].value = String(Number(preset[1]) >> 1);
+      form.elements["setting-1"].value = String(Number(preset[1]) % 2);
+    }
+    const sync = () => show(2 * Number(form.elements["setting-0"].value)
+      + Number(form.elements["setting-1"].value));
+    sync();
+    form.addEventListener("change", sync);
+    form.addEventListener("reset", () => show(0));
+    window.addEventListener("pageshow", sync);
+  }
+}

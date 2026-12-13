@@ -553,3 +553,24 @@ ul.facts li:nth-child(3) { flex: 3 1 18rem; }
 .budget-key span:nth-child(4)::before { height: 0; background: none; border-top: 2px dashed #ff7060; vertical-align: middle; }
 .takeaway { background: #43e0a812; padding: 12px; border-radius: 10px; }
 @media (max-width: 740px) { [data-replay="4"] .tracks svg { max-height: 76px; } }
+
+/* In the gallery, grant each experiment a legible working area. */
+.page-interactive .main { max-width: 1010px; }
+.gallery { padding:0; list-style:none; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; }
+.content .gallery li { margin:0; min-width:0; max-width:none; display:flex; flex-direction:column; background:linear-gradient(140deg,#142b46,#0c1c30); border:1px solid #2c4361; border-radius:18px; padding:20px; }
+.game-head span { font:600 14px var(--mono); color:var(--gold); }
+.game-head h2 { margin:4px 0 16px; font-size:1.28rem; line-height:1.23; }
+.game-head a { color:white; text-decoration:none; }
+.game-head a:hover,.enter:hover { text-decoration:underline; }
+.gallery p { margin:14px 0 12px; line-height:1.45; }
+.enter { font-weight:650; text-decoration:none; color:var(--mint); margin-top:auto; padding:6px 0; }
+.enter span { display:inline-block; margin-left:4px; }
+.schematic.viz { margin:16px auto; max-width:540px; width:100%; background:#071526; border:1px solid #334b69; border-radius:13px; overflow:hidden; }
+.schematic.viz img { width:100%; max-width:none; aspect-ratio:2; border:none; border-radius:0; }
+.viz figcaption { text-align:left; padding:10px 14px; font-size:.9rem; color:#d0e1f5; line-height:1.35; border-top:1px solid #283f57; margin:0; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.gallery .viz { margin:0; }
+.cycle { order:1; background:#143253; color:#b8d8ff; border-radius:9px; border:1px solid #46698f; padding:8px 10px; font:600 .86rem var(--sans); min-height:40px; white-space:nowrap; cursor:pointer; }
+.cycle:hover { background:#234668; color:white; }
+@media(max-width:800px) { .gallery { grid-template-columns:minmax(0,1fr); max-width:540px; margin-inline:auto; } }
+@media(max-width:480px) { .content .gallery li { padding:12px; } .viz figcaption { padding:9px; gap:6px; font-size:.83rem; } .cycle { padding:6px; } }
+@media print { .cycle { display:none; } .gallery li { break-inside:avoid; } }
