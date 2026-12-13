@@ -11,18 +11,11 @@ Build a small Model Context Protocol (MCP) server in Python or TypeScript. Look 
 
 ## What you'll learn
 
-- How MCP works: host, client and server, and the trust boundaries between them
-- How the 2026-07-28 revision carries version and capabilities on each request, with optional discovery by the client
-- Tools, resources and prompts, and who controls each one
-- The anatomy of a tool definition, and why descriptions must be reviewed like code
-- A read-only tool in Python, where type hints become the schema
-- An action that asks a person first, and the decline-and-cancel bug to avoid (Python and TypeScript)
-- stdio vs Streamable HTTP, and where a server should run: local, remote, or in a container behind a firewall
-- Testing with the MCP Inspector, and snapshotting the tool list in CI
-- Connecting to Claude Desktop, Claude Code and VS Code
-- Remote sign-in with OAuth 2.1, and why token passthrough is forbidden
-- Real threats (tool poisoning, rug pulls, injection in results, malicious packages, DNS rebinding) and the server-side control for each
-- A DevSecOps loop for the whole life of a server
+- Trace one call from an AI app through its MCP client to a server. Identify which component can actually change a record.
+- Define a read-only tool, a tool that changes data, a resource and a prompt. Inspect what the model can supply to each tool.
+- Test four responses to a confirmation request in Python or TypeScript. Check what the server saved after each response.
+- Compare local stdio with Streamable HTTP. Explain which permissions an authenticated server must check before it acts.
+- Use MCP Inspector to spot a changed tool description and make that change visible in code review.
 
 ## Rule of thumb
 
@@ -57,27 +50,44 @@ Build a small Model Context Protocol (MCP) server in Python or TypeScript. Look 
 
 ## Key ideas
 
-- The 2026-07-28 protocol removes the initial handshake and protocol session. A client may query `server/discover` first. The Python SDK in this lab also supports earlier clients that use `initialize`. The tickets still live in memory in one process. Restarting that process resets them.
-- Three roles (host, client, server) and four layers with trust boundaries. Each layer enforces its own rules, and results always travel back as data.
-- Tools, resources and prompts are controlled by the model, the app and the user. In a tool definition, the model reads the name and description, the SDK enforces the schema, and annotations are only hints.
-- The server requests confirmation through the client. A client can answer automatically, as the tests do. In a real service, enforce permissions on the server and tie approval to the authenticated person, ticket and exact change. End the request on decline or cancellation.
-- stdio for one person, Streamable HTTP behind a gateway for teams, containers with an egress allow-list in production. Use MCP authorization for protected HTTP services. Validate the token audience and obtain a separate credential for each downstream API. The local lab has no authentication.
-- Test like a reviewer (Inspector, the decline path, a tool-list snapshot gate in CI) and treat it as a DevSecOps loop: design, build, test, secure, ship, operate.
+- **Follow the call.** A model proposes a tool and arguments. The host decides whether to send the request through its client. The server validates the input and must enforce access to the specific record. A label like `readOnlyHint` cannot enforce permissions.
+- **Separate the conversation from the data.** Under the 2026-07-28 revision, each request carries protocol information, and the client may call `server/discover` first. Earlier clients can still use `initialize` with this Python SDK. In either case, restarting the lab server resets its in-memory tickets.
+- **Check who answered.** The test client fills out the confirmation form automatically. For a real action, verify the identity and authority of the person approving the exact change. End the attempt on decline or cancellation.
+- **Protect each connection.** Keep this unauthenticated lab local. A protected HTTP server must validate that the token was issued for it and obtain a separate credential for any downstream API.
+
+### Can you cancel a booking that just changed?
+
+In this fictional studio, Ana wants to cancel her 2 p.m. recording. The MCP tool asks for confirmation. While she reads the form, a producer reschedules the session. **Ana clicks yes. Should the 4 p.m. slot disappear?**
+
+| Time | Evidence | What it tells you |
+|---|---|---|
+| 9:00 | The booking service returns `R17`, 2 p.m., `ETag: "v4"`. | The `ETag` identifies the version Ana sees on the form. |
+| 9:01 | The producer moves `R17` to 4 p.m. The service assigns `"v5"`. | The ID stayed the same. The booking changed. |
+| 9:02 | Ana approves the original form. The tool sends `DELETE /bookings/R17` with `If-Match: "v4"`. | The booking service compares the version before deleting. |
+
+<details>
+<summary>Check the decision and the message Ana should see</summary>
+
+The service returns `412 Precondition Failed`. A fresh lookup shows `R17` at 4 p.m. Tell Ana, “The booking moved to 4 p.m. I left it in place. Do you want to cancel the new time?”
+
+The booking service in this example supports HTTP conditional requests. MCP carries the answer to the form. The booking service enforces the version check. Retrying silently with `"v5"` would apply Ana’s answer to a time she never saw.
+
+</details>
 
 ## Key terms
 
 | Term | Meaning |
 |---|---|
-| Host | The AI app the person uses. It runs the model, asks for consent and enforces policy. |
+| Host | The app that coordinates model access, user interaction and MCP clients. |
 | Client | A connector inside the host. Each client talks to exactly one server. |
-| Server | The program that exposes tools, resources and prompts. It acts with your authority, so it is where safety is enforced. |
+| Server | A program that exposes tools, resources or prompts. It must enforce permissions for the operations it performs. |
 | Tool | An action or lookup the model decides to call, for example `get_ticket`. |
 | Resource | Read-only data with an address that the app attaches as context, for example `tickets://TCK-1001`. |
 | Prompt | A named template the user picks, usually shown as a slash command. |
 | Input schema | The JSON Schema for a tool's arguments. The SDK enforces it before your code runs. |
 | Annotations | Hints such as `readOnlyHint` or `destructiveHint`. Hosts may use them for the interface, but they enforce nothing. |
 | Elicitation | The server asking the person for input in the middle of a call, for example a confirmation form. |
-| Multi-round-trip request | How a server asks today: it returns an input-required result, the client asks the person and retries the call with the answer and a new request ID. |
+| Multi-round-trip request | In the 2026-07-28 revision, a server can return `input_required`. The client collects the requested input and retries with the response and a new request ID. |
 | stdio | Local transport. The host spawns the server as a child process; standard out carries only protocol messages, so logs go to standard error. |
 | Streamable HTTP | HTTP transport. The client posts messages to the configured endpoint, which is `/mcp` in the lab. |
 | `server/discover` | The request a 2026-07-28 server must answer with its supported protocol versions and capabilities. Clients may call it first. |
@@ -92,7 +102,7 @@ Build a small Model Context Protocol (MCP) server in Python or TypeScript. Look 
 
 1. Predict the status of `TCK-1002` after each response. Write four rows for decline, cancel, accept with the box unchecked, and accept with the box checked.
 2. From the Python lab with its virtual environment active, run `python -m pytest -q -s -k close_requires_confirmation`. Alternatively, run `npm test` in the lab’s `ts/` directory after `npm ci`.
-3. Compare the messages with your predictions. Open the test and find the two independent reads after each attempt, through `get_ticket` and the ticket resource. Explain why checking only the message could miss a bug.
+3. Compare the messages with your predictions. Open the test and find the two ways the test reads the same data after each attempt, through `get_ticket` and the ticket resource. Explain why checking only the message could miss a bug.
 
 **Check your work.** Both reads should show `open` for the first three choices and `closed` only for the fourth. Each call should ask once. The test client answers automatically. No one receives a notification.
 
@@ -109,7 +119,7 @@ From the metadata on every request, which carries the protocol version and the c
 <details>
 <summary>2. Your stdio server works by hand, but the host says it failed. Why?</summary>
 
-Something wrote to standard out (a print or `console.log`), corrupting the protocol stream. Log to standard error, and check absolute paths and environment variables in the host config.
+Check the host log for an incorrect interpreter path or a missing environment variable. A stray `print` or `console.log` can also corrupt the protocol stream. Send logs to standard error.
 </details>
 
 <details>
@@ -121,7 +131,7 @@ No. Annotations are untrusted hints and enforce nothing. Enforcement is the serv
 <details>
 <summary>4. Why must a server never forward the token it received?</summary>
 
-That's token passthrough, which the spec forbids. The token is meant for the MCP server, so forwarding it bypasses downstream controls, breaks the audit trail and turns the server into an exfiltration proxy. Use the server's own credential.
+A token issued for the MCP server does not authorize calls to a different service. The server must check the intended audience and obtain a separate credential with the permissions the downstream operation needs.
 </details>
 
 <details>
@@ -138,6 +148,8 @@ Any two of: pin exact versions and digests, install from verified publishers or 
 
 ## Further reading
 
+- [The MCP revision of July 28, 2026](https://blog.modelcontextprotocol.io/posts/2026-07-28/) shows a multi-round-trip request and the client’s response.
+- [RFC 9110, section 13.1.1](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1) explains the `If-Match` condition used by the booking service.
 - [MCP specification, revision 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28): the revision used in this lab, including the stateless design and `server/discover`
 - [Python SDK protocol versions](https://github.com/modelcontextprotocol/python-sdk/blob/main/docs/protocol-versions.md) explains automatic discovery and legacy support.
 - [MCP security best practices](https://modelcontextprotocol.io/specification/latest/basic/security_best_practices): confused deputy, token passthrough, SSRF, state handles and local-server risks

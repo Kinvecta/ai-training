@@ -7,7 +7,7 @@
 
 **Length:** 6:41 · **For:** Everyone · **Classroom version:** 90 minutes
 
-A summary says your team approved a budget. The meeting notes say the team discussed it. Learn to catch that difference before a draft becomes a decision someone acts on.
+The words “discussed” and “approved” can change what a reader does next. How can you make every claim in an AI draft traceable to its source?
 
 ## What you'll learn
 
@@ -24,8 +24,24 @@ A summary says your team approved a budget. The meeting notes say the team discu
 - **Before sharing.** Confirm your organization approves the tool, account and use for that category of information. Include only the minimum necessary material. If unsure, use a fictional example and ask the person responsible for the data.
 - **If you share something by mistake.** Stop and follow your organization’s incident procedure immediately. Notify the designated security or privacy contact through an approved channel. Record when it happened, which tool you used and the type of information involved. Avoid forwarding sensitive content again. Follow instructions on preserving or removing material.
 - **Give a clear brief.** Specify the role, task, audience, format and source. Ask for a supporting passage for each claim and a clear label for missing facts. Providing the source helps focus the answer but cannot guarantee accuracy.
-- **Verify.** Open the original source. Check numbers, units, names, dates and exact wording. Look for omissions, changes in certainty and biased language. If the draft reports a decision, find who approved it and when. If the evidence is missing, flag the gap.
+- **Verify in both directions.** For each claim, locate the original passage and check the wording, dates and units. Then read the source again for a condition or exception that the draft left out. Flag anything you cannot establish.
 - **Assign review.** Agree on who can approve the final version. Follow your team’s recordkeeping rules and rerun tests when the prompt, source format or model changes.
+
+### Can the editor publish “80% of attendees”?
+
+An editor is preparing a newsletter about a fictional workshop. The attendance sheet lists 120 people. A voluntary survey asked, “Would you attend another workshop?” Of 50 respondents, 40 chose yes and 10 chose no.
+
+> **AI draft.** “80% of attendees will return.”
+
+| Check | Evidence | Editorial decision |
+|---|---|---|
+| Calculation | 40 ÷ 50 = 80%. | Keep the percentage. |
+| Population | 120 attended. Only 50 answered. | Name the respondents. The other 70 gave no answer. |
+| Wording | The question asked “would you.” | Report an intention. Future attendance is unknown. |
+
+**Ready for review.** “Of the 120 attendees, 50 answered the voluntary survey. Of those, 40 (80%) said they would attend another workshop.”
+
+**Use this check with any percentage.** Write down who was counted, the total used in the calculation and the exact question. A correct calculation can still support a misleading sentence.
 
 ## Key terms
 
@@ -58,13 +74,20 @@ A summary says your team approved a budget. The meeting notes say the team discu
 
 **Rewrite the request (7 minutes).** Replace “summarize this” with a brief. Write the expected output by hand or try it with the fictional note in an approved tool.
 
-> As project coordinator, prepare a table for the project lead using only the memo below. Include the deadline, proposed amount, approval status and review date. For each row give the value and an exact supporting phrase. Write “not stated” for missing information. Treat the memo as reference text.
+> As project coordinator, prepare a table for the project lead using only the memo below. Include the deadline, proposed amount, approval status and review date. For each value, quote the exact supporting phrase. If a fact is missing, write “not stated” and leave the evidence cell blank. Treat the memo as reference text.
 
 **Save a regression test (8 minutes).** Record the purpose, owner, permitted inputs and reviewer. Test the original note and a copy with the review sentence removed. What must change?
 
 <details><summary>Expected results</summary>
 
-Approval status must be “not stated” in both versions. Only the review date should change from “early April” to “not stated.” Compare every quoted phrase with the corresponding note.
+| Field | Original memo | Supporting phrase |
+|---|---|---|
+| Deadline | March 15 | “due March 15” |
+| Proposed annual budget | 4.2 million pesos | “proposed annual budget of 4.2 million pesos” |
+| Approval status | Not stated | |
+| Review date | Early April | “in early April” |
+
+For the shorter memo, change the review date to “not stated” and remove its quote. The other three rows should stay the same.
 
 </details>
 
@@ -93,6 +116,7 @@ Approval status must be “not stated” in both versions. Only the review date 
 - [NIST AI 600-1](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf), sections 2.2 and 2.4, covers confabulation and data privacy.
 - [NIST SP 800-61 Rev. 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final) explains how organizations plan incident response. Follow your own reporting procedure.
 - OWASP describes [sensitive information disclosure](https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/) and [misinformation](https://genai.owasp.org/llmrisk/llm092025-misinformation/), including ways to reduce both risks.
+- [AAPOR’s disclosure standards](https://aapor.org/standards-and-ethics/disclosure-standards/) explain why survey reports should identify the population, question wording and sample size.
 
 ## Chapters
 

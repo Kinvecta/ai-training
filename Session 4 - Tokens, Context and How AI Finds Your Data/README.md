@@ -7,7 +7,7 @@
 
 **Length:** 6:59 · **For:** Everyone · **Classroom version:** 90 minutes
 
-A team needs the exact total on 300 invoices and a summary of the refund policy. Which task calls for a database query, and which calls for finding the right text?
+A search result can tell you how many cameras a library owns. To promise one to a visitor, you need a current count of what is available and the rules for lending it.
 
 ## What you'll learn
 
@@ -21,11 +21,24 @@ A team needs the exact total on 300 invoices and a summary of the refund policy.
 
 ## Key ideas
 
-- **Count for the model you use.** A token is a unit of text. Four characters per token is a rough guide for some English prose. The language, punctuation, numbers and model’s tokenizer can change the count. Use a model-specific counter for planning and the service’s usage records to check actual consumption.
+- **Count for the model you use.** A token is a unit of text. Four characters per token is a rough guide for some English prose. The language, punctuation, numbers and model’s tokenizer can change the count. Use the model’s counter for planning. For a usage-based bill, multiply the recorded count in each category by its own rate, then add any separate fees.
 - **Leave room for the answer.** Instructions, tool definitions, conversation history, documents and the question can all occupy context. Check the model’s input, output and combined limits where applicable. A long request may be rejected, shortened or summarized. A passage can fit and still be overlooked.
-- **Read the usage breakdown.** Reusing more history can increase the input billed per turn. Apps may also summarize history or select relevant turns. A repeated opening section may qualify for a discounted cache read. Check minimum lengths, expiration, write fees and storage fees before assuming savings.
+- **Read the usage breakdown.** Reusing more history can increase the input billed per turn. Apps may also summarize history or select relevant turns. Reusing a cached opening section can lower the input charge. That text can still occupy space in the context window. Check minimum lengths, expiration, write fees and storage fees before assuming savings.
 - **Match the source to the question.** Use a structured query for totals and verify filters, date ranges and units. Combine keyword and semantic search when wording varies. Check the source document, date and relevant passage before relying on a retrieved answer.
 - **Respect access.** An index can contain text, metadata or numerical representations of documents. Enforce the user’s access rights before returning results. Test that removing access to a source also stops its contents from appearing in search results.
+
+### How many cameras can the library lend today?
+
+At 10 a.m., a librarian asks, “Can a visitor borrow two cameras from the North branch today?” A search result says the branch owns six. The answer needs two more pieces of evidence.
+
+| Source in this fictional example | What to retrieve | What it tells you |
+|---|---|---|
+| Equipment register at 10 a.m. | Filter by North branch and camera. Count each asset once by status. | 2 on loan, 1 under repair and 3 available. The counts sum to 6. |
+| Current lending policy | Look for “visitor,” “camera” and “equipment loan.” Check the effective date and exceptions. | “Visitors may borrow one camera at a time.” |
+
+**Answer.** A visitor can borrow at most one camera under this policy. Three were available at 10 a.m. Check availability again before promising a pickup.
+
+**Use the same approach elsewhere.** Split “how many are available?” from “how many are allowed?” Give the model the timestamped counts and the relevant policy passage. The answer needs no borrower names or complete loan history.
 
 ## Key terms
 
@@ -44,17 +57,25 @@ A team needs the exact total on 300 invoices and a summary of the refund policy.
 
 ## Try it
 
-**Calculate a monthly estimate (7 minutes).** Use these fictional rates, with no caching or extra fees. Each request uses 1,200 input tokens and 300 output tokens. Input costs $2 per million tokens and output costs $8 per million. Your team makes 1,000 requests. What is the total? What if you remove 300 unnecessary input tokens per request?
+**Calculate a monthly estimate (7 minutes).** Use these fictional rates, with no caching or extra fees. Each request uses 1,200 input tokens and 300 output tokens. Input costs $2 per million tokens and output costs $8 per million. Your team makes 1,000 requests. What is the total? How much would you save by cutting 300 input tokens per request? Would cutting 75 output tokens instead save more or less?
 
 <details><summary>Show the calculation</summary>
 
 - Input costs 1,200 × 1,000 ÷ 1,000,000 × $2 = $2.40.
 - Output costs 300 × 1,000 ÷ 1,000,000 × $8 = $2.40.
-- The total is $4.80. With 900 input tokens and unchanged output, it becomes $4.20. You save $0.60. Check that shorter requests still give accurate results.
+- The total is $4.80. With 900 input tokens and unchanged output, it becomes $4.20. You save $0.60.
+- Cutting 75 output tokens also saves $0.60 because the output rate is four times the input rate. Try both versions on the same examples. Reject a shorter answer if it drops a required exception.
 
 </details>
 
-**Choose a method (8 minutes).** Decide how to find a current policy, locate ticket INC-20418, total invoices by vendor, interpret an org chart, trace retry behavior in code and summarize a short brief. For each, name one check before using the result.
+**Choose a method (8 minutes).** For each task, write down where you would look, how you would retrieve the evidence and one check before using the result.
+
+1. Find the current remote work policy.
+2. Locate ticket INC-20418.
+3. Total this month’s approved invoices by vendor.
+4. Identify a manager on an org chart.
+5. Trace retry behavior in code.
+6. Summarize a short brief.
 
 <details><summary>Suggested approaches</summary>
 
@@ -93,6 +114,7 @@ A team needs the exact total on 300 invoices and a summary of the refund policy.
 - Anthropic documents [context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows) and [prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) for its models.
 - [Liu et al., Lost in the Middle](https://arxiv.org/abs/2307.03172) tested how the position of relevant information affected performance.
 - Microsoft documents [hybrid search](https://learn.microsoft.com/en-us/azure/search/hybrid-search-overview) and [document-level permissions](https://learn.microsoft.com/en-us/azure/search/search-document-level-access-overview) in Azure AI Search.
+- [PostgreSQL’s guide to aggregate functions](https://www.postgresql.org/docs/current/tutorial-agg.html) shows how to filter rows before counting them by group.
 
 ## Chapters
 

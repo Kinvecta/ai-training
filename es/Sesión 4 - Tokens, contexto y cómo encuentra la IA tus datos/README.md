@@ -7,7 +7,7 @@
 
 **Duración:** 8:17 · **Para:** Todos · **Versión en aula:** 90 minutos
 
-Tu equipo necesita el total exacto de 300 facturas y un resumen de la política de reembolsos. ¿Qué tarea requiere consultar una base de datos y cuál requiere localizar el texto adecuado?
+Una búsqueda puede decirte cuántas cámaras tiene una biblioteca. Para ofrecerle una a quien la visita, necesitas saber cuántas hay disponibles y qué reglas de préstamo están vigentes.
 
 ## Vas a aprender
 
@@ -21,11 +21,24 @@ Tu equipo necesita el total exacto de 300 facturas y un resumen de la política 
 
 ## Ideas clave
 
-- **Cuenta según el modelo.** Un token es una unidad de texto. Cuatro caracteres por token es una aproximación para algunos textos en inglés. El idioma, la puntuación, las cifras y la forma en que el modelo divide el texto cambian el conteo. Usa el contador del modelo para planear y los registros del servicio para comprobar el consumo real.
+- **Cuenta según el modelo.** Un token es una unidad de texto. Cuatro caracteres por token es una aproximación para algunos textos en inglés. El idioma, la puntuación, las cifras y la forma en que el modelo divide el texto cambian el conteo. Usa el contador del modelo para planear. Si pagas por consumo, multiplica el conteo registrado de cada categoría por su tarifa y suma los cargos adicionales.
 - **Reserva espacio para la respuesta.** Las instrucciones, las definiciones de herramientas, el historial, los documentos y la pregunta pueden ocupar contexto. Consulta los límites de entrada, de salida y del conjunto cuando corresponda. El sistema podría rechazar, recortar o resumir una solicitud larga. Incluso un fragmento que cabe puede pasar inadvertido.
-- **Revisa el desglose del consumo.** Incluir más historial puede aumentar la entrada que se cobra en cada turno. Las aplicaciones también pueden resumir el historial o elegir mensajes relevantes. Si se repite el inicio de la solicitud, leerlo del caché puede costar menos. Antes de calcular el ahorro revisa la longitud mínima, la vigencia y los cargos por escritura y almacenamiento.
+- **Revisa el desglose del consumo.** Incluir más historial puede aumentar la entrada que se cobra en cada turno. Las aplicaciones también pueden resumir el historial o elegir mensajes relevantes. Reutilizar el inicio de la solicitud desde el caché puede reducir el cobro por entrada. Ese texto aún puede ocupar espacio en la ventana de contexto. Antes de calcular el ahorro revisa la longitud mínima, la vigencia y los cargos por escritura y almacenamiento.
 - **Elige la fuente según la pregunta.** Para calcular totales, usa una consulta estructurada y revisa filtros, fechas y unidades. Combina palabras clave y búsqueda semántica cuando varíe la redacción. Verifica el documento de origen, la fecha y el fragmento pertinente antes de usar la respuesta.
 - **Respeta los permisos.** Un índice puede contener texto, metadatos o representaciones numéricas de documentos. Aplica los permisos de la persona antes de devolver resultados. Comprueba que al quitarle acceso a una fuente también deje de aparecer su contenido en las búsquedas.
+
+### ¿Cuántas cámaras puede prestar hoy la biblioteca?
+
+A las 10 de la mañana, una persona le pregunta a la bibliotecaria si puede llevarse dos cámaras de la sucursal Norte. Una búsqueda indica que la sucursal tiene seis. Faltan dos datos para responder.
+
+| Fuente del ejemplo ficticio | Qué consultar | Qué demuestra |
+|---|---|---|
+| Registro de equipo de las 10 a. m. | Filtra por sucursal Norte y por cámara. Cuenta cada equipo una vez según su estado. | Hay 2 en préstamo, 1 en reparación y 3 disponibles. En total son 6. |
+| Política de préstamo vigente | Busca “visitante”, “cámara” y “préstamo de equipo”. Revisa la vigencia y las excepciones. | “Cada visitante puede llevarse una sola cámara a la vez”. |
+
+**Respuesta.** La política permite una cámara por visitante a la vez. A las 10 a. m. había tres disponibles. Confirma de nuevo la disponibilidad antes de prometer la entrega.
+
+**Aplícalo en otros casos.** Responde dos preguntas por separado. ¿Cuántas unidades hay disponibles? ¿Cuántas se permiten por persona? Dale al modelo las cantidades con la hora de consulta y el fragmento pertinente de la política. Puedes omitir los nombres de quienes pidieron préstamos y su historial.
 
 ## Términos clave
 
@@ -44,17 +57,25 @@ Tu equipo necesita el total exacto de 300 facturas y un resumen de la política 
 
 ## Pruébalo
 
-**Calcula un estimado mensual (7 minutos).** Usa estas tarifas ficticias en dólares estadounidenses, sin caché ni cargos adicionales. Cada solicitud usa 1,200 tokens de entrada y 300 de salida. El millón de tokens de entrada cuesta $2 y el de salida $8. Tu equipo hace 1,000 solicitudes. ¿Cuánto paga? ¿Qué cambia si quitas 300 tokens de entrada innecesarios por solicitud?
+**Calcula un estimado mensual (7 minutos).** Usa estas tarifas ficticias en dólares estadounidenses, sin caché ni cargos adicionales. Cada solicitud usa 1,200 tokens de entrada y 300 de salida. El millón de tokens de entrada cuesta $2 y el de salida $8. Tu equipo hace 1,000 solicitudes. ¿Cuánto paga? ¿Cuánto ahorrarías al quitar 300 tokens de entrada por solicitud? Si en cambio quitaras 75 tokens de salida, ¿ahorrarías más o menos?
 
 <details><summary>Ver el cálculo</summary>
 
 - La entrada cuesta 1,200 × 1,000 ÷ 1,000,000 × $2 = $2.40.
 - La salida cuesta 300 × 1,000 ÷ 1,000,000 × $8 = $2.40.
-- El total es de $4.80. Con 900 tokens de entrada y la misma salida, baja a $4.20. Ahorras $0.60. Verifica que la versión corta conserve la precisión.
+- El total es de $4.80. Con 900 tokens de entrada y la misma salida, baja a $4.20. Ahorras $0.60.
+- Quitar 75 tokens de salida también ahorra $0.60 porque la tarifa de salida equivale a cuatro veces la de entrada. Prueba ambas versiones con los mismos ejemplos. Descarta una respuesta más corta si omite una excepción importante.
 
 </details>
 
-**Elige un método (8 minutos).** Decide cómo buscar una política vigente, localizar la solicitud INC-20418, sumar facturas por proveedor, interpretar un organigrama, rastrear reintentos en código y resumir un informe breve. Para cada caso, anota qué verificarías antes de usar el resultado.
+**Elige un método (8 minutos).** Para cada tarea, anota dónde buscarías, cómo obtendrías la evidencia y qué verificarías antes de usar el resultado.
+
+1. Busca la política vigente de trabajo a distancia.
+2. Localiza la solicitud INC-20418.
+3. Suma las facturas aprobadas este mes por proveedor.
+4. Identifica a la persona responsable de un área en un organigrama.
+5. Rastrea cómo se hacen los reintentos en el código.
+6. Resume un informe breve.
 
 <details><summary>Métodos sugeridos</summary>
 
@@ -93,6 +114,7 @@ Tu equipo necesita el total exacto de 300 facturas y un resumen de la política 
 - Anthropic explica [las ventanas de contexto](https://platform.claude.com/docs/en/build-with-claude/context-windows) y [el uso del caché](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) en sus modelos (en inglés).
 - [El estudio de Liu y su equipo](https://arxiv.org/abs/2307.03172) examinó cómo influye la posición de la información relevante (en inglés).
 - Microsoft explica [la búsqueda híbrida](https://learn.microsoft.com/es-es/azure/search/hybrid-search-overview) y [los permisos por documento](https://learn.microsoft.com/es-es/azure/search/search-document-level-access-overview) en Azure AI Search.
+- [La guía de funciones de agregación de PostgreSQL](https://www.postgresql.org/docs/current/tutorial-agg.html) muestra cómo filtrar filas antes de contarlas por grupo (en inglés).
 
 ## Capítulos
 

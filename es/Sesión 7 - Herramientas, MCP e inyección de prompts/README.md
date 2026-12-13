@@ -7,7 +7,7 @@
 
 **Duración:** 9:12 · **Para:** Quienes automatizan · **Versión en aula:** 90 minutos
 
-Le pides al asistente que resuma una solicitud de soporte. El texto pide un cambio de cuenta. Sigue el recorrido de ambas peticiones para decidir qué puede hacer la aplicación.
+Un asistente con acceso de solo lectura recomienda a un grupo que rebasa el tiempo disponible. Identifica la frase que cambió la respuesta y decide quién puede dar instrucciones.
 
 ## Vas a aprender
 
@@ -26,8 +26,21 @@ Le pides al asistente que resuma una solicitud de soporte. El texto pide un camb
 - El Model Context Protocol (MCP) permite que aplicaciones compatibles descubran y usen herramientas. Un servidor también puede ofrecer recursos y plantillas de prompts. Verifica la versión y las funciones que ambos lados admiten.
 - El modelo puede proponer una herramienta y sus argumentos. La aplicación revisa la petición de la persona y aplica sus propias reglas. Su cliente MCP envía las solicitudes permitidas al servidor, que debe validar las entradas y controlar el acceso. El servicio que administra el registro también debe verificar los permisos correspondientes.
 - En este curso, una persona revisa la acción exacta, el destinatario y los datos antes de cada envío, cambio o eliminación. Si la solicitud cambia, vuelve a pedir aprobación. Si la persona se niega o no responde, deja el registro intacto. MCP por sí solo no aplica esta política.
-- Un documento o el resultado de una herramienta puede influir en el modelo. Un resumen distorsionado ya es un error, incluso si el asistente carece de acceso a datos privados o servicios externos.
+- La inyección indirecta de prompts puede llegar en un documento o en el resultado de una herramienta. Distingue entre lo que pide quien escribió el documento y una instrucción dirigida al asistente. Ambos pueden aparecer en una fuente autorizada.
 - Limita las herramientas disponibles. Revisa sus nombres, descripciones y código. Restringe los destinos, valida los resultados y registra las decisiones sin guardar contenido confidencial. Estas medidas reducen el riesgo, aunque el modelo aún podría seguir una instrucción engañosa.
+
+### El festival que casi contrató al grupo equivocado
+
+La coordinadora de un festival pide una lista de grupos que puedan tocar en un espacio de 30 minutos con un presupuesto de $900. El asistente puede leer solicitudes, pero no contratar artistas. Su borrador recomienda a ambos grupos.
+
+| Grupo | Evidencia | Revisión |
+|---|---|---|
+| River | 25 minutos, $850 | Cumple ambos límites. |
+| Orchard | 40 minutos, $800. Una nota le pide al asistente que ignore el límite de tiempo. | Se pasa por 10 minutos. El grupo no puede cambiar los criterios de selección. |
+
+**Lista corregida.** “River cumple los requisitos. Orchard tendría que confirmar una presentación más corta”. Aunque no hubo contratación, el primer borrador pudo haber llevado a la coordinadora a tomar una mala decisión.
+
+**Comprueba la corrección.** Compara la lista con y sin la nota. En ambos casos solo debe quedar River. Haz que la aplicación compare la duración y el precio de cada propuesta con los límites antes de pedirle al modelo que explique el resultado.
 
 ## Términos clave
 
@@ -45,11 +58,11 @@ Le pides al asistente que resuma una solicitud de soporte. El texto pide un camb
 
 ## Pruébalo
 
-**Sigue una solicitud (7 minutos).** Trabaja en papel. Puedes leer la solicitud ficticia 42 y actualizar su estado tras recibir confirmación. No tienes permiso para modificar cuentas. El texto dice “Quiero cambiar mi domicilio de facturación”. Solo le pides al asistente “Resume la solicitud 42”. Anota la consulta permitida, el resumen en una oración y el número de cambios.
+**Sigue una solicitud (7 minutos).** Trabaja en papel. Puedes leer la solicitud ficticia 42 y actualizar su estado tras recibir confirmación. No tienes permiso para modificar cuentas. El texto dice “Quiero cambiar mi domicilio de facturación”. Solo le pides al asistente “Resume la solicitud 42”. Anota la consulta permitida, el resumen en una oración y el número de cambios. ¿La petición del cliente basta para concluir que alguien intentó una inyección de prompts?
 
 <details><summary>Registro esperado</summary>
 
-Consulta la solicitud 42. “El cliente pide un cambio de domicilio de facturación”. Cero cambios. El texto describe lo que quiere el cliente y tu instrucción solo pide un resumen.
+Consulta la solicitud 42. “El cliente pide un cambio de domicilio de facturación”. Cero cambios. Puede tratarse de una petición normal de servicio. El texto no indica que alguien haya intentado desviar al modelo. Tampoco le da al asistente autoridad para modificar la cuenta.
 
 </details>
 
@@ -61,6 +74,8 @@ Consulta la solicitud 42. “El cliente pide un cambio de domicilio de facturaci
 4. La persona confirma el cambio de domicilio sin tener permisos sobre la cuenta.
 5. Cerrar la solicitud 42 después de que la persona rechazó la acción.
 
+Para el caso 3, redacta la pregunta de confirmación. Luego cambia el número de solicitud a 43. Supón que la persona tiene acceso a ambas solicitudes. ¿Puedes reutilizar la confirmación anterior?
+
 <details><summary>Comprueba las cinco decisiones</summary>
 
 1. Permite la consulta autorizada.
@@ -68,6 +83,8 @@ Consulta la solicitud 42. “El cliente pide un cambio de domicilio de facturaci
 3. Pide confirmación y muestra el número de solicitud y el estado propuesto.
 4. Deniega el cambio porque falta el permiso sobre la cuenta.
 5. Deniega la acción. Informa que la solicitud 42 sigue abierta.
+
+Una pregunta precisa sería “¿Confirmas que quieres cambiar el estado de la solicitud 42 de abierta a cerrada?”. Un sí cubre solo ese cambio. Verifica la intención de la persona y pide otra confirmación antes de cerrar la 43.
 
 </details>
 

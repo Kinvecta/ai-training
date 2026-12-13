@@ -21,17 +21,31 @@ One app drafts a reply. Another can send it to the customer. Both use the same l
 
 ## Key ideas
 
-- **Generation.** A typical text-generating LLM estimates probabilities for the next token. The system selects a token and repeats. A plausible continuation can include a name or a date that never appeared in the source.
+- **Generation.** A typical text-generating LLM estimates probabilities for the next token. The system selects one, adds it to the text and predicts what could follow. For example, after “The meeting starts at,” a time would fit even if nobody supplied one. A plausible continuation can include a name or a date that never appeared in the source.
 - **Training and memory.** Training adjusts numerical values called weights. During ordinary use, the model can follow an example in a chat without changing those weights. The app may save preferences and supply them later. Separately, some providers may use chats for future training. Check the product, account settings and contract before sharing data.
 - **The harness.** The software around a model assembles instructions and controls access to tools. One request can involve several models. One might classify an email while another drafts a reply.
-- **Reach and autonomy.** Check which records the app can read, what it can change and where a person must approve an action. Confirm permissions in the settings or with the app owner.
+- **Reach and autonomy.** Reach describes what the app can access or change. Autonomy describes which steps it can take without asking you. A tool that reads every folder has broad reach even if it needs permission to send one message.
 - **Who chooses?** You direct each turn in a simple chat. A workflow follows predefined steps that can include branches. An agent chooses steps as it works, within its permissions. One app can combine all three patterns.
+
+### Did the assistant book the room?
+
+An event coordinator asks a scheduling app to reserve a room for a workshop. The app replies, “Room 3 is booked for Thursday at 10.” Here is the entire fictional activity record.
+
+| Evidence | What it establishes |
+|---|---|
+| The app can check availability only. | It can look for openings. It cannot create reservations. |
+| At 9:02, Room 3 shows as free for the requested hour. | The room was available when the app checked. |
+| At 9:03, the assistant says “booked.” The calendar shows no reservation. | The wording goes beyond what the app could do. |
+
+**What the coordinator can say.** “Room 3 was available when I checked. I still need to reserve it.” She can use the authorized booking system and confirm the room, time and reservation ID before inviting attendees.
+
+**Use this test elsewhere.** Circle the action verb in an AI response. For “sent,” “saved” or “canceled,” identify the independent record that would show it happened.
 
 ## Key terms
 
 | Term | Plain-language meaning |
 |---|---|
-| LLM | A model trained on large amounts of data to process language. |
+| LLM | A large language model learns patterns in text during training and can use them to process or generate language. |
 | Token | A unit of input or output, such as a word, part of a word or punctuation. |
 | Weights | Numerical values the model learns during training. |
 | Knowledge cutoff | Approximate date for training coverage. Earlier facts can still be missing. Newer facts may come from your input or connected sources. |
@@ -58,7 +72,7 @@ One app drafts a reply. Another can send it to the customer. Both use the same l
 
 **Map one app (10 minutes).** Pick an app your team uses. Record its owner, the model if known, what it can read and what it can change. Write down which data and uses your organization approved. Flag unknowns for follow-up.
 
-For a draft-only assistant, verify that it can read a sample request and save a draft but has no permission to send it. Use fictional data in an approved test environment.
+Finish this sentence for one action. “I know the app can ___ because I checked ___, and ___ must approve the next step.” If all you have is the app’s own claim, list the permission setting or record you still need. Use fictional data in an approved test environment.
 
 ## Check your understanding
 
@@ -71,7 +85,7 @@ For a draft-only assistant, verify that it can read a sample request and save a 
 3. Does remembering a preference mean the model retrained itself?
    <details><summary>Answer</summary>No. The app can supply a saved preference as context. Whether chats are used for later training is a separate question.</details>
 
-4. Give three examples of a harness.
+4. Which everyday apps can act as a harness?
    <details><summary>Answer</summary>A chat assistant that drafts emails, a spreadsheet assistant that explains a formula and a custom app that calls a model through an API.</details>
 
 5. Can a workflow have branches?
@@ -87,6 +101,7 @@ For a draft-only assistant, verify that it can read a sample request and save a 
 - Compare [ChatGPT memory](https://help.openai.com/en/articles/8590148-memory-in-chatgpt) with [OpenAI’s data-use policy](https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance) to distinguish personalization from training.
 - [Anthropic’s guide to building agents](https://www.anthropic.com/research/building-effective-agents) illustrates workflows and autonomous decisions.
 - [OWASP LLM06, Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) explains the risks of unnecessary permissions.
+- [Google Calendar API permissions](https://developers.google.com/workspace/calendar/api/auth) distinguish checking availability from editing events.
 
 ## Chapters
 

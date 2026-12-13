@@ -7,7 +7,7 @@
 
 **Length:** 8:41 · **For:** Everyone · **Classroom version:** 90 minutes
 
-Your provider gives you 30 days to move a weekly report to a different model. What has to change, what can you reuse, and how will you know the report still deserves your team’s trust?
+Imagine your provider gives you 30 days to move a weekly report to a different model. What has to change, what can you reuse, and how will you know the report still deserves your team’s trust?
 
 ## What you'll learn
 
@@ -23,8 +23,23 @@ Your provider gives you 30 days to move a weekly report to a different model. Wh
 
 - **Separate the changes.** Switching a model version can be as simple as editing a setting when both versions support the same interface. Moving providers may also change authentication, input formats, tool behavior, costs and data handling. Check the actual differences before estimating the work.
 - **Keep a record.** Store the model identifier and endpoint in configuration. Pin a version where available and monitor retirement notices. Even a named version can become unavailable or produce different answers across runs.
-- **Check seven areas where relevant.** Review approved tool connections, containers, scanning, skills, code packages, the API layer and saved evaluations. For each one, ask who maintains it and whether you can export, replace and test it. A shared format can still depend on local files or particular permissions.
+- **Test what you can move.** A saved instruction might refer to a file path or tool name that only exists in one app. Try it in the replacement system with a sample input and check what it actually reads and produces.
 - **Test two kinds of change.** Repeat a stable set of cases to see whether behavior changed. Add current examples to catch new demands, such as a report that now includes multiple currencies. If a score drops, check the inputs, tools and scoring rules as well as the model.
+
+### Why did the printer reject six labels?
+
+A warehouse supervisor tests a replacement model on 20 fictional shipping orders. The team expects a bin code such as `B-07`. The label printer rejects extra words. The team switches models and rewrites the instruction to ask for a description. Only 14 labels print. Which change matters?
+
+The supervisor tries all four combinations on the same orders. A label passes only if the printer accepts it and the code matches the order.
+
+| Instruction | Current model | Candidate |
+|---|---|---|
+| “Return only the bin code.” | 20/20 | 20/20 |
+| “Describe the bin location.” | 13/20 | 14/20 |
+
+**Read across a row** to compare models under the same instruction. **Read down a column** to see what changed with the wording. On these orders, both models perform worse with “describe.” One rejected label reads “Bin B-07,” which contains the right code in an unusable format.
+
+**Next test.** Keep the precise instruction, repeat the comparison on unseen orders and track wrong codes separately from rejected labels. A wrong code that prints could misroute a shipment.
 
 ## Key terms
 
@@ -43,9 +58,15 @@ Your provider gives you 30 days to move a weekly report to a different model. Wh
 
 ## Try it
 
-**Inventory a workflow (5 minutes).** Pick a weekly task. For each of the seven areas above, mark who controls it, how you could replace it and what you need to confirm. Mark irrelevant items as such. Use fictional inputs.
+**Inventory a workflow (5 minutes).** Pick a weekly task. Review seven possible dependencies. Skip any that do not apply.
 
-**Make a decision (10 minutes).** Your weekly report must preserve all amounts and flag missing currencies. Any invented currency blocks the switch. Compare these fictional results.
+- What connects the systems? Check approved tools and the API configuration.
+- What runs the work? Check containers, code packages and scanning tools.
+- What tells you the result is acceptable? Check reusable instructions (skills) and saved evaluations.
+
+Choose one dependency. Name its owner, what you can export and how you would test a replacement.
+
+**Make a decision (10 minutes).** Your weekly report must preserve all amounts and flag missing currencies. Give one point for each fully correct row. Any invented currency blocks the switch regardless of the total. Compare these fictional results.
 
 | Input | Current model | Candidate |
 |---|---|---|
@@ -57,7 +78,7 @@ Should you switch? Score both models. Name a missing test and a fallback if the 
 
 <details><summary>Compare your decision</summary>
 
-Hold the switch. The current model flags the missing currency but loses the amount in row two. The candidate invents USD. Both score 2 out of 3, for different reasons. A complete answer would be “75, currency missing.” Add a case with two currencies and repeat trials. Route exceptions to a reviewer or prepare a manual report until an approved replacement passes.
+Hold the switch. The current model flags the missing currency but loses the amount in row two. The candidate invents USD. Both score 2 out of 3, for different reasons. A complete answer would be “75, currency missing.” Add “20 MXN and 30 USD” as a test. Require the two amounts to stay separate and repeat the trial. Route exceptions to a reviewer or prepare a manual report until an approved replacement passes.
 
 </details>
 
@@ -87,6 +108,7 @@ Hold the switch. The current model flags the missing currency but loses the amou
 - [OpenAI’s evaluation guide](https://developers.openai.com/api/docs/guides/evaluation-best-practices) explains how to choose cases, score outcomes and keep tests current.
 - [Agent Skills specification](https://agentskills.io/specification) describes the compatibility field for software and environment requirements.
 - [MCP introduction](https://modelcontextprotocol.io/docs/getting-started/intro) explains how AI apps connect to external systems.
+- [Anthropic’s evaluation methods](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) distinguish an individual trial from the task it tests and explain why repeated attempts matter.
 
 ## Chapters
 

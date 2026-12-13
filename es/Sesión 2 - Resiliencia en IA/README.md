@@ -7,7 +7,7 @@
 
 **Duración:** 9:48 · **Para:** Todos · **Versión en aula:** 90 minutos
 
-Tu proveedor te da 30 días para cambiar el modelo que prepara el reporte semanal. ¿Qué debes cambiar, qué puedes reutilizar y cómo sabrás si el reporte sigue siendo confiable?
+Imagina que tu proveedor te da 30 días para cambiar el modelo que prepara el reporte semanal. ¿Qué debes cambiar, qué puedes reutilizar y cómo sabrás si el reporte sigue siendo confiable?
 
 ## Vas a aprender
 
@@ -23,8 +23,23 @@ Tu proveedor te da 30 días para cambiar el modelo que prepara el reporte semana
 
 - **Distingue los cambios.** Si dos versiones admiten la misma interfaz, cambiar de modelo puede ser tan sencillo como modificar un ajuste. Cambiar de proveedor también puede afectar la autenticación, los formatos de entrada, las herramientas, los costos y el manejo de datos. Revisa las diferencias antes de estimar el trabajo.
 - **Lleva un registro.** Guarda el identificador del modelo y el endpoint (la dirección del servicio) en la configuración. Fija una versión cuando sea posible y revisa los avisos de retiro. Incluso una versión específica puede dejar de estar disponible o dar respuestas distintas entre ejecuciones.
-- **Revisa siete áreas cuando correspondan.** Examina las conexiones autorizadas a herramientas, los contenedores, el escaneo, las skills (instrucciones reutilizables), los paquetes de código, la interfaz entre sistemas (API) y las evaluaciones guardadas. Identifica quién mantiene cada componente y si puedes exportarlo, reemplazarlo y probarlo. Un formato compartido aún puede depender de archivos locales o de permisos específicos.
+- **Comprueba qué puedes trasladar.** Una instrucción guardada puede mencionar una ruta o una herramienta que solo existe en una aplicación. Pruébala en el sistema nuevo con datos de ejemplo y revisa qué lee y qué produce.
 - **Prueba dos tipos de cambio.** Repite casos conocidos para detectar cambios de comportamiento. Agrega ejemplos recientes para reflejar necesidades nuevas, como un reporte que ahora incluye varias monedas. Si baja la calificación, revisa las entradas, las herramientas, los criterios y el modelo.
+
+### ¿Por qué rechazó la impresora seis etiquetas?
+
+En un almacén, la supervisora prueba otro modelo con 20 órdenes de envío ficticias. El equipo espera un código de ubicación como `B-07`. La impresora rechaza las palabras adicionales. El equipo cambia de modelo y modifica la instrucción para pedir una descripción. Solo se imprimen 14 etiquetas. ¿Qué cambio afecta el resultado?
+
+La supervisora prueba las cuatro combinaciones con las mismas órdenes. Una etiqueta cuenta como acierto solo si la impresora la acepta y el código coincide con la orden.
+
+| Instrucción | Modelo actual | Candidato |
+|---|---|---|
+| “Devuelve solo el código de ubicación”. | 20/20 | 20/20 |
+| “Describe la ubicación”. | 13/20 | 14/20 |
+
+**Lee una fila** para comparar ambos modelos con la misma instrucción. **Lee una columna** para ver qué cambió con la redacción. En estas órdenes, ambos modelos obtienen menos aciertos con “describe”. Una etiqueta rechazada dice “Ubicación B-07”. El código es correcto, pero el formato impide imprimirla.
+
+**Siguiente prueba.** Conserva la instrucción precisa, repite la comparación con órdenes nuevas y registra por separado los códigos equivocados y las etiquetas rechazadas. Un código equivocado que sí se imprime podría desviar un envío.
 
 ## Términos clave
 
@@ -43,9 +58,15 @@ Tu proveedor te da 30 días para cambiar el modelo que prepara el reporte semana
 
 ## Pruébalo
 
-**Revisa un flujo (5 minutos).** Elige una tarea semanal. Para cada una de las siete áreas, anota quién la controla, cómo podrías sustituirla y qué necesitas confirmar. Marca las que no correspondan. Usa datos ficticios.
+**Revisa un flujo (5 minutos).** Elige una tarea semanal. Revisa siete posibles dependencias y omite las que no correspondan.
 
-**Toma una decisión (10 minutos).** El reporte semanal debe conservar los importes y señalar las monedas faltantes. Si el modelo inventa una moneda, se descarta el cambio. Compara estos resultados ficticios.
+- ¿Qué conecta los sistemas? Revisa las herramientas autorizadas y la configuración de la interfaz entre sistemas (API).
+- ¿Qué permite ejecutar el trabajo? Revisa los contenedores, los paquetes de código y las herramientas de escaneo.
+- ¿Cómo sabes si el resultado es aceptable? Revisa las instrucciones reutilizables (skills) y las evaluaciones guardadas.
+
+Elige una dependencia. Anota quién la administra, qué puedes exportar y cómo probarías un reemplazo.
+
+**Toma una decisión (10 minutos).** El reporte semanal debe conservar los importes y señalar las monedas faltantes. Asigna un punto por cada fila completamente correcta. Si el modelo inventa una moneda, se descarta el cambio sin importar el total. Compara estos resultados ficticios.
 
 | Entrada | Modelo actual | Candidato |
 |---|---|---|
@@ -57,7 +78,7 @@ Tu proveedor te da 30 días para cambiar el modelo que prepara el reporte semana
 
 <details><summary>Compara tu decisión</summary>
 
-Pospón el cambio. En la segunda fila, el modelo actual detecta que falta la moneda pero omite el importe. El candidato inventa que son dólares estadounidenses. Ambos aciertan en 2 de 3 casos por motivos distintos. Una respuesta completa sería “75, falta la moneda”. Agrega un caso con dos monedas y repite las pruebas. Envía las excepciones a revisión o prepara el reporte a mano hasta que pase las pruebas una alternativa autorizada.
+Pospón el cambio. En la segunda fila, el modelo actual detecta que falta la moneda pero omite el importe. El candidato inventa que son dólares estadounidenses. Ambos aciertan en 2 de 3 casos por motivos distintos. Una respuesta completa sería “75, falta la moneda”. Agrega “20 MXN y 30 USD” como prueba. Exige que los importes se mantengan separados y repite la prueba. Envía las excepciones a revisión o prepara el reporte a mano hasta que pase las pruebas una alternativa autorizada.
 
 </details>
 
@@ -87,6 +108,7 @@ Pospón el cambio. En la segunda fila, el modelo actual detecta que falta la mon
 - [La guía de evaluación de OpenAI](https://developers.openai.com/api/docs/guides/evaluation-best-practices) explica cómo elegir casos, calificar resultados y actualizar pruebas (en inglés).
 - [La especificación de Agent Skills](https://agentskills.io/specification) detalla cómo declarar requisitos del entorno (en inglés).
 - [La introducción a MCP](https://modelcontextprotocol.io/docs/getting-started/intro) explica cómo se conectan las aplicaciones a sistemas externos (en inglés).
+- [La guía de evaluación de Anthropic](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) distingue entre una tarea y cada intento de resolverla, y explica por qué conviene repetir las pruebas (en inglés).
 
 ## Capítulos
 

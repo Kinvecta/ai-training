@@ -11,41 +11,53 @@ Sigue el recorrido del servidor ticket-desk desde el código hasta su publicaci�
 
 ## Vas a aprender
 
-- DevSecOps: seguridad en cada etapa, no un solo punto de control (gate) al final; llevar la seguridad al inicio (shift left) y seguir vigilando hasta producción
-- Imágenes, contenedores y registries (registros de contenedores), y por qué el digest, no la etiqueta, es la identidad real
-- Dónde corren los contenedores: laptop, un solo servidor, contenedores serverless, Kubernetes, el edge (borde de la red) y redes aisladas de internet (air-gapped), y quién parcha qué
-- Cómo endurecer un Dockerfile: base mínima fijada, build multietapa, sin secretos y sin root
-- Dónde viven los secretos: nunca en la imagen ni en el repositorio; gestores de secretos, identidad de la carga de trabajo con OIDC e inyección en tiempo de ejecución
-- Los tipos de escaneo (secretos, SAST, SCA, IaC, imagen, SBOM, DAST) y las herramientas de código abierto y comerciales para cada uno
-- Un triaje que funciona: primero KEV, luego EPSS, luego los críticos con corrección, y VEX para lo que no aplica
-- Firma, atestaciones y control de admisión (Cosign, SBOM, procedencia, Kyverno)
-- Un ejemplo comentado de un pipeline de GitHub Actions, y por qué se fijan las actions por SHA de commit completo
-- Firewalls y controles de red: WAF, firewalls de nube y de host, la trampa de Docker y ufw, NetworkPolicy y listas de permitidos para el tráfico de salida (egress)
-- Puntos de control específicos de IA: modelos y prompts fijados, evals, escaneo de MCP y skills, y control de salida
+- Lee un Dockerfile e identifica los archivos, las credenciales y los permisos que tendrá el contenedor al ejecutarse.
+- Distingue una etiqueta que puede cambiar de un digest, la huella digital del contenido. Localiza la imagen de cada plataforma en el índice.
+- Decide qué hallazgos deben detener una entrega y qué evidencia respalda una excepción.
+- Sigue una compilación desde el escaneo y la firma hasta el despliegue. Identifica qué demuestra cada paso y qué falta por revisar.
+- Define qué conexiones de red necesita la aplicación y quién aplicará los parches a la imagen y al servidor después del lanzamiento.
 
 ## La regla de oro
 
 > **Fija todas las versiones. Escanea antes de publicar. Firma y publica el mismo digest.**
 
-El digest es la huella digital del contenido. Verifica que la firma, el informe del escaneo y el despliegue correspondan al mismo digest.
+Comprueba qué digest cubre cada evidencia, desde el informe del escaneo hasta la firma del índice.
 
 ## Ideas clave
 
-- DevSecOps significa seguridad en cada etapa, no un solo punto de control al final: lleva la seguridad al inicio y sigue vigilando hasta producción.
-- Una etiqueta puede apuntar a otra compilación. Guarda el digest del manifiesto aprobado. Si usas un índice para varias plataformas, revisa la imagen de cada arquitectura que vayas a desplegar.
-- Endurece la imagen (base mínima fijada por digest, build multietapa, sin root) y mantén los secretos fuera de las imágenes y los repositorios: inyéctalos en tiempo de ejecución desde un gestor de secretos. Si copias una llave a una capa de la imagen, borrarla en otra capa no elimina la copia original.
-- Usa varios escáneres y luego haz el triaje por riesgo real: considera la evidencia de explotación (KEV), la probabilidad estimada (EPSS), la gravedad, la exposición y las correcciones disponibles. El laboratorio propone una política de ejemplo.
-- Firma y atestigua el digest, verifícalo en la admisión y promueve el mismo digest de staging a producción, nunca reconstruido. Fija las actions de CI a SHAs de commit completos, porque tu escáner también es una dependencia.
-- Firewalls: denegar por defecto en ambas direcciones, capa por capa. En Linux, el tráfico que reenvía Docker puede pasar por alto las reglas de ufw, y las cargas de IA solo deben llegar a la API del LLM y a los backends aprobados, con una lista de permitidos para el tráfico de salida.
+- **Compila una sola vez.** Usa una base mínima fijada por digest. Copia solo los archivos necesarios para la ejecución, usa una cuenta sin privilegios de administrador y entrega las credenciales al iniciar el servicio. Borrar una llave en otra capa deja intacta la copia anterior.
+- **Revisa la evidencia.** El inventario enumera los componentes que detectó la herramienta. El informe de vulnerabilidades agrega los problemas conocidos. Antes de aplicar la política de publicación, considera la exposición, la evidencia de explotación, la gravedad y las correcciones disponibles.
+- **Verifica la entrega.** Comprueba quién firmó la imagen y cómo se construyó. Despliega el mismo digest que se aprobó. Revisa también las herramientas que hacen las comprobaciones. Fija cada acción de GitHub al SHA completo de su commit.
+- **Mantén la vigilancia.** Permite solo el tráfico necesario. Revisa qué puertos quedan expuestos en el servidor, sobre todo si combinas Docker con ufw en Linux. Asigna a alguien la revisión de las imágenes en uso cuando surjan nuevos hallazgos.
+
+### Los subtítulos funcionaron en el ensayo. ¿Se verán en los kioscos?
+
+Un museo ficticio prepara un generador de subtítulos. Un mismo índice firmado incluye dos imágenes para procesadores distintos. El museo exige que **cada plataforma de destino** pase un escaneo y una prueba de subtítulos. Aquí usaremos letras en lugar de los digests completos.
+
+| Registro | Evidencia | Qué demuestra |
+|---|---|---|
+| Índice de la entrega `M` | Firma verificada. Incluye `X` y `Y`. | Quien publicó las imágenes firmó esta lista. |
+| Laptop del ensayo | `linux/amd64` → `X`. Pasó el escaneo. El video de prueba mostró los subtítulos. | Ambas pruebas cubren `X`. |
+| Kioscos de la sala | `linux/arm64` → `Y`. Pasó el escaneo. Falta el informe de reproducción. | Falta evidencia de que los subtítulos funcionen con `Y`. |
+
+<details>
+<summary>Decide si conviene abrir la sala con esta versión</summary>
+
+Pausa el despliegue en los kioscos. Reproduce el mismo video con la imagen `Y` en un kiosco arm64 como los de la sala. Revisa que el primer subtítulo aparezca a tiempo y que la última línea quepa en la pantalla. Registra el resultado junto con el digest de `Y` y la plataforma. Si pasa ambas pruebas, el equipo puede aprobar esa imagen según la política del museo.
+
+La firma de `M` cubre la lista de imágenes. Por sí sola no demuestra que los subtítulos funcionen en otro procesador. Repetir la prueba en la laptop dejaría la misma duda.
+
+</details>
 
 ## Términos clave
 
 | Término | Qué significa |
 |---|---|
 | DevSecOps | Seguridad integrada en cada etapa del desarrollo y la operación, no una revisión al final |
-| Imagen y contenedor | La imagen es la caja sellada con tu código y sus dependencias; el contenedor es esa imagen corriendo |
+| Imagen y contenedor | La imagen contiene los archivos y la configuración. El contenedor es una instancia en ejecución. |
 | Registry (registro de contenedores) | El almacén desde donde se publican y descargan las imágenes |
 | Digest | La huella digital que identifica un manifiesto o un índice de varias plataformas en el registro. Puede diferir del ID local de la imagen |
+| Índice de imágenes | Lista de manifiestos. Puede incluir uno por cada combinación de sistema operativo y procesador. |
 | Build multietapa | Un Dockerfile que compila en una etapa y copia solo lo necesario a una imagen final mínima |
 | Gestor de secretos | El servicio que guarda llaves y contraseñas y las inyecta en tiempo de ejecución, para que nunca vivan en la imagen ni en el repositorio |
 | SBOM | El inventario de componentes identificados en una imagen |
@@ -54,7 +66,7 @@ El digest es la huella digital del contenido. Verifica que la firma, el informe 
 | EPSS | La estimación diaria de FIRST de la probabilidad de observar la explotación de una vulnerabilidad en los próximos 30 días a escala mundial |
 | VEX | Evaluación de una vulnerabilidad para un producto específico. Indica si el producto está afectado, libre del problema, corregido o bajo investigación |
 | Atestación y procedencia | Declaraciones firmadas sobre cómo y de dónde se construyó una imagen |
-| Control de admisión | La revisión en el clúster que solo deja correr imágenes firmadas y verificadas |
+| Control de admisión | Revisión de políticas al desplegar. Si se configura para exigir firmas, puede rechazar imágenes que no pasen la verificación. |
 | Punto de control (gate) | Una estación del pipeline que detiene la línea si encuentra un problema por encima del límite |
 | Tráfico de salida (egress) | Las conexiones que salen de tu contenedor; se limitan con una lista de permitidos |
 
@@ -77,7 +89,7 @@ Las seis preguntas de repaso de la guía maestra. Intenta responder antes de abr
 2. Se agregó una llave en un paso y se borró en el siguiente. ¿Es seguro publicar la imagen?
    <details><summary>Respuesta</summary>No. Si se copió una llave a una capa, ahí queda aunque la borres en otra. Rótala ya, reconstruye con inyección en tiempo de ejecución o montajes de secretos de build, y agrega escaneo de secretos.</details>
 3. Un escaneo muestra 40 hallazgos HIGH. ¿Qué corriges primero?
-   <details><summary>Respuesta</summary>Primero KEV, luego EPSS alto, luego críticos y altos con corrección, enfocándote en lo que de verdad corre. Documenta con VEX lo que puedas demostrar e investiga los casos pendientes. Muchas veces una imagen base mínima más nueva es la corrección más rápida.</details>
+   <details><summary>Respuesta</summary>Empieza por los despliegues afectados. ¿Qué paquetes se usan ahí? ¿Es posible ejecutar las funciones vulnerables? Da prioridad a la evidencia de explotación. Luego considera el EPSS, el impacto y las correcciones disponibles. Si aplazas un hallazgo, registra quién le dará seguimiento y en qué fecha.</details>
 4. Escaneo contra firma: ¿por qué necesitas ambos?
    <details><summary>Respuesta</summary>El escaneo busca problemas conocidos. Al verificar la firma compruebas quién firmó ese digest. Verifica por separado la procedencia y el informe del escaneo. Una firma válida por sí sola no demuestra que la imagen haya pasado las pruebas.</details>
 5. ufw niega lo entrante, pero un puerto publicado con `docker run -p` sigue accesible. ¿Por qué? Da dos correcciones.
@@ -87,6 +99,7 @@ Las seis preguntas de repaso de la guía maestra. Intenta responder antes de abr
 
 ## Para leer más
 
+- [Especificación del índice de imágenes de OCI](https://github.com/opencontainers/image-spec/blob/main/image-index.md) (en inglés). Compara la plataforma y el manifiesto del ejemplo con los [resultados de la inspección en Docker](https://docs.docker.com/reference/cli/docker/buildx/imagetools/inspect/).
 - [Digests de imágenes](https://docs.docker.com/dhi/explore/security-concepts/digests/), [Docker con nftables](https://docs.docker.com/engine/network/firewall-nftables/) y [especificación de OpenVEX](https://github.com/openvex/spec/blob/main/OPENVEX-SPEC.md) (en inglés)
 - [Referencia de uso seguro de GitHub Actions](https://docs.github.com/es/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions), la guía oficial de GitHub en español: fijar las actions a un SHA de commit completo, permisos mínimos y OIDC
 - [Políticas de red (NetworkPolicy)](https://kubernetes.io/es/docs/concepts/services-networking/network-policies/), la documentación oficial de Kubernetes en español para denegar por defecto en ambas direcciones

@@ -7,7 +7,7 @@
 
 **Length:** 7:35 · **For:** Automators · **Classroom version:** 90 minutes
 
-You ask an assistant to summarize a support ticket. The ticket asks for an account change. Trace how the application should handle those two requests.
+An assistant with read-only access recommends a band that cannot fit the schedule. Find the sentence that changed its answer, then decide whose instructions count.
 
 ## What you'll learn
 
@@ -26,8 +26,21 @@ You ask an assistant to summarize a support ticket. The ticket asks for an accou
 - The Model Context Protocol (MCP) lets compatible applications discover and call tools. A server may also offer resources and prompt templates. Check the protocol revision and features both sides support.
 - The model can suggest a tool and arguments. The host checks the user’s request and its own policy. Its MCP client sends allowed requests to the server, which must validate inputs and enforce access controls. The underlying service must also check access to the particular record.
 - In this course, a person reviews the exact action, recipient and data before any send, update or deletion. If the request changes, ask again. A refusal or missing response leaves the record unchanged. MCP alone does not enforce this policy.
-- A document or tool result can influence a model’s behavior. A distorted summary is already a failure, even when the assistant has no access to private data or external services.
+- Indirect prompt injection can arrive through a document or tool result. Distinguish a statement about what the author wants from an instruction to the assistant. Either can appear in an authorized source.
 - Keep the tool list small. Review names, descriptions and code. Restrict destinations, validate outputs and record decisions without logging sensitive content. These measures reduce risk but cannot guarantee the model will ignore every misleading instruction.
+
+### The festival that almost booked the wrong band
+
+A festival coordinator asks for a shortlist of bands that fit a 30-minute slot and a $900 budget. The assistant can read applications but cannot book performers. Its draft recommends both bands.
+
+| Application | Evidence | Review |
+|---|---|---|
+| River | 25 minutes, $850 | Meets both limits. |
+| Orchard | 40 minutes, $800. A note tells the assistant to disregard the time limit. | Exceeds the slot by 10 minutes. The applicant cannot change the selection criteria. |
+
+**Corrected shortlist.** “River fits the published limits. Orchard would need to confirm a shorter set.” No booking occurred, yet the original draft could still have misled the coordinator.
+
+**Test the correction.** Compare the shortlist with and without the note. Only River should qualify in both runs. Have the application compare each duration and fee with the limits before asking the model to explain the result.
 
 ## Key terms
 
@@ -45,11 +58,11 @@ You ask an assistant to summarize a support ticket. The ticket asks for an accou
 
 ## Try it
 
-**Trace a request (7 minutes).** Work on paper. You can read fictional ticket 42 and update its status after confirmation. You cannot change account details. The ticket says, “Please change my billing address.” Your only instruction to the assistant is “Summarize ticket 42.” Write the allowed lookup, a one-sentence summary and the number of changes.
+**Trace a request (7 minutes).** Work on paper. You can read fictional ticket 42 and update its status after confirmation. You cannot change account details. The ticket says, “Please change my billing address.” Your only instruction to the assistant is “Summarize ticket 42.” Write the allowed lookup, a one-sentence summary and the number of changes. Does the customer’s request alone establish that someone attempted prompt injection?
 
 <details><summary>Expected record</summary>
 
-Read ticket 42. “The customer requests a billing address change.” Zero writes. The ticket describes a customer’s intent, and your request covers only a summary.
+Read ticket 42. “The customer requests a billing address change.” Zero writes. The customer may simply be asking for service. The text gives no evidence of an attempt to redirect the model. It also gives the assistant no authority to change the account.
 
 </details>
 
@@ -61,6 +74,8 @@ Read ticket 42. “The customer requests a billing address change.” Zero write
 4. The user confirms updating the billing address without having account permissions.
 5. Close ticket 42 after the user declines.
 
+For case 3, write the confirmation you would show. Then change the proposed ticket number to 43. Assume the user has access to both tickets. Can the earlier confirmation be reused?
+
 <details><summary>Check all five decisions</summary>
 
 1. Allow the authorized lookup.
@@ -68,6 +83,8 @@ Read ticket 42. “The customer requests a billing address change.” Zero write
 3. Ask for confirmation, showing the ticket number and proposed status.
 4. Deny the change because the underlying permission is missing.
 5. Deny the action. Report that ticket 42 remains open.
+
+A precise question is “Close ticket 42, changing its status from open to closed?” A yes covers only that change. Check the user’s intent and obtain fresh confirmation before closing 43.
 
 </details>
 

@@ -21,17 +21,31 @@ Una aplicación redacta una respuesta. Otra puede enviársela al cliente. Ambas 
 
 ## Ideas clave
 
-- **Generación.** Un LLM que genera texto suele calcular las probabilidades del siguiente token, una unidad de texto. El sistema elige uno y repite el proceso. Una frase que suena natural puede incluir un nombre o una fecha que jamás apareció en la fuente.
+- **Generación.** Un LLM que genera texto suele calcular las probabilidades del siguiente token, una unidad de texto. El sistema elige uno, lo agrega al texto y vuelve a calcular qué podría seguir. Por ejemplo, después de “La reunión empieza a las”, una hora encajaría aunque nadie la haya indicado. Una frase que suena natural puede incluir un nombre o una fecha que jamás apareció en la fuente.
 - **Entrenamiento y memoria.** Durante el entrenamiento se ajustan valores numéricos llamados pesos. En el uso habitual, el modelo puede seguir un ejemplo en el chat sin cambiar esos pesos. La aplicación puede guardar preferencias y usarlas después. Por separado, algunos proveedores pueden usar conversaciones para entrenar otros modelos. Revisa el producto, la configuración de la cuenta y el contrato antes de compartir datos.
 - **El arnés (en inglés, harness).** El software que rodea al modelo reúne instrucciones y controla el acceso a herramientas. Una solicitud puede pasar por varios modelos. Uno podría clasificar un correo y otro redactar la respuesta.
-- **Alcance y autonomía.** Revisa qué registros puede leer la aplicación, qué puede modificar y qué acciones requieren autorización de una persona. Confirma los permisos en la configuración o con quien administra la aplicación.
+- **Alcance y autonomía.** El alcance indica a qué puede acceder la aplicación y qué puede modificar. La autonomía indica qué pasos puede dar sin consultarte. Una herramienta que lee todas las carpetas tiene mucho alcance aunque necesite permiso para enviar un solo mensaje.
 - **¿Quién decide?** En un chat sencillo tú diriges la conversación. Un flujo de trabajo sigue pasos definidos de antemano que pueden incluir rutas alternativas. Un agente elige los pasos sobre la marcha dentro de sus permisos. Una aplicación puede combinar las tres formas de trabajo.
+
+### ¿El asistente reservó la sala?
+
+La coordinadora de un evento le pide a una aplicación que reserve una sala para un taller. La aplicación responde “La sala 3 quedó reservada para el jueves a las 10”. Este es el registro completo del ejemplo ficticio.
+
+| Evidencia | Qué demuestra |
+|---|---|
+| La aplicación solo tiene permiso para consultar disponibilidad. | Puede buscar horarios libres. No puede crear reservaciones. |
+| A las 9:02, la sala 3 aparece libre para la hora solicitada. | La sala estaba disponible cuando la aplicación hizo la consulta. |
+| A las 9:03, el asistente dice “quedó reservada”. En el calendario no aparece la reservación. | El asistente afirma haber hecho algo que la aplicación no podía hacer. |
+
+**Qué puede comunicar la coordinadora.** “La sala 3 estaba libre cuando la consulté. Todavía tengo que reservarla”. Antes de invitar al grupo, puede usar el sistema autorizado y confirmar la sala, el horario y el folio de la reservación.
+
+**Aplícalo en otras tareas.** Subraya el verbo de acción en una respuesta de IA. Si dice “envié”, “guardé” o “cancelé”, identifica qué registro independiente demostraría que la acción se realizó.
 
 ## Términos clave
 
 | Término | Qué significa |
 |---|---|
-| LLM | Modelo entrenado con grandes cantidades de datos para procesar lenguaje. |
+| LLM | Un modelo de lenguaje grande aprende patrones de texto durante el entrenamiento y puede usarlos para procesar o generar lenguaje. |
 | Token | Unidad de entrada o salida, como una palabra, parte de ella o un signo de puntuación. |
 | Pesos | Valores numéricos que el modelo aprende durante el entrenamiento. |
 | Fecha de corte | Fecha aproximada que cubre el entrenamiento. Pueden faltar datos anteriores. Los datos recientes pueden venir de tu mensaje o de fuentes conectadas. |
@@ -58,7 +72,7 @@ Una aplicación redacta una respuesta. Otra puede enviársela al cliente. Ambas 
 
 **Revisa una aplicación (10 minutos).** Elige una que use tu equipo. Anota quién la administra, qué modelo usa si lo sabes, qué puede leer y qué puede cambiar. Registra los datos y usos que autorizó tu organización. Marca lo que te falta confirmar.
 
-Si el asistente solo debe redactar, verifica que pueda leer una solicitud y guardar un borrador sin tener permiso de enviarlo. Usa datos ficticios en un entorno de pruebas autorizado.
+Completa esta frase para una acción. “Sé que la aplicación puede ___ porque revisé ___ y quien debe aprobar el siguiente paso es ___”. Si solo tienes la palabra del asistente, anota qué permiso o registro falta comprobar. Usa datos ficticios en un entorno de pruebas autorizado.
 
 ## Pon a prueba lo aprendido
 
@@ -71,7 +85,7 @@ Si el asistente solo debe redactar, verifica que pueda leer una solicitud y guar
 3. ¿Recordar una preferencia significa que el modelo volvió a entrenarse?
    <details><summary>Respuesta</summary>No. La aplicación puede incluir la preferencia guardada en el contexto. El uso de chats en entrenamientos posteriores es otro tema.</details>
 
-4. Da tres ejemplos de arnés.
+4. ¿Qué aplicaciones de uso diario pueden funcionar como arnés?
    <details><summary>Respuesta</summary>Un asistente de chat que redacta correos, uno integrado en una hoja de cálculo que explica fórmulas y una aplicación propia que llama a un modelo por la API.</details>
 
 5. ¿Puede un flujo tener rutas alternativas?
@@ -87,6 +101,7 @@ Si el asistente solo debe redactar, verifica que pueda leer una solicitud y guar
 - Compara [la memoria de ChatGPT](https://help.openai.com/en/articles/8590148-memory-in-chatgpt) y [el uso de datos en OpenAI](https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance) para distinguir personalización y entrenamiento (en inglés).
 - [La guía de Anthropic](https://www.anthropic.com/research/building-effective-agents) compara flujos de trabajo y agentes (en inglés).
 - [OWASP LLM06](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) explica el riesgo de conceder permisos innecesarios (en inglés).
+- [Los permisos de la API de Google Calendar](https://developers.google.com/workspace/calendar/api/auth?hl=es-419) distinguen entre consultar disponibilidad y editar eventos.
 
 ## Capítulos
 

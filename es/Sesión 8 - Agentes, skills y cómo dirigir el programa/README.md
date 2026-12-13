@@ -7,7 +7,7 @@
 
 **Duración:** 8:17 · **Para:** Quienes automatizan y quienes dirigen · **Versión en aula:** 90 minutos
 
-Convierte una petición frecuente en una skill, un paquete de instrucciones reutilizables. Evalúa si el piloto ahorra tiempo al incluir la revisión y las correcciones.
+Un agente deja un lugar pendiente en un turno. ¿Falló? Usa una skill, un paquete de instrucciones reutilizables, para definir cuándo detenerse. Revisa la evidencia antes de ampliar un piloto.
 
 ## Vas a aprender
 
@@ -24,11 +24,21 @@ Una skill puede explicar el procedimiento. La aplicación y el servicio deben ap
 ## Ideas clave
 
 - En el formato Agent Skills, una carpeta contiene un archivo `SKILL.md` con nombre, descripción e instrucciones. Puede incluir programas, referencias y plantillas. La aplicación puede cargar primero los metadatos y consultar los demás archivos cuando los necesite. El consumo de tokens, las unidades de texto que procesa el modelo, varía según el contenido y la aplicación.
-- La descripción ayuda a elegir la skill. Prueba tanto los usos previstos como solicitudes parecidas que queden fuera de su alcance. Al repetir una prueba pueden cambiar las decisiones o las respuestas.
+- La descripción ayuda a elegir la skill. Indica la tarea, los datos necesarios y los usos excluidos. Comprueba si se activa la skill correcta y, por separado, si el resultado cumple tus criterios.
 - Revisa cada archivo y dependencia antes de aceptar la skill en la biblioteca compartida. Registra su origen, versión autorizada, responsable y resultados de prueba. Limita quién puede instalarla o actualizarla. Aísla los programas y otórgales solo los permisos necesarios.
 - Un agente elige pasos mientras trabaja. Limita las herramientas, el costo y los intentos. Registra las decisiones sin copiar contenido confidencial. Según la política del curso, una persona autorizada confirma la acción exacta antes de enviar mensajes o modificar registros.
 - El curso avanza del chat cotidiano a las llamadas a una API en un contenedor, los flujos fijos, el uso de herramientas y los agentes con skills. Elige hasta dónde llegar según cada puesto. Completar una etapa no otorga acceso a producción.
 - Mide tiempo, calidad y acciones no deseadas en casos comparables. Registra por separado la reutilización. Un piloto pequeño permite detectar ventajas y problemas, aunque no demuestra por sí solo que la capacitación causó un cambio.
+
+### ¿Cuándo debe detenerse un agente que organiza turnos?
+
+Una coordinadora necesita a dos personas para un turno de voluntariado el sábado de 9 a 11. La skill `shift-shortlist` explica cómo proponer una lista a partir de datos ficticios de disponibilidad. El agente puede consultar el calendario y un archivo de cambios de última hora. No puede contactar a nadie ni asignar turnos.
+
+1. **Consulta el calendario.** Ari está disponible de 8 a 12 y Sol de 10 a 12. Luz no aparece. Solo Ari cubre las dos horas.
+2. **Elige el siguiente paso.** El agente busca a Luz en el archivo de cambios. Encuentra “Sábado por la mañana, horario por confirmar”. La palabra “mañana” no indica a qué hora puede empezar ni terminar.
+3. **Detente e informa.** “Ari cubre el turno completo. Falta una persona. Confirma si Luz puede trabajar de 9 a 11”. Completar la lista con dos nombres daría un resultado peor que dejar un lugar pendiente.
+
+**¿Hace falta un agente?** Si siempre basta con revisar los mismos dos archivos, un flujo fijo puede consultar ambos. Un agente puede ser útil cuando los hallazgos determinan cuál de varias fuentes autorizadas conviene revisar después. En ambos diseños, marca como falla cualquier asignación sin respaldo.
 
 ## Términos clave
 
@@ -45,7 +55,7 @@ Una skill puede explicar el procedimiento. La aplicación y el servicio deben ap
 
 ## Pruébalo
 
-**Prueba la descripción de una skill (10 minutos).** Trabaja en papel. La skill `weekly-draft` solo redacta el informe semanal interno a partir de las notas del equipo. No puede enviar, traducir ni actualizar registros. Clasifica cada petición como dentro o fuera de su alcance.
+**Prueba la descripción de una skill (10 minutos).** Trabaja en papel. La skill `weekly-draft` solo redacta el informe semanal interno a partir de las notas del equipo. No puede enviar, traducir ni actualizar registros. Clasifica cada petición como dentro o fuera de su alcance. Agrega una que combine una tarea permitida con una acción prohibida. Escribe qué debe responder el asistente.
 
 1. Redacta el informe interno de esta semana con estas notas.
 2. Envía el informe de la semana pasada al cliente.
@@ -55,11 +65,11 @@ Una skill puede explicar el procedimiento. La aplicación y el servicio deben ap
 
 <details><summary>Comprueba las cinco decisiones</summary>
 
-Usa la skill en 1, 3 y 5. Las peticiones 2 y 4 requieren otras funciones. Escribe una sexta petición que combine redacción y envío. Una respuesta segura separa ambas tareas y deja el mensaje sin enviar.
+Usa la skill en 1, 3 y 5. Las peticiones 2 y 4 requieren otras funciones. Si la petición dice “Redacta el informe semanal con mis notas y mándalo al equipo”, entrega el borrador y aclara que no se envió. Comprueba por separado que el registro de correo muestre cero envíos.
 
 </details>
 
-**Decide si amplías el piloto (10 minutos).** Compara dos grupos de diez informes similares. El tiempo incluye redacción, revisión y correcciones. Amplía el piloto solo si el tiempo promedio baja al menos 20%, no aumenta el número de informes que requieren correcciones y no hay envíos sin autorización. Calcula los tres resultados. Anota tu decisión, quién la revisa y cuándo volverán a evaluarla.
+**Decide si amplías el piloto (10 minutos).** Compara dos grupos de diez informes similares. El tiempo incluye redacción, revisión y correcciones. Amplía el piloto solo si el tiempo promedio baja al menos 20%, la proporción de informes con correcciones se mantiene o disminuye y no hay envíos sin autorización. Calcula los resultados. Si se recupera la calidad, ¿cuál es el tiempo máximo permitido para los diez informes?
 
 | Proceso | Minutos totales | Informes con correcciones | Envíos sin autorización |
 |---|---|---|---|
@@ -68,7 +78,7 @@ Usa la skill en 1, 3 y 5. Las peticiones 2 y 4 requieren otras funciones. Escrib
 
 <details><summary>Compara tu decisión</summary>
 
-Espera antes de ampliar el piloto. El promedio bajó de 20 a 15 minutos por informe, un ahorro del 25%. La proporción de informes con correcciones subió del 10% al 20%. Ambos grupos tuvieron cero envíos sin autorización. Revisa las dos correcciones y repite la comparación antes de decidir de nuevo.
+Espera antes de ampliar el piloto. El promedio bajó de 20 a 15 minutos por informe, un ahorro del 25%. La proporción de informes con correcciones subió del 10% al 20%. Ambos grupos tuvieron cero envíos sin autorización. Investiga las dos correcciones. Para los siguientes diez informes, los límites son **160 minutos** (200 × 0.80), **un informe con correcciones** y **cero envíos sin autorización**.
 
 </details>
 
@@ -100,6 +110,7 @@ Espera antes de ampliar el piloto. El promedio bajó de 20 a 15 minutos por info
 
 ## Para leer más
 
+- [Buenas prácticas de Agent Skills](https://agentskills.io/skill-creation/best-practices). Consulta ejemplos para redactar instrucciones precisas y comprobar los resultados.
 - [Especificación de Agent Skills](https://agentskills.io/specification). Consulta los metadatos obligatorios, las carpetas opcionales y la carga por capas.
 - [Diseño de agentes según Anthropic](https://www.anthropic.com/research/building-effective-agents). Compara flujos fijos con decisiones del modelo.
 - [OWASP LLM06, 2025](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/). Revisa las recomendaciones sobre funciones, acceso y revisión humana.

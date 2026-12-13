@@ -7,7 +7,7 @@
 
 **Duración:** 7:52 · **Para:** Todos · **Versión en aula:** 90 minutos
 
-Un resumen dice que el equipo aprobó un presupuesto. La minuta dice que lo discutió. Aprende a detectar la diferencia antes de que alguien actúe con base en el borrador.
+“Se discutió” y “se aprobó” pueden llevar a decisiones distintas. ¿Cómo puedes comprobar en la fuente cada afirmación de un borrador de IA?
 
 ## Vas a aprender
 
@@ -24,8 +24,24 @@ Un resumen dice que el equipo aprobó un presupuesto. La minuta dice que lo disc
 - **Antes de compartir.** Confirma que tu organización haya autorizado la herramienta, la cuenta y el uso para ese tipo de información. Incluye solo lo indispensable. Si tienes dudas, usa un ejemplo ficticio y consulta a la persona responsable de los datos.
 - **Si compartes algo por error.** Detente y sigue de inmediato el procedimiento de incidentes de tu organización. Avisa al contacto de seguridad o privacidad por un canal autorizado. Registra cuándo ocurrió, qué herramienta usaste y qué tipo de información compartiste. Evita reenviar el contenido sensible. Sigue las indicaciones para conservar o eliminar el material.
 - **Da instrucciones claras.** Define el rol, la tarea, el público, el formato y la fuente. Pide un fragmento de respaldo para cada afirmación y una indicación clara cuando falte un dato. Incluir la fuente ayuda a orientar la respuesta, pero no garantiza su exactitud.
-- **Verifica.** Abre la fuente original. Revisa cifras, unidades, nombres, fechas y citas textuales. Busca omisiones, cambios en el grado de certeza y expresiones sesgadas. Si el borrador anuncia una decisión, busca quién la aprobó y cuándo. Señala cualquier dato que falte.
+- **Verifica en ambos sentidos.** Para cada afirmación, localiza el fragmento original y compara la redacción, las fechas y las unidades. Luego vuelve a leer la fuente para detectar condiciones o excepciones que el borrador omitió. Señala lo que no puedas comprobar.
 - **Asigna la revisión.** Acuerda quién puede aprobar la versión final. Sigue las reglas de tu equipo para conservar registros y repite las pruebas cuando cambie el prompt, el formato de la fuente o el modelo.
+
+### ¿Puede la editora publicar “el 80% de los asistentes”?
+
+Una editora prepara un boletín sobre un taller ficticio. La lista de asistencia incluye a 120 personas. En una encuesta voluntaria se preguntó “¿Asistirías a otro taller?”. De las 50 personas que respondieron, 40 dijeron que sí y 10 que no.
+
+> **Borrador de la IA.** “El 80% de los asistentes regresará”.
+
+| Qué revisar | Evidencia | Decisión editorial |
+|---|---|---|
+| Cálculo | 40 ÷ 50 = 80%. | Conserva el porcentaje. |
+| Población | Asistieron 120 personas. Solo 50 respondieron. | Identifica a quienes respondieron. Desconocemos la opinión de las otras 70 personas. |
+| Redacción | La pregunta decía “¿Asistirías?”. | Comunica una intención. Aún no sabemos quién regresará. |
+
+**Versión para revisión.** “De las 120 personas que asistieron, 50 contestaron la encuesta voluntaria. De ellas, 40 (80%) dijeron que asistirían a otro taller”.
+
+**Aplícalo a cualquier porcentaje.** Anota a quién se contó, qué total se usó para el cálculo y cuál fue la pregunta exacta. Aunque la operación sea correcta, la frase puede dar una impresión equivocada.
 
 ## Términos clave
 
@@ -58,13 +74,20 @@ Un resumen dice que el equipo aprobó un presupuesto. La minuta dice que lo disc
 
 **Reescribe la petición (7 minutos).** Sustituye “resume esto” por instrucciones precisas. Redacta el resultado esperado a mano o usa la nota ficticia en una herramienta autorizada.
 
-> Como responsable de coordinar el proyecto, prepara una tabla para la dirección del proyecto con base únicamente en la nota de abajo. Incluye la fecha de entrega, el monto propuesto, el estado de aprobación y la fecha de revisión. En cada fila escribe el valor y la frase exacta que lo respalda. Si falta un dato, escribe “sin especificar”. Usa la nota como material de referencia.
+> Como responsable de coordinar el proyecto, prepara una tabla para la dirección del proyecto con base únicamente en la nota de abajo. Incluye la fecha de entrega, el monto propuesto, el estado de aprobación y la fecha de revisión. Para cada valor, cita la frase exacta que lo respalda. Si falta un dato, escribe “sin especificar” y deja vacía la celda de evidencia. Usa la nota como material de referencia.
 
 **Guarda una prueba para detectar errores futuros (8 minutos).** Registra el propósito, la persona responsable, los datos permitidos y quién revisa. Prueba la nota original y otra versión sin la oración sobre la siguiente revisión. ¿Qué debe cambiar?
 
 <details><summary>Resultados esperados</summary>
 
-El estado de aprobación debe decir “sin especificar” en ambas versiones. Solo la fecha de revisión debe cambiar de “a principios de abril” a “sin especificar”. Compara cada cita con la nota correspondiente.
+| Campo | Nota original | Frase de respaldo |
+|---|---|---|
+| Fecha de entrega | 15 de marzo | “se entrega el 15 de marzo” |
+| Presupuesto anual propuesto | 4.2 millones de pesos | “propuesta de presupuesto anual de 4.2 millones de pesos” |
+| Estado de aprobación | Sin especificar | |
+| Fecha de revisión | A principios de abril | “a principios de abril” |
+
+Para la nota corta, cambia la fecha de revisión a “sin especificar” y elimina la cita correspondiente. Las otras tres filas deben quedar iguales.
 
 </details>
 
@@ -93,6 +116,7 @@ El estado de aprobación debe decir “sin especificar” en ambas versiones. So
 - [NIST AI 600-1](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf) aborda las respuestas inventadas y la privacidad de los datos en las secciones 2.2 y 2.4 (en inglés).
 - [NIST SP 800-61 Rev. 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final) explica cómo planear la respuesta a incidentes (en inglés). Sigue el procedimiento de tu organización.
 - [OWASP en español](https://genai.owasp.org/resource/top-10-2025-de-riesgos-y-mitigaciones-para-llms-y-aplicaciones-de-ia-generativa/) cubre la divulgación de información sensible (LLM02) y la desinformación (LLM09).
+- [Las normas de transparencia de AAPOR](https://aapor.org/standards-and-ethics/disclosure-standards/) explican por qué los informes de encuestas deben precisar la población, la pregunta y el tamaño de la muestra (en inglés).
 
 ## Capítulos
 

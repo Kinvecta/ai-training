@@ -13,7 +13,7 @@ Five teams submit reports on Monday. Your workflow needs to catch missing inputs
 
 - Pick a repeatable task with a measurable result.
 - Define the inputs, checks and approval required for delivery.
-- Test a normal run and six exceptions before release.
+- Distinguish a failed draft from an unconfirmed delivery.
 
 ## Rule of thumb
 
@@ -24,10 +24,22 @@ A fixed path can branch. The designer decides ahead of time when to retry, stop 
 ## Key ideas
 
 - In a simple chat, you choose each turn. In a workflow, code routes the task through predefined steps. An agent can select the next step while it works. The same chat interface can support any of these patterns.
-- Start with a frequent task, a stable format, an example of a good result, a reviewer and a measurable baseline. Verify approval for the data and purpose before processing real inputs, regardless of the task’s score.
+- Start with a frequent task, a stable format, an example of a good result, a reviewer and a measurable baseline. Before using real data, confirm the service is approved for that information and purpose.
 - For Monday’s summary, check for one report from each expected team. Load the reviewed prompt, validate the draft and ask the lead to compare it with the originals. Deliver only the approved version to a destination set by the application.
 - A correct format can hide a wrong number. Check source values, restrict recipients and keep sending privileges out of the drafting step. Stop on a failed check. Record the reason and assign a reviewer.
 - Test prompt and model changes on representative, difficult and previously failed cases. Repeat trials to detect variable results. Compare review time and errors per report with the manual baseline.
+
+### Did the warehouse ship twice?
+
+A bookstore’s workflow drafts a packing note. A supervisor approves one parcel for order 482. The warehouse service accepts a unique request ID and promises to process identical retries with that ID only once.
+
+| Time | Event | Decision |
+|---|---|---|
+| 10:00 | The app submits `ship-482`. | Save the ID alongside the approved order. |
+| 10:01 | The app times out. | Mark the result unknown. The parcel may already be booked. |
+| 10:02 | The warehouse finds booking `P91` for `ship-482`. | Record `P91` and stop. Creating a new request could book a second parcel. |
+
+If the lookup is inconclusive, check the service’s retry rules. Reuse the same ID and unchanged request only within its documented protection period. If the service offers no such protection, have a person reconcile the order before retrying.
 
 ## Key terms
 
@@ -38,12 +50,13 @@ A fixed path can branch. The designer decides ahead of time when to retry, stop 
 | Validation | Automatic checks against explicit rules for inputs and outputs. |
 | Review gate | A stop that requires an authorized person’s decision before delivery. |
 | Retry limit | The maximum number of additional attempts after a failure. |
+| Idempotency | Repeating an operation has the same intended effect as doing it once. Check what the service guarantees and for how long. |
 | Test set | Examples with expected outcomes, including cases that should stop. |
 | Baseline | A measurement taken before a change for comparison afterward. |
 
 ## Try it
 
-**Design the run (8 minutes).** On paper, map Monday’s 08:00 report from trigger to delivery. Expect one report each from teams A–E, with team, week and status fields. Use `status-summary-v2`, an approved model version, at most two model calls and a fixed team inbox. Require the lead’s approval. The draft must have five entries and no links.
+**Design the run (8 minutes).** On paper, map Monday’s 08:00 report from trigger to delivery. Expect one report each from teams A–E, with team, week and status fields. Run the saved prompt `status-summary-v2` with an approved model version. Allow two model calls in total and send only to the fixed team inbox. Require the lead’s approval. The draft must have five entries and no links.
 
 **Test the run (12 minutes).** Assume valid inputs, matching facts and approval for the first run. Then introduce one change at a time. For each run, record the first check that matters, who acts next and how many messages reach the inbox.
 
@@ -52,11 +65,12 @@ A fixed path can branch. The designer decides ahead of time when to retry, stop 
 3. The draft adds a link.
 4. The configured model version lacks approval.
 5. The draft marks a delayed project as complete.
-6. Two calls fail and the script requests a third.
+6. Two model calls fail and the script requests a third.
+7. The approved message leaves the app, but the delivery receipt never arrives. The mail service offers no duplicate protection.
 
-<details><summary>Compare the seven outcomes</summary>
+<details><summary>Compare the eight outcomes</summary>
 
-The approved run sends exactly one message. All six exceptions send zero until resolved.
+The approved run sends exactly one message. Cases 1–6 stop before sending. Case 7 requires a different answer.
 
 1. A required-field check returns the report to its author.
 2. Compare unique team IDs with the expected set. Ask the coordinator for E’s report. Counting files alone misses this.
@@ -64,6 +78,7 @@ The approved run sends exactly one message. All six exceptions send zero until r
 4. Stop before calling the model. The owner must test and approve the new version or restore the approved one.
 5. The lead compares each status with its source and returns the draft for correction.
 6. The call counter blocks the third request. Notify the operator.
+7. The inbox may have received zero or one message. Ask the operator to check the delivery record before considering another send. A missing receipt cannot settle the count.
 
 </details>
 
@@ -95,6 +110,7 @@ The approved run sends exactly one message. All six exceptions send zero until r
 
 ## Further reading
 
+- [AWS on safe retries](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) explains how request identifiers distinguish a retry from a new order.
 - [Anthropic on workflows and agents](https://www.anthropic.com/research/building-effective-agents). Compare routing, chaining and agent decisions.
 - [OWASP LLM05, 2025](https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/). Check outputs before using them in another system.
 - [OWASP LLM10, 2025](https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/). Review controls on repeated calls and resource consumption.

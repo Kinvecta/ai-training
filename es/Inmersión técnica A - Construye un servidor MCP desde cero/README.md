@@ -11,18 +11,11 @@ Construye un servidor pequeño con Model Context Protocol (MCP), un estándar ab
 
 ## Vas a aprender
 
-- Cómo funciona MCP: host, cliente y servidor, y las fronteras de confianza entre ellos
-- Cómo indica el cliente la versión y sus capacidades en cada solicitud, y cuándo puede usar `server/discover`
-- Herramientas, recursos y prompts, y quién controla cada uno
-- La anatomía de la definición de una herramienta, y por qué las descripciones se revisan como código
-- Una herramienta de solo lectura en Python, donde las anotaciones de tipo son el esquema
-- Una acción que primero le pregunta a una persona, y el error al manejar el rechazo y la cancelación que debes evitar (Python y TypeScript)
-- stdio (entrada y salida estándar) vs. Streamable HTTP, y dónde debe correr un servidor: local, remoto o en un contenedor detrás de un firewall
-- Pruebas con el MCP Inspector, y un snapshot de la lista de herramientas en CI
-- Cómo conectarlo a Claude Desktop, Claude Code y VS Code
-- Inicio de sesión remoto con OAuth 2.1, y por qué el token passthrough (reenviar el token) está prohibido
-- Amenazas reales (envenenamiento de herramientas, cambio a escondidas o rug pull, inyección en los resultados, paquetes maliciosos, DNS rebinding) y el control en el servidor para cada una
-- Un ciclo DevSecOps para toda la vida de un servidor
+- Sigue una llamada desde la aplicación de IA hasta el servidor a través del cliente MCP. Identifica qué componente puede cambiar un registro.
+- Define una herramienta de lectura, otra que modifica datos, un recurso y un prompt (plantilla de instrucciones). Revisa qué datos puede enviar el modelo a cada herramienta.
+- Prueba cuatro respuestas a una solicitud de confirmación en Python o TypeScript. Verifica qué guardó el servidor en cada caso.
+- Compara stdio (entrada y salida estándar) con Streamable HTTP. Explica qué permisos debe verificar el servidor antes de actuar.
+- Usa MCP Inspector para detectar un cambio en la descripción de una herramienta y mostrarlo durante la revisión del código.
 
 ## La regla de oro
 
@@ -32,24 +25,41 @@ El servidor debe verificar los permisos antes de cambiar un registro.
 
 ## Ideas clave
 
-- La revisión 2026-07-28 de MCP elimina el saludo inicial y la sesión del protocolo. El cliente puede consultar primero `server/discover`. El SDK de Python también admite clientes anteriores que usan `initialize`. Los tickets se guardan en la memoria de un proceso y vuelven a su estado inicial cuando lo reinicias.
-- Tres roles (host, cliente, servidor) y cuatro capas con fronteras de confianza. Cada capa aplica sus propias reglas, y los resultados siempre regresan como datos.
-- Las herramientas, los recursos y los prompts los controlan el modelo, la app y el usuario. En la definición de una herramienta, el modelo lee el nombre y la descripción, el SDK aplica el esquema, y las anotaciones son solo indicaciones.
-- El servidor solicita confirmación a través del cliente. El cliente puede responder en automático, como en las pruebas. En un servicio real, verifica los permisos en el servidor y vincula la aprobación con la persona autenticada, el ticket y el cambio exacto. Si la persona rechaza o cancela la acción, termina la solicitud.
-- stdio para una persona, Streamable HTTP detrás de un gateway para equipos, y contenedores con una lista de permitidos para el tráfico de salida en producción. Para proteger un servicio HTTP, usa la autorización de MCP. Verifica que el token se haya emitido para tu servidor y usa una credencial distinta para cada API externa. El laboratorio local no tiene autenticación.
-- Prueba como quien revisa (MCP Inspector, la ruta de rechazo, un punto de control en CI con el snapshot de la lista de herramientas) y trátalo como un ciclo DevSecOps: diseñar, construir, probar, asegurar, publicar y operar.
+- **Sigue la llamada.** El modelo propone una herramienta y sus argumentos. La aplicación decide si envía la solicitud a través del cliente. El servidor valida los datos y debe verificar los permisos sobre ese registro. Una indicación como `readOnlyHint` no impone restricciones.
+- **Distingue la conversación de los datos.** En la revisión 2026-07-28, cada solicitud lleva información del protocolo. El cliente puede consultar primero `server/discover`. El SDK de Python también admite clientes anteriores que usan `initialize`. En ambos casos, al reiniciar el servidor del laboratorio, los tickets vuelven a su estado inicial.
+- **Verifica quién respondió.** El cliente de prueba llena el formulario en automático. En un servicio real, verifica la identidad y los permisos de quien aprueba el cambio específico. Si la persona rechaza o cancela la acción, termina el intento.
+- **Protege cada conexión.** Usa este laboratorio sin autenticación solo en tu equipo. Un servidor HTTP protegido debe comprobar que el token se emitió para él y obtener una credencial distinta para cada API externa.
+
+### ¿Puedes cancelar una reservación que acaba de cambiar?
+
+En este estudio ficticio, Ana quiere cancelar su grabación de las 2 p. m. La herramienta MCP le pide confirmación. Mientras lee el formulario, un productor cambia el horario. **Ana acepta. ¿Se debe cancelar la sesión de las 4 p. m.?**
+
+| Hora | Evidencia | Qué puedes concluir |
+|---|---|---|
+| 9:00 a. m. | El servicio de reservaciones devuelve `R17`, 2 p. m., `ETag: "v4"`. | El `ETag` identifica la versión que Ana ve en el formulario. |
+| 9:01 a. m. | El productor cambia `R17` a las 4 p. m. El servicio le asigna `"v5"`. | El ID sigue igual. Cambió la reservación. |
+| 9:02 a. m. | Ana acepta en el formulario original. La herramienta envía `DELETE /bookings/R17` con `If-Match: "v4"`. | El servicio compara las versiones antes de borrar el registro. |
+
+<details>
+<summary>Revisa la decisión y el mensaje que debe recibir Ana</summary>
+
+El servicio responde `412 Precondition Failed` (no se cumplió la condición). Al consultar de nuevo, ves que `R17` sigue a las 4 p. m. Puedes responder “La grabación cambió a las 4 p. m. Conservé la reservación. ¿Quieres cancelar el nuevo horario?”
+
+En este ejemplo, el servicio de reservaciones admite solicitudes HTTP condicionales. MCP transmite la respuesta al formulario. El servicio verifica la versión. Si reintentas en automático con `"v5"`, estarías aplicando la respuesta de Ana a un horario que nunca vio.
+
+</details>
 
 ## Términos clave
 
 | Término | Qué significa |
 |---|---|
-| Host | La app de IA que usas: ejecuta el modelo y guarda la conversación |
+| Host | La aplicación que coordina el acceso al modelo, la interacción con la persona y los clientes MCP |
 | Cliente MCP | El conector dentro del host que habla con un servidor |
 | Servidor MCP | El programa que expone herramientas, recursos y prompts; aquí, la mesa de tickets (ticket-desk) |
 | Frontera de confianza | El límite entre dos capas donde cada una aplica sus propias reglas y nada se asume |
-| Esquema | La forma exacta de las entradas y salidas de una herramienta; el SDK lo aplica antes de que corra tu código |
-| Anotaciones (indicaciones) | Pistas como `readOnlyHint` o `destructiveHint`; no son confiables y no aplican nada |
-| Solicitud de varias vueltas | Una llamada que se detiene con `input_required`, le pregunta a la persona y se reintenta con la respuesta |
+| Esquema | Define la estructura de los datos. El SDK valida la entrada antes de ejecutar la herramienta y puede validar la salida después. |
+| Anotaciones (indicaciones) | Pistas como `readOnlyHint` o `destructiveHint`. Por sí solas no restringen lo que puede hacer la herramienta. |
+| Solicitud de varias vueltas | El servidor puede devolver `input_required`. El cliente reúne los datos solicitados y repite la llamada con la respuesta y un ID nuevo. |
 | stdio (entrada y salida estándar) | El transporte local: el host inicia el servidor como proceso hijo; por la salida estándar solo van mensajes del protocolo |
 | Streamable HTTP | El transporte compartido: el cliente manda un POST a `/mcp` con la versión del protocolo en los encabezados |
 | OAuth 2.1 | Marco de autorización para servicios HTTP protegidos. El servidor MCP valida que el token se emitió para él |
@@ -75,11 +85,11 @@ Las seis preguntas de repaso de la guía maestra. Intenta responder antes de abr
 1. Sin saludo inicial, ¿cómo sabe un servidor la versión del protocolo del cliente?
    <details><summary>Respuesta</summary>Por los metadatos de cada solicitud, que llevan la versión del protocolo y las capacidades del cliente. Los clientes también pueden llamar primero a <code>server/discover</code>.</details>
 2. Tu servidor stdio funciona a mano, pero el host dice que falló. ¿Por qué?
-   <details><summary>Respuesta</summary>Algo escribió en la salida estándar (un <code>print</code> o un <code>console.log</code>) y dañó el flujo del protocolo. Manda los logs a la salida de error, y revisa las rutas absolutas y las variables de entorno en la configuración del host.</details>
+   <details><summary>Respuesta</summary>Revisa en el registro de la aplicación si la ruta al intérprete es incorrecta o falta una variable de entorno. Un <code>print</code> o un <code>console.log</code> en la salida estándar también puede interrumpir el protocolo. Envía los mensajes de diagnóstico a la salida de error.</details>
 3. `destructiveHint` es `false`. ¿El host puede aprobar la herramienta en automático por eso?
-   <details><summary>Respuesta</summary>No. Las anotaciones son indicaciones no confiables y no aplican nada. Lo que aplica es la autorización del servidor, los scopes y la confirmación.</details>
+   <details><summary>Respuesta</summary>No. Las anotaciones solo orientan. El servidor debe comprobar los permisos, el alcance de la autorización y la confirmación del cambio.</details>
 4. ¿Por qué un servidor nunca debe reenviar el token que recibió?
-   <details><summary>Respuesta</summary>Eso es token passthrough (reenviar el token), y la especificación lo prohíbe. El token es para el servidor MCP; reenviarlo se salta los controles de lo que está atrás, rompe la auditoría y convierte al servidor en un proxy de exfiltración. Usa la credencial propia del servidor.</details>
+   <details><summary>Respuesta</summary>Un token emitido para el servidor MCP no autoriza llamadas a otro servicio. El servidor debe verificar a quién va dirigido y obtener una credencial distinta con los permisos necesarios para la operación externa.</details>
 5. ¿Cómo obtiene un servidor la confirmación de una persona a mitad de una llamada?
    <details><summary>Respuesta</summary>Regresa un resultado de tipo <code>input_required</code> con un formulario de confirmación. El cliente le pregunta a la persona y reintenta la llamada con la respuesta y un ID de solicitud nuevo.</details>
 6. Menciona dos controles contra un servidor malicioso o modificado.
@@ -87,6 +97,8 @@ Las seis preguntas de repaso de la guía maestra. Intenta responder antes de abr
 
 ## Para leer más
 
+- [Revisión de MCP del 28 de julio de 2026](https://blog.modelcontextprotocol.io/posts/2026-07-28/) (en inglés). Sigue una solicitud de varias vueltas y la respuesta del cliente.
+- [RFC 9110, sección 13.1.1](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1) (en inglés). Explica la condición `If-Match` que usa el servicio de reservaciones.
 - [Especificación de MCP](https://modelcontextprotocol.io/specification/2026-07-28) (en inglés), la revisión que se usa en el laboratorio (2026-07-28): solicitudes sin estado, negociación de capacidades por solicitud y principios de seguridad
 - [Versiones del protocolo en el SDK de Python](https://github.com/modelcontextprotocol/python-sdk/blob/main/docs/protocol-versions.md) (en inglés). Explica la detección automática y la compatibilidad con clientes anteriores.
 - [Authorization](https://modelcontextprotocol.io/specification/latest/basic/authorization) (en inglés), el flujo OAuth 2.1 para servidores remotos y la regla de que un servidor solo acepta tokens emitidos para él

@@ -74,6 +74,8 @@ Both test clients answer the form automatically and check for exactly one prompt
 | Accept with the box unchecked | `open` |
 | Accept with the box checked | `closed` |
 
+**When should the form stay hidden?** Predict the prompt count for `TCK-102`, `TCK-9999` and a declined request for `TCK-1002`. Find `unexpected_prompts` in [the Python test](test_server.py) and run `python -m pytest -q -s -k close_requires_confirmation` from the Python lab. Both modes should pass. The malformed ID and the missing ticket each trigger zero prompts. Declining a valid request takes one prompt and leaves the ticket open.
+
 **Explain the boundary.** The two reads check different interfaces to the same in-memory data. The application trusts the client to collect a decision. A client could supply it automatically. A production service must authenticate the caller, check authorization and verify approval for the exact proposed change. This lab does none of those production checks.
 
 ## Inspect it without an AI app

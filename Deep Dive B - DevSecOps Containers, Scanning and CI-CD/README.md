@@ -11,17 +11,11 @@ Follow the ticket-desk server from source code to a container release. Learn how
 
 ## What you'll learn
 
-- DevSecOps: security in every stage, not one gate at the end (shift left, keep watching right)
-- Images, containers, registries, and why the digest, not the tag, is the true identity
-- Where containers run: laptop, single server, serverless containers, Kubernetes, edge and air-gapped, and who patches what
-- How to harden a Dockerfile: minimal pinned base, multi-stage build, no secrets, non-root user
-- Where secrets live: never in the image or repo; secrets managers, OIDC workload identity and runtime injection
-- The kinds of scanning (secrets, SAST, SCA, IaC, image, SBOM, DAST) and the open-source and commercial tools for each
-- Triage that works: KEV first, then EPSS, then fixable criticals, with VEX for what doesn't apply
-- Signing, attestations and admission control (Cosign, SBOM, provenance, Kyverno)
-- An annotated GitHub Actions teaching example, and why you pin actions by full commit SHA
-- Firewalls and network controls: WAF, cloud firewalls, host firewalls, the Docker/ufw gotcha, NetworkPolicy and egress allow-lists
-- AI-specific gates: pinned models and prompts, evals, MCP/skill scanning and egress control
+- Read a Dockerfile and identify which files, credentials and permissions will reach the running container.
+- Distinguish a movable tag from a digest. Trace a platform-specific image back to its entry in a multi-platform index.
+- Decide which findings should stop a release and what evidence supports an exception.
+- Follow one build through scanning, signing and deployment. Check what each step proves and what still needs review.
+- Decide which network connections the workload needs and who will patch the image and host after launch.
 
 ## Rule of thumb
 
@@ -56,25 +50,43 @@ Follow the ticket-desk server from source code to a container release. Learn how
 
 ## Key ideas
 
-- DevSecOps means security in every stage, not one gate at the end: shift left, and keep watching right.
-- A tag can point to a different build tomorrow. Record the approved manifest digest. If you support several platforms, check each platform image referenced by the index. A scan of one architecture tells you little about the others.
-- Harden the image (minimal base pinned by digest, multi-stage build, non-root) and keep secrets out of images and repos: inject them at run time from a secrets manager.
-- Consider evidence of exploitation (KEV), estimated probability (EPSS), severity and available fixes alongside how your system is exposed. The thresholds in the lab are an example policy.
-- Sign and attest the digest, verify it at admission, and promote the same digest from staging to production. Pin CI actions to full commit SHAs, because your scanner is a dependency too.
-- Firewalls: default deny in both directions, layer by layer. On Linux, Docker port forwarding can bypass ufw, and AI workloads should reach only the LLM API and approved backends through an egress allow-list.
+- **Build once.** Start with a minimal base pinned by digest. Copy only the runtime files from the build stage, run as a non-root user and supply credentials at runtime. Deleting a secret from a later image layer leaves the earlier copy intact.
+- **Read the evidence.** A component inventory tells you what the scanner found. A vulnerability report adds known issues. Check exposure, evidence of exploitation, severity and available fixes before applying your release policy.
+- **Verify the release.** Check the expected signer and build provenance. Match the approved digest to the deployment and promote it unchanged. Review the tools that run the checks, too. Pin GitHub Actions to full commit SHAs.
+- **Keep checking.** Allow only required network traffic. Verify port exposure on the host, especially when using Docker with ufw on Linux. Assign an owner to reassess running images when new findings appear.
+
+### The captions worked in rehearsal. Can the kiosks run them?
+
+A fictional museum is rolling out a caption generator. The same signed release index points to two builds for different processors. Museum policy requires a scan and a successful caption test on **each target platform**. Letters stand in for full digests.
+
+| Record | Evidence | What it covers |
+|---|---|---|
+| Release index `M` | Verified signature. Lists `X` and `Y`. | The publisher signed this set of images. |
+| Rehearsal laptop | `linux/amd64` → `X`. Scan passed. The test clip displayed its captions. | Both checks cover `X`. |
+| Gallery kiosks | `linux/arm64` → `Y`. Scan passed. No playback report. | There is no evidence that captions work on `Y`. |
+
+<details>
+<summary>Decide whether to open the gallery with this release</summary>
+
+Hold the kiosk rollout. Run the same clip on a representative arm64 kiosk using `Y`. Check that the first caption appears on cue and the final line fits the screen. Record the result against `Y` and the platform. If both checks pass, the team can approve that image under the museum’s policy.
+
+The signature on `M` covers the list of images. It cannot tell you whether the caption renderer works on a different processor. Repeating the laptop test would leave the same gap.
+
+</details>
 
 ## Key terms
 
 | Term | Meaning |
 |---|---|
-| Image | A sealed, immutable bundle of your code, runtime and libraries, built once. |
-| Container | An image running as an isolated process on a shared kernel. |
+| Image | A packaged filesystem and configuration used to start a container. |
+| Container | A running instance of an image. Typical Linux containers share the host kernel. |
 | Registry | Where images are stored and pulled from. |
 | Tag | A movable label such as `:latest` or `:1.4`. It can point at different bytes tomorrow. |
 | Digest | A content identifier. The registry digest refers to a manifest or multi-platform index. A local image ID can refer to a different object. |
+| Image index | A list of image manifests, often one for each operating system and processor combination. |
 | Layer | A set of filesystem changes. Deleting a file in a later layer leaves its contents in the earlier layer. |
 | Multi-stage build | Build tools stay in a builder stage; only the result is copied into a minimal runtime stage. |
-| Distroless, hardened base | A base image with no shell or package manager, so there is less to scan and less for an attacker to use. |
+| Distroless, hardened base | A distroless runtime usually omits a shell and package manager. Check the contents of the particular image you use. |
 | SBOM | Software bill of materials: an inventory of identified components (SPDX or CycloneDX). |
 | CVE | The public ID of a known vulnerability. |
 | CVSS | A 0 to 10 score of how bad a vulnerability could be. |
@@ -85,10 +97,10 @@ Follow the ticket-desk server from source code to a container release. Learn how
 | Signing (Cosign, Notation) | Binds a signing key or identity to a digest. Verify both the expected signer and the artifact. |
 | Attestation, provenance | Signed statements attached to the digest: the SBOM, who built it from which commit, the scan result. |
 | SLSA | Supply-chain Levels for Software Artifacts: graded requirements for build provenance (v1.2 adds a Source track). |
-| Admission control | The gate at deploy time that refuses unsigned or unverified images (Kyverno, Gatekeeper, policy-controller). |
+| Admission control | A deployment policy check. When configured to require signatures, it can reject images that fail verification. |
 | Pin by SHA | Referencing a CI action by its full 40-character commit SHA instead of a movable tag. |
 | OIDC workload identity | Short-lived credentials issued to a CI job or workload, instead of long-lived keys stored in CI. |
-| Egress allow-list | Default-deny outbound traffic, then allow only the LLM API and approved backends by hostname. |
+| Egress allow-list | A policy permitting outbound connections only to approved destinations. |
 | `DOCKER-USER` chain | A chain for filtering forwarded traffic with Docker’s iptables backend. The nftables backend uses a different approach. |
 
 ## Try it
@@ -120,7 +132,7 @@ No. If the key was copied into an image layer, it remains in that layer after a 
 <details>
 <summary>3. A scan shows 40 HIGH findings. What do you fix first?</summary>
 
-KEV first, then high EPSS, then fixable critical and high, focusing on what actually runs. Use VEX to record supported conclusions and flag unresolved findings for investigation. Often a newer minimal base image is the fastest fix.
+Start with the affected deployments. Which packages run there? Are the vulnerable functions reachable? Prioritize evidence of exploitation, then consider EPSS, impact and available fixes. Record the owner and review date for any deferred finding.
 </details>
 
 <details>
@@ -143,6 +155,7 @@ Pin actions to full commit SHAs (and scanner images by digest), and keep CI leas
 
 ## Further reading
 
+- [OCI image index specification](https://github.com/opencontainers/image-spec/blob/main/image-index.md) describes how the index identifies a platform and its manifest. Compare its example with the [Docker manifest inspection output](https://docs.docker.com/reference/cli/docker/buildx/imagetools/inspect/).
 - [Docker image digests](https://docs.docker.com/dhi/explore/security-concepts/digests/), [Docker with nftables](https://docs.docker.com/engine/network/firewall-nftables/) and the [OpenVEX specification](https://github.com/openvex/spec/blob/main/OPENVEX-SPEC.md)
 - [NIST SP 800-190, Application Container Security Guide](https://csrc.nist.gov/pubs/sp/800/190/final): the reference for image, registry, orchestrator, container and host risks and countermeasures
 - [NIST SP 800-218, Secure Software Development Framework (SSDF)](https://csrc.nist.gov/pubs/sp/800/218/final) and [SP 800-204D, supply chain security in DevSecOps pipelines](https://csrc.nist.gov/pubs/sp/800/204/d/final)

@@ -7,13 +7,13 @@
 
 **Duración:** 7:43 · **Para:** Quienes automatizan · **Versión en aula:** 90 minutos
 
-Un programa semanal manda un contrato a un modelo para que lo resuma. ¿Quién decide qué servicio recibe el texto, qué archivos puede leer el programa y quién ve el resultado?
+Un servicio autorizado recibe una nota privada. ¿Cómo pudo pasar si la aplicación solo se conectó a la dirección correcta? Revisa los archivos, los campos y la solicitud de red.
 
 ## Vas a aprender
 
 - Compara tres formas de acceder a un modelo mediante una API, la interfaz que conecta dos programas.
 - Identifica los controles que necesita tu aplicación cuando llama a un modelo.
-- Comprueba a qué puede acceder un contenedor.
+- Verifica tanto el destino como los datos que viajan por la red.
 
 ## La regla de oro
 
@@ -28,6 +28,18 @@ Un programa semanal manda un contrato a un modelo para que lo resuma. ¿Quién d
 - Guarda el endpoint, la dirección del servicio, en una configuración revisada. Al cambiar de proveedor, verifica las credenciales, los campos de la solicitud, los límites y el formato de respuesta. Prueba ambos servicios con los mismos casos.
 - Dale al contenedor solo los archivos necesarios. Si puedes, compártelos en modo de solo lectura. Aplica controles al tráfico de salida y comprueba que se bloquee un destino no autorizado.
 - Entrega las llaves al ejecutar el programa. Registra el identificador de la ejecución, las versiones del prompt y del modelo, el consumo y la decisión de quien revisa. Excluye las llaves y el texto confidencial. Comprueba qué límites de uso y gasto detienen el proceso.
+
+### ¿Qué datos salieron del museo?
+
+Una educadora de un museo pide una cédula de 40 palabras para una obra. El servicio de IA está autorizado para procesar los campos públicos del catálogo. En una prueba ficticia, el borrador incluye el nombre de un donante. ¿De dónde salió?
+
+| Evidencia de la ejecución 18 | Qué indica |
+|---|---|
+| La carpeta de entrada era de solo lectura. | El programa podía leer todo el archivo del catálogo, incluidas las notas sobre donantes. |
+| El registro de red muestra una llamada al servicio aprobado. | El destino era correcto. El registro no indica qué campos se enviaron. |
+| La solicitud incluía la fila completa. | La aplicación envió las notas junto con el título, el nombre del artista y el año. |
+
+**Corrige primero la exportación.** Arma un registro solo con los tres campos públicos. Agrega a las notas ficticias la marca `SAMPLE-18`. En el entorno de pruebas, revisa la solicitud antes de enviarla. Debe incluir los tres campos y excluir la marca. Si revisaras únicamente la cédula, podrías pasar por alto el envío de datos privados.
 
 ## Términos clave
 
@@ -46,7 +58,7 @@ Un programa semanal manda un contrato a un modelo para que lo resuma. ¿Quién d
 
 ## Pruébalo
 
-**Revisa el diseño (5 minutos).** Analiza este pseudocódigo ficticio en papel. Identifica un problema en cada una de las líneas 1, 2, 3, 4 y 6.
+**Revisa el diseño (5 minutos).** Analiza este pseudocódigo ficticio en papel. Solo se autorizó resumir la cláusula de renovación. La variable `doc` contiene el contrato completo. Propón una corrección para cada una de las líneas 1, 2, 3, 4 y 6.
 
 ```text
 1  API_KEY = "example-only"
@@ -62,12 +74,12 @@ Un programa semanal manda un contrato a un modelo para que lo resuma. ¿Quién d
 1. Obtén la llave de un gestor de secretos al ejecutar el programa.
 2. Lee el endpoint aprobado desde la configuración.
 3. Especifica una versión probada si está disponible.
-4. Usa instrucciones revisadas y pasa el documento por separado como entrada no confiable. Esta separación por sí sola no evita la inyección de prompts.
+4. Extrae solo la cláusula autorizada antes de llamar al modelo. Si no puedes identificarla, solicita una revisión antes de continuar. Sepárala de las instrucciones aprobadas.
 5. Envía el borrador a una persona autorizada para revisarlo. Imprimir toda la respuesta puede exponer texto confidencial en los registros.
 
 </details>
 
-**Prueba los límites (10 minutos).** Diseña un resumen semanal de contratos ficticios. Permite un solo endpoint del modelo, una carpeta de entrada de solo lectura y hasta tres llamadas por ejecución. Predice cada resultado e identifica el control responsable.
+**Prueba los límites (10 minutos).** Diseña un resumen semanal de contratos ficticios. Permite un solo endpoint del modelo, una carpeta de entrada de solo lectura y hasta tres llamadas por ejecución. Considera cada caso como una prueba independiente. Predice el resultado e identifica el control responsable.
 
 1. La primera llamada envía texto de prueba autorizado al servicio configurado.
 2. El programa intenta sobrescribir una entrada.
@@ -82,9 +94,9 @@ Permite la primera llamada. El montaje de solo lectura bloquea la escritura, la 
 
 ## Pon a prueba lo aprendido
 
-1. ¿Qué seis responsabilidades debes cubrir?
+1. ¿Cómo puede una carpeta de solo lectura exponer datos privados?
 
-   <details><summary>Respuesta</summary>Instrucciones, manejo de datos, registros, llaves y red, revisión y límites de gasto.</details>
+   <details><summary>Respuesta</summary>El programa puede incluir en la solicitud cualquier campo al que tenga acceso de lectura. Limita los archivos a los que tiene acceso y los campos que envía.</details>
 
 2. ¿Cuáles son tres vías de acceso a un modelo?
 
@@ -108,6 +120,7 @@ Permite la primera llamada. El montaje de solo lectura bloquea la escritura, la 
 
 ## Para leer más
 
+- [Guía de registros de OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html). Consulta qué datos debes excluir de los registros y cómo detectar una divulgación accidental.
 - [Redes en Docker](https://docs.docker.com/engine/network/). Consulta cómo funciona la conexión de salida predeterminada.
 - [Montajes de enlace en Docker](https://docs.docker.com/engine/storage/bind-mounts/). Revisa los permisos de escritura y la opción de solo lectura.
 - [Gestión de secretos de OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html). Consulta cómo guardar, entregar y renovar las credenciales.

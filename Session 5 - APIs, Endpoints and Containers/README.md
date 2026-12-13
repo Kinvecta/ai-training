@@ -7,13 +7,13 @@
 
 **Length:** 6:07 · **For:** Automators · **Classroom version:** 90 minutes
 
-A weekly script sends a contract to a model for a summary. Who decides which service gets the text, which files the script can read and who sees the result?
+An approved service receives a private note. How can that happen if the application contacted only the right address? Trace the files, fields and network request.
 
 ## What you'll learn
 
 - Compare three ways to access a model through an API.
 - Identify the controls your application needs around a model call.
-- Check what a container can actually reach.
+- Check both the destination and the data that crosses the network.
 
 ## Rule of thumb
 
@@ -28,6 +28,18 @@ A weekly script sends a contract to a model for a summary. Who decides which ser
 - Keep the endpoint in reviewed configuration. When you change providers, check credentials, request fields, limits and response formats. Run the same sample tasks before switching.
 - Give the container only the files it needs. Share inputs as read-only when possible. Enforce outbound restrictions with network controls and check that an unapproved destination is blocked.
 - Supply keys at run time. Record the run ID, prompt and model versions, usage and review decision. Keep keys and sensitive text out of logs. Set limits on calls and spending, and check which limits actually stop work.
+
+### What left the museum?
+
+A museum educator asks for a 40-word label. The model service is approved for public catalog fields. A fictional run succeeds, but the educator spots a donor’s name in the draft. Where did it come from?
+
+| Evidence from run 18 | What it tells you |
+|---|---|
+| The input folder was read-only. | The program could still read the entire catalog export, including donor notes. |
+| The network log shows one call to the approved service. | The destination check passed. It says nothing about the fields sent. |
+| The request contained the entire row. | The application sent the donor notes along with the title, artist and year. |
+
+**Fix the export first.** Build a new record from just the three public fields. Test with a fictional note containing `SAMPLE-18`. Inspect the outgoing request in the test environment. It should contain all three fields and no marker. Checking the label alone could miss the disclosure.
 
 ## Key terms
 
@@ -46,7 +58,7 @@ A weekly script sends a contract to a model for a summary. Who decides which ser
 
 ## Try it
 
-**Review a sample design (5 minutes).** Use this fictional pseudocode on paper. Identify one problem on each of lines 1, 2, 3, 4 and 6.
+**Review a sample design (5 minutes).** Use this fictional pseudocode on paper. Only the renewal clause is approved for summarization. The variable `doc` holds the entire contract. Propose a fix for each of lines 1, 2, 3, 4 and 6.
 
 ```text
 1  API_KEY = "example-only"
@@ -62,12 +74,12 @@ A weekly script sends a contract to a model for a summary. Who decides which ser
 1. Obtain the key from a secrets store at run time.
 2. Load the approved endpoint from configuration.
 3. Specify a tested version when available.
-4. Use reviewed instructions and pass the document separately as untrusted input. This separation alone cannot prevent prompt injection.
+4. Extract only the authorized clause before calling the model. If you cannot identify it, stop for review. Pass it separately from the approved instructions.
 5. Route the draft to an authorized reviewer. Printing the whole reply can expose sensitive text in logs.
 
 </details>
 
-**Test the boundaries (10 minutes).** Design a weekly summary job for fictional contracts. Allow one model endpoint, one read-only input folder and at most three calls per run. Predict the result of each attempt below and name the control responsible.
+**Test the boundaries (10 minutes).** Design a weekly summary job for fictional contracts. Allow one model endpoint, one read-only input folder and at most three calls per run. Treat these as independent tests. Predict each result and name the control responsible.
 
 1. The first call sends approved sample text to the configured service.
 2. The program tries to overwrite an input.
@@ -82,9 +94,9 @@ Allow the first call. The read-only mount blocks the write, the network policy b
 
 ## Check your understanding
 
-1. Which six responsibilities move into the application design?
+1. How can a read-only folder still expose private data?
 
-   <details><summary>Answer</summary>Instructions, data handling, logging, keys and networking, review and spending limits.</details>
+   <details><summary>Answer</summary>The program can copy readable fields into a request. Limit the files it sees and the fields it sends.</details>
 
 2. Name three possible routes to a model.
 
@@ -108,6 +120,7 @@ Allow the first call. The read-only mount blocks the write, the network policy b
 
 ## Further reading
 
+- [OWASP Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html) explains what to exclude from logs and how to test for accidental disclosure.
 - [Docker networking](https://docs.docker.com/engine/network/). See the default bridge and outbound connectivity.
 - [Docker bind mounts](https://docs.docker.com/engine/storage/bind-mounts/). Check the default write access and read-only option.
 - [OWASP Secrets Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html). Review storage, access and rotation of credentials.

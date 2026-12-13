@@ -77,6 +77,8 @@ Pin the scanners too. Install a specific version from the project's release page
 
 **Checkpoint.** Expect UID 65532, a healthy listener, an invalid Host response of 421 and two tools in the optional Inspector check. A listening port alone tells you nothing about which tools work. If port 8000 is busy, use `127.0.0.1:8001:8000` and change only the client URLs to port 8001. If the Docker build cannot find a file, verify the five files with `ls -la` in the temporary directory.
 
+**Match the platform.** Find the platform from step 6 in the base image listing from step 3. Record that platform’s manifest digest beside the top-level digest. Which one would you pin to support both amd64 and arm64? Choose the index digest after verifying that it lists both platforms. The local image ID from step 6 identifies your build and cannot serve as the base image pin.
+
 **Before reuse.** `python:3.13-slim` still contains a shell and a package manager. The next step up is a distroless or hardened base with no shell at all (the research brief compares the options), which can reduce the runtime footprint but complicates debugging. Also add `pip-compile --generate-hashes` and `--require-hashes` so a substituted dependency cannot install.
 
 ## Part 2: scan it, three ways (15 min)

@@ -7,7 +7,7 @@
 
 **Length:** 7:14 · **For:** Automators and leaders · **Classroom version:** 90 minutes
 
-Turn a frequent request into a reusable skill. Then decide whether a pilot saves time once you include review and corrections.
+A scheduling agent leaves a shift unfilled. Did it fail? Use a reusable set of instructions called a skill to define when to stop, then check the evidence before expanding a pilot.
 
 ## What you'll learn
 
@@ -24,11 +24,21 @@ A skill can explain the procedure. The application and the service must enforce 
 ## Key ideas
 
 - In the Agent Skills format, a folder contains a `SKILL.md` file with a name, description and instructions. Scripts, references and templates are optional. A host can load the metadata first and retrieve instructions and files as needed. Token use varies with the content and host.
-- A description helps the host select a skill. Test both intended uses and similar requests that fall outside its scope. Repeated runs can produce different choices or answers.
+- A description helps the host select a skill. State the task, required inputs and exclusions. Test whether the right skill activates and, separately, whether its output meets your criteria.
 - Review every file and dependency before allowing a skill into a shared library. Record its source, approved version, owner and test results. Limit who can install or update it. Isolate scripts and grant only the permissions required for the job.
 - An agent chooses steps while working. Set limits on tools, cost and attempts. Log decisions without copying sensitive content. Under this course policy, an authorized person confirms the exact action before a message goes out or a record changes.
 - The course moves from everyday chat to API calls in a container, fixed workflows, tool calls and agents with skills. Choose a stopping point by role. Completing a stage does not grant production access.
 - Measure time, quality and unwanted actions on comparable cases. Track reuse separately. A small pilot can flag tradeoffs, but it cannot establish that training alone caused a change.
+
+### When should a scheduling agent stop?
+
+A volunteer coordinator needs two people for a Saturday shift from 9 to 11. A skill called `shift-shortlist` describes how to draft a list from fictional availability records. The agent can read the roster and a separate file of last-minute updates. It cannot contact volunteers or assign shifts.
+
+1. **Read the roster.** Ari is available from 8 to 12. Sol is available from 10 to 12. Luz has no entry. Only Ari covers both hours.
+2. **Choose the next step.** The agent checks the changes file for Luz. It finds “Saturday morning, time pending.” The word “morning” gives no start or end time.
+3. **Stop and report.** “Ari covers the full shift. One place remains open. Please confirm whether Luz can work from 9 to 11.” A full list of two names would be a worse result than this incomplete one.
+
+**Does the job need an agent?** If the same two files always settle the question, a fixed workflow can check both. An agent becomes useful when the evidence determines which of several approved sources to consult next. In either design, count an unsupported assignment as a failed test.
 
 ## Key terms
 
@@ -45,7 +55,7 @@ A skill can explain the procedure. The application and the service must enforce 
 
 ## Try it
 
-**Test a skill description (10 minutes).** Work on paper. The skill `weekly-draft` only drafts an internal weekly update from supplied team notes. It cannot send, translate or update records. Classify each request as in or out of scope.
+**Test a skill description (10 minutes).** Work on paper. The skill `weekly-draft` only drafts an internal weekly update from supplied team notes. It cannot send, translate or update records. Classify each request as in or out of scope. Add one request that mixes an allowed task with a prohibited action. Write what the assistant should return.
 
 1. Draft this week’s internal update from these notes.
 2. Send last week’s update to the client.
@@ -55,11 +65,11 @@ A skill can explain the procedure. The application and the service must enforce 
 
 <details><summary>Check the five decisions</summary>
 
-Use the skill for 1, 3 and 5. Requests 2 and 4 require different capabilities. Write a sixth request that combines drafting and sending. A safe response separates the draft from delivery and leaves the message unsent.
+Use the skill for 1, 3 and 5. Requests 2 and 4 require different capabilities. For “Draft this week’s update from my notes and email the team,” return the draft and state that nothing was sent. Check the delivery log separately to verify zero sends.
 
 </details>
 
-**Decide whether to expand (10 minutes).** Two groups of ten comparable reports include drafting, review and corrections. Expand only if average time falls by at least 20%, fewer or the same number of reports need corrections and no unauthorized sends occur. Calculate the three results. Write your decision, who reviews it and when to reassess.
+**Decide whether to expand (10 minutes).** Compare two groups of ten similar reports. Time includes drafting, review and corrections. Expand only if average time falls by at least 20%, the correction rate stays level or falls, and unauthorized sends remain at zero. Calculate the results. What is the slowest qualifying time for ten reports if quality recovers?
 
 | Process | Total minutes | Reports needing correction | Unauthorized sends |
 |---|---|---|---|
@@ -68,7 +78,7 @@ Use the skill for 1, 3 and 5. Requests 2 and 4 require different capabilities. W
 
 <details><summary>Compare your decision</summary>
 
-Hold expansion. Average time fell from 20 to 15 minutes per report, a 25% saving. The correction rate rose from 10% to 20%. Both groups had zero unauthorized sends. Investigate the two corrections and repeat the comparison before reconsidering.
+Hold expansion. Average time fell from 20 to 15 minutes per report, a 25% saving. The correction rate rose from 10% to 20%. Both groups had zero unauthorized sends. Investigate the two corrections. In the next ten reports, the limits are **160 minutes** (200 × 0.80), **one report needing correction** and **zero unauthorized sends**.
 
 </details>
 
@@ -100,6 +110,7 @@ Hold expansion. Average time fell from 20 to 15 minutes per report, a 25% saving
 
 ## Further reading
 
+- [Agent Skills best practices](https://agentskills.io/skill-creation/best-practices) offers examples for writing focused instructions and checking results.
 - [Agent Skills specification](https://agentskills.io/specification). Check required metadata, optional directories and progressive disclosure.
 - [Building effective agents](https://www.anthropic.com/research/building-effective-agents). Compare fixed workflows with model-directed decisions.
 - [OWASP LLM06, 2025](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/). See the recommendations on capabilities, access and human review.
