@@ -1,7 +1,9 @@
 # Source Brief: Containers, Image Scanning and the CI/CD Pipeline for AI Workloads
 
-**Audience:** Mixed technical and non-technical staff in any organization that builds or runs AI workloads (section 7 adds context for government and regulated teams)
-**Scope:** AI workflows, MCP servers, and agent harnesses that call LLM APIs, packaged as containers and shipped through a CI/CD pipeline
+**Audience.** Teams that build or run AI workloads. Section 7 covers government and regulated organizations.
+
+**Scope.** AI workflows, MCP servers, and agent harnesses that call LLM APIs, packaged as containers and shipped through a CI/CD pipeline.
+
 **Scope of the evidence.** The version tables, prices, policy notes and incident timeline reflect the October 2026 research for the recording. “Current” and “latest” in those tables refer to that snapshot [55]. Check the cited upstream sources and applicable contract terms before making a decision. The lab and section 5.4 were revised in December 2026 to use a single build, verify the published image and distinguish signatures from proof of a scan.
 
 > **General framing (added 21 Oct 2026):** This training is **general DevSecOps best practice** for anyone who builds or runs AI workloads in containers, in any organization. The government and regulated items in section 7 are optional context for audiences that need them; the core lessons (pin, scan, sign, ship the same digest, default-deny networking) apply everywhere.
@@ -673,76 +675,76 @@ On a single Linux server, a team enables ufw ("deny incoming") and runs `docker 
 
 ## Sources
 
-[1] Open Container Initiative specifications: Image Spec, Runtime Spec, Distribution Spec. https://github.com/opencontainers/image-spec · https://github.com/opencontainers/runtime-spec · https://github.com/opencontainers/distribution-spec (versions via [55])
-[2] NIST SP 800-190, Application Container Security Guide (Sept 2017). https://www.nist.gov/publications/application-container-security-guide · https://nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.800-190.pdf
-[3] Docker press release, "Docker Makes Hardened Images Free, Open and Transparent for Everyone" (17 Dec 2025). https://www.docker.com/press-release/docker-makes-hardened-images-free-open-and-transparent-for-everyone/
-[4] Chainguard Plans & Pricing. https://chainguard.dev/pricing
-[5] Iron Bank documentation, Overview. https://docs-ironbank.dso.mil/overview/ · FAQ: https://docs-ironbank.dso.mil/faq/
-[6] Docker blog, "Broadcom's New Bitnami Restrictions? Migrate Easily with Docker." https://www.docker.com/blog/broadcoms-new-bitnami-restrictions-migrate-easily-with-docker/
-[7] Red Hat Ecosystem Catalog, UBI 10 / ubi-minimal / ubi-micro. https://catalog.redhat.com/en/software/containers/ubi10/ubi/66f2b46b122803e4937d11ae
-[8] Google distroless. https://github.com/GoogleContainerTools/distroless (not re-fetched this session)
-[9] Aqua Security, "Trivy supply chain attack: what you need to know" (Mar 2026). https://www.aquasec.com/blog/trivy-supply-chain-attack-what-you-need-to-know · CVE-2026-33634: https://cveawg.mitre.org/api/cve/CVE-2026-33634 · Snyk analysis: https://snyk.io/articles/trivy-github-actions-supply-chain-compromise/
-[10] GitHub Changelog, "GitHub Actions policy now supports blocking and SHA pinning actions" (15 Aug 2025). https://github.blog/changelog/2025-08-15-github-actions-policy-now-supports-blocking-and-sha-pinning-actions/
-[11] tfsec-to-Trivy migration guide. https://github.com/aquasecurity/tfsec/blob/master/tfsec-to-trivy-migration-guide.md
-[12] Sigstore blog, "Cosign v3 is now available" (Oct 2025). https://blog.sigstore.dev/cosign-3-0-available/
-[13] SLSA v1.2: What's new and Build Track Basics. https://slsa.dev/spec/v1.2/whats-new · https://slsa.dev/spec/v1.2/build-track-basics · https://slsa.dev/blog/2025/11/announce-slsa-v1.2
-[14] actions/attest (v4) and actions/attest-build-provenance (wrapper note). https://github.com/actions/attest · https://github.com/actions/attest-build-provenance
-[15] docker/build-push-action README (v7; login-action v4, setup-buildx-action v4). https://github.com/docker/build-push-action · actions/checkout README (v7): https://github.com/actions/checkout · actions/setup-python README (v7): https://github.com/actions/setup-python · github/codeql-action releases (v4): https://github.com/github/codeql-action/releases
-[16] sigstore/cosign-installer README and releases (v4.1.2 at last check). https://github.com/sigstore/cosign-installer
-[17] aquasecurity/trivy-action README (v0.36.0). https://github.com/aquasecurity/trivy-action
-[18] anchore/sbom-action README (v0). https://github.com/anchore/sbom-action
-[19] gitleaks/gitleaks-action README (v3; GITLEAKS_LICENSE for orgs). https://github.com/gitleaks/gitleaks-action
-[20] Semgrep docs, Sample CI configurations. https://docs.semgrep.dev/semgrep-ci/sample-ci-configs
-[21] docker/metadata-action README (v6). https://github.com/docker/metadata-action
-[22] BleepingComputer, "Betterleaks, a new open-source secrets scanner to replace Gitleaks" (15 Mar 2026). https://bleepingcomputer.com/news/security/betterleaks-a-new-open-source-secrets-scanner-to-replace-gitleaks
-[23] OWASP Dependency-Check. https://github.com/dependency-check/DependencyCheck · summary (secondary): https://appsecsanta.com/owasp-dependency-check
-[24] Palo Alto Networks, "Palo Alto Networks Introduces Cortex Cloud" (13 Feb 2025). https://www.paloaltonetworks.com/company/press/2025/palo-alto-networks-introduces-cortex-cloud--the-future-of-real-time-cloud-security
-[25] Google Cloud Press Corner, "Google Completes Acquisition of Wiz" (11 Mar 2026). https://www.googlecloudpresscorner.com/2026-03-11-Google-Completes-Acquisition-of-Wiz
-[26] Snyk acquires Invariant Labs (Jun 2025): https://tech.eu/2025/06/24/snyk-acquires-ai-security-pioneer-invariant-labs-for-a-new-era-in-ai-safeguards/ · PyPI snyk-agent-scan: https://pypi.org/project/snyk-agent-scan/ · PyPI mcp-scan (redirect notice): https://pypi.org/project/mcp-scan/
-[27] Palo Alto Networks, "Palo Alto Networks Completes Acquisition of Protect AI" (22 Jul 2025). https://www.paloaltonetworks.com/company/press/2025/palo-alto-networks-completes-acquisition-of-protect-ai
-[28] ModelScan (Protect AI) on PyPI / GitHub. https://pypi.org/project/modelscan/ · https://github.com/protectai/modelscan
-[29] Model Context Protocol, Security Best Practices (latest spec). https://modelcontextprotocol.io/specification/latest/basic/security_best_practices
-[30] OWASP GenAI Security Project, "OWASP Top 10 for Agentic Applications for 2026" (9 Dec 2025). https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/ · list summary: https://cycode.com/blog/owasp-top-10-agentic-applications/
-[31] Anthropic Claude docs, Model IDs and versions. https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions
-[32] SiliconANGLE, "OpenAI to acquire Promptfoo" (9 Mar 2026). https://siliconangle.com/2026/03/09/openai-acquire-promptfoo-expand-ai-application-testing-capabilities/
-[33] OpenTelemetry GenAI semantic conventions. https://opentelemetry.io/docs/specs/semconv/gen-ai/ · status summary (secondary, Jul 2026): https://dev.to/azena-ai/opentelemetrys-genai-semantic-conventions-are-not-stable-yet-heres-what-actually-shipped-in-2026-3mke
-[34] Infisical, "External Secrets Operator paused" (Aug 2025, updated Jun 2026). https://infisical.com/blog/external-secrets-operator-paused
-[35] Docker docs, MCP Catalog. https://docs.docker.com/ai/mcp-catalog-and-toolkit/catalog/
-[36] NIST CSRC, SSDF publications (page updated 6 Oct 2026). https://csrc.nist.gov/projects/ssdf/publications
-[37] NIST CSRC news, Draft SSDF Version 1.2 (17 Dec 2025). https://csrc.nist.gov/News/2025/draft-ssdf-version-1-2 · https://csrc.nist.gov/pubs/sp/800/218/r1/ipd
-[38] NIST SP 800-218A (final, Jul 2024). https://csrc.nist.gov/pubs/sp/800/218/a/final
-[39] Executive Order 14306, Federal Register 90 FR (11 Jun 2025). https://www.govinfo.gov/content/pkg/FR-2025-06-11/html/2025-10804.htm
-[40] Mayer Brown, "OMB Rescinds Biden-Era Software Security Memoranda" (Feb 2026; OMB M-26-05). https://www.mayerbrown.com/en/insights/publications/2026/02/omb-rescinds-biden-era-software-security-memoranda · Wiley: https://www.wiley.law/alert-OMB-Rescinds-Secure-Software-Development-Mandate-in-Favor-of-a-Risk-Based-Approach
-[41] CISA 2026 Minimum Elements for SBOM: DevOps.com (31 Jul 2026) https://devops.com/cisas-2026-sbom-guidance-adds-hash-requirements-and-ai-coverage/ · FOSSA (30 Jul 2026) https://fossa.com/blog/cisa-releases-2026-minimum-sbom-elements/ (primary CISA page not fetched this session)
-[42] ExecutiveGov, "CISA, G7 Partners Release AI Software Bill of Materials Guidance" (13 May 2026). https://www.executivegov.com/articles/cisa-g7-ai-software-bill-of-materials
-[43] DoD CIO, Cybersecurity Risk Management Construct (24 Sep 2025). https://media.defense.gov/2025/Sep/24/2003808112/-1/-1/1/DOD-CIO-CYBER-SECURITY-RISK-MANAGEMENT-CONSTRUCT.PDF · FedTech summary: https://fedtechmagazine.com/article/2025/12/what-dods-cybersecurity-risk-management-construct
-[44] DoD CIO DevSecOps library and change log. https://dodcio.defense.gov/Portals/0/Documents/Library/DoDEnterpriseDevSecOpsFundamentals.pdf · https://dodcio.defense.gov/Portals/0/Documents/Library/DoD%20Enterprise%20DevSecOps%20Change%20Log_DoD-CIO.pdf
-[45] GovCIO Media, "Pentagon SWFT Responses Back Shift to Continuous Software Authorization" (2 Jan 2026). https://govciomedia.com/pentagon-swft-rfis-back-shift-to-continuous-software-authorization/ · DefenseScoop (Jun 2025): https://defensescoop.com/2025/06/09/katie-arrington-swft-software-fast-track/ · Anchore (vendor): https://anchore.com/blog/dod-swft-initiative-and-promise-of-cato-fulfilled
-[46] FedRAMP 20x. https://www.fedramp.gov/20x/
-[47] Kubernetes releases. https://kubernetes.io/releases/
-[48] CNCF, "Cloud Native Computing Foundation Announces Kyverno's Graduation" (24 Mar 2026). https://www.cncf.io/announcements/2026/03/24/cloud-native-computing-foundation-announces-kyvernos-graduation/
-[49] FIRST EPSS. https://www.first.org/epss/ · "Introducing EPSS v4": https://research.empiricalsecurity.com/research/introducing-epss-version-4
-[50] CISA Known Exploited Vulnerabilities Catalog / BOD 22-01. https://www.cisa.gov/known-exploited-vulnerabilities-catalog (fetch failed this session; well-established)
-[51] Infosecurity Magazine, "CISA Launches Roadmap for the CVE Program" (Sep 2025). https://www.infosecurity-magazine.com/news/cisa-launches-roadmap-cve-program/
-[52] CycloneDX v1.7 release (21 Oct 2025). https://cyclonedx.org/news/cyclonedx-v1.7-released · ECMA-424: https://ecma-international.org/publications-and-standards/standards/ecma-424/
-[53] NIST SP 800-204D (final, Feb 2024). https://csrc.nist.gov/pubs/sp/800/204/d/final
-[54] NIST, SP 800-53 Release 5.2.0 (Aug 2025). https://www.nist.gov/news-events/news/2025/08/nist-revises-security-and-privacy-control-catalog-improve-software-update
-[55] Version lookups performed 20 Oct 2026 via Go module proxy (https://proxy.golang.org/<module>/@latest), PyPI JSON API (https://pypi.org/pypi/<pkg>/json) and npm registry. Results: Trivy v0.76.0; Syft v1.55.0; Grype v0.121.0; Cosign v3.1.4; Gitleaks v8.30.1; TruffleHog v3.99.3; Kyverno v1.19.2; Gatekeeper v3.23.1; Notation v1.3.2; policy-controller v0.15.1; Argo CD v3.5.6; Flux v2.9.6; containerd v2.4.2; Podman v6.1.4 / v5.8.9; Docker Scout CLI v1.26.0; tfsec v1.28.14 (May 2025); External Secrets v1.3.2; Vault v1.21.4; OCI image-spec v1.1.1, runtime-spec v1.3.0, distribution-spec v1.1.1; Checkov 3.3.30; Semgrep 1.182.0; ModelScan 0.8.8; snyk-agent-scan 0.6.9; mcp-scan 0.4.3 (redirect); garak 0.17.1; promptfoo (npm) 0.124.1.
-[56] (reserved; see [60])
-[57] Sonar, "Sonar streamlines product naming." https://www.sonarsource.com/company/press-releases/sonar-streamlines-product-naming-to-reflect-core-mission-of-code-quality-and-security/
-[58] GitHub Docs, Secret scanning and push protection. https://docs.github.com/en/code-security/secret-scanning (not re-fetched this session)
-[59] Kubernetes Docs, Network Policies. https://kubernetes.io/docs/concepts/services-networking/network-policies/ (not re-fetched this session)
-[60] Kubernetes Pod Security Standards. https://kubernetes.io/docs/concepts/security/pod-security-standards/ (not re-fetched this session)
-[61] Docker Docs, Enhanced Container Isolation (Hardened Docker Desktop). https://docs.docker.com/enterprise/security/hardened-desktop/enhanced-container-isolation/
-[62] Docker Docs, Packet filtering and firewalls (incl. ufw incompatibility; nftables backend experimental). https://docs.docker.com/engine/network/packet-filtering-firewalls/ (fetched 21 Oct 2026)
-[63] AWS, Amazon EKS Best Practices Guide: Security (shared responsibility). https://docs.aws.amazon.com/eks/latest/best-practices/security.html (fetched 21 Oct 2026)
-[64] Google Cloud, Configure sandboxes for services (Cloud Run, Preview; page updated 13 Oct 2026). https://docs.cloud.google.com/run/docs/configuring/services/sandboxes
-[65] Microsoft Learn, Networking in Azure Container Apps (workload profiles, UDRs, Azure Firewall, NAT Gateway). https://learn.microsoft.com/en-us/azure/container-apps/networking (fetched 21 Oct 2026)
-[66] Google Cloud, Cloud Run execution environments. https://docs.cloud.google.com/run/docs/about-execution-environments
-[67] Fly.io, "Firecracker vs gVisor: Sandbox Isolation for Untrusted and Agent-Generated Code" (vendor perspective). https://fly.io/learn/firecracker-vs-gvisor/ (fetched 21 Oct 2026)
-[68] K3s Docs, Air-Gap Install. https://docs.k3s.io/installation/airgap
-[69] AWS, Stateful domain list rule groups in AWS Network Firewall (TLS SNI / HTTP Host). https://docs.aws.amazon.com/network-firewall/latest/developerguide/stateful-rule-groups-domain-names.html (fetched 21 Oct 2026)
-[70] Google Cloud, Fully qualified domain name objects overview (Cloud NGFW). https://docs.cloud.google.com/firewall/docs/fqdn-objects-overview
-[71] Docker Docs, Docker with iptables (DOCKER-USER chain). https://docs.docker.com/engine/network/firewall-iptables/ (fetched 21 Oct 2026)
-[72] Cilium Docs, Locking Down External Access with DNS-Based Policies (toFQDNs). https://docs.cilium.io/en/stable/security/dns/ (fetched 21 Oct 2026)
-[73] Google Cloud, Control Pod egress traffic using FQDN network policies (GKE). https://docs.cloud.google.com/kubernetes-engine/docs/how-to/fqdn-network-policies
+1. [OCI Image Specification](https://github.com/opencontainers/image-spec) · [Runtime Specification](https://github.com/opencontainers/runtime-spec) · [Distribution Specification](https://github.com/opencontainers/distribution-spec) (versions via [55])
+2. [NIST SP 800-190, Application Container Security Guide (Sept 2017)](https://www.nist.gov/publications/application-container-security-guide) · [NIST publication (PDF)](https://nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.800-190.pdf)
+3. [Docker press release, "Docker Makes Hardened Images Free, Open and Transparent for Everyone" (17 Dec 2025)](https://www.docker.com/press-release/docker-makes-hardened-images-free-open-and-transparent-for-everyone/)
+4. [Chainguard Plans & Pricing](https://chainguard.dev/pricing)
+5. [Iron Bank documentation, Overview](https://docs-ironbank.dso.mil/overview/) · [FAQ](https://docs-ironbank.dso.mil/faq/)
+6. [Docker blog, "Broadcom's New Bitnami Restrictions? Migrate Easily with Docker."](https://www.docker.com/blog/broadcoms-new-bitnami-restrictions-migrate-easily-with-docker/)
+7. [Red Hat Ecosystem Catalog, UBI 10 / ubi-minimal / ubi-micro](https://catalog.redhat.com/en/software/containers/ubi10/ubi/66f2b46b122803e4937d11ae)
+8. [Google distroless](https://github.com/GoogleContainerTools/distroless) (not rechecked for the October brief)
+9. [Aqua Security, "Trivy supply chain attack: what you need to know" (Mar 2026)](https://www.aquasec.com/blog/trivy-supply-chain-attack-what-you-need-to-know) · [CVE-2026-33634](https://cveawg.mitre.org/api/cve/CVE-2026-33634) · [Snyk analysis](https://snyk.io/articles/trivy-github-actions-supply-chain-compromise/)
+10. [GitHub Changelog, "GitHub Actions policy now supports blocking and SHA pinning actions" (15 Aug 2025)](https://github.blog/changelog/2025-08-15-github-actions-policy-now-supports-blocking-and-sha-pinning-actions/)
+11. [tfsec-to-Trivy migration guide](https://github.com/aquasecurity/tfsec/blob/master/tfsec-to-trivy-migration-guide.md)
+12. [Sigstore blog, "Cosign v3 is now available" (Oct 2025)](https://blog.sigstore.dev/cosign-3-0-available/)
+13. [SLSA v1.2 changes](https://slsa.dev/spec/v1.2/whats-new) · [Build track basics](https://slsa.dev/spec/v1.2/build-track-basics) · [Release announcement](https://slsa.dev/blog/2025/11/announce-slsa-v1.2)
+14. [actions/attest (v4)](https://github.com/actions/attest) · [actions/attest-build-provenance wrapper](https://github.com/actions/attest-build-provenance)
+15. [docker/build-push-action README (v7; login-action v4, setup-buildx-action v4)](https://github.com/docker/build-push-action) · [actions/checkout README (v7)](https://github.com/actions/checkout) · [actions/setup-python README (v7)](https://github.com/actions/setup-python) · [github/codeql-action releases (v4)](https://github.com/github/codeql-action/releases)
+16. [sigstore/cosign-installer README and releases (v4.1.2 at last check)](https://github.com/sigstore/cosign-installer)
+17. [aquasecurity/trivy-action README (v0.36.0)](https://github.com/aquasecurity/trivy-action)
+18. [anchore/sbom-action README (v0)](https://github.com/anchore/sbom-action)
+19. [gitleaks/gitleaks-action README (v3; GITLEAKS_LICENSE for orgs)](https://github.com/gitleaks/gitleaks-action)
+20. [Semgrep docs, Sample CI configurations](https://docs.semgrep.dev/semgrep-ci/sample-ci-configs)
+21. [docker/metadata-action README (v6)](https://github.com/docker/metadata-action)
+22. [BleepingComputer, "Betterleaks, a new open-source secrets scanner to replace Gitleaks" (15 Mar 2026)](https://bleepingcomputer.com/news/security/betterleaks-a-new-open-source-secrets-scanner-to-replace-gitleaks)
+23. [OWASP Dependency-Check](https://github.com/dependency-check/DependencyCheck) · [summary (secondary)](https://appsecsanta.com/owasp-dependency-check)
+24. [Palo Alto Networks, "Palo Alto Networks Introduces Cortex Cloud" (13 Feb 2025)](https://www.paloaltonetworks.com/company/press/2025/palo-alto-networks-introduces-cortex-cloud--the-future-of-real-time-cloud-security)
+25. [Google Cloud Press Corner, "Google Completes Acquisition of Wiz" (11 Mar 2026)](https://www.googlecloudpresscorner.com/2026-03-11-Google-Completes-Acquisition-of-Wiz)
+26. [Snyk acquires Invariant Labs (Jun 2025)](https://tech.eu/2025/06/24/snyk-acquires-ai-security-pioneer-invariant-labs-for-a-new-era-in-ai-safeguards/) · [PyPI snyk-agent-scan](https://pypi.org/project/snyk-agent-scan/) · [PyPI mcp-scan (redirect notice)](https://pypi.org/project/mcp-scan/)
+27. [Palo Alto Networks, "Palo Alto Networks Completes Acquisition of Protect AI" (22 Jul 2025)](https://www.paloaltonetworks.com/company/press/2025/palo-alto-networks-completes-acquisition-of-protect-ai)
+28. [ModelScan (Protect AI) on PyPI](https://pypi.org/project/modelscan/) · [ModelScan on GitHub](https://github.com/protectai/modelscan)
+29. [Model Context Protocol, Security Best Practices (latest spec)](https://modelcontextprotocol.io/specification/latest/basic/security_best_practices)
+30. [OWASP GenAI Security Project, "OWASP Top 10 for Agentic Applications for 2026" (9 Dec 2025)](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) · [list summary](https://cycode.com/blog/owasp-top-10-agentic-applications/)
+31. [Anthropic Claude docs, Model IDs and versions](https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions)
+32. [SiliconANGLE, "OpenAI to acquire Promptfoo" (9 Mar 2026)](https://siliconangle.com/2026/03/09/openai-acquire-promptfoo-expand-ai-application-testing-capabilities/)
+33. [OpenTelemetry GenAI semantic conventions](https://opentelemetry.io/docs/specs/semconv/gen-ai/) · [status summary (secondary, Jul 2026)](https://dev.to/azena-ai/opentelemetrys-genai-semantic-conventions-are-not-stable-yet-heres-what-actually-shipped-in-2026-3mke)
+34. [Infisical, "External Secrets Operator paused" (Aug 2025, updated Jun 2026)](https://infisical.com/blog/external-secrets-operator-paused)
+35. [Docker docs, MCP Catalog](https://docs.docker.com/ai/mcp-catalog-and-toolkit/catalog/)
+36. [NIST CSRC, SSDF publications (page updated 6 Oct 2026)](https://csrc.nist.gov/projects/ssdf/publications)
+37. [NIST CSRC news, Draft SSDF Version 1.2 (17 Dec 2025)](https://csrc.nist.gov/News/2025/draft-ssdf-version-1-2) · [Draft publication](https://csrc.nist.gov/pubs/sp/800/218/r1/ipd)
+38. [NIST SP 800-218A (final, Jul 2024)](https://csrc.nist.gov/pubs/sp/800/218/a/final)
+39. [Executive Order 14306, Federal Register 90 FR (11 Jun 2025)](https://www.govinfo.gov/content/pkg/FR-2025-06-11/html/2025-10804.htm)
+40. [Mayer Brown, "OMB Rescinds Biden-Era Software Security Memoranda" (Feb 2026; OMB M-26-05)](https://www.mayerbrown.com/en/insights/publications/2026/02/omb-rescinds-biden-era-software-security-memoranda) · [Wiley](https://www.wiley.law/alert-OMB-Rescinds-Secure-Software-Development-Mandate-in-Favor-of-a-Risk-Based-Approach)
+41. [CISA 2026 Minimum Elements for SBOM: DevOps.com (31 Jul 2026)](https://devops.com/cisas-2026-sbom-guidance-adds-hash-requirements-and-ai-coverage/) · [FOSSA (30 Jul 2026)](https://fossa.com/blog/cisa-releases-2026-minimum-sbom-elements/) (the October brief used secondary coverage)
+42. [ExecutiveGov, "CISA, G7 Partners Release AI Software Bill of Materials Guidance" (13 May 2026)](https://www.executivegov.com/articles/cisa-g7-ai-software-bill-of-materials)
+43. [DoD CIO, Cybersecurity Risk Management Construct (24 Sep 2025)](https://media.defense.gov/2025/Sep/24/2003808112/-1/-1/1/DOD-CIO-CYBER-SECURITY-RISK-MANAGEMENT-CONSTRUCT.PDF) · [FedTech summary](https://fedtechmagazine.com/article/2025/12/what-dods-cybersecurity-risk-management-construct)
+44. [DoD Enterprise DevSecOps Fundamentals (PDF)](https://dodcio.defense.gov/Portals/0/Documents/Library/DoDEnterpriseDevSecOpsFundamentals.pdf) · [Change log (PDF)](https://dodcio.defense.gov/Portals/0/Documents/Library/DoD%20Enterprise%20DevSecOps%20Change%20Log_DoD-CIO.pdf)
+45. [GovCIO Media, "Pentagon SWFT Responses Back Shift to Continuous Software Authorization" (2 Jan 2026)](https://govciomedia.com/pentagon-swft-rfis-back-shift-to-continuous-software-authorization/) · [DefenseScoop (Jun 2025)](https://defensescoop.com/2025/06/09/katie-arrington-swft-software-fast-track/) · [Anchore (vendor)](https://anchore.com/blog/dod-swft-initiative-and-promise-of-cato-fulfilled)
+46. [FedRAMP 20x](https://www.fedramp.gov/20x/)
+47. [Kubernetes releases](https://kubernetes.io/releases/)
+48. [CNCF, "Cloud Native Computing Foundation Announces Kyverno's Graduation" (24 Mar 2026)](https://www.cncf.io/announcements/2026/03/24/cloud-native-computing-foundation-announces-kyvernos-graduation/)
+49. [FIRST EPSS](https://www.first.org/epss/) · ["Introducing EPSS v4"](https://research.empiricalsecurity.com/research/introducing-epss-version-4)
+50. [CISA Known Exploited Vulnerabilities Catalog / BOD 22-01](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) (unavailable during the October review)
+51. [Infosecurity Magazine, "CISA Launches Roadmap for the CVE Program" (Sep 2025)](https://www.infosecurity-magazine.com/news/cisa-launches-roadmap-cve-program/)
+52. [CycloneDX v1.7 release (21 Oct 2025)](https://cyclonedx.org/news/cyclonedx-v1.7-released) · [ECMA-424](https://ecma-international.org/publications-and-standards/standards/ecma-424/)
+53. [NIST SP 800-204D (final, Feb 2024)](https://csrc.nist.gov/pubs/sp/800/204/d/final)
+54. [NIST, SP 800-53 Release 5.2.0 (Aug 2025)](https://www.nist.gov/news-events/news/2025/08/nist-revises-security-and-privacy-control-catalog-improve-software-update)
+55. Version lookups performed 20 Oct 2026 via Go module proxy (`https://proxy.golang.org/<module>/@latest`), PyPI JSON API (`https://pypi.org/pypi/<pkg>/json`) and npm registry. Results: Trivy v0.76.0; Syft v1.55.0; Grype v0.121.0; Cosign v3.1.4; Gitleaks v8.30.1; TruffleHog v3.99.3; Kyverno v1.19.2; Gatekeeper v3.23.1; Notation v1.3.2; policy-controller v0.15.1; Argo CD v3.5.6; Flux v2.9.6; containerd v2.4.2; Podman v6.1.4 / v5.8.9; Docker Scout CLI v1.26.0; tfsec v1.28.14 (May 2025); External Secrets v1.3.2; Vault v1.21.4; OCI image-spec v1.1.1, runtime-spec v1.3.0, distribution-spec v1.1.1; Checkov 3.3.30; Semgrep 1.182.0; ModelScan 0.8.8; snyk-agent-scan 0.6.9; mcp-scan 0.4.3 (redirect); garak 0.17.1; promptfoo (npm) 0.124.1.
+56. Number reserved in the original brief. See source 60.
+57. [Sonar, "Sonar streamlines product naming."](https://www.sonarsource.com/company/press-releases/sonar-streamlines-product-naming-to-reflect-core-mission-of-code-quality-and-security/)
+58. [GitHub Docs, Secret scanning and push protection](https://docs.github.com/en/code-security/secret-scanning) (not rechecked for the October brief)
+59. [Kubernetes Docs, Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/) (not rechecked for the October brief)
+60. [Kubernetes Pod Security Standards](https://kubernetes.io/docs/concepts/security/pod-security-standards/) (not rechecked for the October brief)
+61. [Docker Docs, Enhanced Container Isolation (Hardened Docker Desktop)](https://docs.docker.com/enterprise/security/hardened-desktop/enhanced-container-isolation/)
+62. [Docker Docs, Packet filtering and firewalls (incl. ufw incompatibility; nftables backend experimental)](https://docs.docker.com/engine/network/packet-filtering-firewalls/) (fetched 21 Oct 2026)
+63. [AWS, Amazon EKS Best Practices Guide: Security (shared responsibility)](https://docs.aws.amazon.com/eks/latest/best-practices/security.html) (fetched 21 Oct 2026)
+64. [Google Cloud, Configure sandboxes for services (Cloud Run, Preview; page updated 13 Oct 2026)](https://docs.cloud.google.com/run/docs/configuring/services/sandboxes)
+65. [Microsoft Learn, Networking in Azure Container Apps (workload profiles, UDRs, Azure Firewall, NAT Gateway)](https://learn.microsoft.com/en-us/azure/container-apps/networking) (fetched 21 Oct 2026)
+66. [Google Cloud, Cloud Run execution environments](https://docs.cloud.google.com/run/docs/about-execution-environments)
+67. [Fly.io, "Firecracker vs gVisor: Sandbox Isolation for Untrusted and Agent-Generated Code" (vendor perspective)](https://fly.io/learn/firecracker-vs-gvisor/) (fetched 21 Oct 2026)
+68. [K3s Docs, Air-Gap Install](https://docs.k3s.io/installation/airgap)
+69. [AWS, Stateful domain list rule groups in AWS Network Firewall (TLS SNI / HTTP Host)](https://docs.aws.amazon.com/network-firewall/latest/developerguide/stateful-rule-groups-domain-names.html) (fetched 21 Oct 2026)
+70. [Google Cloud, Fully qualified domain name objects overview (Cloud NGFW)](https://docs.cloud.google.com/firewall/docs/fqdn-objects-overview)
+71. [Docker Docs, Docker with iptables (DOCKER-USER chain)](https://docs.docker.com/engine/network/firewall-iptables/) (fetched 21 Oct 2026)
+72. [Cilium Docs, Locking Down External Access with DNS-Based Policies (toFQDNs)](https://docs.cilium.io/en/stable/security/dns/) (fetched 21 Oct 2026)
+73. [Google Cloud, Control Pod egress traffic using FQDN network policies (GKE)](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/fqdn-network-policies)
