@@ -3,10 +3,11 @@
 [![Watch on YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/zGLWpj00n3U) [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](slides.pdf) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](transcript/Deep%20Dive%20B%20-%20DevSecOps%20Containers%2C%20Scanning%20and%20CI-CD%20-%20transcript.txt) [![Research brief](https://img.shields.io/badge/read-brief-blue)](research-brief.md) [![Lab](https://img.shields.io/badge/open-lab-orange)](lab/)
 
 <a href="https://youtu.be/zGLWpj00n3U"><img src="thumbnail.png" width="560" alt="Watch Deep Dive B: DevSecOps: containers, scanning and CI/CD"></a>
+<br><sub><a href="https://kinvecta.github.io/ai-training/sessions/b/">Lesson</a> · <a href="https://kinvecta.github.io/ai-training/sessions/b/playground/">Interactive playground</a> · <a href="https://kinvecta.github.io/ai-training/sessions/b/summary.pdf">One-page summary (PDF)</a> · <a href="https://kinvecta.github.io/ai-training/sessions/b/worksheet.pdf">Worksheet and answers (PDF)</a></sub>
 
 **Length:** 19:41 · **For:** Builders and reviewers · **Classroom version:** 120 minutes
 
-How do you ship software you can actually trust, and keep trusting it? This deep dive from the Kinvecta AI training series walks through DevSecOps for AI workloads end to end: what a container really is, where containers run, how to harden an image, where secrets belong, how scanning and triage work, how signing proves you shipped the same box you scanned, how the CI/CD pipeline enforces it all, and how firewalls fence it in, in both directions.
+Follow the ticket-desk server from source code to a container release. Learn how to keep secrets out of image layers, decide which findings should stop a release and check that the image you deploy matches the one you approved.
 
 ## What you'll learn
 
@@ -18,7 +19,7 @@ How do you ship software you can actually trust, and keep trusting it? This deep
 - The kinds of scanning (secrets, SAST, SCA, IaC, image, SBOM, DAST) and the open-source and commercial tools for each
 - Triage that works: KEV first, then EPSS, then fixable criticals, with VEX for what doesn't apply
 - Signing, attestations and admission control (Cosign, SBOM, provenance, Kyverno)
-- A real GitHub Actions pipeline, annotated, and why you pin actions by full commit SHA
+- An annotated GitHub Actions teaching example, and why you pin actions by full commit SHA
 - Firewalls and network controls: WAF, cloud firewalls, host firewalls, the Docker/ufw gotcha, NetworkPolicy and egress allow-lists
 - AI-specific gates: pinned models and prompts, evals, MCP/skill scanning and egress control
 
@@ -56,11 +57,11 @@ How do you ship software you can actually trust, and keep trusting it? This deep
 ## Key ideas
 
 - DevSecOps means security in every stage, not one gate at the end: shift left, and keep watching right.
-- An image is a sealed box; its digest is its true identity, while a tag can move. The same image runs on a laptop, a server, serverless containers, Kubernetes or the edge; who patches what changes, but your image, code, keys and network rules stay yours.
+- A tag can point to a different build tomorrow. Record the approved manifest digest. If you support several platforms, check each platform image referenced by the index. A scan of one architecture tells you little about the others.
 - Harden the image (minimal base pinned by digest, multi-stage build, non-root) and keep secrets out of images and repos: inject them at run time from a secrets manager.
-- Use several scanners, then triage by real risk: actively exploited (KEV) first, then likely to be exploited (EPSS), then fixable critical and high.
+- Consider evidence of exploitation (KEV), estimated probability (EPSS), severity and available fixes alongside how your system is exposed. The thresholds in the lab are an example policy.
 - Sign and attest the digest, verify it at admission, and promote the same digest from staging to production. Pin CI actions to full commit SHAs, because your scanner is a dependency too.
-- Firewalls: default deny in both directions, layer by layer. A Docker-published port bypasses ufw, and AI workloads should reach only the LLM API and approved backends through an egress allow-list.
+- Firewalls: default deny in both directions, layer by layer. On Linux, Docker port forwarding can bypass ufw, and AI workloads should reach only the LLM API and approved backends through an egress allow-list.
 
 ## Key terms
 
@@ -70,25 +71,35 @@ How do you ship software you can actually trust, and keep trusting it? This deep
 | Container | An image running as an isolated process on a shared kernel. |
 | Registry | Where images are stored and pulled from. |
 | Tag | A movable label such as `:latest` or `:1.4`. It can point at different bytes tomorrow. |
-| Digest | The `sha256:` hash of the exact image bytes. The true identity; sign it and deploy it. |
-| Layer | The result of one Dockerfile step. Layers are permanent, so a secret deleted in a later step is still in an earlier one. |
+| Digest | A content identifier. The registry digest refers to a manifest or multi-platform index. A local image ID can refer to a different object. |
+| Layer | A set of filesystem changes. Deleting a file in a later layer leaves its contents in the earlier layer. |
 | Multi-stage build | Build tools stay in a builder stage; only the result is copied into a minimal runtime stage. |
 | Distroless, hardened base | A base image with no shell or package manager, so there is less to scan and less for an attacker to use. |
-| SBOM | Software bill of materials: the inventory of every component in the image (SPDX or CycloneDX). |
+| SBOM | Software bill of materials: an inventory of identified components (SPDX or CycloneDX). |
 | CVE | The public ID of a known vulnerability. |
 | CVSS | A 0 to 10 score of how bad a vulnerability could be. |
-| EPSS | The probability that a vulnerability will be exploited in the next 30 days (FIRST, updated daily). |
-| KEV | CISA's catalog of vulnerabilities known to be exploited right now. Fix these first. |
-| VEX | A machine-readable statement that a vulnerability does not affect your product, and why. |
+| EPSS | FIRST’s daily estimate of the probability of observing exploitation of a CVE in the next 30 days, across systems. |
+| KEV | CISA’s catalog of vulnerabilities with evidence of exploitation in the wild. |
+| VEX | A machine-readable assessment of a specific product and vulnerability. It can report affected, unaffected, fixed or under investigation. |
 | SAST, SCA, DAST | Scanning your own code, your dependencies, and the running application. |
-| Signing (Cosign, Notation) | A tamper-evident seal on the digest proving who produced it. |
+| Signing (Cosign, Notation) | Binds a signing key or identity to a digest. Verify both the expected signer and the artifact. |
 | Attestation, provenance | Signed statements attached to the digest: the SBOM, who built it from which commit, the scan result. |
 | SLSA | Supply-chain Levels for Software Artifacts: graded requirements for build provenance (v1.2 adds a Source track). |
 | Admission control | The gate at deploy time that refuses unsigned or unverified images (Kyverno, Gatekeeper, policy-controller). |
 | Pin by SHA | Referencing a CI action by its full 40-character commit SHA instead of a movable tag. |
 | OIDC workload identity | Short-lived credentials issued to a CI job or workload, instead of long-lived keys stored in CI. |
 | Egress allow-list | Default-deny outbound traffic, then allow only the LLM API and approved backends by hostname. |
-| `DOCKER-USER` chain | The iptables chain where host firewall rules must go to apply to Docker-published ports. |
+| `DOCKER-USER` chain | A chain for filtering forwarded traffic with Docker’s iptables backend. The nftables backend uses a different approach. |
+
+## Try it
+
+**Would you approve this release?** Allow 20 minutes. Use parts 3 and 4 of the [container lab](lab/) with a text editor. No Docker installation or registry account is required.
+
+1. Review [Dockerfile.naive](lab/Dockerfile.naive) and the pipeline comments at the end. Find eight issues. For each, write one change and the evidence you would ask to see in review. Do not build this deliberately flawed example.
+2. Apply the lab policy to findings A through F. Record a decision and one reason per row before opening the answer key.
+3. The report names digest A, but the release points to digest B. Both builds came from the same commit. Can you approve B?
+
+**Check your work.** The example policy blocks A, B and F. For the digest mismatch, pause the release. Either promote the verified image at digest A or run the checks on B and record fresh evidence. A matching commit or cache hit alone cannot establish that both images are identical.
 
 ## Check your understanding
 
@@ -97,31 +108,31 @@ Pause and answer in your own words, then open the answer.
 <details>
 <summary>1. Why sign and deploy by digest instead of tag?</summary>
 
-A tag is a movable label; a digest is a hash of the exact bytes. It guarantees that what was scanned and approved is what runs.
+A tag can move. Verify that the signature, scan evidence and release reference name the same digest and that the signer is trusted. Then deploy that digest.
 </details>
 
 <details>
 <summary>2. A key was added in one step and deleted in the next. Is the image safe to publish?</summary>
 
-No. Each step is a permanent layer, so the key is still there. Rotate it now, rebuild with run-time injection or build-secret mounts, and add secret scanning.
+No. If the key was copied into an image layer, it remains in that layer after a later deletion. Rotate it now, rebuild with run-time injection or build-secret mounts, and add secret scanning.
 </details>
 
 <details>
 <summary>3. A scan shows 40 HIGH findings. What do you fix first?</summary>
 
-KEV first, then high EPSS, then fixable critical and high, focusing on what actually runs. Document the rest with VEX. Often a newer minimal base image is the fastest fix.
+KEV first, then high EPSS, then fixable critical and high, focusing on what actually runs. Use VEX to record supported conclusions and flag unresolved findings for investigation. Often a newer minimal base image is the fastest fix.
 </details>
 
 <details>
 <summary>4. Scanning versus signing: why do you need both?</summary>
 
-Scanning checks the contents for known problems; signing proves identity and origin and that nothing was altered. Without signing someone can swap the box; without scanning you faithfully ship something vulnerable.
+Scanning looks for known problems. Signature verification checks who signed a particular digest. Verify the build provenance and scan report separately. A valid signature alone says nothing about the scan result.
 </details>
 
 <details>
 <summary>5. ufw denies incoming traffic, but a port published with <code>docker run -p</code> is still reachable. Why, and what are two fixes?</summary>
 
-Docker publishes ports through its own NAT rules, which bypass ufw. Bind the port to localhost behind a reverse proxy, or put rules in the `DOCKER-USER` chain. Treat the cloud security group as the real perimeter and test from outside with nmap.
+On Linux, Docker can route forwarded traffic before ufw handles local input. Publish the service on loopback only when possible. Otherwise, restrict forwarding in the appropriate host firewall backend. Docker provides `DOCKER-USER` with iptables and uses separate tables with nftables.
 </details>
 
 <details>
@@ -132,6 +143,7 @@ Pin actions to full commit SHAs (and scanner images by digest), and keep CI leas
 
 ## Further reading
 
+- [Docker image digests](https://docs.docker.com/dhi/explore/security-concepts/digests/), [Docker with nftables](https://docs.docker.com/engine/network/firewall-nftables/) and the [OpenVEX specification](https://github.com/openvex/spec/blob/main/OPENVEX-SPEC.md)
 - [NIST SP 800-190, Application Container Security Guide](https://csrc.nist.gov/pubs/sp/800/190/final): the reference for image, registry, orchestrator, container and host risks and countermeasures
 - [NIST SP 800-218, Secure Software Development Framework (SSDF)](https://csrc.nist.gov/pubs/sp/800/218/final) and [SP 800-204D, supply chain security in DevSecOps pipelines](https://csrc.nist.gov/pubs/sp/800/204/d/final)
 - [SLSA v1.2](https://slsa.dev/spec/v1.2/) and [Sigstore documentation](https://docs.sigstore.dev/): provenance levels, keyless signing with Cosign, and verification

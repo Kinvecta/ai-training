@@ -3,19 +3,17 @@
 [![Watch on YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/b2TARTHX9MI) [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](slides.pdf) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](transcript/Session%201%20-%20What%20an%20LLM%20Is%20-%20transcript.txt)
 
 <a href="https://youtu.be/b2TARTHX9MI"><img src="thumbnail.png" width="560" alt="Watch Session 1: What an LLM is, and the types of harnesses"></a>
+<br><sub><a href="https://kinvecta.github.io/ai-training/sessions/1/">Lesson</a> · <a href="https://kinvecta.github.io/ai-training/sessions/1/playground/">Interactive playground</a> · <a href="https://kinvecta.github.io/ai-training/sessions/1/summary.pdf">One-page summary (PDF)</a> · <a href="https://kinvecta.github.io/ai-training/sessions/1/worksheet.pdf">Worksheet and answers (PDF)</a></sub>
 
 **Length:** 11:12 · **For:** Everyone · **Classroom version:** 90 minutes
 
-What actually is a large language model, and why does the same model behave so differently in ChatGPT, a coding agent, or your own script? Session 1 of the Kinvecta AI training series builds the vocabulary everything else depends on.
+One app drafts a reply. Another can send it to the customer. Both use the same language model. What makes the difference?
 
 ## What you'll learn
 
-- What an LLM is (and isn't): next-token prediction, training, and frozen weights
-- Why one request often passes through several models
-- The rule of thumb: the model thinks, skills teach it how, tools let it act, and the harness decides which of those it gets
-- The six types of harness you'll meet at work, and how to size them up by reach and autonomy
-- Where the API comes from: vendor, cloud provider, or approved platform
-- The difference between a chatbot, a workflow and an agent: who picks each step?
+- Explain how a large language model (LLM) generates text and why it can be wrong.
+- Distinguish training from an app’s memory and conversation history.
+- Identify who chooses each step and what the software can read or change.
 
 ## Rule of thumb
 
@@ -23,92 +21,72 @@ What actually is a large language model, and why does the same model behave so d
 
 ## Key ideas
 
-- An LLM is a trained engine that predicts and writes text one token at a time. That one repeated step is why it is so fluent, and why it can be fluently wrong.
-- The weights are frozen after training, so the model does not learn from your chats. What apps call "memory" is the harness saving notes and feeding them back in.
-- The harness is the software around the model. It decides what the model can see and do, so the same model can be safe in one app and risky in another. Security approves the harness, not just the model.
-- To size up any harness, ask two questions: what can it reach, and how much does it act alone? The further up and to the right, the more controls it needs.
-- The same model can reach you through three front doors: the vendor's own API, a cloud provider, or an approved platform or gateway. Choose by authorization and data level first, model second.
-- Chatbot, workflow, agent: the person picks each step, a designer fixes the steps in advance, or the AI picks steps at run time. If you already know the steps, build a workflow.
+- **Generation.** A typical text-generating LLM estimates probabilities for the next token. The system selects a token and repeats. A plausible continuation can include a name or a date that never appeared in the source.
+- **Training and memory.** Training adjusts numerical values called weights. During ordinary use, the model can follow an example in a chat without changing those weights. The app may save preferences and supply them later. Separately, some providers may use chats for future training. Check the product, account settings and contract before sharing data.
+- **The harness.** The software around a model assembles instructions and controls access to tools. One request can involve several models. One might classify an email while another drafts a reply.
+- **Reach and autonomy.** Check which records the app can read, what it can change and where a person must approve an action. Confirm permissions in the settings or with the app owner.
+- **Who chooses?** You direct each turn in a simple chat. A workflow follows predefined steps that can include branches. An agent chooses steps as it works, within its permissions. One app can combine all three patterns.
 
 ## Key terms
 
 | Term | Plain-language meaning |
 |---|---|
-| Large language model (LLM) | A trained engine that predicts the next piece of text, one token at a time. "Large" means billions of learned settings; "model" means the engine only, not the app around it. |
-| Token | The unit of text a model reads and writes, roughly three quarters of a word. |
-| Weights | The billions of learned settings inside the model. They are frozen once the model is deployed. |
-| Knowledge cutoff | The point after which the model has seen no new text. Anything newer reaches it only if the harness fetches it. |
-| Harness | The app or platform wrapped around the model. It adds instructions, memory, permissions, approval gates and logging, and decides what the model can see and do. |
-| Skill | Packaged instructions that tell the model how to do a job well. Skills are not training. |
-| Tool | A connection that lets the model fetch facts or take actions, often through a standard called MCP. Tools are not "internet access"; the model reaches only what it is connected to. |
-| API | A way for your own software to reach the model directly. When that happens, your software becomes the harness. |
-| Chatbot, workflow, agent | Three patterns told apart by one question: who picks each step? The person, a designer in advance, or the AI at run time. |
-| Reach and autonomy | The two questions to ask of any harness: what can it reach, and how much does it act alone? |
+| LLM | A model trained on large amounts of data to process language. |
+| Token | A unit of input or output, such as a word, part of a word or punctuation. |
+| Weights | Numerical values the model learns during training. |
+| Knowledge cutoff | Approximate date for training coverage. Earlier facts can still be missing. Newer facts may come from your input or connected sources. |
+| Harness | The software that puts a model to work, including instructions, permissions and reviews. |
+| Skill | Reusable instructions and optional files for a task, such as drafting a reply in a team’s format. |
+| Tool | A function the app makes available, such as looking up an order or sending an email. |
+| API | An interface that lets software call a model through a provider, cloud service or approved gateway. |
 
 ## Try it
 
-About 15 minutes. You need nothing but a notepad.
+**Same task, three designs (5 minutes).** Classify each way of answering a fictional customer email. Identify who makes the next decision.
 
-**Part A: chatbot, workflow or agent? (5 minutes)**
+1. You paste a sample email, request a draft and ask for a shorter version.
+2. Every morning a program reads new messages, drafts a reply for each and queues the drafts for review.
+3. Given the goal of resolving an inquiry, the system decides whether to look up an order, check a policy or ask a follow-up question.
 
-Sort each task below. The test is always the same: who picks each step?
+<details><summary>Compare your answers</summary>
 
-1. Reply to one customer email
-2. Summarize every weekly status report to one inbox
-3. Find expiring contracts and draft renewal notices
-4. Explain a new regulation in plain language
-5. Extract invoice fields to a sheet, nightly
-6. Find why a nightly report failed and propose a fix
-7. Brainstorm names for a new project
-8. Translate every incoming form and file it
-9. Research three vendors across many sites
-10. Rewrite a paragraph for a senior audience
-
-<details><summary>Answer key</summary>
-
-Chatbot: 1, 4, 7 and 10. Workflow: 2, 5 and 8. Agent: 3, 6 and 9. If you said "it depends on who picks the steps," you have the idea.
+1. Chat. You choose each request.
+2. Workflow. The program fixes the sequence. The schedule alone would not tell you that.
+3. Agent. The system chooses the next action based on what it finds. It still needs permission to send a message.
 
 </details>
 
-**Part B: inventory one harness (10 minutes)**
+**Map one app (10 minutes).** Pick an app your team uses. Record its owner, the model if known, what it can read and what it can change. Write down which data and uses your organization approved. Flag unknowns for follow-up.
 
-Pick one AI tool you use today and answer five questions:
-
-1. Which of the six types is it? (chat assistant, AI built into a tool, org platform or gateway, coding or agent tool, open-source agent, your own software via the API)
-2. Which models sit behind it?
-3. What can it reach?
-4. How much does it act alone?
-5. Who approved it, and for what data?
-
-If you cannot answer the last question, that is worth following up on.
+For a draft-only assistant, verify that it can read a sample request and save a draft but has no permission to send it. Use fictional data in an approved test environment.
 
 ## Check your understanding
 
-1. In one sentence, what is a large language model?
-   <details><summary>Answer</summary>A trained engine that predicts and produces text one token at a time.</details>
+1. How does a typical text-generating LLM produce a sentence?
+   <details><summary>Answer</summary>It repeatedly predicts possible next tokens. The system selects each token using those predictions.</details>
 
-2. Why can the same model be safe in one app and risky in another?
-   <details><summary>Answer</summary>The harness decides what it can see and do. Security approves the harness, not just the model.</details>
+2. Why does connecting an inbox change the risk?
+   <details><summary>Answer</summary>The app may now read private messages or send replies. Check each permission separately.</details>
 
-3. Does the model learn from your chats? What is "memory," then?
-   <details><summary>Answer</summary>No. The weights are frozen after training. Memory is the harness saving notes and feeding them back in.</details>
+3. Does remembering a preference mean the model retrained itself?
+   <details><summary>Answer</summary>No. The app can supply a saved preference as context. Whether chats are used for later training is a separate question.</details>
 
-4. Name three types of harness and an example of each.
-   <details><summary>Answer</summary>Any three of the six: chat assistants, AI built into tools, org platforms or gateways, coding and agent tools, open-source agents, your own software via the API.</details>
+4. Give three examples of a harness.
+   <details><summary>Answer</summary>A chat assistant that drafts emails, a spreadsheet assistant that explains a formula and a custom app that calls a model through an API.</details>
 
-5. Who picks each step in a chatbot, a workflow and an agent?
-   <details><summary>Answer</summary>The person; a designer, in advance; the AI, at run time.</details>
+5. Can a workflow have branches?
+   <details><summary>Answer</summary>Yes. A designer can define one path for complete requests and another for missing information.</details>
 
 6. When would you choose a workflow over an agent?
-   <details><summary>Answer</summary>When the steps are known in advance. It's more predictable, and easier to authorize and test.</details>
+   <details><summary>Answer</summary>When the steps and exceptions are known in advance, a predefined route is often easier to test and review.</details>
 
 ## Further reading
 
-- [Attention Is All You Need](https://arxiv.org/abs/1706.03762) (Vaswani et al., 2017): the original paper on the transformer architecture behind today's LLMs.
-- [Building effective AI agents](https://www.anthropic.com/research/building-effective-agents) (Anthropic): a vendor's primary write-up of the workflow-versus-agent distinction and when each is worth it.
-- [Model Context Protocol](https://modelcontextprotocol.io/): the open standard many harnesses use to connect models to tools and data.
-- [OWASP Top 10 for LLM Applications: LLM06 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/): why reach and autonomy need matching controls.
-- [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework): a vendor-neutral framework for governing AI systems, including the software around the model.
+- [Google’s introduction to large language models](https://developers.google.com/machine-learning/crash-course/llm) explains language prediction.
+- [Brown et al., Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165) shows how examples can affect responses without updating weights.
+- Compare [ChatGPT memory](https://help.openai.com/en/articles/8590148-memory-in-chatgpt) with [OpenAI’s data-use policy](https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance) to distinguish personalization from training.
+- [Anthropic’s guide to building agents](https://www.anthropic.com/research/building-effective-agents) illustrates workflows and autonomous decisions.
+- [OWASP LLM06, Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) explains the risks of unnecessary permissions.
 
 ## Chapters
 

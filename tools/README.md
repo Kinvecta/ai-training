@@ -32,3 +32,21 @@ Open [the local site](http://127.0.0.1:8000/). Each build replaces the generated
 ~~~sh
 python tools/build_site.py --base /ai-training/ --site-url https://kinvecta.github.io/ai-training/
 ~~~
+
+## Check the playgrounds
+
+[The case data](site/cases.json) pairs each exercise with its video chapter, sources and four outcomes in both languages. The builder uses those outcomes for the no-script table, interactive feedback, summaries and answer keys. The chapter index is zero-based. The worked examples use fictional data.
+
+[The chart code](site/replay.js) computes totals at each step. To test both predictions for every combination, start the preview above and run the following commands in a second terminal from the checkout. Playwright is a development-only dependency.
+
+~~~sh
+npm install --no-save --no-package-lock playwright
+npx playwright install chromium
+node tools/test_playgrounds.cjs
+~~~
+
+Set COURSE_URL to a URL ending in a slash to run the same tests against a deployed site.
+
+[The handout generator](handouts.py) produces two PDFs per session and a workbook per language. Print workbook pages 11–20 for participants. The answers start on page 21. The original slide decks, transcripts and guides remain available as companions to the recordings.
+
+The container CI check resolves the Python base digest for each run, builds the lab image, and checks its local listener and numeric user with a read-only filesystem and no external network. It never publishes or signs an image.

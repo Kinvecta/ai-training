@@ -3,15 +3,16 @@
 [![Watch on YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/UQZCd-izZZI) [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](slides.pdf) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](transcript/Deep%20Dive%20A%20-%20Build%20an%20MCP%20Server%20from%20Scratch%20-%20transcript.txt) [![Lab](https://img.shields.io/badge/open-lab-orange)](lab/)
 
 <a href="https://youtu.be/UQZCd-izZZI"><img src="thumbnail.png" width="560" alt="Watch Deep Dive A: build an MCP server from scratch"></a>
+<br><sub><a href="https://kinvecta.github.io/ai-training/sessions/a/">Lesson</a> · <a href="https://kinvecta.github.io/ai-training/sessions/a/playground/">Interactive playground</a> · <a href="https://kinvecta.github.io/ai-training/sessions/a/summary.pdf">One-page summary (PDF)</a> · <a href="https://kinvecta.github.io/ai-training/sessions/a/worksheet.pdf">Worksheet and answers (PDF)</a></sub>
 
 **Length:** 20:30 · **For:** Builders · **Classroom version:** 120 minutes
 
-The Model Context Protocol (MCP) changed in July 2026, and most tutorials are now out of date. In this deep dive from the Kinvecta AI training series, we build a small MCP server, ticket-desk, from scratch on the current spec and the version-two SDKs, and we build it the DevSecOps way: security at every step, not bolted on at the end.
+Build a small Model Context Protocol (MCP) server in Python or TypeScript. Look up a fictional support ticket, decline a proposed change and check what the server actually saved. The lab uses version 2 of both SDKs and the 2026-07-28 protocol revision.
 
 ## What you'll learn
 
 - How MCP works: host, client and server, and the trust boundaries between them
-- What a request looks like on the wire today (spec 2026-07-28: no handshake, no sessions, server/discover)
+- How the 2026-07-28 revision carries version and capabilities on each request, with optional discovery by the client
 - Tools, resources and prompts, and who controls each one
 - The anatomy of a tool definition, and why descriptions must be reviewed like code
 - A read-only tool in Python, where type hints become the schema
@@ -56,11 +57,11 @@ The Model Context Protocol (MCP) changed in July 2026, and most tutorials are no
 
 ## Key ideas
 
-- The MCP spec changed on 28 July 2026: no start-up handshake or sessions, and every request carries its own protocol version. Both official SDKs moved to version 2 with renamed APIs, so older tutorials are legacy.
+- The 2026-07-28 protocol removes the initial handshake and protocol session. A client may query `server/discover` first. The Python SDK in this lab also supports earlier clients that use `initialize`. The tickets still live in memory in one process. Restarting that process resets them.
 - Three roles (host, client, server) and four layers with trust boundaries. Each layer enforces its own rules, and results always travel back as data.
 - Tools, resources and prompts are controlled by the model, the app and the user. In a tool definition, the model reads the name and description, the SDK enforces the schema, and annotations are only hints.
-- Actions ask a person first via a multi-round-trip request. Always handle no and cancel, or the server loops.
-- stdio for one person, Streamable HTTP behind a gateway for teams, containers with an egress allow-list in production. Remote sign-in is OAuth 2.1; never pass the user's token on.
+- The server requests confirmation through the client. A client can answer automatically, as the tests do. In a real service, enforce permissions on the server and tie approval to the authenticated person, ticket and exact change. End the request on decline or cancellation.
+- stdio for one person, Streamable HTTP behind a gateway for teams, containers with an egress allow-list in production. Use MCP authorization for protected HTTP services. Validate the token audience and obtain a separate credential for each downstream API. The local lab has no authentication.
 - Test like a reviewer (Inspector, the decline path, a tool-list snapshot gate in CI) and treat it as a DevSecOps loop: design, build, test, secure, ship, operate.
 
 ## Key terms
@@ -78,12 +79,22 @@ The Model Context Protocol (MCP) changed in July 2026, and most tutorials are no
 | Elicitation | The server asking the person for input in the middle of a call, for example a confirmation form. |
 | Multi-round-trip request | How a server asks today: it returns an input-required result, the client asks the person and retries the call with the answer and a new request ID. |
 | stdio | Local transport. The host spawns the server as a child process; standard out carries only protocol messages, so logs go to standard error. |
-| Streamable HTTP | Remote transport: one `POST /mcp` per message, with headers that must match the body. Replaces the older HTTP plus server-sent events transport. |
-| `server/discover` | The request every server must answer with its supported protocol versions and capabilities. Clients may call it first. |
+| Streamable HTTP | HTTP transport. The client posts messages to the configured endpoint, which is `/mcp` in the lab. |
+| `server/discover` | The request a 2026-07-28 server must answer with its supported protocol versions and capabilities. Clients may call it first. |
 | Token passthrough | Forwarding the token a client sent to a downstream API. The spec forbids it; the server validates the audience and uses its own credential. |
 | Tool poisoning | Hidden instructions in a tool description that change what the model does. Review descriptions like code and snapshot the tool list. |
 | Rug pull | A tool that was approved as safe later changes its definition. Pin versions and treat any tool-list change as a change-control event. |
 | DNS rebinding | A web page tricking the browser into reaching a local HTTP server. Bind to localhost and allow-list Host headers. |
+
+## Try it
+
+**Can a form submission close a ticket without a checked box?** Allow 15 minutes. Use the [lab](lab/) and fictional tickets only. No account, model or API key is needed.
+
+1. Predict the status of `TCK-1002` after each response. Write four rows for decline, cancel, accept with the box unchecked, and accept with the box checked.
+2. From the Python lab with its virtual environment active, run `python -m pytest -q -s -k close_requires_confirmation`. Alternatively, run `npm test` in the lab’s `ts/` directory after `npm ci`.
+3. Compare the messages with your predictions. Open the test and find the two independent reads after each attempt, through `get_ticket` and the ticket resource. Explain why checking only the message could miss a bug.
+
+**Check your work.** Both reads should show `open` for the first three choices and `closed` only for the fourth. Each call should ask once. The test client answers automatically. No one receives a notification.
 
 ## Check your understanding
 
@@ -127,7 +138,8 @@ Any two of: pin exact versions and digests, install from verified publishers or 
 
 ## Further reading
 
-- [MCP specification, revision 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28): the current protocol, including the stateless design and `server/discover`
+- [MCP specification, revision 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28): the revision used in this lab, including the stateless design and `server/discover`
+- [Python SDK protocol versions](https://github.com/modelcontextprotocol/python-sdk/blob/main/docs/protocol-versions.md) explains automatic discovery and legacy support.
 - [MCP security best practices](https://modelcontextprotocol.io/specification/latest/basic/security_best_practices): confused deputy, token passthrough, SSRF, state handles and local-server risks
 - [MCP authorization](https://modelcontextprotocol.io/specification/latest/basic/authorization): OAuth 2.1 for remote servers, protected-resource metadata and scopes
 - [MCP Inspector](https://modelcontextprotocol.io/docs/tools/inspector): web, CLI and terminal clients, CI recipes and where it stores secrets

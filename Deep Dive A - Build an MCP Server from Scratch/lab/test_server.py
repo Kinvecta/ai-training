@@ -1,5 +1,8 @@
+import json
+
 import pytest
 from mcp import Client
+from mcp.types import ElicitResult
 
 from server import mcp, TICKETS
 
@@ -48,28 +51,38 @@ async def test_resource_and_prompt(client: Client):
     res = await client.read_resource("tickets://TCK-1002")
     assert "Printer" in res.contents[0].text
     p = await client.get_prompt("triage_ticket", {"ticket_id": "TCK-1002"})
-    print(p.messages)
-
-
-from mcp.types import ElicitResult
-
-
-def make_cb(answer):
-    async def cb(context, params):
-        print("ELICIT:", params.message, params.requested_schema)
-        return answer
-    return cb
+    assert "TCK-1002" in p.messages[0].content.text
+    assert "Do not close" in p.messages[0].content.text
 
 
 @pytest.mark.anyio
 @pytest.mark.parametrize("mode", ["auto", "legacy"])
-async def test_close_requires_confirmation(mode):
-    TICKETS["TCK-1002"]["status"] = "open"
-    async with Client(mcp, mode=mode, elicitation_callback=make_cb(ElicitResult(action="decline"))) as c:
-        r = await c.call_tool("close_ticket", {"ticket_id": "TCK-1002", "resolution": "Replaced toner"})
-        print(mode, r.content[0].text)
-        assert TICKETS["TCK-1002"]["status"] == "open"
-    async with Client(mcp, mode=mode, elicitation_callback=make_cb(ElicitResult(action="accept", content={"confirm": True}))) as c:
-        r = await c.call_tool("close_ticket", {"ticket_id": "TCK-1002", "resolution": "Replaced toner"})
-        print(mode, r.content[0].text)
-        assert TICKETS["TCK-1002"]["status"] == "closed"
+async def test_close_requires_confirmation(mode, monkeypatch):
+    """An unanswered or unchecked request must leave both views of the ticket open."""
+    ticket_id = "TCK-1002"
+    monkeypatch.setitem(TICKETS[ticket_id], "status", "open")
+    arguments = {"ticket_id": ticket_id, "resolution": "Replaced toner"}
+    cases = [
+        (ElicitResult(action="decline"), "open"),
+        (ElicitResult(action="cancel"), "open"),
+        (ElicitResult(action="accept", content={"confirm": False}), "open"),
+        (ElicitResult(action="accept", content={"confirm": True}), "closed"),
+    ]
+    for answer, expected in cases:
+        prompts = []
+
+        async def respond(context, params):
+            prompts.append(params.message)
+            assert len(prompts) == 1, "the server asked again after a decision"
+            return answer
+
+        async with Client(mcp, mode=mode, elicitation_callback=respond) as c:
+            result = await c.call_tool("close_ticket", arguments)
+            assert len(prompts) == 1 and ticket_id in prompts[0]
+            assert not result.is_error
+            assert ("NOT closed" in result.content[0].text) == (expected == "open")
+            lookup = await c.call_tool("get_ticket", {"ticket_id": ticket_id})
+            resource = await c.read_resource(f"tickets://{ticket_id}")
+            assert lookup.structured_content["status"] == expected
+            assert json.loads(resource.contents[0].text)["status"] == expected
+            print(mode, answer.action, result.content[0].text)

@@ -40,12 +40,12 @@ export function createServer(): McpServer {
         }
     );
 
-    // 2) Action tool that requires human confirmation (MRTR input_required)
+    // 2) Action tool that requests client confirmation (MRTR input_required)
     server.registerTool(
         'close_ticket',
         {
             title: 'Close a ticket',
-            description: 'Close a ticket with a resolution note. Asks the user to confirm first.',
+            description: 'Close a ticket with a resolution note. Requests confirmation through the client.',
             inputSchema: z.object({ ticket_id: TicketId, resolution: z.string().min(5).max(500) }),
             annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false }
         },
@@ -61,7 +61,7 @@ export function createServer(): McpServer {
                 return inputRequired({
                     inputRequests: {
                         confirm: inputRequired.elicit({
-                            message: `Close ticket ${ticket_id}? This notifies the requester.`,
+                            message: `Close ticket ${ticket_id}? Lab only. No notification will be sent.`,
                             requestedSchema: Confirm
                         })
                     }

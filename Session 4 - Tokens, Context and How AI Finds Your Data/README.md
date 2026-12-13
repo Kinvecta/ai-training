@@ -3,19 +3,17 @@
 [![Watch on YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/YGxlkAdf1RQ) [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](slides.pdf) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](transcript/Session%204%20-%20Tokens%2C%20Context%20and%20How%20AI%20Finds%20Your%20Data%20-%20transcript.txt)
 
 <a href="https://youtu.be/YGxlkAdf1RQ"><img src="thumbnail.png" width="560" alt="Watch Session 4: Tokens, context and how AI finds your data"></a>
+<br><sub><a href="https://kinvecta.github.io/ai-training/sessions/4/">Lesson</a> · <a href="https://kinvecta.github.io/ai-training/sessions/4/playground/">Interactive playground</a> · <a href="https://kinvecta.github.io/ai-training/sessions/4/summary.pdf">One-page summary (PDF)</a> · <a href="https://kinvecta.github.io/ai-training/sessions/4/worksheet.pdf">Worksheet and answers (PDF)</a></sub>
 
 **Length:** 6:59 · **For:** Everyone · **Classroom version:** 90 minutes
 
-Why did the AI bill surprise you? Why did it forget what you said? Why couldn't it find the table? All three come down to what the model can see. Session 4 of the Kinvecta AI training series explains tokens, the context window, and the different ways AI tools fetch your data.
+A team needs the exact total on 300 invoices and a summary of the refund policy. Which task calls for a database query, and which calls for finding the right text?
 
 ## What you'll learn
 
-- What a token is, and why codes and numbers cost more
-- The types of tokens (input, output, thinking, cached, image, tool, embedding) and what each costs
-- What fills the context window, and why caching makes stable instructions cheap
-- Why long chats get more expensive every turn
-- The six ways AI finds your data: everything in context, semantic search, keyword search, agentic search, structured queries and multimodal retrieval
-- How to match the right finder to your data, and why a search index is a security question
+- Estimate input and output costs separately using a worked example.
+- Explain why context limits, chat history and caching can affect results and cost.
+- Choose a retrieval method and check whether the user may see the results.
 
 ## Rule of thumb
 
@@ -23,90 +21,78 @@ Why did the AI bill surprise you? Why did it forget what you said? Why couldn't 
 
 ## Key ideas
 
-- A token is roughly four characters, about three quarters of an English word. Codes and numbers use more, and every vendor counts differently, so treat any count as an estimate.
-- The context window is one fixed budget shared by everything: instructions, tools, history, documents, the question and the answer. What you send costs more than what you get back.
-- Long chats get more expensive every turn because the whole conversation is re-sent. Caching makes the stable prefix cheap; when the topic changes, start a new chat.
-- Tokens show up in your work six ways: cost, capacity, speed, rate limits, quality (a lean context beats a stuffed one) and swapping models.
-- The model never searches on its own. It only sees what the finders return, so match the finder to the data: semantic and keyword search for prose, structured queries for tables and live records, multimodal retrieval for scans, agentic search for code.
-- A search index is a copy of your data. It needs the same access rules and approvals as the source.
+- **Count for the model you use.** A token is a unit of text. Four characters per token is a rough guide for some English prose. The language, punctuation, numbers and model’s tokenizer can change the count. Use a model-specific counter for planning and the service’s usage records to check actual consumption.
+- **Leave room for the answer.** Instructions, tool definitions, conversation history, documents and the question can all occupy context. Check the model’s input, output and combined limits where applicable. A long request may be rejected, shortened or summarized. A passage can fit and still be overlooked.
+- **Read the usage breakdown.** Reusing more history can increase the input billed per turn. Apps may also summarize history or select relevant turns. A repeated opening section may qualify for a discounted cache read. Check minimum lengths, expiration, write fees and storage fees before assuming savings.
+- **Match the source to the question.** Use a structured query for totals and verify filters, date ranges and units. Combine keyword and semantic search when wording varies. Check the source document, date and relevant passage before relying on a retrieved answer.
+- **Respect access.** An index can contain text, metadata or numerical representations of documents. Enforce the user’s access rights before returning results. Test that removing access to a source also stops its contents from appearing in search results.
 
 ## Key terms
 
 | Term | Plain-language meaning |
 |---|---|
-| Token | The piece of text the model reads, writes and bills. About four characters, or three quarters of an English word. |
-| Tokenizer | The vendor's rules for splitting text into tokens. Each vendor's is different, so counts are estimates. |
-| Input and output tokens | Input is everything you send: instructions, tools, documents, history and the question. Output is the answer, priced higher and the main driver of wait time. |
-| Context window | The one fixed budget per request that input and output share. When it fills, early turns get dropped. |
-| Caching | Storing a stable prefix (system prompt, tool definitions, reference documents) so repeated reads are cheap. |
-| Finder | Any method the harness uses to fetch your data and hand it to the model. The model reads what the finders return. |
-| Semantic search | Finding passages by meaning across large amounts of prose. Weak on exact IDs and tables. |
-| Keyword search | Finding exact names, IDs and codes. Weak on synonyms. |
-| Structured query | Pulling exact records from tables and databases, so totals come from a query, not from the model reading rows. |
-| Search index | A copy of your data prepared for fast searching, often stored elsewhere. It needs the same access rules as the source. |
+| Tokenizer | The rules and software that break text into tokens. |
+| Input and output | What the model receives and generates. Rates vary by model and service. |
+| Context window | The amount of information a model can process in a request. |
+| Cache | Saved computation for reuse, such as processing the same beginning of a request. |
+| Reasoning tokens | Tokens some models use for intermediate work. Check how the service counts and charges for them. |
+| Embedding | A numerical representation used to compare items by similarity. |
+| Semantic search | Finding related passages by meaning, even when wording differs. |
+| Keyword search | Finding terms in indexed text. For an exact ID, prefer a dedicated field with an exact-match filter. |
+| Structured query | A request over specific fields, such as summing invoice amounts by currency. |
+| RAG | Retrieval-augmented generation. The system adds retrieved material to the context used to generate a response. |
 
 ## Try it
 
-About 15 minutes. Use a prompt of your own that contains no sensitive data, and a token counter from an approved tool.
+**Calculate a monthly estimate (7 minutes).** Use these fictional rates, with no caching or extra fees. Each request uses 1,200 input tokens and 300 output tokens. Input costs $2 per million tokens and output costs $8 per million. Your team makes 1,000 requests. What is the total? What if you remove 300 unnecessary input tokens per request?
 
-**Part A: count it (7 minutes)**
+<details><summary>Show the calculation</summary>
 
-1. Paste one of your own non-sensitive prompts into an approved token counter (many AI tools and APIs offer one).
-2. Note the input tokens and the expected output tokens.
-3. Multiply tokens per run by how many times a month that prompt runs.
-4. Ask: what would a shorter prompt, or caching the stable part, save?
+- Input costs 1,200 × 1,000 ÷ 1,000,000 × $2 = $2.40.
+- Output costs 300 × 1,000 ÷ 1,000,000 × $8 = $2.40.
+- The total is $4.80. With 900 input tokens and unchanged output, it becomes $4.20. You save $0.60. Check that shorter requests still give accurate results.
 
-If you have no counter to hand, estimate: divide the character count by four.
+</details>
 
-**Part B: find it (8 minutes)**
+**Choose a method (8 minutes).** Decide how to find a current policy, locate ticket INC-20418, total invoices by vendor, interpret an org chart, trace retry behavior in code and summarize a short brief. For each, name one check before using the result.
 
-For each of these six questions, pick the finder that fits: everything in context, semantic search, keyword search, agentic search, structured queries or multimodal retrieval.
+<details><summary>Suggested approaches</summary>
 
-1. What's our policy on remote work?
-2. Find ticket INC-20418
-3. Total spend by vendor this year
-4. What does the org chart slide show?
-5. Where is the retry logic in our code?
-6. Summarize this three-page brief
-
-<details><summary>Suggested answers</summary>
-
-1. Semantic search, often with keyword search alongside it, across the policy documents.
-2. Keyword search: an exact ID.
-3. Structured query: a total should come from a query, not from the model reading rows. If you picked semantic search, think again.
-4. Multimodal retrieval, or a vision model reading the slide.
-5. Agentic search over the live code files.
-6. Everything in context: a three-page brief fits in the window, so paste it.
+1. Combine keyword and semantic search for the policy. Check the effective date.
+2. Filter by exact ticket ID. Check that the record belongs to the right account.
+3. Group and sum approved invoices in a structured query. Check currencies and duplicates.
+4. Use multimodal retrieval to find the chart and inspect the original image to confirm reporting lines.
+5. Search code by symbol or let an authorized agent trace related files. Verify the active version and tests.
+6. Include the whole brief if authorized and within the context limit. Compare the summary with the original.
 
 </details>
 
 ## Check your understanding
 
-1. Roughly how much text is one token?
-   <details><summary>Answer</summary>About four characters, or three quarters of an English word. Codes and numbers use more.</details>
+1. Can you count tokens reliably by dividing characters by four?
+   <details><summary>Answer</summary>That is only a rough estimate for some English text. Check with the model’s tokenizer.</details>
 
-2. Why do long chats cost more each turn?
-   <details><summary>Answer</summary>Every turn re-sends the system prompt and the whole history.</details>
+2. Does every turn cost more than the last?
+   <details><summary>Answer</summary>No. It depends on the history included, output length, cache use and pricing plan.</details>
 
-3. What shares the context window?
-   <details><summary>Answer</summary>Everything sent, plus the answer: instructions, tools, history, documents, the question and the output.</details>
+3. Does a long context guarantee that the model uses every detail?
+   <details><summary>Answer</summary>No. Verify key details against the original even if the whole document fits.</details>
 
-4. What does caching make cheaper?
-   <details><summary>Answer</summary>A stable prefix that repeats, such as instructions, tool definitions and reference documents.</details>
+4. When might caching help?
+   <details><summary>Answer</summary>When requests repeat a qualifying prefix while the cache remains valid and savings exceed any extra charges.</details>
 
-5. Name three ways AI fetches data.
-   <details><summary>Answer</summary>Any three of: everything in context, semantic search, keyword search, agentic search, structured queries, multimodal retrieval.</details>
+5. How would you verify an invoice total?
+   <details><summary>Answer</summary>Check the query’s filters, dates and currencies, then reconcile the total with the source records.</details>
 
-6. Why is a search index a security question?
-   <details><summary>Answer</summary>An index is a copy of the data, often stored elsewhere, so it needs the same access rules and approvals as the source.</details>
+6. Why test access after a permission change?
+   <details><summary>Answer</summary>A search index can lag behind the source. Confirm that restricted records stay out of results.</details>
 
 ## Further reading
 
-- [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401) (Lewis et al., 2020): the paper that introduced retrieval-augmented generation, the pattern behind most finders.
-- [Lost in the Middle: How Language Models Use Long Contexts](https://arxiv.org/abs/2307.03172) (Liu et al., 2023): evidence that a lean context beats a stuffed one.
-- [Hybrid search using vectors and full-text search](https://learn.microsoft.com/en-us/azure/search/hybrid-search-overview) (Microsoft Learn): one vendor's explanation of why semantic and keyword search work best together.
-- [Token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting) and [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) (Claude Platform docs): one vendor's primary documentation of counting tokens and caching a stable prefix.
-- [OWASP Top 10 for LLM Applications: LLM08 Vector and Embedding Weaknesses](https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/): why a search index needs the same access controls as the source.
+- [OpenAI’s token counting guide](https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens) explains why counts vary across languages and models.
+- Anthropic documents [context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows) and [prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) for its models.
+- [Liu et al., Lost in the Middle](https://arxiv.org/abs/2307.03172) tested how the position of relevant information affected performance.
+- Microsoft documents [hybrid search](https://learn.microsoft.com/en-us/azure/search/hybrid-search-overview) and [document-level permissions](https://learn.microsoft.com/en-us/azure/search/search-document-level-access-overview) in Azure AI Search.
 
 ## Chapters
 

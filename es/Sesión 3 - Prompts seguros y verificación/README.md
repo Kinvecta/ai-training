@@ -3,83 +3,96 @@
 [![Ver en YouTube](https://img.shields.io/badge/ver-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/8BqoYuhxFTQ) [![Diapositivas](https://img.shields.io/badge/ver-diapositivas%20%28PDF%29-8A2BE2)](slides.pdf) [![Transcripción](https://img.shields.io/badge/leer-transcripci%C3%B3n-lightgrey)](transcripci%C3%B3n/Sesi%C3%B3n%203%20-%20Prompts%20seguros%20y%20verificaci%C3%B3n%20-%20transcripci%C3%B3n.txt)
 
 <a href="https://youtu.be/8BqoYuhxFTQ"><img src="thumbnail.png" width="560" alt="Ver Sesión 3: Prompts seguros y verificación"></a>
+<br><sub><a href="https://kinvecta.github.io/ai-training/es/sessions/3/">Lección</a> · <a href="https://kinvecta.github.io/ai-training/es/sessions/3/playground/">Simulador</a> · <a href="https://kinvecta.github.io/ai-training/es/sessions/3/summary.pdf">Resumen (PDF)</a> · <a href="https://kinvecta.github.io/ai-training/es/sessions/3/worksheet.pdf">Ejercicios y respuestas (PDF)</a></sub>
 
 **Duración:** 7:52 · **Para:** Todos · **Versión en aula:** 90 minutos
 
-Que suene bien no significa que sea correcto. Casi todos los problemas con IA en el trabajo nacen de un hábito, no de la tecnología. La Sesión 3 de la Capacitación en IA de Kinvecta enseña los hábitos diarios que mantienen tu uso de la IA seguro y útil: qué datos van a qué herramienta, cómo escribir un prompt (la instrucción que le das al modelo) con contexto, como para un colega, y cómo revisar cada afirmación antes de usar un borrador.
+Un resumen dice que el equipo aprobó un presupuesto. La minuta dice que lo discutió. Aprende a detectar la diferencia antes de que alguien actúe con base en el borrador.
 
 ## Vas a aprender
 
-- La regla clave: los datos solo van a una herramienta aprobada para su nivel de sensibilidad
-- Qué hacer en los primeros minutos si pegaste algo que no debías
-- Por qué la IA redacta y una persona firma: responsabilidad, registros y uso responsable
-- Cómo escribir un prompt con contexto: rol, tarea, público, formato y la fuente pegada
-- Cómo verificar un borrador afirmación por afirmación, y cómo se ve una alucinación
-- Una lista de verificación de seis puntos antes de usar cualquier borrador
-- Cómo convertir un prompt que funciona en una instrucción guardada, revisada y probada
+- Confirma qué información puedes compartir y dónde reportar una divulgación accidental.
+- Escribe un prompt (una instrucción para el modelo) que pida evidencia y señale los datos faltantes.
+- Compara un borrador con el original y guarda un caso de prueba para tu equipo.
 
 ## La regla de oro
 
 > **Herramienta aprobada para cada dato. Dale contexto como a un colega. Revisa cada afirmación. Y una persona firma.**
 
-Dos revisiones antes de usar cualquier cosa: los datos están autorizados para la herramienta y el borrador pasa la verificación.
-
 ## Ideas clave
 
-- La regla clave: los datos solo van a una herramienta aprobada para su nivel de sensibilidad. Primero la herramienta, luego el prompt.
-- Si pegas algo que no debías, detente, repórtalo de inmediato a tu contacto de seguridad o privacidad y registra qué compartiste. Después sigue el proceso de incidentes.
-- Escribe el prompt como si pusieras al tanto a un colega: rol, tarea, público y formato, más el material fuente. Pegar la fuente hace que el modelo trabaje con tu material y no con su memoria.
-- Que suene bien no significa que sea correcto. Revisa cada afirmación: fuentes, cifras, nombres y fechas, citas, lo que falta, y tono y sesgo.
-- La IA redacta; una persona firma. Quien firma es responsable del resultado, y el registro de qué se usó y quién lo revisó protege al equipo.
-- Un prompt que funciona se vuelve una instrucción guardada, revisada y probada en la biblioteca del equipo, con nombre, propósito, responsable, entradas y nivel de datos.
+- **Antes de compartir.** Confirma que tu organización haya autorizado la herramienta, la cuenta y el uso para ese tipo de información. Incluye solo lo indispensable. Si tienes dudas, usa un ejemplo ficticio y consulta a la persona responsable de los datos.
+- **Si compartes algo por error.** Detente y sigue de inmediato el procedimiento de incidentes de tu organización. Avisa al contacto de seguridad o privacidad por un canal autorizado. Registra cuándo ocurrió, qué herramienta usaste y qué tipo de información compartiste. Evita reenviar el contenido sensible. Sigue las indicaciones para conservar o eliminar el material.
+- **Da instrucciones claras.** Define el rol, la tarea, el público, el formato y la fuente. Pide un fragmento de respaldo para cada afirmación y una indicación clara cuando falte un dato. Incluir la fuente ayuda a orientar la respuesta, pero no garantiza su exactitud.
+- **Verifica.** Abre la fuente original. Revisa cifras, unidades, nombres, fechas y citas textuales. Busca omisiones, cambios en el grado de certeza y expresiones sesgadas. Si el borrador anuncia una decisión, busca quién la aprobó y cuándo. Señala cualquier dato que falte.
+- **Asigna la revisión.** Acuerda quién puede aprobar la versión final. Sigue las reglas de tu equipo para conservar registros y repite las pruebas cuando cambie el prompt, el formato de la fuente o el modelo.
 
 ## Términos clave
 
 | Término | Qué significa |
 |---|---|
-| Prompt | La instrucción o petición que le das al modelo |
-| Nivel de sensibilidad | La clasificación de un dato (público, interno, confidencial, personal) que decide a qué herramienta puede ir |
-| Herramienta aprobada | Una herramienta de IA que tu organización autorizó para cierto nivel de datos |
-| Prompt con contexto | Rol, tarea, público y formato, más el material fuente pegado |
-| Alucinación | Cuando el modelo inventa algo con total seguridad |
-| Verificación | Revisar cada afirmación del borrador contra la fuente antes de usarlo |
-| Una persona firma | Quien entrega el trabajo es responsable de él, sin importar quién o qué lo redactó |
-| Prompt guardado | Un prompt que funciona, con encabezado, revisión de otra persona y casos de prueba, en la biblioteca del equipo |
-| Caso de prueba | Una entrada conocida con su resultado esperado, para comprobar que el prompt sigue funcionando |
-| Incidente | Cualquier dato que llegó a una herramienta no aprobada; se reporta y se registra de inmediato |
+| Nivel de sensibilidad | Clasificación de tu organización que indica cómo manejar la información. |
+| Herramienta aprobada | Servicio y cuenta autorizados para los datos y la tarea previstos. |
+| Prompt con contexto | Instrucciones que definen el rol, la tarea, el público, el formato y la fuente. |
+| Material de referencia | Documento o registro autorizado que permite respaldar y verificar una afirmación. |
+| Verificación | Rastrear cada afirmación hasta su evidencia y revisar si la fuente es confiable y vigente. |
+| Alucinación | Dato falso o inventado que parece creíble. Una afirmación sin respaldo requiere revisión aunque resulte cierta. |
+| Responsable de revisión | Persona encargada de revisar el borrador según el proceso del equipo. |
+| Caso de prueba | Ejemplo con un resultado esperado para comprobar un prompt reutilizable. |
 
 ## Pruébalo
 
-Un ejercicio de autoestudio de 15 a 20 minutos, basado en el ejercicio del video (capítulo 6:17). Usa solo material que no sea sensible.
+**Encuentra tres errores (5 minutos).** Usa esta nota ficticia. Puedes hacer el ejercicio sin cuenta ni servicio de IA.
 
-1. **Encuentra los errores (5 minutos).** Toma un memo corto propio y pídele a una herramienta aprobada "resume esto". Compara el resumen con el memo, afirmación por afirmación, y marca cada cifra, nombre, fecha o conclusión que no esté respaldada por el texto.
-2. **Dale contexto (5 minutos).** Reescribe la petición como un prompt con contexto: rol, tarea, público, formato y el memo pegado como fuente. Córrelo de nuevo y revisa cada afirmación del nuevo borrador con la lista de seis puntos: fuentes, cifras, nombres y fechas, citas, lo que falta, y tono y sesgo.
-3. **Guárdalo (5 minutos).** Convierte tu prompt en una instrucción guardada. Dale un nombre y un propósito, una persona responsable y las entradas, un nivel de datos aprobado y dos casos de prueba.
-4. **Cierra (2 minutos).** Pregúntate: ¿qué detectó tu revisión que el primer resumen habría dejado pasar?
+> **Nota.** El reporte de la fase 2 se entrega el 15 de marzo. El equipo discutió una propuesta de presupuesto anual de 4.2 millones de pesos. La siguiente revisión será a principios de abril.
+
+> **Borrador.** El reporte se entrega el 15 de marzo. El equipo aprobó un presupuesto anual de 2.4 millones de pesos. La siguiente revisión será a principios de mayo.
+
+<details><summary>Revisa el borrador</summary>
+
+1. La nota registra una discusión. No menciona una decisión de aprobación.
+2. El monto propuesto es de 4.2 millones de pesos.
+3. La revisión será a principios de abril. No se especifica el día.
+
+</details>
+
+**Reescribe la petición (7 minutos).** Sustituye “resume esto” por instrucciones precisas. Redacta el resultado esperado a mano o usa la nota ficticia en una herramienta autorizada.
+
+> Como responsable de coordinar el proyecto, prepara una tabla para la dirección del proyecto con base únicamente en la nota de abajo. Incluye la fecha de entrega, el monto propuesto, el estado de aprobación y la fecha de revisión. En cada fila escribe el valor y la frase exacta que lo respalda. Si falta un dato, escribe “sin especificar”. Usa la nota como material de referencia.
+
+**Guarda una prueba para detectar errores futuros (8 minutos).** Registra el propósito, la persona responsable, los datos permitidos y quién revisa. Prueba la nota original y otra versión sin la oración sobre la siguiente revisión. ¿Qué debe cambiar?
+
+<details><summary>Resultados esperados</summary>
+
+El estado de aprobación debe decir “sin especificar” en ambas versiones. Solo la fecha de revisión debe cambiar de “a principios de abril” a “sin especificar”. Compara cada cita con la nota correspondiente.
+
+</details>
 
 ## Pon a prueba lo aprendido
 
-Las seis preguntas de repaso de la guía maestra. Intenta responder antes de abrir cada respuesta.
+1. ¿Qué revisas antes de compartir un documento?
+   <details><summary>Respuesta</summary>Que la herramienta, la cuenta y el uso estén autorizados para ese contenido y que solo compartas lo necesario.</details>
 
-1. ¿Cuál es la regla clave?
-   <details><summary>Respuesta</summary>Los datos solo van a una herramienta aprobada para su nivel de sensibilidad.</details>
-2. ¿Qué haces justo después de pegar algo que no debías?
-   <details><summary>Respuesta</summary>Detenerte, reportarlo de inmediato a tu contacto de seguridad o privacidad, registrar qué compartiste y luego seguir el proceso de incidentes.</details>
+2. ¿Qué haces si enviaste información a la herramienta equivocada?
+   <details><summary>Respuesta</summary>Detente, sigue de inmediato el proceso de incidentes y avisa al contacto designado sin difundir más los datos.</details>
+
 3. ¿Qué partes tiene un prompt con contexto?
-   <details><summary>Respuesta</summary>Rol, tarea, público y formato, más el material fuente.</details>
-4. Menciona cuatro cosas que revisar antes de usar un borrador.
-   <details><summary>Respuesta</summary>Cuatro de estas: fuentes, cifras, nombres y fechas, citas, lo que falta, tono y sesgo.</details>
-5. ¿Quién es responsable del trabajo hecho con ayuda de IA?
-   <details><summary>Respuesta</summary>Una persona responsable. La IA redacta; una persona firma.</details>
-6. ¿Qué necesita un prompt para entrar a la biblioteca del equipo?
-   <details><summary>Respuesta</summary>Un encabezado (nombre, propósito, responsable, entradas, nivel de datos), la revisión de otra persona y pasar los casos de prueba.</details>
+   <details><summary>Respuesta</summary>Rol, tarea, público, formato y fuente.</details>
+
+4. ¿Una cita demuestra la afirmación?
+   <details><summary>Respuesta</summary>Comprueba que la cita exista, sea exacta y respalde la conclusión en su contexto.</details>
+
+5. ¿Quién aprueba el uso de un borrador?
+   <details><summary>Respuesta</summary>La persona autorizada por el proceso de revisión de la organización.</details>
+
+6. ¿Cómo probarías un prompt ante información faltante?
+   <details><summary>Respuesta</summary>Quita un dato de un ejemplo y verifica que la respuesta señale el vacío sin inventar otro dato.</details>
 
 ## Para leer más
 
-- [Guía de ingeniería de prompt](https://www.promptingguide.ai/es), la guía abierta de DAIR.AI en español: técnicas, ejemplos y riesgos de la redacción de prompts
-- [Estrategias de diseño de instrucciones](https://ai.google.dev/gemini-api/docs/prompting-strategies?hl=es-419), la guía de Google en español sobre cómo dar rol, tarea, formato y ejemplos
-- [Técnicas de ingeniería de indicaciones](https://learn.microsoft.com/es-es/azure/ai-foundry/openai/concepts/prompt-engineering), la guía de Microsoft Learn en español, con la recomendación de pegar la fuente y responder solo a partir de ella
-- [Top 10 2025 de riesgos y mitigaciones para LLMs y aplicaciones de IA generativa](https://genai.owasp.org/resource/top-10-2025-de-riesgos-y-mitigaciones-para-llms-y-aplicaciones-de-ia-generativa/), la traducción oficial de OWASP al español; mira LLM02 (fuga de información sensible) y LLM09 (desinformación)
+- [NIST AI 600-1](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf) aborda las respuestas inventadas y la privacidad de los datos en las secciones 2.2 y 2.4 (en inglés).
+- [NIST SP 800-61 Rev. 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final) explica cómo planear la respuesta a incidentes (en inglés). Sigue el procedimiento de tu organización.
+- [OWASP en español](https://genai.owasp.org/resource/top-10-2025-de-riesgos-y-mitigaciones-para-llms-y-aplicaciones-de-ia-generativa/) cubre la divulgación de información sensible (LLM02) y la desinformación (LLM09).
 
 ## Capítulos
 

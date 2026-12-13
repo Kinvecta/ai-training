@@ -3,83 +3,116 @@
 [![Ver en YouTube](https://img.shields.io/badge/ver-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/PfwXrp9Pwrs) [![Diapositivas](https://img.shields.io/badge/ver-diapositivas%20%28PDF%29-8A2BE2)](slides.pdf) [![Transcripción](https://img.shields.io/badge/leer-transcripci%C3%B3n-lightgrey)](transcripci%C3%B3n/Sesi%C3%B3n%205%20-%20APIs%2C%20endpoints%20y%20contenedores%20-%20transcripci%C3%B3n.txt)
 
 <a href="https://youtu.be/PfwXrp9Pwrs"><img src="thumbnail.png" width="560" alt="Ver Sesión 5: APIs, endpoints y contenedores"></a>
+<br><sub><a href="https://kinvecta.github.io/ai-training/es/sessions/5/">Lección</a> · <a href="https://kinvecta.github.io/ai-training/es/sessions/5/playground/">Simulador</a> · <a href="https://kinvecta.github.io/ai-training/es/sessions/5/summary.pdf">Resumen (PDF)</a> · <a href="https://kinvecta.github.io/ai-training/es/sessions/5/worksheet.pdf">Ejercicios y respuestas (PDF)</a></sub>
 
 **Duración:** 7:43 · **Para:** Quienes automatizan · **Versión en aula:** 90 minutos
 
-Cuando tu propio software llama a un modelo de IA, no hay app de chat de por medio: los controles son de tu equipo. La Sesión 5 de la Capacitación en IA de Kinvecta explica qué cambia cuando el código llama al modelo por la API (la puerta por la que tu software llama al modelo), de dónde viene esa API y cómo un contenedor lo mantiene seguro. No necesitas programar.
+Un programa semanal manda un contrato a un modelo para que lo resuma. ¿Quién decide qué servicio recibe el texto, qué archivos puede leer el programa y quién ve el resultado?
 
 ## Vas a aprender
 
-- Qué cambia cuando tu código llama al modelo: los seis trabajos que antes hacía la app de chat
-- Las tres puertas de entrada al mismo modelo (API del proveedor, proveedor de nube y plataforma aprobada), y por qué primero se autoriza
-- Cuatro hábitos para que cambiar de proveedor sea una sola línea: el endpoint en la configuración, la versión del modelo fijada, una sola forma de solicitud y la lista de permitidos
-- Cómo un contenedor sella tu código, con una sola salida
-- Los cuatro controles de ejecución: secretos en tiempo de ejecución, modelo fijado, registro de auditoría y límites de uso y de costo
-- Por qué chat más una API ya lleva a la mayoría de los equipos a la Etapa 3
+- Compara tres formas de acceder a un modelo mediante una API, la interfaz que conecta dos programas.
+- Identifica los controles que necesita tu aplicación cuando llama a un modelo.
+- Comprueba a qué puede acceder un contenedor.
 
 ## La regla de oro
 
 > **Llámalo desde tu código. Deja el endpoint en la configuración. Séllalo en un contenedor.**
 
-Tu código se vuelve el arnés (en inglés, harness), así que los controles son de tu equipo.
+“Séllalo” describe una meta de diseño. Docker permite conexiones de salida de forma predeterminada. Tu equipo debe limitar el acceso a la red y decidir qué archivos compartir.
 
 ## Ideas clave
 
-- Cuando tu código llama al modelo por la API, tu software se vuelve el arnés. Los seis trabajos que hacía la app de chat ahora le tocan a tu equipo: instrucciones, manejo de datos, registro, llaves y red, revisión y límites de costo.
-- Hay tres puertas de entrada al mismo modelo: la API del propio proveedor, la versión alojada en un proveedor de nube y la plataforma aprobada de tu organización. El modelo es el mismo; cambian los términos, la retención de datos y la aprobación.
-- Elige primero la puerta, por sus términos y aprobaciones, y luego el modelo.
-- Cuatro hábitos hacen que cambiar sea cosa de una línea: el endpoint en la configuración, la versión del modelo fijada, una sola forma de solicitud y una lista de permitidos con ese único endpoint.
-- Todo arnés corre sellado en un contenedor con una sola salida: solo llega al endpoint aprobado del modelo y a los servidores de herramientas aprobados. Todo lo demás, incluidos los archivos de la propia computadora, se bloquea.
-- Cada ejecución deja registro: secretos inyectados en tiempo de ejecución, un modelo fijado, un registro de auditoría y límites de uso y de costo.
+- Tu software se convierte en el arnés (en inglés, harness) que rodea al modelo. Asigna responsables de las instrucciones, el manejo de datos, los registros, las credenciales y la red, la revisión humana y los límites de gasto.
+- Compara la API del proveedor del modelo, el servicio de nube y la plataforma interna. Revisa qué datos admite cada servicio, cuánto tiempo los conserva y qué versiones ofrece. La autorización de la app de chat podría excluir la API.
+- Guarda el endpoint, la dirección del servicio, en una configuración revisada. Al cambiar de proveedor, verifica las credenciales, los campos de la solicitud, los límites y el formato de respuesta. Prueba ambos servicios con los mismos casos.
+- Dale al contenedor solo los archivos necesarios. Si puedes, compártelos en modo de solo lectura. Aplica controles al tráfico de salida y comprueba que se bloquee un destino no autorizado.
+- Entrega las llaves al ejecutar el programa. Registra el identificador de la ejecución, las versiones del prompt y del modelo, el consumo y la decisión de quien revisa. Excluye las llaves y el texto confidencial. Comprueba qué límites de uso y gasto detienen el proceso.
 
 ## Términos clave
 
 | Término | Qué significa |
 |---|---|
-| API | La puerta por la que tu software llama al modelo |
-| Endpoint | La dirección a la que tu código manda las solicitudes |
-| Llave de API | La credencial con la que tu código se identifica ante la API; nunca va escrita en el código |
-| Tres puertas de entrada | La API del proveedor, la versión alojada en un proveedor de nube y la plataforma aprobada de tu organización |
-| Plataforma aprobada (gateway) | La puerta de tu organización que pone varios modelos detrás de un solo acceso, con revisión, control de acceso y registro |
-| Versión fijada | El nombre exacto de la versión del modelo en la configuración, para que no cambie sin que lo decidas |
-| Contenedor | Una caja sellada con tu código y sus dependencias, que corre igual en cualquier lado y solo llega a donde le permites |
-| Lista de permitidos | La lista de los únicos destinos de red a los que puede llegar el contenedor |
-| Secretos en tiempo de ejecución | Llaves y contraseñas que un gestor de secretos inyecta al arrancar, en vez de guardarse en el código o en la imagen |
-| Registro de auditoría | El registro de cada ejecución: qué entró, qué modelo se llamó, qué salió y quién lo revisó |
-| Límites de uso y de costo | Los topes de solicitudes y de gasto que detienen una ejecución antes de que la factura sorprenda |
+| API | Interfaz que permite que un programa le pida un servicio a otro y reciba una respuesta. |
+| Endpoint | Dirección que recibe una solicitud. |
+| Plataforma de acceso (gateway) | Servicio entre una aplicación y uno o varios proveedores que puede aplicar reglas comunes. |
+| Versión fijada | Identificador de una versión específica cuando el proveedor lo ofrece. Revisa las fechas de retiro y prueba los reemplazos. |
+| Contenedor | Proceso aislado con su propia vista de los archivos y la red. Sus permisos dependen de la configuración. |
+| Montaje de enlace (bind mount) | Archivo o carpeta del equipo que se comparte con el contenedor. Docker permite escribir en estos montajes de forma predeterminada. |
+| Lista de permitidos | Conjunto de destinos autorizados. Hace falta un control de red que aplique la restricción. |
+| Gestor de secretos | Servicio que controla el acceso a credenciales como las llaves de API. |
+| Registro de auditoría | Registro de quién hizo qué, cuándo y con qué resultado. |
+| Alerta de presupuesto | Aviso al alcanzar un nivel de gasto. Para imponer un tope hay que detener las solicitudes nuevas. |
 
 ## Pruébalo
 
-Un ejercicio de autoestudio de 15 minutos, basado en el ejercicio del video (capítulo 5:34). No necesitas programar.
+**Revisa el diseño (5 minutos).** Analiza este pseudocódigo ficticio en papel. Identifica un problema en cada una de las líneas 1, 2, 3, 4 y 6.
 
-1. **Léelo (7 minutos).** Abre la diapositiva del ejercicio en `slides.pdf`. Hay un pedazo corto de pseudocódigo que resume un documento. Encuentra cinco problemas. Las pistas están en la misma diapositiva; tápalas si quieres el reto. Si te atoras, repasa los seis trabajos que ahora son de tu código y los cuatro hábitos de la sesión.
-2. **Enciérralo (6 minutos).** Para un flujo de trabajo semanal que resume contratos, dibuja el contenedor en blanco y llénalo: qué hay adentro, el único endpoint al que puede llegar, de dónde viene la llave, qué registra cada ejecución y su límite de uso y de costo.
-3. **Cierra (2 minutos).** Si lo primero que encontraste fue la llave en el código, le pasa a casi todo el mundo. Anota qué cambiarías mañana en un script real de tu equipo.
+```text
+1  API_KEY = "example-only"
+2  url = "https://api.vendor.example/v1"
+3  model = "latest"
+4  prompt = "Summarize: " + doc
+5  reply = send(url, API_KEY, model, prompt)
+6  print(reply)
+```
+
+<details><summary>Compara tus cinco correcciones</summary>
+
+1. Obtén la llave de un gestor de secretos al ejecutar el programa.
+2. Lee el endpoint aprobado desde la configuración.
+3. Especifica una versión probada si está disponible.
+4. Usa instrucciones revisadas y pasa el documento por separado como entrada no confiable. Esta separación por sí sola no evita la inyección de prompts.
+5. Envía el borrador a una persona autorizada para revisarlo. Imprimir toda la respuesta puede exponer texto confidencial en los registros.
+
+</details>
+
+**Prueba los límites (10 minutos).** Diseña un resumen semanal de contratos ficticios. Permite un solo endpoint del modelo, una carpeta de entrada de solo lectura y hasta tres llamadas por ejecución. Predice cada resultado e identifica el control responsable.
+
+1. La primera llamada envía texto de prueba autorizado al servicio configurado.
+2. El programa intenta sobrescribir una entrada.
+3. Intenta contactar a otro servicio sin autorización.
+4. Solicita una cuarta llamada después de completar tres.
+
+<details><summary>Resultados esperados</summary>
+
+Permite la primera llamada. El montaje de solo lectura bloquea la escritura, la política de red bloquea el segundo destino y el contador rechaza la cuarta llamada antes de enviarla. Registra las cuatro decisiones sin guardar el texto del contrato.
+
+</details>
 
 ## Pon a prueba lo aprendido
 
-Las seis preguntas de repaso de la guía maestra. Intenta responder antes de abrir cada respuesta.
+1. ¿Qué seis responsabilidades debes cubrir?
 
-1. Cuando tu código llama al modelo en lugar de la app de chat, ¿de qué tiene que hacerse cargo tu equipo?
-   <details><summary>Respuesta</summary>De los seis trabajos que hacía la app de chat: instrucciones (prompts guardados), manejo de datos, registro, llaves y red, revisión humana y límites de costo.</details>
-2. Nombra los tres tipos de endpoint.
-   <details><summary>Respuesta</summary>La API del propio proveedor, la versión alojada en un proveedor de nube y una plataforma aprobada o gateway.</details>
-3. ¿Qué eliges primero, la puerta o el modelo, y por qué?
-   <details><summary>Respuesta</summary>La puerta. El modelo es el mismo detrás de cada puerta; lo que cambia es el contrato: términos, retención de datos y aprobación.</details>
-4. ¿Por qué dejar el endpoint en la configuración?
-   <details><summary>Respuesta</summary>Para que cambiar sea un cambio de una línea y la lista de permitidos de la red coincida con él.</details>
-5. ¿A qué puede llegar un contenedor?
-   <details><summary>Respuesta</summary>Solo al endpoint aprobado del modelo y a los servidores de herramientas aprobados. Todo lo demás, incluidos los archivos de la propia computadora, se bloquea.</details>
-6. Nombra los cuatro controles de ejecución.
-   <details><summary>Respuesta</summary>Secretos inyectados en tiempo de ejecución desde un gestor de secretos, versión del modelo fijada, registro de auditoría de cada ejecución y límites de uso y de costo.</details>
+   <details><summary>Respuesta</summary>Instrucciones, manejo de datos, registros, llaves y red, revisión y límites de gasto.</details>
+
+2. ¿Cuáles son tres vías de acceso a un modelo?
+
+   <details><summary>Respuesta</summary>La API del proveedor, un servicio de nube y una plataforma interna.</details>
+
+3. ¿La aprobación del chat incluye la API?
+
+   <details><summary>Respuesta</summary>Verifica que cubra esa API, el tipo de datos y el uso. Los términos y la retención pueden variar.</details>
+
+4. ¿Por qué guardar el endpoint en la configuración?
+
+   <details><summary>Respuesta</summary>Puedes cambiar la dirección sin editar el programa. Otro proveedor podría exigir cambios de código y pruebas.</details>
+
+5. ¿Qué impide que un contenedor llegue a otros servicios?
+
+   <details><summary>Respuesta</summary>Una política de red aplicada. Docker permite conexiones de salida de forma predeterminada.</details>
+
+6. ¿Una alerta detiene la cuarta llamada?
+
+   <details><summary>Respuesta</summary>La alerta avisa. La aplicación o el servicio debe aplicar el límite.</details>
 
 ## Para leer más
 
-- [Generalidades del protocolo HTTP](https://developer.mozilla.org/es/docs/Web/HTTP/Overview), la explicación de MDN en español de cómo viaja una solicitud y su respuesta, la base de toda API
-- [Configuración](https://12factor.net/es/config), el factor III de la metodología de doce factores, en español: el endpoint y las llaves viven en el entorno, no en el código
-- [OWASP API Security Top 10](https://owasp.org/API-Security/) (en inglés), los diez riesgos más comunes al exponer y consumir APIs
-- [Building best practices](https://docs.docker.com/build/building/best-practices/) (en inglés), la guía oficial de Docker: imagen base fijada, build multietapa y nada de secretos adentro
-- [Docker Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html) (en inglés), la lista de OWASP para correr contenedores con el mínimo acceso
+- [Redes en Docker](https://docs.docker.com/engine/network/). Consulta cómo funciona la conexión de salida predeterminada.
+- [Montajes de enlace en Docker](https://docs.docker.com/engine/storage/bind-mounts/). Revisa los permisos de escritura y la opción de solo lectura.
+- [Gestión de secretos de OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html). Consulta cómo guardar, entregar y renovar las credenciales.
+- [Compatibilidad de bibliotecas de Anthropic](https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/openai-sdk). Un ejemplo de funciones que cambian entre proveedores.
+- [Presupuestos de Google Cloud](https://docs.cloud.google.com/billing/docs/how-to/budgets). Compara las alertas con los topes de gasto.
 
 ## Capítulos
 

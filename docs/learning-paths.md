@@ -1,5 +1,9 @@
 # Learning paths
 
+[Choose a path on the website](https://kinvecta.github.io/ai-training/start/) · [Rutas en español](https://kinvecta.github.io/ai-training/es/start/)
+
+**Check your starting point.** Can you verify a draft against a ticket? Try [the two-claim check](https://kinvecta.github.io/ai-training/sessions/3/playground/). If you handle approvals, [change a workflow input](https://kinvecta.github.io/ai-training/sessions/6/playground/) and explain why an old sign-off may become invalid. If you deploy software, [follow a release tag](https://kinvecta.github.io/ai-training/sessions/b/playground/) before trying the container lab.
+
 Ten videos, about 1 hour 42 minutes in total. You do not have to watch all of them. Pick the path that matches your role, watch in the order given, and close each session with its rule of thumb. Times are video length only; add reading the slides and transcript, and the master guide's check questions, if you want to retain it.
 
 | Path | Who | Watch | Video time |
@@ -52,7 +56,7 @@ For developers and platform engineers who will build MCP servers and ship AI wor
 | 5 | [Run the lab](../Deep%20Dive%20A%20-%20Build%20an%20MCP%20Server%20from%20Scratch/lab/): the ticket-desk server and its tests, in Python or TypeScript | about 15 min |
 | 6 | [Deep Dive B: DevSecOps, containers, scanning and CI/CD](../Deep%20Dive%20B%20-%20DevSecOps%20Containers%2C%20Scanning%20and%20CI-CD/) | 19:41 |
 
-Total: 1:05:05 of video, plus the lab. The deep dives pair with each other: A builds the server, B boxes, scans, signs and ships it. Deep Dive B's [research brief](../Deep%20Dive%20B%20-%20DevSecOps%20Containers%2C%20Scanning%20and%20CI-CD/research-brief.md) lists the sources. Then go back for Sessions 2, 3, 4, 6 and 8 (about 37 min) to see what the people who use what you build are taught.
+Total: 1:05:05 of video, plus the lab. The deep dives pair with each other: A builds the server, B walks through building an image, checking it and reviewing a release pipeline. Deep Dive B's [research brief](../Deep%20Dive%20B%20-%20DevSecOps%20Containers%2C%20Scanning%20and%20CI-CD/research-brief.md) lists the sources. Then go back for Sessions 2, 3, 4, 6 and 8 (about 37 min) to see what the people who use what you build are taught.
 
 ## Leaders running a program
 

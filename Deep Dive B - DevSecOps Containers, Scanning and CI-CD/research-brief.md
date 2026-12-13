@@ -2,8 +2,7 @@
 
 **Audience:** Mixed technical and non-technical staff in any organization that builds or runs AI workloads (section 7 adds context for government and regulated teams)
 **Scope:** AI workflows, MCP servers, and agent harnesses that call LLM APIs, packaged as containers and shipped through a CI/CD pipeline
-**Currency:** Researched and version-checked on 20 October 2026. Items that change often (tool versions, federal policy) were checked against live sources this session. Anything not re-verified is flagged **[UNVERIFIED]**. Tool versions were pulled from the Go module proxy, PyPI and npm on 20 Oct 2026 [55].
-
+**Scope of the evidence.** The version tables, prices, policy notes and incident timeline reflect the October 2026 research for the recording. “Current” and “latest” in those tables refer to that snapshot [55]. Check the cited upstream sources and applicable contract terms before making a decision. The lab and section 5.4 were revised in December 2026 to use a single build, verify the published image and distinguish signatures from proof of a scan.
 
 > **General framing (added 21 Oct 2026):** This training is **general DevSecOps best practice** for anyone who builds or runs AI workloads in containers, in any organization. The government and regulated items in section 7 are optional context for audiences that need them; the core lessons (pin, scan, sign, ship the same digest, default-deny networking) apply everywhere.
 
@@ -11,7 +10,7 @@
 
 ## 0. Ten things to get right (October 2026)
 
-1. **The federal "secure software attestation" mandate is gone.** OMB M-26-05 (23 Jan 2026) rescinded M-22-18 and M-23-16. Agencies now set risk-based software assurance policies. The CISA attestation form and SBOMs are optional contract tools, not a government-wide requirement [40].
+1. **Federal software assurance policy changed.** OMB M-26-05 (23 Jan 2026) rescinded M-22-18 and M-23-16. Agencies now set risk-based software assurance policies. Agencies can still require attestations and SBOMs under their policies or contract terms [40].
 2. **NIST SSDF is being updated.** SP 800-218 v1.1 (Feb 2022) is still the final version. **SSDF v1.2 (SP 800-218 Rev. 1)** was released as a draft on 17 Dec 2025 under EO 14306, with comments closing 30 Jan 2026. As of 20 Oct 2026, NIST's SSDF page still lists v1.2 as a draft, even though EO 14306 asked for a final version about 120 days after the draft [36][37][39]. SP 800-218A (the generative-AI profile) has been final since 26 Jul 2024 [38].
 3. **CISA released "2026 Minimum Elements for an SBOM"** in late July 2026. It replaces the 2021 NTIA baseline and adds component hash, license, SBOM tool name and version, generation context, and an author signature. It explicitly covers AI and SaaS [41]. A separate CISA + G7 "SBOM for AI – Minimum Elements" came out on 13 May 2026 [42].
 4. **DoD is moving from point-in-time RMF to continuous authorization.** The DoD CIO's **Cybersecurity Risk Management Construct (CSRMC)**, published 24 Sep 2025, has five phases (Design, Build, Test, Onboard, Operations) and lists cATO, DevSecOps, automation and inheritance among its tenets [43]. The **Software Fast Track (SWFT)** initiative went from pilot (2025) to a standing program in 2026. It centers on an SBOM clearinghouse, third-party assessment against SSDF, and continuous ATO [45].
@@ -181,8 +180,8 @@ spec:
 |---|---|---|
 | **CVE** | Common Vulnerabilities and Exposures: a unique ID for a publicly known flaw (e.g., CVE-2026-33634, the Trivy compromise) | The "license plate" for a bug |
 | **CVSS** | Common Vulnerability Scoring System (v3.1 widely used; **v4.0** current). A 0–10 severity score | How bad it *could* be |
-| **EPSS** | FIRST's Exploit Prediction Scoring System: the probability (0–1) that a CVE will be exploited in the wild in the next 30 days, published daily. **EPSS v4** shipped in March 2025 [49] | How likely it is to be used against you |
-| **KEV** | CISA's Known Exploited Vulnerabilities catalog. Under BOD 22-01, federal civilian agencies must remediate KEV entries by the listed due dates [50] | It is *being* exploited, so fix it now |
+| **EPSS** | FIRST's Exploit Prediction Scoring System: the probability (0–1) that a CVE will be exploited in the wild in the next 30 days, published daily. **EPSS v4** shipped in March 2025 [49] | The estimated likelihood across systems, independent of your own exposure |
+| **KEV** | CISA's Known Exploited Vulnerabilities catalog. Under BOD 22-01, federal civilian agencies must remediate KEV entries by the listed due dates [50] | There is evidence of exploitation in the wild. Prioritize affected systems. |
 | **VEX** | Vulnerability Exploitability eXchange: a machine-readable statement that "this CVE is not exploitable in our product because..." (OpenVEX, CycloneDX VEX, CSAF VEX) | Cuts false positives; Trivy and Grype can consume VEX |
 | **Fixed / unfixed** | Whether an upstream patch exists | Gates usually fail only on *fixable* criticals/highs |
 
@@ -382,211 +381,21 @@ CI/CD is an **assembly line with inspection stations**. Every change goes down t
 | **Tekton** (CD Foundation) + **Tekton Chains** | Kubernetes-native pipelines; Chains auto-signs task results and generates SLSA provenance; basis of OpenShift Pipelines |
 | **Argo CD** v3.5.x (CNCF Graduated) / **Flux** v2.9.x (CNCF Graduated) | **GitOps**: the cluster pulls desired state from Git, which gives a full audit trail and drift detection. Flux can verify Cosign/Notation signatures on OCI artifacts natively [55] |
 
-### 5.4 Example GitHub Actions workflow (LLM workflow container)
+### 5.4 Review a single-build GitHub Actions workflow
 
-**Before using:** Replace every `@<SHA>` with the full 40-character commit SHA of the tag in the comment. Resolve them yourself from each action's Releases page, or let Renovate (`helpers:pinGitHubActionDigests`) or `pinact` do it. The SHAs are deliberately not filled in here because they could not be verified from this environment, and a wrong SHA is worse than none. Tags shown are the latest majors referenced in each action's README on 20 Oct 2026 [14][15][16][17][18][19][20][21]; `actions/checkout`, `actions/setup-python`, `github/codeql-action` and `sigstore/cosign-installer` were re-checked against their GitHub pages on 22 Oct 2026 (v7, v7, v4 and v4.1.2).
+Use the [annotated ticket-desk workflow](lab/ci-pipeline.yml.example) alongside [part 5 of the container lab](lab/). The example targets Linux on amd64 and requires reviewed action SHAs, a pinned base and a tool-list snapshot before use. It is deliberately outside the active workflows. The [Docker push reference](https://docs.docker.com/reference/cli/docker/image/push/) shows where to find the registry digest.
 
-```yaml
-# .github/workflows/release.yml
-name: build-scan-sign-push (LLM agent)
+| Review question | Evidence to look for | Stop the release if… |
+|---|---|---|
+| Which code ran? | The tested commit, pinned actions, dependency records and a protected branch. Pull requests run checks without publishing rights. | A publishing job can execute unreviewed pull request code. |
+| Which image passed? | The workflow loads one build into Docker, runs the scanner on that local image and pushes it only after the scan succeeds. | A second build supplies the release. Cache reuse cannot guarantee identical content. |
+| What did the registry receive? | Capture the digest returned by the push. Pull by that digest and compare the platform image ID with the scanned local image ID. | The digest is missing, ambiguous or the image IDs differ. A local image ID and a registry manifest digest refer to different objects. |
+| Who signed it? | The expected workflow path, branch and OIDC issuer, checked against the signature and SBOM attestation. | A valid signature belongs to another workflow or points to another digest. |
+| What can run? | Check build provenance, scan results, approvals and deployment policy for that exact digest before promotion. | Any evidence is missing, untrusted or refers to another digest. |
 
-on:
-  push:
-    branches: [main]
-  pull_request:
+The example demonstrates publishing and signature checks. It does not configure a deployment gate, retain a signed scan report or automatically enforce the exercise’s KEV and EPSS policy. For a release process, keep the report, scanner and database versions, platform, commit, approver and digest together. Recheck evidence at admission using [Sigstore verification](https://docs.sigstore.dev/cosign/verifying/verify/) and [GitHub artifact attestations](https://docs.github.com/en/actions/concepts/security/artifact-attestations). For a multi-platform release, inspect the [image index](https://docs.docker.com/dhi/explore/security-concepts/digests/) and check every platform you deploy.
 
-# Least privilege by default; jobs opt in to more.
-permissions:
-  contents: read
-
-env:
-  REGISTRY: ghcr.io
-  IMAGE_NAME: ${{ github.repository }}           # e.g. example/rag-agent
-
-jobs:
-  # ---------------------------------------------------------------
-  # 1) Source-level checks: secrets, SAST, IaC/Dockerfile misconfig
-  # ---------------------------------------------------------------
-  secrets:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@<SHA>               # v7
-        with: { fetch-depth: 0 }                   # full history for secret scanning
-      - uses: gitleaks/gitleaks-action@<SHA>       # v3
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE }}  # required for org-owned repos
-
-  sast:
-    runs-on: ubuntu-latest
-    container:
-      image: semgrep/semgrep@sha256:<digest>       # pin the scanner image too
-    steps:
-      - uses: actions/checkout@<SHA>               # v7
-      # Community Edition, explicit rulesets (no --config auto, which needs metrics on)
-      - run: semgrep scan --config p/python --config p/owasp-top-ten --config p/secrets --error --sarif --output semgrep.sarif
-      - uses: github/codeql-action/upload-sarif@<SHA>   # v4
-        if: always()
-        with: { sarif_file: semgrep.sarif }
-    permissions:
-      contents: read
-      security-events: write
-
-  iac:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@<SHA>               # v7
-      - name: Trivy config scan (Dockerfile, k8s manifests, Helm)
-        uses: aquasecurity/trivy-action@<SHA>      # v0.36.0  (v0.35.0+ are post-incident safe)
-        with:
-          scan-type: config
-          scan-ref: .
-          severity: HIGH,CRITICAL
-          exit-code: "1"
-
-  # ---------------------------------------------------------------
-  # 2) Unit tests + LLM evals (pinned model + pinned prompt version)
-  # ---------------------------------------------------------------
-  evals:
-    runs-on: ubuntu-latest
-    environment: evals                             # holds a low-quota, eval-only API key
-    steps:
-      - uses: actions/checkout@<SHA>               # v7
-      - uses: actions/setup-python@<SHA>           # v7
-        with: { python-version: "3.13" }
-      - run: pip install --require-hashes -r requirements-dev.txt
-      - run: pytest -q
-      - name: Prompt/model regression evals (fails on any assertion failure)
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.EVAL_ANTHROPIC_API_KEY }}
-          MODEL_ID: claude-sonnet-4-6             # pinned model ID, never an alias
-          PROMPT_VERSION: v2026.10.1              # prompts are versioned files in the repo
-        run: npx --yes promptfoo@0.124.1 eval -c evals/promptfooconfig.yaml --no-cache
-
-  # ---------------------------------------------------------------
-  # 3) Build -> scan image -> push -> SBOM -> sign -> attest
-  # ---------------------------------------------------------------
-  build:
-    needs: [secrets, sast, iac, evals]
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      packages: write            # push to GHCR
-      id-token: write            # OIDC for keyless signing
-      attestations: write        # GitHub artifact attestations
-      artifact-metadata: write   # required by actions/attest@v4
-      security-events: write     # upload SARIF
-    steps:
-      - uses: actions/checkout@<SHA>               # v7
-      - uses: docker/setup-buildx-action@<SHA>     # v4
-
-      - id: meta
-        uses: docker/metadata-action@<SHA>         # v6
-        with:
-          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
-          tags: |
-            type=sha,format=long
-            type=ref,event=branch
-
-      # Build locally first (not pushed) so we can scan before anything leaves CI
-      - name: Build (load to local docker)
-        uses: docker/build-push-action@<SHA>       # v7
-        with:
-          context: .
-          load: true
-          push: false
-          tags: local/agent:scan
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
-
-      - name: Trivy image scan (gate)
-        uses: aquasecurity/trivy-action@<SHA>      # v0.36.0
-        with:
-          image-ref: local/agent:scan
-          severity: CRITICAL,HIGH
-          ignore-unfixed: true
-          vuln-type: os,library
-          scanners: vuln,secret,misconfig
-          exit-code: "1"                           # break the build
-          format: sarif
-          output: trivy.sarif
-      - uses: github/codeql-action/upload-sarif@<SHA>   # v4
-        if: always()
-        with: { sarif_file: trivy.sarif }
-
-      - name: Log in to GHCR
-        if: github.event_name == 'push'
-        uses: docker/login-action@<SHA>            # v4
-        with:
-          registry: ${{ env.REGISTRY }}
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Build & push (reuses cache; identical layers)
-        if: github.event_name == 'push'
-        id: push
-        uses: docker/build-push-action@<SHA>       # v7
-        with:
-          context: .
-          push: true
-          tags: ${{ steps.meta.outputs.tags }}
-          labels: ${{ steps.meta.outputs.labels }}
-          cache-from: type=gha
-          provenance: mode=max                     # BuildKit SLSA provenance
-          sbom: true                               # BuildKit SBOM attestation
-
-      - name: Generate SBOM with Syft (CycloneDX)
-        if: github.event_name == 'push'
-        uses: anchore/sbom-action@<SHA>            # v0
-        with:
-          image: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}@${{ steps.push.outputs.digest }}
-          format: cyclonedx-json
-          output-file: sbom.cdx.json
-          upload-artifact: true
-
-      - name: Install Cosign
-        if: github.event_name == 'push'
-        uses: sigstore/cosign-installer@<SHA>      # v4.1.x (installs cosign v3.x)
-
-      - name: Sign image by digest (keyless) + attach SBOM attestation
-        if: github.event_name == 'push'
-        env:
-          IMAGE: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}@${{ steps.push.outputs.digest }}
-        run: |
-          cosign sign --yes "$IMAGE"
-          cosign attest --yes --type cyclonedx --predicate sbom.cdx.json "$IMAGE"
-
-      - name: GitHub build provenance attestation (SLSA)
-        if: github.event_name == 'push'
-        uses: actions/attest@<SHA>                 # v4
-        with:
-          subject-name: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
-          subject-digest: ${{ steps.push.outputs.digest }}
-          push-to-registry: true
-```
-
-**How to verify (staging gate or auditor demo):**
-
-```bash
-IMAGE=ghcr.io/example/rag-agent@sha256:<digest>
-cosign verify \
-  --certificate-identity-regexp '^https://github.com/example/rag-agent/\.github/workflows/release\.yml@refs/heads/main$' \
-  --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  "$IMAGE"
-cosign verify-attestation --type cyclonedx \
-  --certificate-identity-regexp '^https://github.com/example/rag-agent/' \
-  --certificate-oidc-issuer https://token.actions.githubusercontent.com "$IMAGE"
-gh attestation verify oci://$IMAGE --owner example
-```
-
-**Design notes**
-
-- **Scan before push.** The image never reaches the registry if it fails.
-- **Sign the digest, deploy the digest.** Tags can be re-pointed; digests can't.
-- **One build, many environments.** Staging and prod run the *identical* digest. "Rebuild for prod" breaks the evidence chain.
-- **Pin the scanners themselves** (Action SHAs, scanner image digests). See the Trivy incident [9].
-- **Evals cost money and touch real APIs.** Use a separate, low-quota, eval-only key in a protected GitHub Environment, and don't run paid evals on untrusted fork PRs.
-- Semgrep `--config auto` requires metrics to be enabled. In restricted environments use explicit or local rulesets [20] **[UNVERIFIED: still true in v1.182]**.
+For applications that call a model, add source analysis and a separate evaluation job before publishing. Keep any evaluation credentials out of pull request jobs. Ticket-desk has no model dependency.
 
 ---
 
@@ -733,7 +542,7 @@ spec:
 ### 9.1 Six check questions (with answers)
 
 1. **Why do we deploy and sign images by digest instead of tag?**
-   *Answer:* A tag such as `:latest` or `:1.2` is a movable label that can be re-pointed to different content. A digest (`sha256:...`) is a cryptographic hash of the content itself, so it guarantees the exact bytes that were scanned and approved are the bytes that run.
+   *Answer:* A tag such as `:latest` or `:1.2` is a movable label that can be re-pointed to different content. A digest (`sha256:...`) is a cryptographic hash of the content itself, so you can compare the reference with the one on the scan report and approval. Verify the signer and provenance, then enforce that digest at deployment.
 
 2. **A developer added an API key in one Dockerfile step and deleted it in the next. Is the image safe to publish? Why?**
    *Answer:* No. Each step creates a permanent layer, so the key remains in the earlier layer and anyone who can pull the image can extract it. Rotate the key immediately, rebuild using runtime secret injection or BuildKit secret mounts, and add secret scanning (Gitleaks/TruffleHog/Trivy secret scanner) to the pipeline.
@@ -825,7 +634,7 @@ Think of a building with several locked doors: the gate at the street, the lobby
 | 1 | **Edge: WAF and DDoS protection** | Filters inbound web requests (injection, bots, known-bad IPs) before they reach you | AWS WAF + Shield, Azure Front Door / Application Gateway WAF, Google Cloud Armor, Cloudflare, Akamai | Inbound only. Rate-limit expensive LLM endpoints here. |
 | 2 | **Cloud network firewall / security groups** | Allows or denies traffic by IP, port and protocol at the VPC/VNet level; stateful | AWS Security Groups and NACLs, Azure NSGs, Google VPC firewall rules / Cloud NGFW | IP- and port-based. FQDN support is product-specific: AWS Network Firewall domain lists match the HTTP Host header and TLS SNI rather than doing DNS lookups [69]; Google Cloud NGFW supports FQDN objects [70]. |
 | 3 | **Central egress firewall / proxy** | One controlled exit for outbound traffic, with a hostname allow-list and logs | AWS Network Firewall, Azure Firewall, Google Cloud NGFW, Squid, Envoy, cloud NAT gateways | The place to enforce "only `api.anthropic.com` / `api.openai.com` / approved backends". Azure Container Apps reaches it via user-defined routes in a workload profiles environment [65]. |
-| 4 | **Host firewall** | Filters traffic on the server itself | iptables / nftables, firewalld, ufw | **Gotcha:** Docker routes container traffic in the `nat` table, "effectively ignoring your firewall configuration"; Docker states that "Docker and ufw use firewall rules in ways that make them incompatible" [62]. Put your rules in the `DOCKER-USER` chain, which is processed before Docker's own rules [71], or don't publish ports on public interfaces (bind to 127.0.0.1). Docker's nftables backend is still marked experimental [62]. |
+| 4 | **Host firewall** | Filters traffic on the server itself | iptables / nftables, firewalld, ufw | **Gotcha:** Docker routes container traffic in the `nat` table, "effectively ignoring your firewall configuration"; Docker states that "Docker and ufw use firewall rules in ways that make them incompatible" [62]. With the iptables backend, put your rules in the `DOCKER-USER` chain, which is processed before Docker's own rules [71], or don't publish ports on public interfaces (bind to 127.0.0.1). Docker's nftables backend is still marked experimental [62]. |
 | 5 | **Kubernetes NetworkPolicy** | Pod-to-pod and pod-to-outside rules by labels, namespaces, IP blocks and ports | Built-in API, enforced by the CNI: Calico, Cilium, Antrea; GKE Dataplane V2; AKS/EKS network policy options | Start with **default-deny ingress and egress** per namespace, then allow DNS and named destinations [59]. A policy does nothing if the CNI doesn't enforce it. Standard NetworkPolicy has **no hostname field**, so it can't express "allow `api.anthropic.com`". |
 | 6 | **FQDN-aware policy (CNI)** | Allow egress by DNS name | Cilium `toFQDNs` (watches DNS answers through its DNS proxy, so names map to the right IPs) [72]; GKE FQDN network policies (Dataplane V2) [73]; Calico Enterprise DNS policies | The in-cluster alternative to an egress proxy. Cilium can combine `toFQDNs` with port and L7 rules, e.g. `*.github.com` on TCP 443 only [72]. |
 | 7 | **Service mesh** | Mutual TLS between services, identity-based authorization, egress gateways | Istio (incl. ambient mode), Linkerd | mTLS proves which service is calling. An Istio egress gateway funnels outbound traffic through one controlled, logged point **[UNVERIFIED: re-check current Istio egress docs before relying on this]**. |
@@ -837,10 +646,10 @@ IP addresses for SaaS and LLM APIs change often and are shared by many customers
 
 ### 12.4 The Docker-and-ufw gotcha, in detail
 
-On a single Linux server, a team enables ufw ("deny incoming") and runs `docker run -p 8080:8080 mcp-server`. Port 8080 is reachable from the internet anyway, because Docker's DNAT rules divert the packets before ufw's INPUT chain sees them [62]. Fixes:
+On a single Linux server, a team enables ufw ("deny incoming") and runs `docker run -p 8080:8080 mcp-server`. If upstream rules allow it, port 8080 may be reachable anyway, because Docker's DNAT rules divert the packets before ufw's INPUT chain sees them [62]. Fixes:
 
 1. Bind published ports to localhost when only a local reverse proxy needs them: `-p 127.0.0.1:8080:8080`.
-2. Put allow/deny rules in the `DOCKER-USER` chain (processed before Docker's rules), and add an established/related accept rule first so reply traffic still works [71].
+2. For the iptables backend, review forwarding policy in `DOCKER-USER` [71]. With the [nftables backend](https://docs.docker.com/engine/network/firewall-nftables/), define rules in a separate table. Docker does not create a `DOCKER-USER` chain there.
 3. Rely on the cloud security group / NSG as the real perimeter, and test from outside (`nmap` from another host) after every change.
 
 ### 12.5 Inbound vs outbound, default deny, and logging

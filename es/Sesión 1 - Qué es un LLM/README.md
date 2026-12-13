@@ -3,83 +3,90 @@
 [![Ver en YouTube](https://img.shields.io/badge/ver-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/1XE9o6zsyS4) [![Diapositivas](https://img.shields.io/badge/ver-diapositivas%20%28PDF%29-8A2BE2)](slides.pdf) [![Transcripción](https://img.shields.io/badge/leer-transcripci%C3%B3n-lightgrey)](transcripci%C3%B3n/Sesi%C3%B3n%201%20-%20Qu%C3%A9%20es%20un%20LLM%20-%20transcripci%C3%B3n.txt)
 
 <a href="https://youtu.be/1XE9o6zsyS4"><img src="thumbnail.png" width="560" alt="Ver Sesión 1: ¿Qué es un LLM? Modelos, arneses, chatbots, flujos de trabajo y agentes"></a>
+<br><sub><a href="https://kinvecta.github.io/ai-training/es/sessions/1/">Lección</a> · <a href="https://kinvecta.github.io/ai-training/es/sessions/1/playground/">Simulador</a> · <a href="https://kinvecta.github.io/ai-training/es/sessions/1/summary.pdf">Resumen (PDF)</a> · <a href="https://kinvecta.github.io/ai-training/es/sessions/1/worksheet.pdf">Ejercicios y respuestas (PDF)</a></sub>
 
 **Duración:** 12:37 · **Para:** Todos · **Versión en aula:** 90 minutos
 
-¿Qué es realmente un LLM (modelo de lenguaje grande)? ¿Y qué es el arnés (en inglés, harness), la app o plataforma que lo rodea y decide qué puede ver y hacer? La Sesión 1 de la Capacitación en IA de Kinvecta explica el vocabulario base para usar bien y con seguridad la IA generativa en el trabajo.
+Una aplicación redacta una respuesta. Otra puede enviársela al cliente. Ambas usan el mismo modelo de lenguaje. ¿De dónde viene la diferencia?
 
 ## Vas a aprender
 
-- Qué es un LLM y qué no es: predice el siguiente token, sus pesos están congelados y no aprende de tus chats
-- Cómo se hace un modelo: preentrenamiento, posentrenamiento y despliegue
-- Por qué una sola solicitud pasa por varios modelos
-- La regla de oro: el modelo piensa, las skills le enseñan cómo, las herramientas le permiten actuar y el arnés decide cuáles le da
-- Los seis tipos de arnés y cómo compararlos por alcance y autonomía
-- Las tres puertas de entrada a la API: proveedor, nube y plataforma aprobada
-- La diferencia entre un chatbot, un flujo de trabajo y un agente: ¿quién elige cada paso?
+- Explica cómo genera texto un modelo de lenguaje grande (LLM) y por qué puede equivocarse.
+- Distingue el entrenamiento del modelo de la memoria y el historial de la aplicación.
+- Identifica quién elige cada paso y qué puede leer o modificar el programa.
 
 ## La regla de oro
 
 > **El modelo piensa. Las skills le enseñan cómo. Las herramientas le permiten actuar. Y el arnés decide cuáles le da.**
 
-Cuando tu propio software llama al modelo por la API, tu software se vuelve el arnés.
-
 ## Ideas clave
 
-- Un LLM es un motor entrenado que predice y escribe texto, un token (un pedazo de texto) a la vez. Por eso suena tan fluido, y por eso también puede equivocarse con mucha fluidez.
-- Sus pesos se congelan después del entrenamiento. No aprende de tus chats: lo que las apps llaman "memoria" es el arnés guardando notas y volviéndolas a meter.
-- El arnés decide qué puede ver y hacer el modelo. El mismo modelo puede ser seguro en una app y riesgoso en otra, así que seguridad aprueba el arnés, no solo el modelo.
-- Hay seis tipos de arnés: asistentes de chat, IA integrada en herramientas, plataformas de la organización, herramientas de código y de agentes, agentes de código abierto y tu propio software por la API. Aprende las categorías, no las marcas.
-- Para evaluar un arnés, haz dos preguntas: ¿a qué puede llegar? y ¿cuánto actúa por su cuenta? Entre más arriba y a la derecha, más controles necesita.
-- Chatbot, flujo de trabajo y agente se distinguen por quién elige cada paso: la persona, quien lo diseña por adelantado o la IA en tiempo de ejecución. Elige un flujo de trabajo cuando los pasos se conocen.
+- **Generación.** Un LLM que genera texto suele calcular las probabilidades del siguiente token, una unidad de texto. El sistema elige uno y repite el proceso. Una frase que suena natural puede incluir un nombre o una fecha que jamás apareció en la fuente.
+- **Entrenamiento y memoria.** Durante el entrenamiento se ajustan valores numéricos llamados pesos. En el uso habitual, el modelo puede seguir un ejemplo en el chat sin cambiar esos pesos. La aplicación puede guardar preferencias y usarlas después. Por separado, algunos proveedores pueden usar conversaciones para entrenar otros modelos. Revisa el producto, la configuración de la cuenta y el contrato antes de compartir datos.
+- **El arnés (en inglés, harness).** El software que rodea al modelo reúne instrucciones y controla el acceso a herramientas. Una solicitud puede pasar por varios modelos. Uno podría clasificar un correo y otro redactar la respuesta.
+- **Alcance y autonomía.** Revisa qué registros puede leer la aplicación, qué puede modificar y qué acciones requieren autorización de una persona. Confirma los permisos en la configuración o con quien administra la aplicación.
+- **¿Quién decide?** En un chat sencillo tú diriges la conversación. Un flujo de trabajo sigue pasos definidos de antemano que pueden incluir rutas alternativas. Un agente elige los pasos sobre la marcha dentro de sus permisos. Una aplicación puede combinar las tres formas de trabajo.
 
 ## Términos clave
 
 | Término | Qué significa |
 |---|---|
-| LLM (modelo de lenguaje grande) | Un motor entrenado que predice y produce texto, un token a la vez |
-| Token | Un pedazo de texto que el modelo lee y escribe; más o menos tres cuartas partes de una palabra en inglés |
-| Pesos | Los valores que el modelo aprendió en su entrenamiento; se congelan antes del despliegue |
-| Arnés (harness) | El software que rodea al modelo y decide qué puede ver y hacer |
-| Skill | Un paquete de instrucciones, plantillas y archivos que el modelo carga solo cuando lo necesita |
-| Herramienta | Lo que le permite al modelo consultar datos o tomar acciones; el arnés decide cuáles le da |
-| API | La puerta por la que tu software llama al modelo |
-| Chatbot | La persona elige cada paso de la conversación |
-| Flujo de trabajo | Quien lo diseña fija los pasos por adelantado; el script sigue la misma ruta cada vez |
-| Agente | La IA elige los pasos en tiempo de ejecución, dentro de los límites que le pone el arnés |
+| LLM | Modelo entrenado con grandes cantidades de datos para procesar lenguaje. |
+| Token | Unidad de entrada o salida, como una palabra, parte de ella o un signo de puntuación. |
+| Pesos | Valores numéricos que el modelo aprende durante el entrenamiento. |
+| Fecha de corte | Fecha aproximada que cubre el entrenamiento. Pueden faltar datos anteriores. Los datos recientes pueden venir de tu mensaje o de fuentes conectadas. |
+| Arnés | Software que permite usar el modelo e incorpora instrucciones, permisos y revisiones. |
+| Skill | Instrucciones reutilizables y archivos opcionales para una tarea, como redactar respuestas con el formato del equipo. |
+| Herramienta | Función que ofrece la aplicación, como consultar un pedido o enviar un correo. |
+| API | Interfaz que permite llamar al modelo mediante un proveedor, un servicio en la nube o una plataforma autorizada. |
 
 ## Pruébalo
 
-Un ejercicio de autoestudio de 15 minutos, basado en el ejercicio del video (capítulo 10:17).
+**Una tarea, tres diseños (5 minutos).** Clasifica cada forma de responder un correo ficticio de un cliente. Identifica quién toma la siguiente decisión.
 
-1. **Clasifica tareas (5 minutos).** Escribe diez tareas con IA que veas en tu trabajo (por ejemplo, "resumir una minuta", "mandar el reporte semanal cada lunes", "investigar un proveedor y redactar la comparación"). Clasifica cada una como chatbot, flujo de trabajo o agente. La prueba es siempre la misma: ¿quién elige cada paso?
-2. **Inventaría un arnés (8 minutos).** Elige una herramienta de IA que use tu equipo hoy y responde cinco preguntas: ¿cuál de los seis tipos es? ¿Qué modelos tiene detrás? ¿A qué puede llegar? ¿Cuánto actúa por su cuenta? ¿Quién la aprobó, y para qué datos?
-3. **Cierra (2 minutos).** Si no pudiste responder la última pregunta, anótalo: ese es tu primer hallazgo y vale la pena darle seguimiento.
+1. Pegas un correo de ejemplo, pides un borrador y luego solicitas una versión más corta.
+2. Cada mañana un programa lee los mensajes nuevos, redacta una respuesta para cada uno y deja los borradores pendientes de revisión.
+3. Para resolver una duda, el sistema decide si consulta un pedido, revisa una política o pide más información.
+
+<details><summary>Compara tus respuestas</summary>
+
+1. Chat. Tú decides qué pedir en cada turno.
+2. Flujo de trabajo. El programa define la secuencia. El horario por sí solo no basta para clasificarlo.
+3. Agente. El sistema elige el siguiente paso según lo que encuentra. Aun así necesita permiso para enviar un mensaje.
+
+</details>
+
+**Revisa una aplicación (10 minutos).** Elige una que use tu equipo. Anota quién la administra, qué modelo usa si lo sabes, qué puede leer y qué puede cambiar. Registra los datos y usos que autorizó tu organización. Marca lo que te falta confirmar.
+
+Si el asistente solo debe redactar, verifica que pueda leer una solicitud y guardar un borrador sin tener permiso de enviarlo. Usa datos ficticios en un entorno de pruebas autorizado.
 
 ## Pon a prueba lo aprendido
 
-Las seis preguntas de repaso de la guía maestra. Intenta responder antes de abrir cada respuesta.
+1. ¿Cómo genera una oración un LLM típico de texto?
+   <details><summary>Respuesta</summary>Predice posibles tokens sucesivos. El sistema elige cada token a partir de esas predicciones.</details>
 
-1. En una oración, ¿qué es un modelo de lenguaje grande?
-   <details><summary>Respuesta</summary>Un motor entrenado que predice y produce texto, un token a la vez.</details>
-2. ¿Por qué el mismo modelo puede ser seguro en una app y riesgoso en otra?
-   <details><summary>Respuesta</summary>El arnés decide qué puede ver y hacer. Seguridad aprueba el arnés, no solo el modelo.</details>
-3. ¿El modelo aprende de tus chats? Entonces, ¿qué es la "memoria"?
-   <details><summary>Respuesta</summary>No. Los pesos están congelados después del entrenamiento. La memoria es el arnés guardando notas y volviéndolas a meter.</details>
-4. Nombra tres tipos de arnés y un ejemplo de cada uno.
-   <details><summary>Respuesta</summary>Tres de los seis: asistentes de chat, IA integrada en herramientas, plataformas o gateways de la organización, herramientas de código y de agentes, agentes de código abierto, tu propio software por la API.</details>
-5. ¿Quién elige cada paso en un chatbot, un flujo de trabajo y un agente?
-   <details><summary>Respuesta</summary>La persona; quien lo diseña, por adelantado; la IA, en tiempo de ejecución.</details>
+2. ¿Cómo cambia el riesgo al conectar tu correo?
+   <details><summary>Respuesta</summary>La aplicación podría leer mensajes privados o enviar respuestas. Revisa cada permiso por separado.</details>
+
+3. ¿Recordar una preferencia significa que el modelo volvió a entrenarse?
+   <details><summary>Respuesta</summary>No. La aplicación puede incluir la preferencia guardada en el contexto. El uso de chats en entrenamientos posteriores es otro tema.</details>
+
+4. Da tres ejemplos de arnés.
+   <details><summary>Respuesta</summary>Un asistente de chat que redacta correos, uno integrado en una hoja de cálculo que explica fórmulas y una aplicación propia que llama a un modelo por la API.</details>
+
+5. ¿Puede un flujo tener rutas alternativas?
+   <details><summary>Respuesta</summary>Sí. Quien lo diseña puede definir una ruta para solicitudes completas y otra para las que llegan con datos faltantes.</details>
+
 6. ¿Cuándo elegirías un flujo de trabajo en vez de un agente?
-   <details><summary>Respuesta</summary>Cuando los pasos se conocen de antemano. Es más predecible y más fácil de autorizar y probar.</details>
+   <details><summary>Respuesta</summary>Cuando conoces los pasos y las excepciones de antemano, una ruta predefinida suele ser más fácil de probar y revisar.</details>
 
 ## Para leer más
 
-- [Introducción a los modelos de lenguaje grandes](https://developers.google.com/machine-learning/crash-course/llm?hl=es-419), módulo del curso intensivo de aprendizaje automático de Google, en español: tokens, contexto y cómo predice un modelo de lenguaje
-- [Top 10 2025 de riesgos y mitigaciones para LLMs y aplicaciones de IA generativa](https://genai.owasp.org/resource/top-10-2025-de-riesgos-y-mitigaciones-para-llms-y-aplicaciones-de-ia-generativa/), la traducción oficial de OWASP al español
-- [¿Qué es el Model Context Protocol (MCP)?](https://modelcontextprotocol.io/docs/getting-started/intro) (en inglés), el estándar abierto con el que el arnés conecta herramientas al modelo
-- [Building effective agents](https://www.anthropic.com/research/building-effective-agents) (en inglés), la distinción entre flujos de trabajo con rutas fijas y agentes que eligen sus pasos
-- [Agent Skills](https://agentskills.io/) (en inglés), el formato abierto de skills: una carpeta con un archivo `SKILL.md` que el agente carga solo cuando lo necesita
+- [Introducción a los modelos de lenguaje grandes](https://developers.google.com/machine-learning/crash-course/llm?hl=es-419) de Google explica cómo se predice el texto.
+- [El estudio de Brown y su equipo](https://arxiv.org/abs/2005.14165) muestra cómo los ejemplos cambian las respuestas sin ajustar los pesos (en inglés).
+- Compara [la memoria de ChatGPT](https://help.openai.com/en/articles/8590148-memory-in-chatgpt) y [el uso de datos en OpenAI](https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance) para distinguir personalización y entrenamiento (en inglés).
+- [La guía de Anthropic](https://www.anthropic.com/research/building-effective-agents) compara flujos de trabajo y agentes (en inglés).
+- [OWASP LLM06](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) explica el riesgo de conceder permisos innecesarios (en inglés).
 
 ## Capítulos
 

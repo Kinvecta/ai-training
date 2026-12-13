@@ -13,6 +13,8 @@ from bs4 import BeautifulSoup
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from markdown_it import MarkdownIt
 from PIL import Image
+from figures import figure
+from handouts import write_handouts, write_workbook
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "_site"
@@ -23,6 +25,7 @@ TEMPLATE = Environment(
 ).get_template("content.html")
 MD = MarkdownIt("commonmark", {"html": True}).enable("table")
 QUESTIONS = json.loads((THEME / "practice.json").read_text(encoding="utf-8"))
+CASES = json.loads((THEME / "cases.json").read_text(encoding="utf-8"))
 LANGS = ["en", "es-MX"]
 PREFIX = ["", "es/"]
 
@@ -147,6 +150,10 @@ def load_lessons(es, routes, base):
             thumb.convert("RGB").save(
                 OUT / dest / "thumbnail.jpg", quality=90, optimize=True
             )
+        for compact, filename in [(False, "diagram.svg"), (True, "diagram-small.svg")]:
+            (OUT / dest / filename).write_text(
+                figure(CASES[key], LANGS[es], compact), encoding="utf-8"
+            )
         routes[directory] = routes[source] = url
         sections = dict(
             part.split("\n", 1) for part in re.split(r"(?m)^## ", notes)[1:]
@@ -157,9 +164,20 @@ def load_lessons(es, routes, base):
             sections[["Rule of thumb", "La regla de oro"][es]],
             re.M,
         )[1]
+        chapters = re.findall(
+            r"(?m)^- (\d+):(\d\d) (.+)", sections[["Chapters", "Capítulos"][es]]
+        )
+        minute, second, topic = chapters[CASES[key]["chapter"]]
         items.append(
             dict(
                 key=key,
+                clip=dict(
+                    stamp=f"{minute}:{second}",
+                    title=topic,
+                    seconds=int(minute) * 60 + int(second),
+                ),
+                case=CASES[key][LANGS[es]],
+                ref=CASES[key],
                 url=url,
                 path=path,
                 label=label,
@@ -176,6 +194,8 @@ def load_lessons(es, routes, base):
                 transcript=transcript,
             )
         )
+        write_handouts(OUT / dest, items[-1], es)
+    write_workbook(OUT / PREFIX[es], items, es)
     return items
 
 
@@ -242,6 +262,7 @@ def build_language(es, courses, routes, labs, base, site):
         start=t("Start here", "Empieza aquí"),
         glossary=t("Glossary", "Glosario"),
         practice=t("Practice", "Práctica"),
+        interactive=t("Playgrounds", "Simuladores"),
         labs=t("Labs", "Laboratorios"),
     )
     groups = [
@@ -262,7 +283,9 @@ def build_language(es, courses, routes, labs, base, site):
             url = lesson["url"]
             tabs = {
                 url: t("Lesson", "Lección"),
-                url + "practice/": menu["practice"],
+                url + "playground/": t("Playground", "Simulador"),
+                url + "summary/": t("Summary", "Resumen"),
+                url + "practice/": t("Worksheet", "Ejercicios"),
                 url + "transcript/": t("Transcript", "Transcripción"),
                 url + "slides.pdf": t("Slides", "Diapositivas") + " (PDF)",
             }
@@ -359,6 +382,16 @@ def build_language(es, courses, routes, labs, base, site):
             "Construye un servidor de soporte y sigue el proceso de revisión y publicación de un contenedor. El código y las guías técnicas están en inglés.",
         ),
     )
+    render(
+        "interactive/",
+        "interactive",
+        menu["interactive"],
+        t(
+            "Change two settings at the ticket desk, predict the result and test all four combinations.",
+            "Cambia dos opciones en la mesa de ayuda, predice el resultado y prueba las cuatro combinaciones.",
+        ),
+        THEME / "cases.json",
+    )
     glossary = ""
     animations = {
         "1": ["same-model-different-harness", "chatbot-workflow-agent"],
@@ -404,6 +437,18 @@ def build_language(es, courses, routes, labs, base, site):
                 )
         notes_html += f'<p class="linkrow"><a class="primary" href="{item["url"]}practice/">{menu["practice"]} · {item["label"]}</a></p>'
         render(path, "lesson", title, item["intro"][:200], source, notes_html, index)
+        for mode, label in [
+            ("playground", t("Playground", "Simulador")),
+            ("summary", t("Summary", "Resumen")),
+        ]:
+            render(
+                path + mode + "/",
+                mode,
+                label + " · " + item["case"]["title"],
+                item["case"]["plain"],
+                THEME / "cases.json",
+                index=index,
+            )
         practice = markdown(exercises, source, routes, t)
         if index >= 8:
             practice = (
@@ -446,6 +491,19 @@ def build_language(es, courses, routes, labs, base, site):
             index,
         )
 
+    reading = t("Further reading", "Para leer más")
+    sources = "".join(
+        f"## {item['label']} · {item['short']}\n\n{item['sections'][reading]}\n\n"
+        for item in lessons
+    )
+    render(
+        "sources/",
+        "sources",
+        t("Course sources", "Fuentes del curso"),
+        description,
+        root,
+        markdown(sources, root, routes, t),
+    )
     glossary_source = root if es else ROOT / "docs/glossary.md"
     if not es:
         glossary = read(glossary_source).split("\n", 1)[1]
@@ -479,12 +537,18 @@ def check(base):
         if len(doc.select("h1")) != 1:
             errors.append(f"{path}: expected one title")
         if doc.select_one(".page-exercise") and not (
-            doc.select_one("#review + .answers-list details")
+            len(doc.select("#review + .answers-list details.answer")) == 6
             and len(doc.select(".correct")) == 1
         ):
             errors.append(f"{path}: missing answer")
-        for element in doc.select("[href], [src]"):
-            link = element.get("href") or element.get("src")
+        if doc.select_one(".simulation"):
+            rows = doc.select(".trace [data-outcome]")
+            if len(rows) != 4 or {r["data-outcome"] for r in rows} != {"0", "1"}:
+                errors.append(
+                    f"{path}: expected four cases with both possible outcomes"
+                )
+        for element in doc.select("[href], [src], [srcset]"):
+            link = element.get("href") or element.get("src") or element.get("srcset")
             url = urlsplit(link)
             if url.scheme:
                 continue
@@ -501,6 +565,17 @@ def check(base):
             ):
                 errors.append(f"{path}: broken link {link}")
             count += 1
+    for readme in (
+        ROOT / "README.md",
+        ROOT / "es/README.md",
+        ROOT / "course/README.md",
+        ROOT / "docs/learning-paths.md",
+    ):
+        for link in re.findall(
+            r"https://kinvecta.github.io/ai-training/([a-zA-Z0-9./-]*)", read(readme)
+        ):
+            if not (OUT / link).exists():
+                errors.append(f"{readme}: published path missing {link}")
     if errors:
         raise ValueError("\n".join(errors))
     print(f"Checked {len(pages)} pages and {count} local references.")
@@ -522,7 +597,7 @@ def main():
         )
     if OUT.exists():
         shutil.rmtree(OUT)
-    for name in ("site.css", "site.js", "kinvecta.svg", "icon.svg"):
+    for name in ("site.css", "site.js", "replay.js", "kinvecta.svg", "icon.svg"):
         copy(THEME / name, "static/" + name)
     copy(ROOT / "docs/assets/social-preview.png", "assets/social-preview.png")
     routes = {

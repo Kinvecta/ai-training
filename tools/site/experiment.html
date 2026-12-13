@@ -1,0 +1,43 @@
+{% macro diagram(item) %}
+<picture class="schematic">
+<source media="(max-width: 560px)" srcset="{{ item.url }}diagram-small.svg">
+<img src="{{ item.url }}diagram.svg" alt="{{ item.case.steps|join(' → ') }}" width="750" height="182">
+</picture>
+{% endmacro %}
+
+{% macro experiment(item) %}
+{% set c = item.case %}
+<section class="sec simulation" data-case="{{ item.key }}">
+<h2>{{ c.title }}</h2>
+<p class="muted">{{ t('Ticket desk · Fictional data · Runs in your browser','Mesa de ayuda · Datos ficticios · Simulación en tu navegador') }}</p>
+{{ diagram(item) }}
+<p>{{ c.scenario }}</p>
+<form class="controls" hidden>
+<div class="settings">
+{% for control in c.controls %}
+<fieldset><legend>{{ control[0] }}</legend>
+{% set group = loop.index0 %}
+{% for choice in control[1:] %}
+<label><input type="radio" name="setting-{{ group }}" value="{{ loop.index0 }}" {{ 'checked' if loop.first }}> {{ choice }}</label>
+{% endfor %}</fieldset>
+{% endfor %}
+</div>
+<fieldset class="prediction"><legend>{{ c.question }}</legend>
+{% for label in c.labels %}<label><input type="radio" required name="prediction" value="{{ loop.index0 }}"> {{ label }}</label>{% endfor %}
+</fieldset>
+<button class="run" type="submit">{{ t('Test my prediction','Comprobar mi predicción') }}</button>
+<button class="restart" type="reset">{{ t('Reset','Reiniciar') }}</button>
+<output aria-live="polite" hidden></output>
+<p class="muted counter"></p>
+</form>
+<details class="trace"><summary>{{ t('Compare all four runs','Compara las cuatro pruebas') }}</summary>
+{% for correct, reason in c.results %}
+<p data-outcome="{{ correct }}"><b>{{ c.controls[0][1+loop.index0//2] }} · {{ c.controls[1][1+loop.index0%2] }}</b><br><strong>{{ c.labels[correct] }}</strong> · <span>{{ reason }}</span></p>
+{% endfor %}</details>
+<p>{{ c.lesson }}</p>
+</section>
+{% endmacro %}
+
+{% macro reference(item) %}
+<p class="reference">{{ t('Background reading','Lectura de referencia') }} · <a href="{{ item.ref.url }}">{{ item.ref.source }}</a></p>
+{% endmacro %}

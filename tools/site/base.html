@@ -22,6 +22,7 @@
 <link rel="icon" href="{{ base }}static/icon.svg">
 <link rel="stylesheet" href="{{ base }}static/site.css">
 <script src="{{ base }}static/site.js" defer></script>
+{% if page in ('home','playground') %}<script src="{{ base }}static/replay.js" defer></script>{% endif %}
 </head>
 <body class="page-{{ page }}{{ ' has-sidebar' if lesson }}">
 <a class="skip" href="#main">{{ t('Skip to content','Ir al contenido') }}</a>
@@ -51,6 +52,11 @@
 <nav aria-label="{{ lesson.label }}"><ul class="tabs">
 {% for url, label in tabs.items() %}<li><a href="{{ url }}"{% if url == home + path %} aria-current="page"{% endif %}>{{ label }}</a></li>{% endfor %}
 </ul></nav>
+<div class="handouts"><span class="lbl">{{ t('Print','Imprimir') }}</span>
+<a href="{{ lesson.url }}summary.pdf">{{ t('One-page summary','Resumen de una página') }} (PDF)</a>
+<a href="{{ lesson.url }}worksheet.pdf">{{ t('Worksheet and key','Ejercicios y respuestas') }} (PDF)</a>
+<a href="{{ home }}sources/">{{ t('Sources','Fuentes') }}</a>
+</div>
 {% endif %}
 <article class="content">
 {% block content %}{% endblock %}
@@ -63,7 +69,7 @@
 </nav>
 {% endif %}
 <footer class="pagefoot">
-<p><a href="{{ source }}">{{ t('View source on GitHub','Ver en GitHub') }}</a> · <a href="{{ home }}#maintenance">{{ t('Maintenance and security','Mantenimiento y seguridad') }}</a> · <a href="https://kinvecta.github.io/how-llms-work/{{ 'es/' if es }}">{{ t('How LLMs Work','Cómo funcionan los LLMs') }}</a></p>
+<p><a href="{{ home }}sources/">{{ t('Course sources','Fuentes del curso') }}</a> · <a href="{{ source }}">{{ t('View source on GitHub','Ver en GitHub') }}</a> · <a href="{{ home }}#maintenance">{{ t('Maintenance and security','Mantenimiento y seguridad') }}</a> · <a href="https://kinvecta.github.io/how-llms-work/{{ 'es/' if es }}">{{ t('How LLMs Work','Cómo funcionan los LLMs') }}</a></p>
 <p>© 2026 Mark D. Espinoza / <a href="https://kinvecta.ai">Kinvecta</a> · <a href="{{ repo }}/blob/main/LICENSE-CONTENT.md">{{ t('Content','Contenido') }} CC BY 4.0</a> · <a href="{{ repo }}/blob/main/LICENSE">{{ t('Code','Código') }} MIT</a></p>
 </footer></main></div>
 </body></html>

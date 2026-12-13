@@ -28,16 +28,41 @@ Ve las sesiones en orden desde la Sesión 1. La serie sigue cinco etapas de uso 
 
 El código del laboratorio (Inmersión técnica A) y la investigación de la Inmersión técnica B están en inglés y se comparten con la versión en inglés.
 
+## Simuladores y materiales para imprimir
+
+[**Descarga el cuaderno de prácticas**](https://kinvecta.github.io/ai-training/es/workbook.pdf). Las páginas 1 a 10 son resúmenes, de la 11 a la 20 encontrarás ejercicios y de la 21 a la 30, respuestas.
+
+[![Ocho fragmentos llenan una ventana de 4,000 tokens](../docs/assets/context-es.png)](https://kinvecta.github.io/ai-training/es/sessions/4/playground/)
+
+**Compara cinco resultados en una gráfica.** [Evalúa diez tickets](https://kinvecta.github.io/ai-training/es/sessions/2/playground/), [llena la ventana de contexto](https://kinvecta.github.io/ai-training/es/sessions/4/playground/) o [mide el tiempo de revisión](https://kinvecta.github.io/ai-training/es/sessions/8/playground/). Ajusta los valores y avanza paso a paso. Consulta también las [fuentes del curso](https://kinvecta.github.io/ai-training/es/sources/).
+
+Un cliente reporta que la VPN se desconecta cada 30 minutos. Revisa la respuesta, prueba un flujo y decide qué versión del software publicar. Cada simulador usa datos ficticios. Cambia dos opciones, predice el resultado y comprueba las cuatro combinaciones desde tu navegador.
+
+[![Compara las dos afirmaciones del borrador con el registro original](../docs/assets/verificacion.svg)](https://kinvecta.github.io/ai-training/es/sessions/3/playground/)
+
+| Lección | Simulador | Materiales en PDF |
+|---|---|---|
+| [1](https://kinvecta.github.io/ai-training/es/sessions/1/) | [¿Quién elige el siguiente paso?](https://kinvecta.github.io/ai-training/es/sessions/1/playground/) | [Resumen](https://kinvecta.github.io/ai-training/es/sessions/1/summary.pdf) · [Ejercicios](https://kinvecta.github.io/ai-training/es/sessions/1/worksheet.pdf) |
+| [2](https://kinvecta.github.io/ai-training/es/sessions/2/) | [¿Conviene cambiar de modelo?](https://kinvecta.github.io/ai-training/es/sessions/2/playground/) | [Resumen](https://kinvecta.github.io/ai-training/es/sessions/2/summary.pdf) · [Ejercicios](https://kinvecta.github.io/ai-training/es/sessions/2/worksheet.pdf) |
+| [3](https://kinvecta.github.io/ai-training/es/sessions/3/) | [Detecta un error convincente](https://kinvecta.github.io/ai-training/es/sessions/3/playground/) | [Resumen](https://kinvecta.github.io/ai-training/es/sessions/3/summary.pdf) · [Ejercicios](https://kinvecta.github.io/ai-training/es/sessions/3/worksheet.pdf) |
+| [4](https://kinvecta.github.io/ai-training/es/sessions/4/) | [Deja espacio para la respuesta](https://kinvecta.github.io/ai-training/es/sessions/4/playground/) | [Resumen](https://kinvecta.github.io/ai-training/es/sessions/4/summary.pdf) · [Ejercicios](https://kinvecta.github.io/ai-training/es/sessions/4/worksheet.pdf) |
+| [5](https://kinvecta.github.io/ai-training/es/sessions/5/) | [Sigue una solicitud a la API](https://kinvecta.github.io/ai-training/es/sessions/5/playground/) | [Resumen](https://kinvecta.github.io/ai-training/es/sessions/5/summary.pdf) · [Ejercicios](https://kinvecta.github.io/ai-training/es/sessions/5/worksheet.pdf) |
+| [6](https://kinvecta.github.io/ai-training/es/sessions/6/) | [Detén una entrega incompleta](https://kinvecta.github.io/ai-training/es/sessions/6/playground/) | [Resumen](https://kinvecta.github.io/ai-training/es/sessions/6/summary.pdf) · [Ejercicios](https://kinvecta.github.io/ai-training/es/sessions/6/worksheet.pdf) |
+| [7](https://kinvecta.github.io/ai-training/es/sessions/7/) | [Distingue una petición de una autorización](https://kinvecta.github.io/ai-training/es/sessions/7/playground/) | [Resumen](https://kinvecta.github.io/ai-training/es/sessions/7/summary.pdf) · [Ejercicios](https://kinvecta.github.io/ai-training/es/sessions/7/worksheet.pdf) |
+| [8](https://kinvecta.github.io/ai-training/es/sessions/8/) | [Cuenta el tiempo de revisión](https://kinvecta.github.io/ai-training/es/sessions/8/playground/) | [Resumen](https://kinvecta.github.io/ai-training/es/sessions/8/summary.pdf) · [Ejercicios](https://kinvecta.github.io/ai-training/es/sessions/8/worksheet.pdf) |
+| [A](https://kinvecta.github.io/ai-training/es/sessions/a/) | [Sigue el cierre de un ticket](https://kinvecta.github.io/ai-training/es/sessions/a/playground/) | [Resumen](https://kinvecta.github.io/ai-training/es/sessions/a/summary.pdf) · [Ejercicios](https://kinvecta.github.io/ai-training/es/sessions/a/worksheet.pdf) |
+| [B](https://kinvecta.github.io/ai-training/es/sessions/b/) | [Sigue la imagen aprobada](https://kinvecta.github.io/ai-training/es/sessions/b/playground/) | [Resumen](https://kinvecta.github.io/ai-training/es/sessions/b/summary.pdf) · [Ejercicios](https://kinvecta.github.io/ai-training/es/sessions/b/worksheet.pdf) |
+
 ## Cómo usar este curso
 
-Cada carpeta de sesión tiene el video, las diapositivas en PDF, la transcripción y un README con las ideas clave, los términos clave, un ejercicio de autoestudio, las seis preguntas de repaso con respuestas y lecturas recomendadas.
+Cada carpeta de sesión incluye el enlace al video, las diapositivas en PDF, la transcripción y un README con las ideas clave, los términos clave, un ejercicio de autoestudio, las seis preguntas de repaso con respuestas y lecturas recomendadas.
 
 **Para estudiar por tu cuenta**
 
 1. Ve el video en orden, desde la Sesión 1. Pausa en el ejercicio y hazlo antes de seguir.
 2. Abre el README de la sesión y responde las seis preguntas de "Pon a prueba lo aprendido" antes de abrir las respuestas.
-3. Haz el ejercicio de "Pruébalo" (10 a 20 minutos) con material propio que no sea sensible.
-4. Cierra con la regla de oro. Las diez juntas son el curso en diez líneas.
+3. Haz el ejercicio de "Pruébalo" (10 a 20 minutos) con los casos ficticios de la guía.
+4. Cierra con la regla de oro. Recuerda que incluso una lectura requiere permiso para ese registro y que un contenedor por sí solo no restringe la red.
 
 **Para dar la sesión a tu equipo**
 

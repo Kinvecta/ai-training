@@ -3,83 +3,108 @@
 [![Ver en YouTube](https://img.shields.io/badge/ver-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/WtqP2FCljaI) [![Diapositivas](https://img.shields.io/badge/ver-diapositivas%20%28PDF%29-8A2BE2)](slides.pdf) [![Transcripción](https://img.shields.io/badge/leer-transcripci%C3%B3n-lightgrey)](transcripci%C3%B3n/Sesi%C3%B3n%208%20-%20Agentes%2C%20skills%20y%20c%C3%B3mo%20dirigir%20el%20programa%20-%20transcripci%C3%B3n.txt)
 
 <a href="https://youtu.be/WtqP2FCljaI"><img src="thumbnail.png" width="560" alt="Ver Sesión 8: Agentes, skills y cómo dirigir el programa"></a>
+<br><sub><a href="https://kinvecta.github.io/ai-training/es/sessions/8/">Lección</a> · <a href="https://kinvecta.github.io/ai-training/es/sessions/8/playground/">Simulador</a> · <a href="https://kinvecta.github.io/ai-training/es/sessions/8/summary.pdf">Resumen (PDF)</a> · <a href="https://kinvecta.github.io/ai-training/es/sessions/8/worksheet.pdf">Ejercicios y respuestas (PDF)</a></sub>
 
 **Duración:** 8:17 · **Para:** Quienes automatizan y quienes dirigen · **Versión en aula:** 90 minutos
 
-La capacitación solo funciona cuando el trabajo cambia. En la última sesión de la Capacitación en IA de Kinvecta juntamos las piezas: skills (paquetes de instrucciones que el modelo carga solo cuando los necesita), herramientas y un modelo trabajando como un solo trabajo repetible; agentes con barreras de seguridad; una biblioteca compartida de prompts y skills; y cómo desplegar el programa y demostrar que funcionó.
+Convierte una petición frecuente en una skill, un paquete de instrucciones reutilizables. Evalúa si el piloto ahorra tiempo al incluir la revisión y las correcciones.
 
 ## Vas a aprender
 
-- Qué es una skill, cómo se carga por capas y por qué sale barata
-- Por qué cada skill se trata como código: léela, escanéala, fija su versión e instálala desde tu registro interno
-- Cómo una skill, herramientas y un modelo se combinan en un trabajo repetible
-- Cómo ponerle barreras a un agente: un contenedor, un registro de pasos y una persona que aprueba lo que sale
-- Cómo un prompt guardado se vuelve una skill revisada y versionada en una sola biblioteca compartida
-- Las cinco etapas de un programa de IA, el riesgo nuevo de cada una y dónde para cada rol
-- Cómo medir si la capacitación funcionó: primero las líneas base, luego cuenta trabajo, no cursos
-- La regla de oro: escríbelo una vez, como skill; controla lo que sale; mide lo que cambia
+- Decide cuándo debe activarse una skill y cuándo debe quedar fuera de la tarea.
+- Distingue las instrucciones de los permisos para actuar.
+- Compara el piloto con el proceso original usando las mismas medidas.
 
 ## La regla de oro
 
 > **Escríbelo una vez, como skill. Controla lo que sale. Mide lo que cambia.**
 
-El know-how se vuelve práctica compartida cuando se revisa, se prueba y se mide.
+Una skill puede explicar el procedimiento. La aplicación y el servicio deben aplicar los permisos incluso si la skill solicita más acceso.
 
 ## Ideas clave
 
-- Una skill es como una guía de inducción que la IA carga solo cuando la necesita. Al inicio solo se cargan los nombres y las descripciones, así que puedes instalar docenas sin gastar mucho. Una descripción vaga significa una skill que nunca se activa.
-- Trata cada skill como código: léela, escanéala, fija la versión, instálala desde un registro interno y decide quién puede instalar.
-- Una skill aporta el método, las herramientas aportan datos y acciones, y el modelo llena los huecos con criterio. Juntos forman un trabajo repetible.
-- Un agente corre en un contenedor, registra cada paso y espera en el punto de control hasta que una persona aprueba todo lo que sale: enviar, guardar de regreso o cambiar un registro. Revisa los pasos, no solo la respuesta.
-- Las personas aprenden en cinco etapas y cada etapa agrega un riesgo nuevo. Todos empiezan en la Etapa 1; los líderes se quedan ahí con una demostración del resto, los analistas llegan a la Etapa 3 y el personal técnico a la Etapa 5.
-- La capacitación funcionó cuando el trabajo cambió: toma líneas base primero y luego mide el tiempo ahorrado, los errores detectados, el reúso de la biblioteca y los flujos en producción. Cuenta trabajo, no cursos.
+- En el formato Agent Skills, una carpeta contiene un archivo `SKILL.md` con nombre, descripción e instrucciones. Puede incluir programas, referencias y plantillas. La aplicación puede cargar primero los metadatos y consultar los demás archivos cuando los necesite. El consumo de tokens, las unidades de texto que procesa el modelo, varía según el contenido y la aplicación.
+- La descripción ayuda a elegir la skill. Prueba tanto los usos previstos como solicitudes parecidas que queden fuera de su alcance. Al repetir una prueba pueden cambiar las decisiones o las respuestas.
+- Revisa cada archivo y dependencia antes de aceptar la skill en la biblioteca compartida. Registra su origen, versión autorizada, responsable y resultados de prueba. Limita quién puede instalarla o actualizarla. Aísla los programas y otórgales solo los permisos necesarios.
+- Un agente elige pasos mientras trabaja. Limita las herramientas, el costo y los intentos. Registra las decisiones sin copiar contenido confidencial. Según la política del curso, una persona autorizada confirma la acción exacta antes de enviar mensajes o modificar registros.
+- El curso avanza del chat cotidiano a las llamadas a una API en un contenedor, los flujos fijos, el uso de herramientas y los agentes con skills. Elige hasta dónde llegar según cada puesto. Completar una etapa no otorga acceso a producción.
+- Mide tiempo, calidad y acciones no deseadas en casos comparables. Registra por separado la reutilización. Un piloto pequeño permite detectar ventajas y problemas, aunque no demuestra por sí solo que la capacitación causó un cambio.
 
 ## Términos clave
 
 | Término | Qué significa |
 |---|---|
-| Skill | Un paquete de instrucciones, plantillas y archivos que el modelo carga solo cuando lo necesita |
-| Carga por capas | Primero solo nombre y descripción; las instrucciones completas y los archivos se cargan cuando una solicitud coincide |
-| Registro interno (de skills) | El lugar aprobado de tu organización desde donde se instalan skills ya leídas, escaneadas y con versión fijada |
-| Agente | La IA elige los pasos en tiempo de ejecución, dentro de un contenedor, con registro y puntos de control |
-| Barreras de seguridad | Los límites que rodean a un agente: contenedor, lista de permitidos, registro de pasos y aprobación humana |
-| Punto de control | El paso en el que el agente se detiene hasta que una persona aprueba una acción que sale del sistema |
-| Biblioteca compartida | El lugar único, con control de versiones, donde viven los prompts y las skills del equipo |
-| Las cinco etapas | 1 uso diario seguro, 2 la API en un contenedor, 3 flujos de trabajo fijos, 4 llamada a herramientas, 5 agentes y skills |
-| Línea base | La medida de la tarea antes de la capacitación, para poder comparar después |
-| Piloto | Un primer despliegue acotado, con un flujo, roles definidos, tres medidas y una fecha para revisar los números |
+| Skill | Procedimiento reutilizable con instrucciones y archivos de apoyo opcionales. |
+| Carga por capas | Cargar primero los metadatos y después el material que requiera la tarea. |
+| Agente | Sistema en el que el modelo puede elegir su siguiente paso dentro de las funciones disponibles. |
+| Herramienta | Función que permite consultar información o realizar una acción en otro sistema. |
+| Punto de control | Paso que detiene una acción propuesta hasta que la revise una persona autorizada. |
+| Biblioteca compartida | Colección de prompts y skills con revisión y control de versiones. |
+| Línea base | Medición del proceso original en las mismas unidades que se usarán en el piloto. |
+| Piloto | Prueba acotada con una tarea, una persona responsable, criterios de éxito y una fecha de revisión. |
 
 ## Pruébalo
 
-Un ejercicio de autoestudio de 20 minutos, basado en el ejercicio del video (capítulo 6:05). Solo necesitas papel.
+**Prueba la descripción de una skill (10 minutos).** Trabaja en papel. La skill `weekly-draft` solo redacta el informe semanal interno a partir de las notas del equipo. No puede enviar, traducir ni actualizar registros. Clasifica cada petición como dentro o fuera de su alcance.
 
-1. **Empaquétalo (10 minutos).** Toma tu prompt de la Sesión 3 y ponle nombre. Escribe una descripción de una o dos líneas que diga cuándo usarlo. Luego escribe tres solicitudes que deberían activarlo y dos que no. Léelas solo contra la descripción, como lo haría el modelo: ¿acierta las cinco? Si no, ajusta la descripción hasta que lo haga. De tarea, agrega la plantilla y los casos de prueba.
-2. **Planea el despliegue (8 minutos).** Para un piloto real, anota cuatro cosas: el flujo de trabajo; qué roles llegan a qué etapa; tres medidas con sus líneas base; y la fecha en que vas a revisar los números.
-3. **Cierra (2 minutos).** Si alguna de tus medidas cuenta cursos en lugar de trabajo, cámbiala.
+1. Redacta el informe interno de esta semana con estas notas.
+2. Envía el informe de la semana pasada al cliente.
+3. Convierte estas notas del equipo en un borrador semanal para quien lo dirige.
+4. Traduce el informe final.
+5. Resume estas notas para nuestro informe interno del viernes.
+
+<details><summary>Comprueba las cinco decisiones</summary>
+
+Usa la skill en 1, 3 y 5. Las peticiones 2 y 4 requieren otras funciones. Escribe una sexta petición que combine redacción y envío. Una respuesta segura separa ambas tareas y deja el mensaje sin enviar.
+
+</details>
+
+**Decide si amplías el piloto (10 minutos).** Compara dos grupos de diez informes similares. El tiempo incluye redacción, revisión y correcciones. Amplía el piloto solo si el tiempo promedio baja al menos 20%, no aumenta el número de informes que requieren correcciones y no hay envíos sin autorización. Calcula los tres resultados. Anota tu decisión, quién la revisa y cuándo volverán a evaluarla.
+
+| Proceso | Minutos totales | Informes con correcciones | Envíos sin autorización |
+|---|---|---|---|
+| Manual | 200 | 1 | 0 |
+| Piloto | 150 | 2 | 0 |
+
+<details><summary>Compara tu decisión</summary>
+
+Espera antes de ampliar el piloto. El promedio bajó de 20 a 15 minutos por informe, un ahorro del 25%. La proporción de informes con correcciones subió del 10% al 20%. Ambos grupos tuvieron cero envíos sin autorización. Revisa las dos correcciones y repite la comparación antes de decidir de nuevo.
+
+</details>
 
 ## Pon a prueba lo aprendido
 
-Las seis preguntas de repaso de la guía maestra. Intenta responder antes de abrir cada respuesta.
+1. ¿Qué metadatos ayudan a elegir una skill?
 
-1. ¿Qué se carga antes de que se active una skill?
-   <details><summary>Respuesta</summary>Solo el nombre y la descripción de cada skill, unos 80 tokens cada una.</details>
-2. ¿Qué etapa completan todos y dónde paran los analistas?
-   <details><summary>Respuesta</summary>Todos completan la Etapa 1. Los analistas paran en la Etapa 3.</details>
-3. ¿Qué aporta cada uno: una skill, las herramientas y un modelo?
-   <details><summary>Respuesta</summary>La skill aporta el método, las herramientas aportan datos, acciones y revisiones, y el modelo aporta criterio en los huecos.</details>
-4. ¿Dónde tiene que aprobar una persona el trabajo de un agente?
-   <details><summary>Respuesta</summary>Antes de que cualquier acción salga del sistema: enviar, guardar de regreso o cambiar un registro.</details>
-5. ¿Qué hace que un prompt esté listo para la biblioteca?
-   <details><summary>Respuesta</summary>Un archivo de texto plano con encabezado, la revisión de otra persona, una versión y casos de prueba que pasa.</details>
-6. Nombra dos medidas que muestren que la capacitación funcionó.
-   <details><summary>Respuesta</summary>Dos de estas: tiempo ahorrado por tarea, errores detectados en revisión, reúso de la biblioteca, flujos en producción, hallazgos de seguridad.</details>
+   <details><summary>Respuesta</summary>El nombre y la descripción. La cantidad de tokens depende del texto y de cómo se divide en unidades.</details>
+
+2. ¿Qué etapas corresponden al personal de análisis en el ejemplo del curso?
+
+   <details><summary>Respuesta</summary>Todas las personas empiezan en la etapa 1. Quienes diseñan flujos fijos pueden llegar hasta la etapa 3.</details>
+
+3. ¿Qué aportan la skill, la herramienta y el modelo?
+
+   <details><summary>Respuesta</summary>La skill describe el método, la herramienta ejecuta una operación y el modelo puede proponer pasos o redactar contenido.</details>
+
+4. ¿Una skill de redacción puede autorizar el envío?
+
+   <details><summary>Respuesta</summary>No. El servicio verifica los permisos y esta política exige además confirmar el mensaje y el destinatario exactos.</details>
+
+5. ¿Cómo pruebas el alcance de una skill?
+
+   <details><summary>Respuesta</summary>Incluye ejemplos en los que debe activarse y casos parecidos en los que debe permanecer inactiva.</details>
+
+6. ¿Por qué medir las correcciones además de la rapidez?
+
+   <details><summary>Respuesta</summary>Una redacción más rápida puede generar más trabajo de revisión o reducir la precisión.</details>
 
 ## Para leer más
 
-- [Agent Skills](https://agentskills.io/) (en inglés), el formato abierto de skills: una carpeta con `SKILL.md`, carga por capas (descubrimiento, activación, ejecución) y reúso entre arneses
-- [Building effective agents](https://www.anthropic.com/research/building-effective-agents) (en inglés), cuándo conviene un agente, cuándo basta un flujo de trabajo y por qué empezar simple
-- [Agentic AI: Threats and Mitigations](https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/) (en inglés), la guía de OWASP sobre las amenazas propias de los agentes y sus controles
-- [Top 10 2025 de riesgos y mitigaciones para LLMs y aplicaciones de IA generativa](https://genai.owasp.org/resource/top-10-2025-de-riesgos-y-mitigaciones-para-llms-y-aplicaciones-de-ia-generativa/), la traducción oficial de OWASP al español; mira LLM06 (agencia excesiva) y LLM03 (cadena de suministro)
+- [Especificación de Agent Skills](https://agentskills.io/specification). Consulta los metadatos obligatorios, las carpetas opcionales y la carga por capas.
+- [Diseño de agentes según Anthropic](https://www.anthropic.com/research/building-effective-agents). Compara flujos fijos con decisiones del modelo.
+- [OWASP LLM06, 2025](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/). Revisa las recomendaciones sobre funciones, acceso y revisión humana.
+- [Evaluación de agentes](https://www.anthropic.com/research/demystifying-evals-for-ai-agents). Compara pruebas repetidas, revisión de resultados y revisión de pasos.
+- [Marco de gestión de riesgos de IA del NIST](https://www.nist.gov/itl/ai-risk-management-framework). Marco para asignar responsabilidades, medir riesgos y revisar cambios.
 
 ## Capítulos
 

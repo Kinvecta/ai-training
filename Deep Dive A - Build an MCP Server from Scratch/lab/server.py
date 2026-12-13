@@ -47,14 +47,14 @@ def get_ticket(ticket_id: TicketId) -> Ticket:
     return Ticket(**TICKETS[ticket_id])
 
 
-# 2) Action tool that requires human confirmation (elicitation via a resolver)
+# 2) Action tool that requests client confirmation (elicitation via a resolver)
 class Confirm(BaseModel):
     confirm: bool = Field(description="Yes, close this ticket")
 
 
 async def confirm_close(ticket_id: str) -> Elicit[Confirm]:
-    """Resolver: always ask the human before closing."""
-    return Elicit(f"Close ticket {ticket_id}? This notifies the requester.", Confirm)
+    """Resolver: request a decision from the client before closing."""
+    return Elicit(f"Close ticket {ticket_id}? Lab only. No notification will be sent.", Confirm)
 
 
 @mcp.tool(
@@ -68,7 +68,7 @@ async def close_ticket(
     resolution: Annotated[str, Field(min_length=5, max_length=500)],
     confirm: Annotated[ElicitationResult[Confirm], Resolve(confirm_close)],
 ) -> str:
-    """Close a ticket with a resolution note. Asks the user to confirm first."""
+    """Close a ticket with a resolution note. Requests confirmation through the client."""
     if ticket_id not in TICKETS:
         raise ToolError(f"No ticket {ticket_id}.")
     match confirm:

@@ -1,4 +1,9 @@
 {% extends "base.html" %}
+{% from "experiment.html" import diagram, experiment, reference with context %}
+{% macro watch(item) %}
+<blockquote class="plain video-cue"><strong>{{ t('Watch for this','Fíjate en esto') }}</strong>{{ item.case.watch }}
+<a href="https://youtu.be/{{ item.video }}?t={{ item.clip.seconds }}">▶ {{ item.clip.stamp }} · {{ item.clip.title }}</a></blockquote>
+{% endmacro %}
 {% macro activity(item) %}
 {% set q = item.quiz %}
 <section class="sec challenge" id="case-{{ item.key }}">
@@ -39,11 +44,18 @@
 <a href="{{ home }}start/">{{ t('Choose a learning path','Elige una ruta') }}</a>
 <a href="{{ home }}practice/">{{ t('Try a scenario','Practica con un caso') }}</a>
 <a href="{{ home }}labs/">{{ t('Explore the labs','Explora los laboratorios') }}</a></p>
-{{ activity(lessons[0]) }}
+<section class="sec" data-replay="4" hidden></section>
+<p class="linkrow" align="center"><a href="{{ lessons[3].url }}playground/">{{ t('Try the context budget','Prueba la ventana de contexto') }}</a><a href="{{ lessons[1].url }}playground/">{{ t('Compare models','Compara modelos') }}</a><a href="{{ lessons[7].url }}playground/">{{ t('Measure review time','Mide el tiempo de revisión') }}</a></p>
+<section class="sec feature">
+<h2>{{ t('One support desk, ten decisions','Una mesa de ayuda, diez decisiones') }}</h2>
+<p>{{ t('A customer reports that the VPN disconnects every 30 minutes. Can you spot the unsupported claim in the reply? Follow this fictional support desk from the first draft through software release.', 'Un cliente reporta que la VPN se desconecta cada 30 minutos. ¿Detectas el error en la respuesta? Sigue el trabajo de esta mesa de ayuda ficticia desde el primer borrador hasta la publicación del software.') }}</p>
+{{ diagram(lessons[2]) }}
+<p class="linkrow"><a class="primary" href="{{ lessons[2].url }}playground/">{{ t('Check the reply','Revisa la respuesta') }}</a><a href="{{ home }}interactive/">{{ t('All ten playgrounds','Los diez simuladores') }}</a></p>
+</section>
 <div id="course">{{ catalog() }}</div>
 <h2 id="resources">{{ t('Teach or study on your own','Imparte el curso o estudia a tu ritmo') }}</h2>
 <p>{{ t('Use the master guide to plan a workshop. The quick reference collects the ten rules of thumb on one page.','Usa la guía maestra para preparar un taller. La guía rápida reúne las diez reglas de oro en una página.') }}</p>
-<p class="linkrow"><a href="https://www.youtube.com/playlist?list={{ t('PLQqgikRVyDAM','PLPYZqM8a_06M') }}">{{ t('YouTube playlist','Lista de YouTube') }}</a><a href="{{ home }}master-guide.pdf">{{ t('Master guide','Guía maestra') }} (PDF)</a><a href="{{ home }}quick-reference.pdf">{{ t('Quick reference','Guía rápida') }} (PDF)</a><a href="{{ home }}glossary/">{{ menu.glossary }}</a><a href="{{ home }}course/">{{ t('All ten rules','Las diez reglas') }}</a></p>
+<p class="linkrow"><a href="https://www.youtube.com/playlist?list={{ t('PLQqgikRVyDAM','PLPYZqM8a_06M') }}">{{ t('YouTube playlist','Lista de YouTube') }}</a><a href="{{ home }}workbook.pdf">{{ t('Workbook','Cuaderno de prácticas') }} (PDF)</a><a href="{{ home }}master-guide.pdf">{{ t('Original guide','Guía original') }} (PDF)</a><a href="{{ home }}quick-reference.pdf">{{ t('Quick reference','Guía rápida') }} (PDF)</a><a href="{{ home }}glossary/">{{ menu.glossary }}</a><a href="{{ home }}course/">{{ t('All ten rules','Las diez reglas') }}</a><a href="{{ home }}sources/">{{ t('Sources','Fuentes') }}</a></p>
 {{ body|safe }}
 <h2 id="maintenance">{{ t('Maintenance and security','Mantenimiento y seguridad') }}</h2>
 <blockquote class="alert alert-warning">{{ warning|safe }}</blockquote>
@@ -51,20 +63,60 @@
 <h1>{{ title }}</h1><p>{{ description }}</p>
 {{ catalog() }}
 <h2 id="rules">{{ t('Ten rules of thumb','Diez reglas de oro') }}</h2>
+<p>{{ t('These are memory aids from the recordings. Even read-only tools need authorization for each record. Configure network restrictions separately from container packaging. Human approval here is a course policy.', 'Son recordatorios de las grabaciones. Hasta las herramientas de lectura requieren autorización para cada registro. Configura las restricciones de red por separado del contenedor. La aprobación humana es una política de este curso.') }}</p>
 {% for item in lessons %}<p><a href="{{ item.url }}">{{ item.label }}</a> · {{ item.rule }}</p>{% endfor %}
 {% elif page == 'lesson' %}
 <h1>{{ title }}</h1>
+<blockquote class="plain"><strong>{{ t('In plain words','En pocas palabras') }}</strong>{{ lesson.case.plain }}</blockquote>
 <ul class="facts">{% for k,v in lesson.facts %}<li><span class="k">{{ k }}</span><span class="v">{{ v }}</span></li>{% endfor %}</ul>
 <div class="yt-facade" data-yt="{{ lesson.video }}"><a class="yt-link" href="https://youtu.be/{{ lesson.video }}"><img src="{{ lesson.url }}thumbnail.jpg" alt="{{ t('Play','Reproducir') }} · {{ title }}"><span class="yt-play"></span></a></div>
 <p class="linkrow"><a href="https://youtu.be/{{ lesson.video }}">{{ t('Watch on YouTube','Ver en YouTube') }}</a><a href="{{ lesson.url }}slides.pdf">{{ t('Slides','Diapositivas') }} (PDF)</a>
 <a href="{{ lesson.url }}transcript.txt">{{ t('Transcript','Transcripción') }} (TXT)</a></p>
+{{ watch(lesson) }}
+<section class="sec">
+<h2>{{ lesson.case.title }}</h2>
+{{ diagram(lesson) }}<p>{{ lesson.case.scenario }}</p>
+<p class="linkrow"><a class="primary" href="{{ lesson.url }}playground/">{{ t('Try it in the playground','Pruébalo en el simulador') }}</a><a href="{{ lesson.url }}summary/">{{ t('Review the worked example','Ver el ejemplo resuelto') }}</a></p></section>
 {{ body|safe }}
+{% elif page == 'interactive' %}
+<h1>{{ title }}</h1><p>{{ description }}</p>
+<p>{{ t('These simulations use fictional data. No model, API key or installation is required.', 'Los simuladores usan datos ficticios. No necesitas un modelo, una clave de API ni instalar software.') }}</p>
+<ul class="cards">{% for item in lessons %}<li><span class="ep">{{ item.label }}</span>
+<strong><a href="{{ item.url }}playground/">{{ item.case.title }}</a></strong>
+{{ diagram(item) }}<p>{{ item.case.question }}</p><div class="links"><a href="{{ item.url }}playground/">{{ t('Run the experiment','Haz la prueba') }}</a></div></li>{% endfor %}</ul>
+{% elif page == 'playground' %}
+<h1>{{ t('Playground','Simulador') }} · {{ lesson.label }}</h1>
+{{ watch(lesson) }}
+{% if lesson.key in ['2','4','8'] %}<section class="sec" data-replay="{{ lesson.key }}" hidden></section>{% endif %}
+{{ experiment(lesson) }}
+<section class="sec"><h2>{{ t('Change the case','Cambia el caso') }}</h2>
+<p>{{ lesson.case.task }}</p><details><summary>{{ t('Check your reasoning','Revisa tu razonamiento') }}</summary><p>{{ lesson.case.answer }}</p></details>{{ reference(lesson) }}</section>
+<p class="linkrow"><a href="{{ lesson.url }}practice/">{{ t('Open worksheet','Abrir ejercicios') }}</a><a href="{{ home }}interactive/">{{ menu.interactive }}</a></p>
+{% elif page == 'summary' %}
+{% set c = lesson.case %}
+<h1>{{ c.title }}</h1><p>{{ c.plain }}</p>{{ diagram(lesson) }}
+<section class="sec"><h2>{{ t('Worked example','Ejemplo resuelto') }}</h2>
+<p>{{ c.scenario }}</p>
+<p><b>{{ c.controls[0][1] }} · {{ c.controls[1][2] }}</b></p>
+<p>{{ c.question }} <b>{{ c.labels[c.results[1][0]] }}.</b> {{ c.results[1][1] }}</p>
+<h3>{{ t('What changes if you switch the first setting?', '¿Qué cambia si modificas la primera opción?') }}</h3>
+<p><b>{{ c.controls[0][2] }} · {{ c.controls[1][2] }}</b></p><p>{{ c.results[3][1] }}</p>
+</section>
+<blockquote class="plain"><strong>{{ t('What to check','Qué revisar') }}</strong>{{ c.lesson }}</blockquote>
+{{ reference(lesson) }}<p class="linkrow"><a href="{{ lesson.url }}playground/">{{ t('Test another combination','Prueba otra combinación') }}</a></p>
 {% elif page == 'practice' %}
 <h1>{{ title }}</h1><p>{{ description }}</p>
+<p>{{ t('The workbook collects ten summaries, ten worksheets and ten answer keys. Print pages 11–20 for a class.', 'El cuaderno reúne diez resúmenes, diez hojas de trabajo y diez páginas de respuestas. Imprime las páginas 11 a 20 para tu grupo.') }}</p>
+<p class="linkrow"><a class="primary" href="{{ home }}workbook.pdf">{{ t('Workbook','Cuaderno de prácticas') }} (PDF)</a><a href="{{ home }}interactive/">{{ menu.interactive }}</a><a href="{{ home }}sources/">{{ t('Sources','Fuentes') }}</a></p>
 <ul class="cards">{% for item in lessons %}<li><span class="ep">{{ item.label }}</span><strong><a href="{{ item.url }}practice/">{{ item.quiz[0][es] }}</a></strong>
-<div class="links"><a href="{{ item.url }}practice/#review">{{ t('Review questions','Preguntas de repaso') }}</a></div></li>{% endfor %}</ul>
+<p class="linkrow"><a href="{{ item.url }}summary.pdf">{{ t('Summary','Resumen') }} (PDF)</a><a href="{{ item.url }}worksheet.pdf">{{ t('Worksheet','Ejercicios') }} (PDF)</a></p>
+<div class="links"><a href="{{ item.url }}summary/">{{ t('Summary','Resumen') }}</a> · <a href="{{ item.url }}playground/">{{ t('Playground','Simulador') }}</a> · <a href="{{ item.url }}practice/#review">{{ t('Review questions','Preguntas de repaso') }}</a></div></li>{% endfor %}</ul>
 {% elif page == 'exercise' %}
-<h1>{{ title }}</h1>{{ activity(lesson) }}{{ body|safe }}
+<h1>{{ title }}</h1>{{ activity(lesson) }}
+<section class="sec"><h2>{{ t('Work it out','Resuelve el caso') }}</h2><p>{{ lesson.case.scenario }}</p><p><b>{{ lesson.case.task }}</b></p>
+<details><summary>{{ t('Compare your answer','Compara tu respuesta') }}</summary><p>{{ lesson.case.answer }}</p></details>
+<a href="{{ lesson.url }}playground/">{{ t('Test the settings','Prueba las opciones') }}</a></section>
+{{ body|safe }}
 {% elif page == 'labs' %}
 <h1>{{ title }}</h1><p>{{ description }}</p>
 <blockquote class="alert alert-warning">{{ warning|safe }}</blockquote>
@@ -80,11 +132,12 @@
 {% for name, goal, sequence in paths %}
 <section class="sec"><h2>{{ name }}</h2><p>{{ goal }}</p>
 <p class="linkrow">{% for i in sequence %}<a href="{{ lessons[i].url }}">{{ lessons[i].label }}</a>{% endfor %}</p></section>{% endfor %}
-<p class="linkrow"><a href="https://www.youtube.com/playlist?list={{ t('PLQqgikRVyDAM','PLPYZqM8a_06M') }}">{{ t('YouTube playlist','Lista de YouTube') }}</a><a href="{{ home }}master-guide.pdf">{{ t('Master guide','Guía maestra') }} (PDF)</a><a href="{{ home }}quick-reference.pdf">{{ t('Quick reference','Guía rápida') }} (PDF)</a></p>
+<p class="linkrow"><a href="https://www.youtube.com/playlist?list={{ t('PLQqgikRVyDAM','PLPYZqM8a_06M') }}">{{ t('YouTube playlist','Lista de YouTube') }}</a><a href="{{ home }}workbook.pdf">{{ t('Workbook','Cuaderno de prácticas') }} (PDF)</a><a href="{{ home }}master-guide.pdf">{{ t('Original guide','Guía original') }} (PDF)</a><a href="{{ home }}quick-reference.pdf">{{ t('Quick reference','Guía rápida') }} (PDF)</a></p>
 {% elif page == 'notfound' %}
 <h1>Page not found · Página no encontrada</h1><p><a href="{{ base }}">AI Training</a> · <a href="{{ base }}es/">Capacitación en IA</a></p>
 {% else %}
 <h1>{{ title }}</h1>
+{% if page == 'transcript' %}<p>{{ t('This transcript follows the 2026 recording. For corrections and updated exercises, see the','Esta transcripción corresponde a la grabación de 2026. Consulta las correcciones y los ejercicios actualizados en la') }} <a href="{{ lesson.url }}">{{ t('lesson notes','lección') }}</a>.</p>{% endif %}
 {% if page == 'lab' %}<p class="linkrow"><a href="{{ source }}">{{ t('Open on GitHub','Ver en GitHub') }}</a><a href="{{ home }}labs/">All labs</a></p><blockquote class="alert alert-warning">{{ warning|safe }}</blockquote>{% endif %}
 {{ body|safe }}
 {% endif %}

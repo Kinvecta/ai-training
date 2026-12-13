@@ -3,124 +3,116 @@
 [![Watch on YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/LbK3n2ddfek) [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](slides.pdf) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](transcript/Session%205%20-%20APIs%2C%20Endpoints%20and%20Containers%20-%20transcript.txt)
 
 <a href="https://youtu.be/LbK3n2ddfek"><img src="thumbnail.png" width="560" alt="Watch Session 5: APIs, endpoints and containers"></a>
+<br><sub><a href="https://kinvecta.github.io/ai-training/sessions/5/">Lesson</a> · <a href="https://kinvecta.github.io/ai-training/sessions/5/playground/">Interactive playground</a> · <a href="https://kinvecta.github.io/ai-training/sessions/5/summary.pdf">One-page summary (PDF)</a> · <a href="https://kinvecta.github.io/ai-training/sessions/5/worksheet.pdf">Worksheet and answers (PDF)</a></sub>
 
 **Length:** 6:07 · **For:** Automators · **Classroom version:** 90 minutes
 
-When your own software calls an AI model, there's no chat app in between, so your team owns the controls. Session 5 of the Kinvecta AI training series explains what changes when code calls the model, where the API comes from, and how containers keep it safe. No coding needed.
+A weekly script sends a contract to a model for a summary. Who decides which service gets the text, which files the script can read and who sees the result?
 
 ## What you'll learn
 
-- What changes when your code calls the model: the six jobs the chat app used to do for you
-- The three front doors to the same model (vendor API, cloud provider, approved platform), and why you authorize first
-- Four habits that make switching vendors a one-line change: endpoint in config, pinned model version, one request shape, allow-list
-- How a container seals your code in, with one way out
-- The four run controls: secrets at run time, a pinned model, logging, and rate and cost limits
-- Why chat plus an API already gets most teams to Stage 3
+- Compare three ways to access a model through an API.
+- Identify the controls your application needs around a model call.
+- Check what a container can actually reach.
 
 ## Rule of thumb
 
 > **Call it from code. Keep the endpoint in config. Seal it in a container.**
 
+“Seal it” describes a design goal. Docker enables outgoing connections by default. Your team must restrict network access and decide which files to share.
+
 ## Key ideas
 
-- When your code calls the model through the API, your software becomes the harness. The six jobs the chat app did now belong to your team: instructions, data handling, logging, keys and network, review, and cost limits.
-- The API is not the chat app. The terms, data retention and authorization are different, so check them before you build.
-- There are three front doors to the same model: the vendor's own API, a cloud provider's hosted version, and your organization's approved platform. The model behind every door is the same; the contract changes. Choose the door by its terms and approvals first, then the model.
-- Four habits make a switch a one-line change: endpoint in config, pinned model version (never "latest"), one request shape, and an allow-list for that one endpoint.
-- Every harness runs sealed in a container with one way out. A call to the approved endpoint goes through; a request to any other website, or a reach for the host's own files, is blocked at the wall, so an injected instruction has nowhere to send your data.
-- Every run leaves a record: secrets injected at run time, a pinned model, an audit log, and rate and cost limits. Chat plus an API already gets a team to Stage 3.
+- Your software becomes the harness around the model. Assign responsibility for instructions, data handling, logging, credentials and network access, human review and spending limits.
+- Consider the model vendor, a cloud provider or an internal gateway. Check approval for the data, retention terms and available model versions for each service. An approval for the chat app may exclude the API.
+- Keep the endpoint in reviewed configuration. When you change providers, check credentials, request fields, limits and response formats. Run the same sample tasks before switching.
+- Give the container only the files it needs. Share inputs as read-only when possible. Enforce outbound restrictions with network controls and check that an unapproved destination is blocked.
+- Supply keys at run time. Record the run ID, prompt and model versions, usage and review decision. Keep keys and sensitive text out of logs. Set limits on calls and spending, and check which limits actually stop work.
 
 ## Key terms
 
 | Term | Plain-language meaning |
 |---|---|
-| API | The way one piece of software talks to another. Your code sends a request to the model and gets an answer back, with no chat app in between. |
-| Endpoint | The address your code sends the request to. The same model can sit behind a vendor endpoint, a cloud provider endpoint or your organization's approved platform. |
-| Harness | Everything around the model that decides what it gets and what it may do. When you call the API, your own software is the harness. |
-| Config | Settings kept outside the code, such as the endpoint and the model version, so a change is one line, not a rewrite. |
-| Pinned model version | Naming one exact model version instead of "latest", so the model only changes when you decide, after tests pass. |
-| Allow-list | The short list of addresses the container is permitted to reach. Everything else is blocked. |
-| Container | A sealed box that holds the reviewed libraries, your code and the saved prompt, with one way out to the approved endpoint. |
-| Secrets store | Where keys live. The key is injected at run time, never written into code, prompts or logs. |
-| Audit log | The record of each run: who ran it, which prompt, which model, how many tokens, and who reviewed it. |
-| Rate and cost limits | Caps on how often the workflow may call the model and how much it may spend, so a loop can't run up the bill. |
+| API | An interface for software to request a service and receive a response. |
+| Endpoint | The address that receives a request. |
+| Gateway | A service between an application and one or more providers that can enforce shared policies. |
+| Pinned version | An explicit version identifier where the provider offers one. Check retirement dates and test replacements. |
+| Container | An isolated process with its own view of files and networking. Its permissions depend on its configuration. |
+| Bind mount | A host file or directory shared with a container. Docker allows writes by default on these mounts. |
+| Allowlist | A list of permitted destinations. A network control must enforce it. |
+| Secrets store | A service that controls access to credentials such as API keys. |
+| Audit log | A record of who did what, when and with what result. |
+| Budget alert | A notification at a spending threshold. A hard limit must also stop new requests. |
 
 ## Try it
 
-About 15 minutes. Paper or a text file is enough; you don't need to run anything.
+**Review a sample design (5 minutes).** Use this fictional pseudocode on paper. Identify one problem on each of lines 1, 2, 3, 4 and 6.
 
-**Part A: read it (5 minutes).** Here is the pseudocode from the exercise slide, where `doc` is the file being summarized. Find five problems. Hints: key, endpoint, model, prompt, reply.
-
-```
-1  API_KEY = "sk-4f9a..."
+```text
+1  API_KEY = "example-only"
 2  url = "https://api.vendor.example/v1"
 3  model = "latest"
-4  prompt = "Summarize this: " + doc
+4  prompt = "Summarize: " + doc
 5  reply = send(url, API_KEY, model, prompt)
 6  print(reply)
 ```
 
-<details><summary>Check your answers</summary>
+<details><summary>Compare your five fixes</summary>
 
-1. The key is pasted into the code (line 1). It belongs in a secrets store and should be injected at run time.
-2. The endpoint is hard-coded (line 2). It belongs in config, so switching doors is a one-line change and the allow-list can match it.
-3. The model is "latest" (line 3). Pin an exact version, and switch on purpose after tests pass.
-4. The prompt is typed inline (line 4). Load a saved, versioned prompt from the library instead.
-5. The reply is printed and that's the end (line 6). Nothing is logged, no one reviews it, and there is no rate or cost limit.
-
-If you found the key first, you're not alone.
+1. Obtain the key from a secrets store at run time.
+2. Load the approved endpoint from configuration.
+3. Specify a tested version when available.
+4. Use reviewed instructions and pass the document separately as untrusted input. This separation alone cannot prevent prompt injection.
+5. Route the draft to an authorized reviewer. Printing the whole reply can expose sensitive text in logs.
 
 </details>
 
-**Part B: box it (10 minutes).** Imagine a weekly contract-summary workflow that runs on made-up sample documents (no real contracts needed). Fill in the blank container:
+**Test the boundaries (10 minutes).** Design a weekly summary job for fictional contracts. Allow one model endpoint, one read-only input folder and at most three calls per run. Predict the result of each attempt below and name the control responsible.
 
-| | Your answer |
-|---|---|
-| Inside the container | |
-| The one endpoint it can reach | |
-| Where the key comes from | |
-| What each run logs | |
-| Its rate and cost limit | |
+1. The first call sends approved sample text to the configured service.
+2. The program tries to overwrite an input.
+3. It contacts a second, unapproved service.
+4. It requests a fourth call after three completed calls.
 
-<details><summary>One good answer</summary>
+<details><summary>Expected results</summary>
 
-Inside: the reviewed libraries, your code and the saved summary prompt. One endpoint: the approved model endpoint named in config, and nothing else. Key: injected at run time from the secrets store. Each run logs: who ran it, which prompt version, which model version, how many tokens, and who reviewed the output. Limit: a cap on calls per hour and a spend limit per week that stops the run when it's reached.
+Allow the first call. The read-only mount blocks the write, the network policy blocks the second destination and the request counter refuses call four before sending it. Record all four decisions without storing contract text.
 
 </details>
 
 ## Check your understanding
 
-1. When your code calls the model instead of the chat app, what does your team now have to handle?
+1. Which six responsibilities move into the application design?
 
-   <details><summary>Answer</summary>The six jobs the chat app did: instructions (saved prompts), data handling, logging, keys and network, human review, and cost limits.</details>
+   <details><summary>Answer</summary>Instructions, data handling, logging, keys and networking, review and spending limits.</details>
 
-2. Name the three kinds of endpoint.
+2. Name three possible routes to a model.
 
-   <details><summary>Answer</summary>The vendor's own API, a cloud provider's hosted version, and an approved platform or gateway.</details>
+   <details><summary>Answer</summary>The vendor API, a cloud provider and an internal gateway.</details>
 
-3. Which do you choose first, the door or the model, and why?
+3. Can you use an API because the chat app was approved?
 
-   <details><summary>Answer</summary>The door. The model behind every door is the same; what changes is the contract: terms, data retention and approval.</details>
+   <details><summary>Answer</summary>Check the approval for that API, data type and use. Terms and retention may differ.</details>
 
-4. Why keep the endpoint in config?
+4. Why keep the endpoint in configuration?
 
-   <details><summary>Answer</summary>So switching is a one-line change, and the network allow-list can match it.</details>
+   <details><summary>Answer</summary>You can change the address without editing application code. A new provider may still require code changes and testing.</details>
 
-5. What can a container reach?
+5. What stops a container from reaching other services?
 
-   <details><summary>Answer</summary>Only the approved model endpoint and any approved tool servers. Everything else, including the host's own files, is blocked.</details>
+   <details><summary>Answer</summary>An enforced network policy. Docker permits outbound connections by default.</details>
 
-6. Name the four run controls.
+6. Will an alert stop a fourth call?
 
-   <details><summary>Answer</summary>Secrets injected at run time from a secrets store, a pinned model version, an audit log of every run, and rate and cost limits.</details>
+   <details><summary>Answer</summary>An alert only notifies someone. The application or service must enforce the limit.</details>
 
 ## Further reading
 
-- [The Twelve-Factor App: Config](https://12factor.net/config). The classic case for keeping settings such as endpoints out of the code.
-- [OWASP Secrets Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html). How to keep keys out of code, repositories and logs.
-- [NIST SP 800-190: Application Container Security Guide](https://csrc.nist.gov/pubs/sp/800/190/final). The reference guide to container risks and countermeasures.
-- [What is a container?](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/) (Docker docs). A short, plain introduction to what a container is and isn't.
-- [OWASP API Security Top 10](https://api-security.owasp.org/). The most common ways APIs go wrong, and what to ask for.
+- [Docker networking](https://docs.docker.com/engine/network/). See the default bridge and outbound connectivity.
+- [Docker bind mounts](https://docs.docker.com/engine/storage/bind-mounts/). Check the default write access and read-only option.
+- [OWASP Secrets Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html). Review storage, access and rotation of credentials.
+- [Anthropic’s SDK compatibility guide](https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/openai-sdk). A concrete example of provider-specific feature differences.
+- [Google Cloud budgets](https://docs.cloud.google.com/billing/docs/how-to/budgets). Compare alerts with enforced spending caps.
 
 ## Chapters
 

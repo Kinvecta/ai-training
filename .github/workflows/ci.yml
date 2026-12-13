@@ -61,3 +61,33 @@ jobs:
         run: npm run typecheck
       - name: End-to-end test
         run: npm test
+
+  container-lab:
+    name: Build and check the local ticket desk image
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build from the two lab directories and check the read-only container
+        shell: bash
+        run: |
+          context=$(mktemp -d)
+          cp "Deep Dive A - Build an MCP Server from Scratch/lab/"{server.py,app.py,requirements.txt} "$context/"
+          cp "Deep Dive B - DevSecOps Containers, Scanning and CI-CD/lab/"{Dockerfile,.dockerignore} "$context/"
+          base=python:3.13-slim
+          digest=$(docker buildx imagetools inspect "$base" | awk '/^Digest:/ {print $2}')
+          [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+          docker build -t ticket-desk:ci --build-arg BASE_IMAGE="$base@$digest" --build-arg GIT_SHA="$GITHUB_SHA" "$context"
+          cid=$(docker run --detach --read-only --network none --health-interval=3s ticket-desk:ci)
+          trap 'docker rm -f "$cid"' EXIT
+          for _ in {1..20}; do
+            if [[ $(docker inspect -f '{{.State.Health.Status}}' "$cid") == healthy ]]; then
+              docker exec "$cid" python -c 'import os; assert os.getuid() == 65532'
+              exit 0
+            fi
+            sleep 2
+          done
+          docker logs "$cid"
+          exit 1

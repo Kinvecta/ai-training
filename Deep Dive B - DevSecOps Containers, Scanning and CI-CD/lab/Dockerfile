@@ -10,7 +10,7 @@
 # ---------- Build stage: has pip and build tools; nothing from here ships unless copied ----------
 # Pin the base by digest. The tag is kept for humans; the digest is what Docker checks.
 # Resolve the digest for the tag you choose, then paste it after the @:
-#   docker buildx imagetools inspect python:3.13-slim --format '{{json .Manifest.Digest}}'
+#   docker buildx imagetools inspect python:3.13-slim   # use the first Digest entry
 # Until you do, the line below builds from the tag alone. Step 1 of the walkthrough is to pin it.
 ARG BASE_IMAGE=python:3.13-slim
 FROM ${BASE_IMAGE} AS build
@@ -23,8 +23,9 @@ WORKDIR /app
 
 # Dependencies first, so this layer is cached until requirements.txt changes.
 COPY requirements.txt .
-# The lab pins exact versions. For production, generate hashes too and add --require-hashes:
-#   pip-compile --generate-hashes requirements.in
+# The lab pins the direct dependency. For production, lock transitive dependencies with hashes:
+#   pip-compile --generate-hashes --output-file=requirements.lock requirements.txt
+#   pip install --require-hashes -r requirements.lock   # copy the lock into the stage first
 RUN python -m venv /opt/venv && /opt/venv/bin/pip install -r requirements.txt
 
 # Only the files the server needs. .dockerignore keeps tests, caches and local env files out of the context.
@@ -55,6 +56,10 @@ COPY --from=build /app/server.py /app/app.py ./
 USER 65532:65532
 
 EXPOSE 8000
+
+# Liveness only. This verifies a listener, while the Inspector checks MCP behavior.
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+    CMD ["python", "-c", "import socket; socket.create_connection(('127.0.0.1', 8000), timeout=3).close()"]
 
 # Listen on all interfaces inside the container; publish it to localhost only on the host:
 #   docker run --rm --read-only -p 127.0.0.1:8000:8000 ticket-desk:dev

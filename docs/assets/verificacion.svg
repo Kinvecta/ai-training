@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 182" role="img">
+<title>Registro original → Dos afirmaciones → Verificar ambas</title>
+<defs><pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r=".85" fill="#34516f"/></pattern></defs>
+<rect width="750" height="182" rx="16" fill="#07192f"/><rect width="750" height="182" rx="16" fill="url(#grid)" opacity=".65"/>
+<path d="M179 74h141m-9 -8 9 8 -9 8" stroke="#87a7c9" stroke-width="2" fill="none"/>
+<circle cx="249" cy="74" r="5" fill="#8fc6ff" stroke="#07192f" stroke-width="2"/>
+<g transform="translate(124 74) scale(1)" stroke="#8fc6ff" fill="none"><circle r="43" fill="#0b213e" stroke-width="1.5"/><circle r="38" opacity=".35" stroke-dasharray="2 5"/><path transform="translate(-24 -24)" d="M4 10H44V19A5 5 0 0 0 44 29V38H4V29A5 5 0 0 0 4 19Z M30 10V15M30 21V27M30 33V38M12 20H23M12 27H20" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></g><text x="124" y="151" text-anchor="middle" fill="#f3f8ff" font-family="Arial, sans-serif" font-size="18" font-weight="bold">Registro original</text>
+<path d="M430 74h141m-9 -8 9 8 -9 8" stroke="#87a7c9" stroke-width="2" fill="none"/>
+<circle cx="500" cy="74" r="5" fill="#ffc400" stroke="#07192f" stroke-width="2"/>
+<g transform="translate(375 74) scale(1)" stroke="#ffc400" fill="none"><circle r="43" fill="#0b213e" stroke-width="1.5"/><circle r="38" opacity=".35" stroke-dasharray="2 5"/><path transform="translate(-24 -24)" d="M6 42L9 30L34 5Q36 3 38 5L43 10Q45 12 43 14L18 39Z M9 30L18 39M29 10L38 19M26 42H44" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></g><text x="375" y="151" text-anchor="middle" fill="#f3f8ff" font-family="Arial, sans-serif" font-size="18" font-weight="bold">Dos afirmaciones</text>
+<g transform="translate(626 74) scale(1)" stroke="#56e5bc" fill="none"><circle r="43" fill="#0b213e" stroke-width="1.5"/><circle r="38" opacity=".35" stroke-dasharray="2 5"/><path transform="translate(-24 -24)" d="M24 4A20 20 0 1 0 44 24A20 20 0 0 0 24 4 M13 24L21 32L36 16" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></g><text x="626" y="151" text-anchor="middle" fill="#f3f8ff" font-family="Arial, sans-serif" font-size="18" font-weight="bold">Verificar ambas</text>
+</svg>

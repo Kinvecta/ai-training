@@ -3,83 +3,96 @@
 [![Ver en YouTube](https://img.shields.io/badge/ver-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/_XREIO0OWW0) [![Diapositivas](https://img.shields.io/badge/ver-diapositivas%20%28PDF%29-8A2BE2)](slides.pdf) [![Transcripción](https://img.shields.io/badge/leer-transcripci%C3%B3n-lightgrey)](transcripci%C3%B3n/Sesi%C3%B3n%204%20-%20Tokens%2C%20contexto%20y%20c%C3%B3mo%20encuentra%20la%20IA%20tus%20datos%20-%20transcripci%C3%B3n.txt)
 
 <a href="https://youtu.be/_XREIO0OWW0"><img src="thumbnail.png" width="560" alt="Ver Sesión 4: Tokens, contexto y cómo encuentra la IA tus datos"></a>
+<br><sub><a href="https://kinvecta.github.io/ai-training/es/sessions/4/">Lección</a> · <a href="https://kinvecta.github.io/ai-training/es/sessions/4/playground/">Simulador</a> · <a href="https://kinvecta.github.io/ai-training/es/sessions/4/summary.pdf">Resumen (PDF)</a> · <a href="https://kinvecta.github.io/ai-training/es/sessions/4/worksheet.pdf">Ejercicios y respuestas (PDF)</a></sub>
 
 **Duración:** 8:17 · **Para:** Todos · **Versión en aula:** 90 minutos
 
-¿Por qué te sorprendió la factura de la IA? ¿Por qué se le olvidó lo que dijiste? ¿Por qué no encontró la tabla? Las tres quejas tienen la misma causa: lo que el modelo puede ver. La Sesión 4 de la Capacitación en IA de Kinvecta explica los tokens (los pedazos de texto que el modelo lee y escribe), la ventana de contexto y las distintas formas en que las herramientas de IA obtienen tus datos.
+Tu equipo necesita el total exacto de 300 facturas y un resumen de la política de reembolsos. ¿Qué tarea requiere consultar una base de datos y cuál requiere localizar el texto adecuado?
 
 ## Vas a aprender
 
-- Qué es un token y por qué los códigos y las cifras cuestan más
-- Los tipos de tokens (entrada, salida, razonamiento, caché, imagen, herramientas y embedding) y cuánto cuesta cada uno
-- Qué llena la ventana de contexto y por qué el caché abarata las instrucciones que no cambian
-- Por qué los chats largos cuestan más en cada turno
-- Cómo encuentra la IA tus datos: búsqueda semántica, por palabras clave, agéntica, consultas estructuradas y recuperación multimodal
-- Cómo elegir el buscador según los datos, y por qué un índice de búsqueda es un tema de seguridad
-- La regla de oro: manda menos, guarda en caché lo que no cambia y usa el buscador correcto
+- Estima por separado el costo de entrada y de salida con un ejemplo resuelto.
+- Explica cómo influyen el límite de contexto, el historial y el caché en los resultados y el costo.
+- Elige cómo obtener la información y verifica si la persona tiene permiso para verla.
 
 ## La regla de oro
 
 > **Manda menos. Guarda en caché lo que no cambia. Usa el buscador correcto.**
 
-El modelo solo ve lo que le mandas y lo que le regresan los buscadores.
-
 ## Ideas clave
 
-- Un token son más o menos cuatro caracteres, unas tres cuartas partes de una palabra en inglés. Los códigos y las cifras usan más, y cada proveedor cuenta distinto.
-- La ventana de contexto es un solo presupuesto fijo que comparte todo: instrucciones, herramientas, historial, documentos, la pregunta y la respuesta. Lo que mandas cuesta más que lo que recibes.
-- Los chats largos salen más caros en cada turno porque se reenvía toda la conversación. Empieza un chat nuevo cuando cambie el tema.
-- El caché abarata el inicio que no cambia: un prefijo estable con las instrucciones, las definiciones de herramientas y los documentos de referencia.
-- El modelo solo ve lo que le regresan los buscadores. Hay seis formas de obtener datos: todo en el contexto, búsqueda semántica, búsqueda por palabras clave, búsqueda agéntica, consultas estructuradas y recuperación multimodal. Elige según el dato, no según la moda.
-- Un índice de búsqueda es una copia de tus datos, muchas veces guardada en otro lado. Necesita las mismas reglas de acceso y aprobaciones que la fuente.
+- **Cuenta según el modelo.** Un token es una unidad de texto. Cuatro caracteres por token es una aproximación para algunos textos en inglés. El idioma, la puntuación, las cifras y la forma en que el modelo divide el texto cambian el conteo. Usa el contador del modelo para planear y los registros del servicio para comprobar el consumo real.
+- **Reserva espacio para la respuesta.** Las instrucciones, las definiciones de herramientas, el historial, los documentos y la pregunta pueden ocupar contexto. Consulta los límites de entrada, de salida y del conjunto cuando corresponda. El sistema podría rechazar, recortar o resumir una solicitud larga. Incluso un fragmento que cabe puede pasar inadvertido.
+- **Revisa el desglose del consumo.** Incluir más historial puede aumentar la entrada que se cobra en cada turno. Las aplicaciones también pueden resumir el historial o elegir mensajes relevantes. Si se repite el inicio de la solicitud, leerlo del caché puede costar menos. Antes de calcular el ahorro revisa la longitud mínima, la vigencia y los cargos por escritura y almacenamiento.
+- **Elige la fuente según la pregunta.** Para calcular totales, usa una consulta estructurada y revisa filtros, fechas y unidades. Combina palabras clave y búsqueda semántica cuando varíe la redacción. Verifica el documento de origen, la fecha y el fragmento pertinente antes de usar la respuesta.
+- **Respeta los permisos.** Un índice puede contener texto, metadatos o representaciones numéricas de documentos. Aplica los permisos de la persona antes de devolver resultados. Comprueba que al quitarle acceso a una fuente también deje de aparecer su contenido en las búsquedas.
 
 ## Términos clave
 
 | Término | Qué significa |
 |---|---|
-| Token | Un pedazo de texto que el modelo lee y escribe; más o menos tres cuartas partes de una palabra en inglés |
-| Ventana de contexto | El presupuesto fijo de tokens que comparten instrucciones, herramientas, historial, documentos, pregunta y respuesta |
-| Prompt de sistema | Las instrucciones que el arnés (en inglés, harness) agrega a cada solicitud antes de tu pregunta |
-| Caché (guardar en caché) | Reutilizar el prefijo que no cambia entre solicitudes para que cueste menos; en México se dice "el caché" |
-| Tokens de razonamiento | Los tokens que el modelo gasta pensando antes de responder; también se cobran |
-| Embedding | Una representación numérica del significado de un texto; es lo que usa la búsqueda semántica |
-| Búsqueda semántica | Encuentra pasajes por significado, aunque no usen las mismas palabras |
-| Búsqueda por palabras clave | Encuentra coincidencias exactas: números de ticket, nombres, códigos |
-| Consulta estructurada | Una pregunta a una base de datos o a una hoja de cálculo; la respuesta correcta para sumas y totales |
-| RAG (generación aumentada por recuperación) | El patrón de buscar primero y mandarle al modelo solo los pasajes que encontró |
-| Índice de búsqueda | Una copia de tus datos preparada para buscar; necesita las mismas reglas de acceso que la fuente |
+| Tokenizador | Reglas y software que dividen el texto en tokens. |
+| Entrada y salida | Lo que recibe y genera el modelo. Las tarifas varían según el modelo y el servicio. |
+| Ventana de contexto | Cantidad de información que el modelo puede procesar en una solicitud. |
+| Caché | Trabajo de procesamiento guardado para reutilizarlo, por ejemplo al repetir el inicio de una solicitud. |
+| Tokens de razonamiento | Tokens que algunos modelos usan para pasos intermedios. Revisa cómo los cuenta y cobra el servicio. |
+| Embedding | Representación numérica que permite comparar elementos por similitud. |
+| Búsqueda semántica | Encuentra fragmentos por su significado aunque las palabras sean distintas. |
+| Búsqueda por palabras clave | Localiza términos en texto indexado. Para un identificador, conviene filtrar por coincidencia exacta en su campo. |
+| Consulta estructurada | Petición sobre campos concretos, como sumar importes de facturas por moneda. |
+| RAG | Generación aumentada por recuperación. El sistema agrega al contexto material recuperado para generar una respuesta. |
 
 ## Pruébalo
 
-Un ejercicio de autoestudio de 15 minutos, basado en el ejercicio del video (capítulo 6:40).
+**Calcula un estimado mensual (7 minutos).** Usa estas tarifas ficticias en dólares estadounidenses, sin caché ni cargos adicionales. Cada solicitud usa 1,200 tokens de entrada y 300 de salida. El millón de tokens de entrada cuesta $2 y el de salida $8. Tu equipo hace 1,000 solicitudes. ¿Cuánto paga? ¿Qué cambia si quitas 300 tokens de entrada innecesarios por solicitud?
 
-1. **Cuéntalo (7 minutos).** Pega uno de tus propios prompts, que no sea sensible, en un contador de tokens aprobado (casi todos los proveedores publican uno). Anota los tokens de entrada y de salida. Multiplica por cuántas veces se corre al mes. Luego pregúntate: ¿cuánto ahorraría un prompt más corto, o el caché del prefijo que no cambia?
-2. **Encuéntralo (6 minutos).** Para seis preguntas reales, elige el buscador correcto (todo en el contexto, semántica, palabras clave, agéntica, consulta estructurada o recuperación multimodal): una política de trabajo remoto; un número de ticket; el gasto total por proveedor; una diapositiva del organigrama; la lógica de reintentos en tu código; y un reporte de tres páginas.
-3. **Cierra (2 minutos).** Si elegiste búsqueda semántica para el gasto total, piénsalo otra vez: los totales salen de una consulta estructurada, no de pasajes parecidos.
+<details><summary>Ver el cálculo</summary>
+
+- La entrada cuesta 1,200 × 1,000 ÷ 1,000,000 × $2 = $2.40.
+- La salida cuesta 300 × 1,000 ÷ 1,000,000 × $8 = $2.40.
+- El total es de $4.80. Con 900 tokens de entrada y la misma salida, baja a $4.20. Ahorras $0.60. Verifica que la versión corta conserve la precisión.
+
+</details>
+
+**Elige un método (8 minutos).** Decide cómo buscar una política vigente, localizar la solicitud INC-20418, sumar facturas por proveedor, interpretar un organigrama, rastrear reintentos en código y resumir un informe breve. Para cada caso, anota qué verificarías antes de usar el resultado.
+
+<details><summary>Métodos sugeridos</summary>
+
+1. Combina palabras clave y búsqueda semántica para la política. Verifica la fecha de entrada en vigor.
+2. Filtra por el identificador exacto de la solicitud. Confirma que pertenezca a la cuenta correcta.
+3. Agrupa y suma las facturas aprobadas con una consulta estructurada. Revisa monedas y duplicados.
+4. Usa recuperación multimodal para localizar el organigrama. Revisa en la imagen original quién le reporta a quién.
+5. Busca el nombre de la función o permite que un agente autorizado rastree archivos relacionados. Confirma la versión activa y las pruebas.
+6. Incluye el informe completo si tienes autorización y cabe en la ventana de contexto. Compara el resumen con el original.
+
+</details>
 
 ## Pon a prueba lo aprendido
 
-Las seis preguntas de repaso de la guía maestra. Intenta responder antes de abrir cada respuesta.
+1. ¿Basta dividir los caracteres entre cuatro para contar tokens?
+   <details><summary>Respuesta</summary>Solo sirve como aproximación para algunos textos en inglés. Usa el tokenizador del modelo.</details>
 
-1. ¿Más o menos cuánto texto es un token?
-   <details><summary>Respuesta</summary>Unos cuatro caracteres, o tres cuartas partes de una palabra en inglés. Los códigos y las cifras usan más.</details>
-2. ¿Por qué los chats largos cuestan más en cada turno?
-   <details><summary>Respuesta</summary>Cada turno reenvía el prompt de sistema y todo el historial.</details>
-3. ¿Qué comparte la ventana de contexto?
-   <details><summary>Respuesta</summary>Todo lo que se manda y la respuesta: instrucciones, herramientas, historial, documentos, la pregunta y la salida.</details>
-4. ¿Qué abarata el caché?
-   <details><summary>Respuesta</summary>Un prefijo estable que se repite: instrucciones, definiciones de herramientas, documentos de referencia.</details>
-5. Menciona tres formas en que la IA obtiene datos.
-   <details><summary>Respuesta</summary>Tres de estas: todo en el contexto, búsqueda semántica, búsqueda por palabras clave, búsqueda agéntica, consultas estructuradas, recuperación multimodal.</details>
-6. ¿Por qué un índice de búsqueda es un tema de seguridad?
-   <details><summary>Respuesta</summary>Es una copia de los datos, muchas veces guardada en otro lado, así que necesita las mismas reglas de acceso y aprobaciones que la fuente.</details>
+2. ¿Cada turno cuesta más que el anterior?
+   <details><summary>Respuesta</summary>No. Depende del historial incluido, la longitud de la respuesta, el uso del caché y el plan de precios.</details>
+
+3. ¿Una ventana amplia garantiza que el modelo use cada detalle?
+   <details><summary>Respuesta</summary>No. Comprueba los datos importantes en el original aunque quepa todo el documento.</details>
+
+4. ¿Cuándo puede ayudar el caché?
+   <details><summary>Respuesta</summary>Cuando las solicitudes repiten un prefijo que cumple los requisitos, el caché sigue vigente y el ahorro supera los cargos adicionales.</details>
+
+5. ¿Cómo verificarías el total de las facturas?
+   <details><summary>Respuesta</summary>Revisa filtros, fechas y monedas de la consulta. Luego compara el total con los registros originales.</details>
+
+6. ¿Por qué probar el acceso después de cambiar permisos?
+   <details><summary>Respuesta</summary>Un índice puede tardar en actualizarse. Confirma que los registros restringidos queden fuera de los resultados.</details>
 
 ## Para leer más
 
-- [Comprender y contar tokens](https://ai.google.dev/gemini-api/docs/tokens?hl=es-419), la explicación de Google en español: qué es un token, cuántos caracteres son y cómo contarlos antes de mandar una solicitud
-- [Introducción a los modelos de lenguaje grandes](https://developers.google.com/machine-learning/crash-course/llm?hl=es-419), módulo en español sobre tokens y contexto en los modelos de lenguaje
-- [Generación aumentada por recuperación (RAG)](https://learn.microsoft.com/es-es/azure/search/retrieval-augmented-generation-overview), la descripción de Microsoft Learn en español del patrón de buscar primero y mandar solo lo encontrado
-- [Top 10 2025 de riesgos y mitigaciones para LLMs y aplicaciones de IA generativa](https://genai.owasp.org/resource/top-10-2025-de-riesgos-y-mitigaciones-para-llms-y-aplicaciones-de-ia-generativa/), la traducción oficial de OWASP al español; mira LLM08 (debilidades de vectores y embeddings) y LLM10 (consumo sin límites)
+- [La guía de tokens de OpenAI](https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens) explica las diferencias entre idiomas y modelos (en inglés).
+- Anthropic explica [las ventanas de contexto](https://platform.claude.com/docs/en/build-with-claude/context-windows) y [el uso del caché](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) en sus modelos (en inglés).
+- [El estudio de Liu y su equipo](https://arxiv.org/abs/2307.03172) examinó cómo influye la posición de la información relevante (en inglés).
+- Microsoft explica [la búsqueda híbrida](https://learn.microsoft.com/es-es/azure/search/hybrid-search-overview) y [los permisos por documento](https://learn.microsoft.com/es-es/azure/search/search-document-level-access-overview) en Azure AI Search.
 
 ## Capítulos
 

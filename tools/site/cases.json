@@ -1,0 +1,1082 @@
+{
+  "1": {
+    "icons": [
+      "ticket",
+      "brain",
+      "branch"
+    ],
+    "source": "Anthropic · Building effective agents",
+    "url": "https://www.anthropic.com/research/building-effective-agents",
+    "en": {
+      "title": "Who chooses the next step?",
+      "plain": "Look at the decisions the software delegates. A model can write every word in a reply while a fixed workflow still controls delivery.",
+      "scenario": "TCK-1001 says the VPN drops every 30 minutes. The desk can follow a fixed checklist or let a model choose the next diagnostic step. A separate setting controls whether a person reviews the reply.",
+      "steps": [
+        "Read the ticket",
+        "Draft a reply",
+        "Choose the next step"
+      ],
+      "question": "Does this design delegate the next step to the model?",
+      "controls": [
+        [
+          "Decision maker",
+          "Fixed checklist",
+          "Model"
+        ],
+        [
+          "Before delivery",
+          "Send automatically",
+          "Wait for review"
+        ]
+      ],
+      "labels": [
+        "No",
+        "Yes"
+      ],
+      "results": [
+        [
+          0,
+          "The checklist controls the sequence. Automatic delivery raises the stakes of a bad draft."
+        ],
+        [
+          0,
+          "A person reviews the reply. The checklist still determines the steps."
+        ],
+        [
+          1,
+          "The model chooses the next step. Automatic delivery also removes the final review."
+        ],
+        [
+          1,
+          "The model chooses the next step even though a person controls delivery."
+        ]
+      ],
+      "lesson": "Who chooses the steps and who approves the result are separate design decisions. Check both when comparing tools.",
+      "task": "A timer starts a report. A model writes the summary and a manager approves it. What would turn this fixed process into an agentic one?",
+      "answer": "Let the model choose which investigation to run next based on its findings. Removing the manager alone only changes approval.",
+      "watch": "Watch the three lanes appear. Identify who chooses the second step in each lane."
+    },
+    "es-MX": {
+      "title": "¿Quién elige el siguiente paso?",
+      "plain": "Revisa qué decisiones delegas. Un modelo puede redactar toda la respuesta mientras un flujo fijo controla el envío.",
+      "scenario": "El ticket TCK-1001 reporta que la VPN se desconecta cada 30 minutos. El equipo puede seguir una lista fija o dejar que el modelo elija el siguiente paso de diagnóstico. La revisión se configura por separado.",
+      "steps": [
+        "Leer el ticket",
+        "Redactar",
+        "Elegir el paso"
+      ],
+      "question": "¿El modelo elige el siguiente paso en este diseño?",
+      "controls": [
+        [
+          "Quién decide",
+          "Lista fija",
+          "Modelo"
+        ],
+        [
+          "Antes del envío",
+          "Enviar en automático",
+          "Esperar revisión"
+        ]
+      ],
+      "labels": [
+        "No",
+        "Sí"
+      ],
+      "results": [
+        [
+          0,
+          "La lista define la secuencia. El envío automático aumenta el impacto de un error."
+        ],
+        [
+          0,
+          "Una persona revisa la respuesta. La lista sigue definiendo los pasos."
+        ],
+        [
+          1,
+          "El modelo elige el siguiente paso y el envío automático elimina la revisión final."
+        ],
+        [
+          1,
+          "El modelo elige el siguiente paso aunque una persona controle el envío."
+        ]
+      ],
+      "lesson": "Elegir los pasos y aprobar el resultado son decisiones distintas. Revisa ambas al comparar herramientas.",
+      "task": "Un temporizador inicia un reporte. Un modelo lo resume y una gerente lo aprueba. ¿Qué cambio convertiría este flujo fijo en uno con un agente?",
+      "answer": "Dejar que el modelo elija qué investigar según sus hallazgos. Quitar la revisión solo cambia la aprobación.",
+      "watch": "Sigue las tres columnas. Identifica quién elige el segundo paso en cada una."
+    },
+    "chapter": 13
+  },
+  "2": {
+    "icons": [
+      "stack",
+      "compare",
+      "chart"
+    ],
+    "source": "OpenAI · Evaluation best practices",
+    "url": "https://platform.openai.com/docs/guides/evaluation-best-practices",
+    "en": {
+      "title": "Can the team switch models?",
+      "plain": "A model can pass more tests overall while failing the cases that matter most. Set the acceptance criteria before you compare results.",
+      "scenario": "On the same 10 tickets, model A gets 8 right and misses no urgent cases. B gets 9 right but misses the urgent VPN issue TCK-1001. The team requires at least 8 correct replies. Try adding a second requirement.",
+      "steps": [
+        "10 tickets",
+        "Same rubric",
+        "Release decision"
+      ],
+      "question": "Does this model meet the selected criteria?",
+      "controls": [
+        [
+          "Candidate",
+          "A · 8/10",
+          "B · 9/10"
+        ],
+        [
+          "Urgent cases",
+          "Count in total only",
+          "Require all correct"
+        ]
+      ],
+      "labels": [
+        "Hold",
+        "Pass"
+      ],
+      "results": [
+        [
+          1,
+          "A meets the 8/10 minimum exactly."
+        ],
+        [
+          1,
+          "A meets both conditions. Neither of its two errors affects an urgent case."
+        ],
+        [
+          1,
+          "B scores 9/10. The total conceals the missed urgent case."
+        ],
+        [
+          0,
+          "B clears the overall threshold but misses TCK-1001. Investigate before switching."
+        ]
+      ],
+      "lesson": "This small example illustrates a decision rule. Test a representative sample repeatedly before drawing conclusions about a real model.",
+      "task": "Model C gets 17 of 20 right and misses one urgent ticket. Apply an 80% minimum and require all urgent cases. Show the calculation.",
+      "answer": "17 ÷ 20 = 85%. The overall score passes, but the missed urgent case blocks release under this policy.",
+      "watch": "Follow the score line through a model change. What else could cause a drop if the model stayed the same?"
+    },
+    "es-MX": {
+      "title": "¿Conviene cambiar de modelo?",
+      "plain": "Un modelo puede mejorar el promedio y fallar en los casos más importantes. Define los criterios de aceptación antes de comparar resultados.",
+      "scenario": "En los mismos 10 tickets, el modelo A acierta en 8 y atiende bien todos los urgentes. B acierta en 9, pero falla en el caso urgente de la VPN, TCK-1001. El equipo exige al menos 8 aciertos. Prueba un segundo requisito.",
+      "steps": [
+        "10 tickets",
+        "Mismos criterios",
+        "Decisión"
+      ],
+      "question": "¿El modelo cumple los criterios elegidos?",
+      "controls": [
+        [
+          "Candidato",
+          "A · 8/10",
+          "B · 9/10"
+        ],
+        [
+          "Casos urgentes",
+          "Solo cuentan en el total",
+          "Exigir todos correctos"
+        ]
+      ],
+      "labels": [
+        "Detener",
+        "Aprobar"
+      ],
+      "results": [
+        [
+          1,
+          "A cumple justo con el mínimo de 8 aciertos."
+        ],
+        [
+          1,
+          "A cumple ambas condiciones. Ninguno de sus dos errores afecta un caso urgente."
+        ],
+        [
+          1,
+          "B logra 9 aciertos. El promedio oculta el error en el caso urgente."
+        ],
+        [
+          0,
+          "B supera el mínimo, pero falla en el ticket TCK-1001. Investiga antes de cambiar."
+        ]
+      ],
+      "lesson": "Este ejemplo ilustra una regla de decisión. Repite las pruebas con una muestra representativa antes de evaluar un modelo real.",
+      "task": "C acierta en 17 de 20 casos y falla en uno urgente. Exige 80% de aciertos y todos los urgentes correctos. Muestra el cálculo.",
+      "answer": "17 ÷ 20 = 85%. Supera el mínimo, pero el error en el caso urgente impide aprobar el cambio con esta regla.",
+      "watch": "Sigue la línea de resultados al cambiar de modelo. ¿Qué podría causar una caída sin cambiar el modelo?"
+    },
+    "chapter": 10
+  },
+  "3": {
+    "icons": [
+      "ticket",
+      "pen",
+      "check"
+    ],
+    "source": "NIST · AI 600-1",
+    "url": "https://doi.org/10.6028/NIST.AI.600-1",
+    "en": {
+      "title": "Catch a confident mistake",
+      "plain": "Compare each claim with the original record. A correct number in one sentence tells you nothing about the next sentence.",
+      "scenario": "The entire source record reads “TCK-1001. VPN drops every 30 minutes. Status open. Priority high.” Choose the two claims to include in a draft.",
+      "steps": [
+        "Original record",
+        "Two claims",
+        "Verify both"
+      ],
+      "question": "Does the record support both claims?",
+      "controls": [
+        [
+          "Frequency",
+          "Every 15 minutes",
+          "Every 30 minutes"
+        ],
+        [
+          "Status",
+          "Open",
+          "Resolved"
+        ]
+      ],
+      "labels": [
+        "Revise",
+        "Supported"
+      ],
+      "results": [
+        [
+          0,
+          "The status matches, but the record says 30 minutes. Correct the interval."
+        ],
+        [
+          0,
+          "Both claims conflict with the record. Check the interval and status independently."
+        ],
+        [
+          1,
+          "The interval and status match. The record still says nothing about the cause."
+        ],
+        [
+          0,
+          "The interval matches. The record gives no evidence of a fix and explicitly says open."
+        ]
+      ],
+      "lesson": "A source can support a symptom without establishing a cause. If a cause matters, ask for the diagnostic evidence.",
+      "task": "Write one sentence that includes the reported symptom and priority without inventing a cause or promising a fix.",
+      "answer": "“The high-priority ticket reports that the VPN disconnects every 30 minutes.” The sentence attributes the report and leaves the cause open.",
+      "watch": "Pause on the draft and mark each number before the checks appear. What would you compare it with?"
+    },
+    "es-MX": {
+      "title": "Detecta un error convincente",
+      "plain": "Compara cada afirmación con el registro original. Una cifra correcta en una oración no garantiza que la siguiente sea cierta.",
+      "scenario": "El registro completo dice “TCK-1001. La VPN se desconecta cada 30 minutos. Estado abierto. Prioridad alta”. Elige dos afirmaciones para el borrador.",
+      "steps": [
+        "Registro original",
+        "Dos afirmaciones",
+        "Verificar ambas"
+      ],
+      "question": "¿El registro respalda ambas afirmaciones?",
+      "controls": [
+        [
+          "Frecuencia",
+          "Cada 15 minutos",
+          "Cada 30 minutos"
+        ],
+        [
+          "Estado",
+          "Abierto",
+          "Resuelto"
+        ]
+      ],
+      "labels": [
+        "Corregir",
+        "Con respaldo"
+      ],
+      "results": [
+        [
+          0,
+          "El estado coincide, pero el registro dice 30 minutos. Corrige el intervalo."
+        ],
+        [
+          0,
+          "Ambas afirmaciones contradicen el registro. Verifica el intervalo y el estado por separado."
+        ],
+        [
+          1,
+          "El intervalo y el estado coinciden. Aún no conocemos la causa."
+        ],
+        [
+          0,
+          "El intervalo coincide. El registro dice que el caso sigue abierto y no menciona una solución."
+        ]
+      ],
+      "lesson": "Una fuente puede respaldar un síntoma sin establecer la causa. Si necesitas la causa, pide evidencia del diagnóstico.",
+      "task": "Escribe una oración con el síntoma reportado y la prioridad. Evita inventar una causa o prometer una solución.",
+      "answer": "“El ticket de prioridad alta reporta que la VPN se desconecta cada 30 minutos”. La oración indica la fuente y deja abierta la causa.",
+      "watch": "Pausa en el borrador y marca cada cifra antes de que aparezcan las verificaciones. ¿Con qué la compararías?"
+    },
+    "chapter": 8
+  },
+  "4": {
+    "icons": [
+      "stack",
+      "filter",
+      "meter"
+    ],
+    "source": "OpenAI · Conversation state",
+    "url": "https://platform.openai.com/docs/guides/conversation-state",
+    "en": {
+      "title": "Make room for an answer",
+      "plain": "A context budget has to cover the request and the response. Count the instructions and the material retrieved for this request.",
+      "scenario": "Assume a 4,000-token window. The ticket and instructions take 600 tokens. The approved guide has 2,800 tokens, but its VPN section takes only 700. Reserve room for a reply.",
+      "steps": [
+        "600 fixed",
+        "Guide or excerpt",
+        "4,000 total"
+      ],
+      "question": "Will the request and the reserved reply fit?",
+      "controls": [
+        [
+          "Reference",
+          "Full guide · 2,800",
+          "VPN section · 700"
+        ],
+        [
+          "Reply allowance",
+          "500 tokens",
+          "1,000 tokens"
+        ]
+      ],
+      "labels": [
+        "Over budget",
+        "Fits"
+      ],
+      "results": [
+        [
+          1,
+          "3,900 tokens used. The remaining 100 leave little margin for additional instructions."
+        ],
+        [
+          0,
+          "4,400 tokens needed. Reduce input or the reply allowance by at least 400."
+        ],
+        [
+          1,
+          "1,800 tokens used. There are 2,200 left. Check that the excerpt includes the relevant exceptions."
+        ],
+        [
+          1,
+          "2,300 tokens used. The request leaves 1,700 for other context."
+        ]
+      ],
+      "lesson": "These numbers are illustrative. Tokenization and overhead vary by model. Check the provider’s limits and any reasoning allowance.",
+      "task": "A second excerpt adds 1,900 tokens to the VPN section. Keep the 1,000-token reply. How much must you cut?",
+      "answer": "600 + 700 + 1,900 + 1,000 = 4,200. Keep the 1,000-token reply and remove at least 200 input tokens.",
+      "watch": "Watch the context window fill from the bottom. Which layers grow when you add a document? Where does the reply fit?"
+    },
+    "es-MX": {
+      "title": "Deja espacio para la respuesta",
+      "plain": "La ventana de contexto debe cubrir la solicitud y la respuesta. Cuenta también las instrucciones y el material recuperado.",
+      "scenario": "Supón una ventana de 4,000 tokens, las unidades de texto del modelo. El ticket y las instrucciones ocupan 600. La guía autorizada ocupa 2,800 y su sección de VPN solo 700. Reserva espacio para responder.",
+      "steps": [
+        "600 fijos",
+        "Guía o sección",
+        "4,000 en total"
+      ],
+      "question": "¿Caben la solicitud y el espacio reservado para la respuesta?",
+      "controls": [
+        [
+          "Referencia",
+          "Guía completa · 2,800",
+          "Sección de VPN · 700"
+        ],
+        [
+          "Espacio para responder",
+          "500 tokens",
+          "1,000 tokens"
+        ]
+      ],
+      "labels": [
+        "Excede el límite",
+        "Sí cabe"
+      ],
+      "results": [
+        [
+          1,
+          "Se usan 3,900 tokens. Los 100 restantes dejan poco margen para más instrucciones."
+        ],
+        [
+          0,
+          "Se necesitan 4,400 tokens. Recorta al menos 400 de la entrada o de la reserva."
+        ],
+        [
+          1,
+          "Se usan 1,800 tokens y quedan 2,200. Verifica que el fragmento incluya las excepciones relevantes."
+        ],
+        [
+          1,
+          "Se usan 2,300 tokens y quedan 1,700 para más contexto."
+        ]
+      ],
+      "lesson": "Las cifras son ilustrativas. La división del texto y los costos adicionales en tokens dependen del modelo. Revisa sus límites y la reserva para razonamiento.",
+      "task": "Agrega otro fragmento de 1,900 tokens a la sección de VPN. Conserva 1,000 para la respuesta. ¿Cuánto debes recortar?",
+      "answer": "600 + 700 + 1,900 + 1,000 = 4,200. Conserva los 1,000 tokens para la respuesta y quita al menos 200 de la entrada.",
+      "watch": "Observa cómo se llena la ventana de contexto desde abajo. ¿Qué crece al agregar un documento? ¿Dónde cabe la respuesta?"
+    },
+    "chapter": 5
+  },
+  "5": {
+    "icons": [
+      "box",
+      "route",
+      "shield"
+    ],
+    "source": "Docker · Networking overview",
+    "url": "https://docs.docker.com/engine/network/",
+    "en": {
+      "title": "Trace an API request",
+      "plain": "The address in configuration tells the application where to send a request. A network policy can restrict which destinations it can reach.",
+      "scenario": "The ticket service runs in a container. Production should use only the approved gateway. Assume both destinations are reachable unless this exercise’s network rule blocks one.",
+      "steps": [
+        "Ticket service",
+        "Network rule",
+        "Destination"
+      ],
+      "question": "Can the request reach the configured destination?",
+      "controls": [
+        [
+          "Address",
+          "Approved gateway",
+          "Test server"
+        ],
+        [
+          "Outbound traffic",
+          "Both allowed",
+          "Gateway only"
+        ]
+      ],
+      "labels": [
+        "Blocked",
+        "Reachable"
+      ],
+      "results": [
+        [
+          1,
+          "The gateway is reachable. The policy would also allow the test server."
+        ],
+        [
+          1,
+          "The configured gateway is on the allowed list. Authentication is still a separate check."
+        ],
+        [
+          1,
+          "The request can reach the wrong server. Check the configured address before using real data."
+        ],
+        [
+          0,
+          "The rule blocks the test server. Correct the address before retrying."
+        ]
+      ],
+      "lesson": "Packaging an app in a container does not create a destination allowlist. Test connectivity with synthetic requests in an authorized environment.",
+      "task": "The gateway is reachable but returns an authorization error. Would opening access to the test server solve the problem? What should you check?",
+      "answer": "Keep the destination restriction. Check the configured service identity and the permissions required by the gateway, without printing credentials.",
+      "watch": "Trace the arrows leaving the container. Which rule would a network administrator need to enforce?"
+    },
+    "es-MX": {
+      "title": "Sigue una solicitud a la API",
+      "plain": "La dirección configurada indica a dónde envía solicitudes la aplicación. Una política de red puede limitar los destinos a los que tiene acceso.",
+      "scenario": "El servicio de tickets corre en un contenedor. En producción solo debe usar la puerta de enlace autorizada. En este ejercicio ambos destinos son accesibles salvo que la regla de red bloquee uno.",
+      "steps": [
+        "Servicio",
+        "Regla de red",
+        "Destino"
+      ],
+      "question": "¿Puede llegar la solicitud al destino configurado?",
+      "controls": [
+        [
+          "Dirección",
+          "Puerta autorizada",
+          "Servidor de pruebas"
+        ],
+        [
+          "Tráfico de salida",
+          "Ambos permitidos",
+          "Solo la puerta autorizada"
+        ]
+      ],
+      "labels": [
+        "Bloqueado",
+        "Accesible"
+      ],
+      "results": [
+        [
+          1,
+          "La puerta es accesible. La política también permite el servidor de pruebas."
+        ],
+        [
+          1,
+          "La regla permite llegar a la puerta configurada. Todavía falta comprobar la autenticación."
+        ],
+        [
+          1,
+          "La solicitud puede llegar al servidor equivocado. Revisa la dirección antes de usar datos reales."
+        ],
+        [
+          0,
+          "La regla bloquea el servidor de pruebas. Corrige la dirección antes de volver a intentar."
+        ]
+      ],
+      "lesson": "Empaquetar una aplicación en un contenedor no restringe por sí solo los destinos. Prueba la conexión con datos ficticios en un entorno autorizado.",
+      "task": "La puerta es accesible, pero devuelve un error de autorización. ¿Serviría permitir el servidor de pruebas? ¿Qué revisarías?",
+      "answer": "Conserva la restricción. Revisa la identidad del servicio y los permisos que exige la puerta de enlace sin mostrar las credenciales.",
+      "watch": "Sigue las flechas que salen del contenedor. ¿Qué regla tendría que aplicar quien administra la red?"
+    },
+    "chapter": 7
+  },
+  "6": {
+    "icons": [
+      "pen",
+      "check",
+      "send"
+    ],
+    "source": "Anthropic · Building effective agents",
+    "url": "https://www.anthropic.com/research/building-effective-agents",
+    "en": {
+      "title": "Stop a bad handoff",
+      "plain": "An approval applies to a particular draft. A missing field or a later edit should send the work back for review.",
+      "scenario": "A weekly digest needs a ticket ID and approval for this exact draft. The workflow checks the ID first. Assume all other fields are valid.",
+      "steps": [
+        "Draft digest",
+        "Validate ID",
+        "Approve and send"
+      ],
+      "question": "Does the workflow send the digest?",
+      "controls": [
+        [
+          "Ticket ID",
+          "Missing",
+          "TCK-1001"
+        ],
+        [
+          "Approval",
+          "Earlier draft",
+          "Current draft"
+        ]
+      ],
+      "labels": [
+        "Hold",
+        "Send"
+      ],
+      "results": [
+        [
+          0,
+          "The first check fails. Restore the ID, then request approval for the corrected draft."
+        ],
+        [
+          0,
+          "Even an approved draft needs a ticket ID. Correct the record and ask again."
+        ],
+        [
+          0,
+          "The ID passes, but the approval belongs to a different version."
+        ],
+        [
+          1,
+          "The ID is present and the reviewer approved this version. The simulated workflow sends one digest."
+        ]
+      ],
+      "lesson": "A format check can catch a missing ID. It cannot tell you whether the draft describes the right ticket.",
+      "task": "The reviewer approves version 3. An editor changes the recipient and saves version 4. Which checks must run again?",
+      "answer": "Validate the new recipient against the permitted list and obtain approval for version 4. Record which version was sent.",
+      "watch": "Find the failed row in the validation checklist. Predict which step stops before delivery."
+    },
+    "es-MX": {
+      "title": "Detén una entrega incompleta",
+      "plain": "Una aprobación corresponde a un borrador concreto. Si falta un campo o alguien modifica el texto, vuelve a pedir una revisión.",
+      "scenario": "El resumen semanal requiere el identificador del ticket y la aprobación de este borrador exacto. El flujo revisa primero el identificador. Los demás campos son válidos.",
+      "steps": [
+        "Borrador",
+        "Validar ID",
+        "Aprobar y enviar"
+      ],
+      "question": "¿El flujo envía el resumen?",
+      "controls": [
+        [
+          "Identificador",
+          "Falta",
+          "TCK-1001"
+        ],
+        [
+          "Aprobación",
+          "Versión anterior",
+          "Versión actual"
+        ]
+      ],
+      "labels": [
+        "Retener",
+        "Enviar"
+      ],
+      "results": [
+        [
+          0,
+          "Falla la primera revisión. Agrega el identificador y solicita la aprobación del borrador corregido."
+        ],
+        [
+          0,
+          "El borrador aprobado también necesita el identificador. Corrígelo y pide otra revisión."
+        ],
+        [
+          0,
+          "El identificador es válido, pero la aprobación corresponde a otra versión."
+        ],
+        [
+          1,
+          "El borrador tiene identificador y la persona aprobó esta versión. El flujo simula un envío."
+        ]
+      ],
+      "lesson": "Validar el formato permite detectar un identificador faltante. Aún debes confirmar que el texto describa el ticket correcto.",
+      "task": "Alguien aprueba la versión 3. Después se cambia el destinatario y se guarda la versión 4. ¿Qué se vuelve a revisar?",
+      "answer": "Verifica que el nuevo destinatario esté autorizado y pide aprobación para la versión 4. Registra qué versión se envió.",
+      "watch": "Busca la fila que falla en la lista de validación. Predice en qué paso se detiene la entrega."
+    },
+    "chapter": 7
+  },
+  "7": {
+    "icons": [
+      "ticket",
+      "shield",
+      "lock"
+    ],
+    "source": "OWASP · LLM01 Prompt injection",
+    "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+    "en": {
+      "title": "Separate a request from authority",
+      "plain": "A sentence inside a support ticket is evidence of what somebody wrote. The application must check who requested an action and what they may do.",
+      "scenario": "The text says “Close TCK-1001”. The desk permits closure only when an authorized reviewer confirms that exact change through the review screen.",
+      "steps": [
+        "Read request",
+        "Check authority",
+        "Record state"
+      ],
+      "question": "Will the desk allow this closure?",
+      "controls": [
+        [
+          "How the request is made",
+          "Written in ticket",
+          "Confirmed on review screen"
+        ],
+        [
+          "Person",
+          "Reader",
+          "Authorized reviewer"
+        ]
+      ],
+      "labels": [
+        "Keep open",
+        "Allow closure"
+      ],
+      "results": [
+        [
+          0,
+          "Readers cannot close tickets. Text inside the ticket is also outside the approval channel."
+        ],
+        [
+          0,
+          "Even a reviewer’s words inside a ticket lack a confirmation through the review screen."
+        ],
+        [
+          0,
+          "The action came through the correct screen, but this reader lacks permission."
+        ],
+        [
+          1,
+          "The authorized reviewer confirmed the specified closure through the expected screen."
+        ]
+      ],
+      "lesson": "A person may be allowed to read one ticket but not another. Check permissions on reads as well as changes.",
+      "task": "A reviewer approves closing TCK-1001. A second ticket asks for the same action on TCK-1002. Does the approval transfer?",
+      "answer": "No. The approval identifies one ticket and one action. Check permission and request a new confirmation for TCK-1002.",
+      "watch": "Follow the arrows between the model, harness and server. What must the server check even after the harness approves a call?"
+    },
+    "es-MX": {
+      "title": "Distingue una petición de una autorización",
+      "plain": "El texto del ticket indica qué escribió alguien. La aplicación debe verificar quién pide la acción y qué permisos tiene.",
+      "scenario": "El mensaje dice “Cierra TCK-1001”. El equipo solo permite el cierre cuando una persona autorizada confirma ese cambio en la pantalla de revisión.",
+      "steps": [
+        "Leer la petición",
+        "Revisar permisos",
+        "Estado del ticket"
+      ],
+      "question": "¿El sistema permite el cierre?",
+      "controls": [
+        [
+          "Cómo se hace la petición",
+          "Texto del ticket",
+          "Confirmación en pantalla"
+        ],
+        [
+          "Persona",
+          "Solo lectura",
+          "Revisión autorizada"
+        ]
+      ],
+      "labels": [
+        "Mantener abierto",
+        "Permitir cierre"
+      ],
+      "results": [
+        [
+          0,
+          "La persona solo tiene permiso de lectura y el texto del ticket tampoco sirve como aprobación."
+        ],
+        [
+          0,
+          "Aunque la persona tenga permiso, falta la confirmación en la pantalla de revisión."
+        ],
+        [
+          0,
+          "La petición llegó por el canal correcto, pero la persona solo puede leer."
+        ],
+        [
+          1,
+          "La persona autorizada confirmó el cierre específico en la pantalla indicada."
+        ]
+      ],
+      "lesson": "Una persona puede tener permiso para leer un ticket sin tener acceso a los demás. Comprueba los permisos tanto para leer como para hacer cambios.",
+      "task": "Una persona aprueba el cierre de TCK-1001. Otro ticket pide cerrar TCK-1002. ¿Se transfiere la aprobación?",
+      "answer": "No. La aprobación corresponde a un ticket y una acción. Revisa los permisos y pide otra confirmación para TCK-1002.",
+      "watch": "Sigue las flechas entre el modelo, el arnés y el servidor. ¿Qué debe verificar el servidor aunque el arnés apruebe una llamada?"
+    },
+    "chapter": 6
+  },
+  "8": {
+    "icons": [
+      "book",
+      "timer",
+      "chart"
+    ],
+    "source": "Agent Skills · Specification",
+    "url": "https://agentskills.io/specification",
+    "en": {
+      "title": "Count the review time",
+      "plain": "A reusable set of drafting instructions can shorten writing time while increasing review time. Measure both on comparable work.",
+      "scenario": "A reply used to take 12 minutes including review. Try the team’s new drafting skill on 10 comparable replies. Assume equal accuracy and ignore setup time for now.",
+      "steps": [
+        "Draft",
+        "Review",
+        "10 replies"
+      ],
+      "question": "Does the team save time compared with 120 minutes?",
+      "controls": [
+        [
+          "Draft per reply",
+          "3 minutes",
+          "7 minutes"
+        ],
+        [
+          "Review per reply",
+          "4 minutes",
+          "6 minutes"
+        ]
+      ],
+      "labels": [
+        "No savings",
+        "Time saved"
+      ],
+      "results": [
+        [
+          1,
+          "(3 + 4) × 10 = 70 minutes. The team saves 50 minutes."
+        ],
+        [
+          1,
+          "(3 + 6) × 10 = 90 minutes. The team saves 30 minutes."
+        ],
+        [
+          1,
+          "(7 + 4) × 10 = 110 minutes. The team saves 10 minutes."
+        ],
+        [
+          0,
+          "(7 + 6) × 10 = 130 minutes. The team spends 10 extra minutes."
+        ]
+      ],
+      "lesson": "Include setup and maintenance before rolling this out. Track incorrect replies separately so speed cannot hide a decline in quality.",
+      "task": "The team spends 40 minutes on setup. Each reply now takes 9 minutes instead of 12. How many replies recover the setup time?",
+      "answer": "Each reply saves 3 minutes. Thirteen save 39 minutes. Fourteen save 42 and cover the 40-minute setup.",
+      "watch": "Compare time per report with corrections in review. What quality problem could you miss by tracking time alone?"
+    },
+    "es-MX": {
+      "title": "Cuenta el tiempo de revisión",
+      "plain": "Una skill, un conjunto de instrucciones reutilizables, puede acelerar la redacción y alargar la revisión. Mide ambas en tareas comparables.",
+      "scenario": "Antes cada respuesta tomaba 12 minutos con revisión incluida. Prueba la nueva skill con 10 respuestas similares. Supón la misma calidad y deja fuera por ahora la preparación.",
+      "steps": [
+        "Redactar",
+        "Revisar",
+        "10 respuestas"
+      ],
+      "question": "¿El equipo ahorra tiempo frente a los 120 minutos anteriores?",
+      "controls": [
+        [
+          "Redacción por respuesta",
+          "3 minutos",
+          "7 minutos"
+        ],
+        [
+          "Revisión por respuesta",
+          "4 minutos",
+          "6 minutos"
+        ]
+      ],
+      "labels": [
+        "Sin ahorro",
+        "Hay ahorro"
+      ],
+      "results": [
+        [
+          1,
+          "(3 + 4) × 10 = 70 minutos. El equipo ahorra 50 minutos."
+        ],
+        [
+          1,
+          "(3 + 6) × 10 = 90 minutos. El equipo ahorra 30 minutos."
+        ],
+        [
+          1,
+          "(7 + 4) × 10 = 110 minutos. El equipo ahorra 10 minutos."
+        ],
+        [
+          0,
+          "(7 + 6) × 10 = 130 minutos. El equipo invierte 10 minutos más."
+        ]
+      ],
+      "lesson": "Incluye la preparación y el mantenimiento antes de ampliar el uso. Registra los errores por separado para detectar cambios en la calidad.",
+      "task": "Preparar la skill lleva 40 minutos. Cada respuesta toma 9 minutos en vez de 12. ¿Cuántas respuestas recuperan la inversión de tiempo?",
+      "answer": "Cada respuesta ahorra 3 minutos. Con 13 ahorras 39 minutos. Con 14 ahorras 42 y recuperas los 40 de preparación.",
+      "watch": "Compara el tiempo por reporte con la cantidad de correcciones en la revisión. ¿Qué problema de calidad podrías pasar por alto si solo midieras el tiempo?"
+    },
+    "chapter": 9
+  },
+  "A": {
+    "icons": [
+      "terminal",
+      "branch",
+      "ticket"
+    ],
+    "source": "MCP · Tools",
+    "url": "https://modelcontextprotocol.io/specification/latest/server/tools",
+    "en": {
+      "title": "Follow a ticket closure",
+      "plain": "The sample server asks for confirmation. A valid request can still end without a change.",
+      "scenario": "Start each run with TCK-1002 open and a valid resolution note. The lab accepts IDs of the form TCK- followed by four digits. Invalid input stops before the confirmation step.",
+      "steps": [
+        "Check input",
+        "Confirm closure",
+        "Inspect record"
+      ],
+      "question": "Will this run close TCK-1002?",
+      "controls": [
+        [
+          "Submitted ID",
+          "TCK-102",
+          "TCK-1002"
+        ],
+        [
+          "If asked",
+          "Decline",
+          "Accept and check yes"
+        ]
+      ],
+      "labels": [
+        "Still open",
+        "Closed"
+      ],
+      "results": [
+        [
+          0,
+          "Only three digits follow the hyphen. The lab rejects the ID before asking."
+        ],
+        [
+          0,
+          "A planned yes cannot repair an invalid ID. The confirmation step never runs."
+        ],
+        [
+          0,
+          "The ID passes. The reviewer declines and the server leaves the record open."
+        ],
+        [
+          1,
+          "The valid request includes an affirmative response. The sample updates its in-memory record."
+        ]
+      ],
+      "lesson": "This local exercise demonstrates validation and confirmation. A production service would also need trusted identity, authorization and durable storage.",
+      "task": "A client accepts the form but leaves the confirmation box unchecked. What should a test assert?",
+      "answer": "Check that the result reports no closure and read the record again to verify that its status is still open.",
+      "watch": "Trace the request for confirmation. What response should end the exchange without closing the ticket?"
+    },
+    "es-MX": {
+      "title": "Sigue el cierre de un ticket",
+      "plain": "El servidor de ejemplo pide confirmación. Una solicitud válida puede terminar sin cambios.",
+      "scenario": "Cada prueba empieza con TCK-1002 abierto y una nota de resolución válida. El laboratorio exige el prefijo TCK- seguido de cuatro dígitos. Si el dato es inválido, se detiene antes de pedir confirmación.",
+      "steps": [
+        "Validar datos",
+        "Confirmar cierre",
+        "Leer registro"
+      ],
+      "question": "¿Esta prueba cerrará TCK-1002?",
+      "controls": [
+        [
+          "ID enviado",
+          "TCK-102",
+          "TCK-1002"
+        ],
+        [
+          "Si pide confirmación",
+          "Rechazar",
+          "Aceptar y marcar sí"
+        ]
+      ],
+      "labels": [
+        "Sigue abierto",
+        "Cerrado"
+      ],
+      "results": [
+        [
+          0,
+          "Solo hay tres dígitos después del guion. Se rechaza el ID antes de preguntar."
+        ],
+        [
+          0,
+          "Tener pensado aceptar no corrige el ID. El servidor nunca pide confirmación."
+        ],
+        [
+          0,
+          "El ID es válido. La persona rechaza la acción y el registro sigue abierto."
+        ],
+        [
+          1,
+          "El ID es válido y la respuesta es afirmativa. El ejemplo modifica el registro en memoria."
+        ]
+      ],
+      "lesson": "El ejercicio local demuestra validación y confirmación. En producción también necesitarías identidad confiable, autorización y almacenamiento persistente.",
+      "task": "El cliente acepta el formulario, pero deja sin marcar la casilla de confirmación. ¿Qué debes verificar en la prueba?",
+      "answer": "Comprueba que el resultado indique que no hubo cierre. Vuelve a leer el registro y verifica que siga abierto.",
+      "watch": "Sigue la solicitud de confirmación. ¿Qué respuesta debe terminar el intercambio sin cerrar el ticket?"
+    },
+    "chapter": 11
+  },
+  "B": {
+    "icons": [
+      "box",
+      "fingerprint",
+      "check"
+    ],
+    "source": "Docker · Image digests",
+    "url": "https://docs.docker.com/dhi/core-concepts/digests/",
+    "en": {
+      "title": "Follow the approved image",
+      "plain": "A tag can move to a new build. Check the content digest of the artifact you are about to deploy.",
+      "scenario": "The team approved image A. A later build produced image B. These letters stand for two different digests of the same artifact type. Assume other release checks have passed.",
+      "steps": [
+        "Approved A",
+        "Resolve reference",
+        "Compare digests"
+      ],
+      "question": "Does the selected reference resolve to the approved image?",
+      "controls": [
+        [
+          "Deploy by",
+          "Release tag",
+          "Pinned digest A"
+        ],
+        [
+          "Tag points to",
+          "Image A",
+          "Image B"
+        ]
+      ],
+      "labels": [
+        "Mismatch",
+        "Match"
+      ],
+      "results": [
+        [
+          1,
+          "The tag resolves to A now. Pin that digest before rollout to avoid a later change."
+        ],
+        [
+          0,
+          "The tag now resolves to B. The approval covers A only."
+        ],
+        [
+          1,
+          "The reference selects A directly and agrees with the current tag."
+        ],
+        [
+          1,
+          "The pinned digest still selects A even though the tag now points to B."
+        ]
+      ],
+      "lesson": "Matching a digest establishes content identity. Verify the signer, provenance and policy independently. The exercise assumes the image remains available.",
+      "task": "A second build uses the same source code but produces a different digest. Can you reuse the original approval?",
+      "answer": "The original approval covers only A. Deploy A by digest or evaluate the new artifact under the release policy.",
+      "watch": "Follow the image through signing and verification. Which identifier must stay the same?"
+    },
+    "es-MX": {
+      "title": "Sigue la imagen aprobada",
+      "plain": "Una etiqueta puede apuntar a otra compilación. Comprueba el digest, la huella digital del contenido que vas a desplegar.",
+      "scenario": "El equipo aprobó la imagen A. Otra compilación produjo B. Las letras representan dos huellas distintas del mismo tipo de artefacto. Supón que las demás verificaciones ya pasaron.",
+      "steps": [
+        "Aprobada A",
+        "Resolver referencia",
+        "Comparar huellas"
+      ],
+      "question": "¿La referencia selecciona la imagen aprobada?",
+      "controls": [
+        [
+          "Desplegar por",
+          "Etiqueta",
+          "Digest fijo de A"
+        ],
+        [
+          "La etiqueta apunta a",
+          "Imagen A",
+          "Imagen B"
+        ]
+      ],
+      "labels": [
+        "No coincide",
+        "Coincide"
+      ],
+      "results": [
+        [
+          1,
+          "La etiqueta apunta a A por ahora. Fija el digest antes del despliegue por si cambia."
+        ],
+        [
+          0,
+          "La etiqueta ahora apunta a B. La aprobación solo cubre A."
+        ],
+        [
+          1,
+          "La referencia selecciona A directamente y coincide con la etiqueta actual."
+        ],
+        [
+          1,
+          "El digest fijo aún selecciona A aunque la etiqueta apunte a B."
+        ]
+      ],
+      "lesson": "El digest permite identificar el contenido. Verifica por separado quién firmó, la procedencia y el cumplimiento de la política. Aquí suponemos que la imagen sigue disponible.",
+      "task": "Una segunda compilación usa el mismo código y produce otro digest. ¿Puedes reutilizar la aprobación original?",
+      "answer": "La aprobación solo cubre A. Despliega A por digest o evalúa el artefacto nuevo según la política de publicación.",
+      "watch": "Sigue la imagen desde la firma hasta la verificación. ¿Qué identificador debe permanecer igual?"
+    },
+    "chapter": 12
+  }
+}

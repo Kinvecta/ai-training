@@ -127,6 +127,29 @@ Each video is also a 90-minute classroom module. Every session page has key idea
 
 ## practice online
 
+[**Download the 30-page workbook**](https://kinvecta.github.io/ai-training/workbook.pdf) · [Cuaderno en español](https://kinvecta.github.io/ai-training/es/workbook.pdf). Pages 1–10 are summaries, 11–20 are worksheets and 21–30 are the answer keys.
+
+[![Interactive comparison of five ways to fill a 4,000-token window](docs/assets/context.png)](https://kinvecta.github.io/ai-training/sessions/4/playground/)
+
+**Compare five runs side by side.** [Score ten tickets](https://kinvecta.github.io/ai-training/sessions/2/playground/), [fill a context window](https://kinvecta.github.io/ai-training/sessions/4/playground/) or [measure review time](https://kinvecta.github.io/ai-training/sessions/8/playground/). Change your inputs, step through the chart and compare the arithmetic with the [source notes](https://kinvecta.github.io/ai-training/sources/).
+
+A support ticket reports that a VPN disconnects every 30 minutes. Compare the draft reply to the record, test a workflow and decide which version of the software can ship. Each playground uses fictional data and runs locally in the browser. Change two settings, predict the result and check your reasoning against all four outcomes.
+
+[![A support ticket passes from the original record to a draft with two claims and a check against the source](docs/assets/verification.svg)](https://kinvecta.github.io/ai-training/sessions/3/playground/)
+
+| Lesson | Interactive playground | Printable PDFs |
+|---|---|---|
+| [1](https://kinvecta.github.io/ai-training/sessions/1/) | [Who chooses the next step?](https://kinvecta.github.io/ai-training/sessions/1/playground/) | [Summary](https://kinvecta.github.io/ai-training/sessions/1/summary.pdf) · [Worksheet](https://kinvecta.github.io/ai-training/sessions/1/worksheet.pdf) |
+| [2](https://kinvecta.github.io/ai-training/sessions/2/) | [Can the team switch models?](https://kinvecta.github.io/ai-training/sessions/2/playground/) | [Summary](https://kinvecta.github.io/ai-training/sessions/2/summary.pdf) · [Worksheet](https://kinvecta.github.io/ai-training/sessions/2/worksheet.pdf) |
+| [3](https://kinvecta.github.io/ai-training/sessions/3/) | [Catch a confident mistake](https://kinvecta.github.io/ai-training/sessions/3/playground/) | [Summary](https://kinvecta.github.io/ai-training/sessions/3/summary.pdf) · [Worksheet](https://kinvecta.github.io/ai-training/sessions/3/worksheet.pdf) |
+| [4](https://kinvecta.github.io/ai-training/sessions/4/) | [Make room for an answer](https://kinvecta.github.io/ai-training/sessions/4/playground/) | [Summary](https://kinvecta.github.io/ai-training/sessions/4/summary.pdf) · [Worksheet](https://kinvecta.github.io/ai-training/sessions/4/worksheet.pdf) |
+| [5](https://kinvecta.github.io/ai-training/sessions/5/) | [Trace an API request](https://kinvecta.github.io/ai-training/sessions/5/playground/) | [Summary](https://kinvecta.github.io/ai-training/sessions/5/summary.pdf) · [Worksheet](https://kinvecta.github.io/ai-training/sessions/5/worksheet.pdf) |
+| [6](https://kinvecta.github.io/ai-training/sessions/6/) | [Stop a bad handoff](https://kinvecta.github.io/ai-training/sessions/6/playground/) | [Summary](https://kinvecta.github.io/ai-training/sessions/6/summary.pdf) · [Worksheet](https://kinvecta.github.io/ai-training/sessions/6/worksheet.pdf) |
+| [7](https://kinvecta.github.io/ai-training/sessions/7/) | [Separate a request from authority](https://kinvecta.github.io/ai-training/sessions/7/playground/) | [Summary](https://kinvecta.github.io/ai-training/sessions/7/summary.pdf) · [Worksheet](https://kinvecta.github.io/ai-training/sessions/7/worksheet.pdf) |
+| [8](https://kinvecta.github.io/ai-training/sessions/8/) | [Count the review time](https://kinvecta.github.io/ai-training/sessions/8/playground/) | [Summary](https://kinvecta.github.io/ai-training/sessions/8/summary.pdf) · [Worksheet](https://kinvecta.github.io/ai-training/sessions/8/worksheet.pdf) |
+| [A](https://kinvecta.github.io/ai-training/sessions/a/) | [Follow a ticket closure](https://kinvecta.github.io/ai-training/sessions/a/playground/) | [Summary](https://kinvecta.github.io/ai-training/sessions/a/summary.pdf) · [Worksheet](https://kinvecta.github.io/ai-training/sessions/a/worksheet.pdf) |
+| [B](https://kinvecta.github.io/ai-training/sessions/b/) | [Follow the approved image](https://kinvecta.github.io/ai-training/sessions/b/playground/) | [Summary](https://kinvecta.github.io/ai-training/sessions/b/summary.pdf) · [Worksheet](https://kinvecta.github.io/ai-training/sessions/b/worksheet.pdf) |
+
 [Who picks the next step?](https://kinvecta.github.io/ai-training/sessions/1/practice/) Classify a weekly reporting task, then check your reasoning. You can also [verify a meeting summary](https://kinvecta.github.io/ai-training/sessions/3/practice/) or [decide what to do with a support ticket](https://kinvecta.github.io/ai-training/sessions/7/practice/). Each scenario gives feedback and leads into the session exercises and review questions.
 
 [All ten scenarios](https://kinvecta.github.io/ai-training/practice/) · [Labs](https://kinvecta.github.io/ai-training/labs/) · [How the website is built](tools/README.md)
@@ -162,11 +185,11 @@ The course is built around one idea: **the model is rented, and the harness arou
 </td>
 <td width="33%" valign="top" align="center">
 <img src="docs/assets/one-line-model-switch.gif" width="100%" alt="Animation: a config file changes one line, the model version, and the same workflow, endpoint, output and evals run against the new model">
-<br><b>Switch in one line</b><br><sub>Endpoint in config, pinned model, stored evals: a model swap is a config change. <a href="Session%202%20-%20AI%20Resilience/">Session 2</a></sub>
+<br><b>Switch in one line</b><br><sub>Endpoint in config, pinned model, stored evals: a model swap is a change to test against saved examples. <a href="Session%202%20-%20AI%20Resilience/">Session 2</a></sub>
 </td>
 <td width="33%" valign="top" align="center">
 <img src="docs/assets/six-finders.gif" width="100%" alt="Animation: six ways AI fetches data appear one by one: everything in context, semantic search, keyword search, agentic search, structured queries and multimodal, with a note that an index is a copy of your data">
-<br><b>Six ways AI finds your data</b><br><sub>No single finder covers every kind of data, and every index is a copy. <a href="Session%204%20-%20Tokens%2C%20Context%20and%20How%20AI%20Finds%20Your%20Data/">Session 4</a></sub>
+<br><b>Six ways AI finds your data</b><br><sub>No single finder covers every kind of data, and an index may contain sensitive information. <a href="Session%204%20-%20Tokens%2C%20Context%20and%20How%20AI%20Finds%20Your%20Data/">Session 4</a></sub>
 </td>
 </tr>
 <tr>
@@ -175,8 +198,8 @@ The course is built around one idea: **the model is rented, and the harness arou
 <br><b>Six fixed steps</b><br><sub>A saved prompt, a check on every output, and a person before anything ships. <a href="Session%206%20-%20Building%20Workflows/">Session 6</a></sub>
 </td>
 <td width="33%" valign="top" align="center">
-<img src="docs/assets/prompt-injection.gif" width="100%" alt="Animation: a prompt injection attack needs private data, untrusted content and a way out; removing the way out stops the attack">
-<br><b>Remove one ingredient</b><br><sub>Prompt injection needs private data, untrusted content and a way out. <a href="Session%207%20-%20Tools%2C%20MCP%20and%20Prompt%20Injection/">Session 7</a></sub>
+<img src="docs/assets/prompt-injection.gif" width="100%" alt="Animation: one data exposure scenario combines private data, untrusted content and a way out; limiting outbound access reduces exposure">
+<br><b>Limit what tools can reach</b><br><sub>Data theft is one possible impact of prompt injection. <a href="Session%207%20-%20Tools%2C%20MCP%20and%20Prompt%20Injection/">Session 7</a></sub>
 </td>
 <td width="33%" valign="top" align="center">
 <img src="docs/assets/five-stages.gif" width="100%" alt="Animation: five stages of AI use stack up, from chat and saved prompts to agents and skills, each with its new risk and where each role stops">
@@ -206,8 +229,8 @@ Each stage adds one capability and one new risk. Everyone starts at Stage 1, and
 ```mermaid
 flowchart LR
     S1["<b>1 · Safe everyday use</b><br/>right tool for the data<br/>a person signs"] --> S2["<b>2 · API in a container</b><br/>endpoint in config<br/>one way out"]
-    S2 --> S3["<b>3 · Fixed workflows</b><br/>same steps every run<br/>approval before it ships"]
-    S3 --> S4["<b>4 · Tool calling</b><br/>read tools run, actions wait<br/>everything returned is data"]
+    S2 --> S3["<b>3 · Fixed workflows</b><br/>predefined steps and branches<br/>approval before it ships"]
+    S3 --> S4["<b>4 · Tool calling</b><br/>authorize reads, confirm actions<br/>everything returned is data"]
     S4 --> S5["<b>5 · Agents and skills</b><br/>guardrails, shared library<br/>measured results"]
     style S1 fill:#2A2A1E,stroke:#FFC400,color:#FFC400
     style S2 fill:#0F2440,stroke:#8FB4E8,color:#FFFFFF
@@ -219,14 +242,14 @@ flowchart LR
 | Stage | What you do | New risk | Sessions |
 |:--:|---|---|---|
 | **1** | Safe everyday use: the right tool for the data, briefed prompts, verified output, a person signs | Wrong data in the wrong tool; unverified claims | [1](Session%201%20-%20What%20an%20LLM%20Is/), [2](Session%202%20-%20AI%20Resilience/), [3](Session%203%20-%20Safe%20Prompting%20and%20Verification/), [4](Session%204%20-%20Tokens%2C%20Context%20and%20How%20AI%20Finds%20Your%20Data/) |
-| **2** | The API in a container: your own code calls the model, with the endpoint in config and one way out | Your code now owns the controls | [5](Session%205%20-%20APIs%2C%20Endpoints%20and%20Containers/), [B](Deep%20Dive%20B%20-%20DevSecOps%20Containers%2C%20Scanning%20and%20CI-CD/) |
-| **3** | Fixed workflows: the same steps every run, a check on every output, approval before it ships | Unchecked output at scale | [6](Session%206%20-%20Building%20Workflows/) |
+| **2** | The API in a container: your own code calls the model, with the endpoint in configuration and explicit outbound network rules | Your code now owns the controls | [5](Session%205%20-%20APIs%2C%20Endpoints%20and%20Containers/), [B](Deep%20Dive%20B%20-%20DevSecOps%20Containers%2C%20Scanning%20and%20CI-CD/) |
+| **3** | Fixed workflows: predefined steps and branches, a check on every output, approval before it ships | Unchecked output at scale | [6](Session%206%20-%20Building%20Workflows/) |
 | **4** | Tool calling: the model can look things up and act, through MCP or native tools | Prompt injection; actions without a gate | [7](Session%207%20-%20Tools%2C%20MCP%20and%20Prompt%20Injection/), [A](Deep%20Dive%20A%20-%20Build%20an%20MCP%20Server%20from%20Scratch/) |
 | **5** | Agents and skills: packaged know-how, agents with guardrails, a shared library, measured results | Autonomy without limits or evidence | [8](Session%208%20-%20Agents%2C%20Skills%20and%20Running%20the%20Program/) |
 
 ## the ten rules of thumb
 
-Print it, pin it, or put it on the last slide of your own session. One rule per video.
+The recordings use one shorthand reminder per topic. Read each with its lesson. “Read tools run freely” assumes the user is authorized for that specific record. Container packaging alone does not restrict network access. The course recommends human review for actions that affect others.
 
 <p align="center">
   <a href="docs/kinvecta-ai-training-cheat-sheet.pdf"><img src="docs/assets/cheat-sheet.png" width="100%" alt="Cheat sheet: ten rules of thumb for using generative AI at work, one per session, from Session 1 to Deep Dive B"></a>
@@ -261,8 +284,8 @@ Watch the sessions in order in the [YouTube playlist](https://www.youtube.com/pl
 <td width="60%" valign="top">
 <b><a href="https://youtu.be/b2TARTHX9MI">Session 1 · What an LLM is, and the types of harnesses</a></b><br>
 <sub><b>Length:</b> 11:12 · <b>For:</b> Everyone · <a href="Session%201%20-%20What%20an%20LLM%20Is/">Materials&nbsp;→</a></sub>
-<p>What actually is a large language model, and why does the same model behave so differently in ChatGPT, a coding agent, or your own script? Session 1 of the series builds the vocabulary everything else depends on.</p>
-<p><b>Rule of thumb:</b> <i>The model thinks. Skills teach it how. Tools let it act. The harness decides which of those it gets.</i></p>
+<p>Look at the decisions the software delegates. A model can write every word in a reply while a fixed workflow still controls delivery.</p>
+<p><a href="https://kinvecta.github.io/ai-training/sessions/1/playground/">Who chooses the next step?</a> · <a href="https://kinvecta.github.io/ai-training/sessions/1/practice/">Worksheet and answer key</a></p>
 </td>
 </tr>
 <tr>
@@ -270,8 +293,8 @@ Watch the sessions in order in the [YouTube playlist](https://www.youtube.com/pl
 <td width="60%" valign="top">
 <b><a href="https://youtu.be/BnhkCMgtz7A">Session 2 · AI resilience: switch models and vendors without rebuilding</a></b><br>
 <sub><b>Length:</b> 8:41 · <b>For:</b> Everyone · <a href="Session%202%20-%20AI%20Resilience/">Materials&nbsp;→</a></sub>
-<p>Models retire, vendors change their terms, and approvals shift. Session 2 of the series shows how an organization stays "agnostic": able to swap the model, or the whole vendor, without rebuilding its work.</p>
-<p><b>Rule of thumb:</b> <i>Rent the model. Own the connections. Own the know-how. Own the proof.</i></p>
+<p>A model can pass more tests overall while failing the cases that matter most. Set the acceptance criteria before you compare results.</p>
+<p><a href="https://kinvecta.github.io/ai-training/sessions/2/playground/">Can the team switch models?</a> · <a href="https://kinvecta.github.io/ai-training/sessions/2/practice/">Worksheet and answer key</a></p>
 </td>
 </tr>
 <tr>
@@ -279,8 +302,8 @@ Watch the sessions in order in the [YouTube playlist](https://www.youtube.com/pl
 <td width="60%" valign="top">
 <b><a href="https://youtu.be/dVc_o2oqTbQ">Session 3 · Safe prompting and verification</a></b><br>
 <sub><b>Length:</b> 6:41 · <b>For:</b> Everyone · <a href="Session%203%20-%20Safe%20Prompting%20and%20Verification/">Materials&nbsp;→</a></sub>
-<p>AI output is fast and fluent, and that's exactly why it's risky. Session 3 of the series covers the everyday habits that keep your use of AI safe and your results trustworthy.</p>
-<p><b>Rule of thumb:</b> <i>Right tool for the data. Brief it like a teammate. Check every claim. A person signs.</i></p>
+<p>Compare each claim with the original record. A correct number in one sentence tells you nothing about the next sentence.</p>
+<p><a href="https://kinvecta.github.io/ai-training/sessions/3/playground/">Catch a confident mistake</a> · <a href="https://kinvecta.github.io/ai-training/sessions/3/practice/">Worksheet and answer key</a></p>
 </td>
 </tr>
 <tr>
@@ -288,8 +311,8 @@ Watch the sessions in order in the [YouTube playlist](https://www.youtube.com/pl
 <td width="60%" valign="top">
 <b><a href="https://youtu.be/YGxlkAdf1RQ">Session 4 · Tokens, context and how AI finds your data</a></b><br>
 <sub><b>Length:</b> 6:59 · <b>For:</b> Everyone · <a href="Session%204%20-%20Tokens%2C%20Context%20and%20How%20AI%20Finds%20Your%20Data/">Materials&nbsp;→</a></sub>
-<p>Why did the AI bill surprise you? Why did it forget what you said? Why couldn't it find the table? All three come down to what the model can see. Session 4 of the series explains tokens, the context window, and the different ways AI tools fetch your data.</p>
-<p><b>Rule of thumb:</b> <i>Send less. Cache what's stable. Fetch with the finder that fits.</i></p>
+<p>A context budget has to cover the request and the response. Count the instructions and the material retrieved for this request.</p>
+<p><a href="https://kinvecta.github.io/ai-training/sessions/4/playground/">Make room for an answer</a> · <a href="https://kinvecta.github.io/ai-training/sessions/4/practice/">Worksheet and answer key</a></p>
 </td>
 </tr>
 <tr>
@@ -297,8 +320,8 @@ Watch the sessions in order in the [YouTube playlist](https://www.youtube.com/pl
 <td width="60%" valign="top">
 <b><a href="https://youtu.be/LbK3n2ddfek">Session 5 · APIs, endpoints and containers</a></b><br>
 <sub><b>Length:</b> 6:07 · <b>For:</b> Automators · <a href="Session%205%20-%20APIs%2C%20Endpoints%20and%20Containers/">Materials&nbsp;→</a></sub>
-<p>When your own software calls an AI model, there's no chat app in between, so your team owns the controls. Session 5 of the series explains what changes when code calls the model, where the API comes from, and how containers keep it safe. No coding needed.</p>
-<p><b>Rule of thumb:</b> <i>Call it from code. Keep the endpoint in config. Seal it in a container.</i></p>
+<p>The address in configuration tells the application where to send a request. A network policy can restrict which destinations it can reach.</p>
+<p><a href="https://kinvecta.github.io/ai-training/sessions/5/playground/">Trace an API request</a> · <a href="https://kinvecta.github.io/ai-training/sessions/5/practice/">Worksheet and answer key</a></p>
 </td>
 </tr>
 <tr>
@@ -306,8 +329,8 @@ Watch the sessions in order in the [YouTube playlist](https://www.youtube.com/pl
 <td width="60%" valign="top">
 <b><a href="https://youtu.be/zAT5IMap_YI">Session 6 · Building workflows that don't break</a></b><br>
 <sub><b>Length:</b> 7:04 · <b>For:</b> Automators · <a href="Session%206%20-%20Building%20Workflows/">Materials&nbsp;→</a></sub>
-<p>Pasting the same prompt every Monday? Session 6 of the series shows how to turn a repeat task into a safe, fixed AI workflow: the same steps every run, a check on every output, and a person who approves before anything ships. No agents required.</p>
-<p><b>Rule of thumb:</b> <i>Fix the path. Check every output. A person approves before it ships.</i></p>
+<p>An approval applies to a particular draft. A missing field or a later edit should send the work back for review.</p>
+<p><a href="https://kinvecta.github.io/ai-training/sessions/6/playground/">Stop a bad handoff</a> · <a href="https://kinvecta.github.io/ai-training/sessions/6/practice/">Worksheet and answer key</a></p>
 </td>
 </tr>
 <tr>
@@ -315,8 +338,8 @@ Watch the sessions in order in the [YouTube playlist](https://www.youtube.com/pl
 <td width="60%" valign="top">
 <b><a href="https://youtu.be/tU5EvfIRKd8">Session 7 · Tools, MCP and prompt injection</a></b><br>
 <sub><b>Length:</b> 7:35 · <b>For:</b> Automators · <a href="Session%207%20-%20Tools%2C%20MCP%20and%20Prompt%20Injection/">Materials&nbsp;→</a></sub>
-<p>Tools make AI useful: it can look things up and take actions. They also make mistakes real. Session 7 of the series explains how tool calling works, how MCP (the Model Context Protocol) plugs tools into any AI harness, and how to stop prompt injection, the number-one risk for AI applications.</p>
-<p><b>Rule of thumb:</b> <i>Read tools run freely, from approved sources. Action tools wait for a person. Everything returned is data.</i></p>
+<p>A sentence inside a support ticket is evidence of what somebody wrote. The application must check who requested an action and what they may do.</p>
+<p><a href="https://kinvecta.github.io/ai-training/sessions/7/playground/">Separate a request from authority</a> · <a href="https://kinvecta.github.io/ai-training/sessions/7/practice/">Worksheet and answer key</a></p>
 </td>
 </tr>
 <tr>
@@ -324,8 +347,8 @@ Watch the sessions in order in the [YouTube playlist](https://www.youtube.com/pl
 <td width="60%" valign="top">
 <b><a href="https://youtu.be/RnQR570l17k">Session 8 · Agents, skills and running the program</a></b><br>
 <sub><b>Length:</b> 7:14 · <b>For:</b> Automators and leaders · <a href="Session%208%20-%20Agents%2C%20Skills%20and%20Running%20the%20Program/">Materials&nbsp;→</a></sub>
-<p>Training only works when the work changes. In the final session of the series, we put the pieces together: skills, tools and a model working as one repeatable job, agents with guardrails, a shared prompt and skill library, and how to roll the program out and prove it worked.</p>
-<p><b>Rule of thumb:</b> <i>Write it once, as a skill. Gate what leaves. Measure what changes.</i></p>
+<p>A reusable set of drafting instructions can shorten writing time while increasing review time. Measure both on comparable work.</p>
+<p><a href="https://kinvecta.github.io/ai-training/sessions/8/playground/">Count the review time</a> · <a href="https://kinvecta.github.io/ai-training/sessions/8/practice/">Worksheet and answer key</a></p>
 </td>
 </tr>
 <tr>
@@ -333,8 +356,8 @@ Watch the sessions in order in the [YouTube playlist](https://www.youtube.com/pl
 <td width="60%" valign="top">
 <b><a href="https://youtu.be/UQZCd-izZZI">Deep Dive A · Build an MCP server from scratch</a></b><br>
 <sub><b>Length:</b> 20:30 · <b>For:</b> Builders · <a href="Deep%20Dive%20A%20-%20Build%20an%20MCP%20Server%20from%20Scratch/">Materials&nbsp;→</a></sub>
-<p>The Model Context Protocol (MCP) changed in July 2026, and most tutorials are now out of date. In this deep dive of the series, we build a small MCP server, ticket-desk, from scratch on the current spec and the version-two SDKs, and we build it the DevSecOps way: security at every step, not bolted on at the end.</p>
-<p><b>Rule of thumb:</b> <i>Few tools, tight schemas. A person confirms every action. Validate your own token. Never pass it on.</i></p>
+<p>The sample server asks for confirmation. A valid request can still end without a change.</p>
+<p><a href="https://kinvecta.github.io/ai-training/sessions/a/playground/">Follow a ticket closure</a> · <a href="https://kinvecta.github.io/ai-training/sessions/a/practice/">Worksheet and answer key</a></p>
 </td>
 </tr>
 <tr>
@@ -342,21 +365,26 @@ Watch the sessions in order in the [YouTube playlist](https://www.youtube.com/pl
 <td width="60%" valign="top">
 <b><a href="https://youtu.be/zGLWpj00n3U">Deep Dive B · DevSecOps: containers, scanning and CI/CD</a></b><br>
 <sub><b>Length:</b> 19:41 · <b>For:</b> Builders and reviewers · <a href="Deep%20Dive%20B%20-%20DevSecOps%20Containers%2C%20Scanning%20and%20CI-CD/">Materials&nbsp;→</a></sub>
-<p>How do you ship software you can actually trust, and keep trusting it? This deep dive of the series walks through DevSecOps for AI workloads end to end: what a container really is, where containers run, how to harden an image, where secrets belong, how scanning and triage work, how signing proves you shipped the same box you scanned, how the CI/CD pipeline enforces it all, and how firewalls fence it in, in both directions.</p>
-<p><b>Rule of thumb:</b> <i>Pin everything. Scan before it ships. Sign it, and ship the same digest.</i></p>
+<p>A tag can move to a new build. Check the content digest of the artifact you are about to deploy.</p>
+<p><a href="https://kinvecta.github.io/ai-training/sessions/b/playground/">Follow the approved image</a> · <a href="https://kinvecta.github.io/ai-training/sessions/b/practice/">Worksheet and answer key</a></p>
 </td>
 </tr>
 </table>
 
 ## run the MCP lab
 
-Deep Dive A builds **ticket-desk**, a small help-desk MCP server, on the current spec and the version 2 SDKs. It has a read-only tool with a tight schema, an action that asks a person to confirm before it runs, a resource and a prompt.
+Deep Dive A builds **ticket-desk**, a small help-desk MCP server, using MCP revision 2026-07-28 and the version 2 SDKs. It has a read-only tool with a tight schema, an action that requests confirmation through the client, a resource and a prompt.
 
-**Python** (3.10+):
+Start in a fresh checkout, then choose Python or TypeScript.
 
 ```bash
 git clone https://github.com/Kinvecta/ai-training.git
 cd "ai-training/Deep Dive A - Build an MCP Server from Scratch/lab"
+```
+
+**Python 3.10 or later**
+
+```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt -r requirements-dev.txt
 python -m pytest -q
@@ -367,18 +395,18 @@ python -m pytest -q
 **TypeScript** (Node 20+), an end-to-end run through an in-memory client:
 
 ```bash
-cd "ai-training/Deep Dive A - Build an MCP Server from Scratch/lab/ts"
-npm ci && npm test
+cd ts
+npm ci && npm run typecheck && npm test
 # (output trimmed)
 # get_ticket TCK-1001 -> { id: 'TCK-1001', title: 'VPN drops every 30 min', status: 'open', priority: 'high' }
 # true Input validation error: ... ticket_id: Invalid string: must match pattern /^TCK-\d{4}$/
-# ELICIT: Close ticket TCK-1002? This notifies the requester.
+# ELICIT: Close ticket TCK-1002? Lab only. No notification will be sent.
 # TCK-1002 NOT closed (user chose decline).
-# ELICIT: Close ticket TCK-1002? This notifies the requester.
+# ELICIT: Close ticket TCK-1002? Lab only. No notification will be sent.
 # TCK-1002 closed.
 ```
 
-The bad ID never reaches your code: the schema rejects it. And the ticket only closes after the person says yes; the model can't confirm on their behalf.
+The schema rejects a malformed ID before the tool handler runs. The example client simulates a reviewer. In production, verify identity, permission and approval for the specific action on the server. A client response alone cannot prove a person approved it.
 
 | Next step | Where |
 |---|---|
@@ -387,6 +415,8 @@ The bad ID never reaches your code: the schema rejects it. And the ticket only c
 | Box it: a hardened Dockerfile, scan and triage, an example pipeline | [Deep Dive B lab](Deep%20Dive%20B%20-%20DevSecOps%20Containers%2C%20Scanning%20and%20CI-CD/lab/) |
 
 ## teach it
+
+Try a 25-minute workshop. Give everyone the [verification worksheet](https://kinvecta.github.io/ai-training/sessions/3/worksheet.pdf) without its answer page. Allow five minutes to mark each claim, ten to compare decisions in pairs and five to run the [simulator](https://kinvecta.github.io/ai-training/sessions/3/playground/). Spend the last five minutes asking which evidence would change their answer. Keep customer records out of the exercise.
 
 The series was built as a train-the-trainer course. To run a session with your team:
 
@@ -476,10 +506,10 @@ The repository is not actively maintained, so there is no roadmap and pull reque
 
 ## maintenance and security
 
-This repository is a snapshot that accompanies the videos. It is **not actively maintained**:
+The recordings, original slides and transcripts document the 2026 course. The online lessons and labs include later corrections. Ongoing maintenance is not guaranteed.
 
 - **Content can go stale.** Product features, protocol versions (MCP included), prices and research findings reflect the time of recording. Check each tool's current documentation.
-- **Dependencies can go stale.** The lab pins the MCP SDK versions it was recorded with. They are not kept current and may come to include published vulnerabilities. Update them and run your own scans (for example `pip-audit` and `npm audit`) before you reuse the code.
+- **Dependencies can go stale.** The lab pins SDK versions. New vulnerabilities and compatibility changes may appear after a release. Update them and run your own scans (for example `pip-audit` and `npm audit`) before you reuse the code.
 - **Pull requests and issues may not get a response.** Fork the repository if you need changes.
 - **The lab is a teaching example.** Run the server over `stdio` for one user, or over HTTP on localhost only. Read the deep dive on authentication before you expose any MCP server.
 

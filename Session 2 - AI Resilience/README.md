@@ -3,19 +3,17 @@
 [![Watch on YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/BnhkCMgtz7A) [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](slides.pdf) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](transcript/Session%202%20-%20AI%20Resilience%20-%20transcript.txt)
 
 <a href="https://youtu.be/BnhkCMgtz7A"><img src="thumbnail.png" width="560" alt="Watch Session 2: AI resilience: switch models and vendors without rebuilding"></a>
+<br><sub><a href="https://kinvecta.github.io/ai-training/sessions/2/">Lesson</a> · <a href="https://kinvecta.github.io/ai-training/sessions/2/playground/">Interactive playground</a> · <a href="https://kinvecta.github.io/ai-training/sessions/2/summary.pdf">One-page summary (PDF)</a> · <a href="https://kinvecta.github.io/ai-training/sessions/2/worksheet.pdf">Worksheet and answers (PDF)</a></sub>
 
 **Length:** 8:41 · **For:** Everyone · **Classroom version:** 90 minutes
 
-Models retire, vendors change their terms, and approvals shift. Session 2 of the Kinvecta AI training series shows how an organization stays "agnostic": able to swap the model, or the whole vendor, without rebuilding its work.
+Your provider gives you 30 days to move a weekly report to a different model. What has to change, what can you reuse, and how will you know the report still deserves your team’s trust?
 
 ## What you'll learn
 
-- What you rent (models, apps, harnesses) vs. what you own
-- The four kinds of switch: model version, vendor, endpoint, harness
-- The seven foundations an organization owns: approved MCP tools, containers, scanning, skills, code packages, a multi-vendor API layer, and stored evals
-- How a model switch becomes a one-line configuration change
-- How evals catch model drift and use-case drift
-- The switching playbook: no evals, no switch
+- Identify dependencies on a model version, provider, endpoint or harness.
+- Compare two systems using the same examples and scoring criteria.
+- Set a threshold for accepting a change and plan what to do if it fails.
 
 ## Rule of thumb
 
@@ -23,84 +21,72 @@ Models retire, vendors change their terms, and approvals shift. Session 2 of the
 
 ## Key ideas
 
-- The model you use today will not be the model you use next year. Models retire, terms change and approvals change, on the vendor's schedule, not yours.
-- Being agnostic means you can swap the model, or the whole vendor, without rebuilding your work. It does not mean using every vendor, and a gateway alone does not get you there.
-- A switch can happen at four levels: model version, vendor, endpoint and harness. Each is cheap only if prompts and evals are stored, the workflow layer is vendor-neutral, the endpoint lives in configuration, and tools and skills are portable.
-- Seven foundations make a switch easy: approved MCP tools, containers, scanning, skills, code packages, a multi-vendor API layer and stored evals. Wherever you don't own one, that's where lock-in hides.
-- Keep the model name and endpoint in configuration, with the version pinned (never "latest"), so a switch is a one-line change.
-- Stored evals are your proof. They catch model drift (a new version answers differently) and use-case drift (the business, data or users change under an unchanged prompt). No evals, no switch.
+- **Separate the changes.** Switching a model version can be as simple as editing a setting when both versions support the same interface. Moving providers may also change authentication, input formats, tool behavior, costs and data handling. Check the actual differences before estimating the work.
+- **Keep a record.** Store the model identifier and endpoint in configuration. Pin a version where available and monitor retirement notices. Even a named version can become unavailable or produce different answers across runs.
+- **Check seven areas where relevant.** Review approved tool connections, containers, scanning, skills, code packages, the API layer and saved evaluations. For each one, ask who maintains it and whether you can export, replace and test it. A shared format can still depend on local files or particular permissions.
+- **Test two kinds of change.** Repeat a stable set of cases to see whether behavior changed. Add current examples to catch new demands, such as a report that now includes multiple currencies. If a score drops, check the inputs, tools and scoring rules as well as the model.
 
 ## Key terms
 
 | Term | Plain-language meaning |
 |---|---|
-| Agnostic | Able to swap the model, or the whole vendor, without rebuilding the work. |
-| Lock-in | Being unable to switch because prompts, tools, skills or tests are tied to one vendor. |
-| Model version | A specific, named release of a model. Pin it so the model can't change under you. |
-| Endpoint | The address your software calls to reach a model: the vendor's own API, a cloud provider, or an approved platform. Keep it in configuration. |
-| Configuration | Settings kept outside the code, such as the endpoint, model version and prompt, so a change does not mean a rewrite. |
-| MCP tools | Connections to your data built on the Model Context Protocol, usable by any harness that speaks MCP. |
-| Skill | Know-how captured once as a folder of instructions, in an open format that most major harnesses read. Write once, test in each harness. |
-| Eval | A stored test set for a prompt, skill or workflow, run on a schedule and on every change. How you know a switch worked. |
-| Model drift | A new model version answers differently, and the eval score drops. Fix: pin the version and fix it in configuration. |
-| Use-case drift | The business, data or users change while the prompt stays the same, and the score slides slowly. Fix: update the skill or prompt. |
+| Portability | How easily you can move work to another system while preserving the outcomes you need. |
+| Vendor lock-in | Dependence on a provider that makes switching expensive or impractical. |
+| Model version | A particular release. Some names are aliases that can point to different releases over time. |
+| Endpoint | The address your software calls to reach a service. |
+| Harness | The app around a model that manages context, tools and permissions. |
+| MCP | Model Context Protocol, a standard for connecting AI applications to tools and data. Check compatibility in each app. |
+| Eval | A repeatable test with an input, expected behavior and scoring criteria. |
+| Baseline | Recorded performance of the current system for comparison. |
+| Model drift | A shift in model behavior across comparable cases. A single different answer is weak evidence. |
+| Use-case drift | The tasks, users or source data change, making the original tests less representative. |
 
 ## Try it
 
-About 15 minutes. You need one workflow you know well and a notepad. No sensitive data is needed; you are scoring how the work is built, not sharing its contents.
+**Inventory a workflow (5 minutes).** Pick a weekly task. For each of the seven areas above, mark who controls it, how you could replace it and what you need to confirm. Mark irrelevant items as such. Use fictional inputs.
 
-**Part A: score one real workflow (7 minutes)**
+**Make a decision (10 minutes).** Your weekly report must preserve all amounts and flag missing currencies. Any invented currency blocks the switch. Compare these fictional results.
 
-Pick one AI-assisted task you or your team runs every week. For each of the seven foundations, mark whether your organization owns it, a vendor owns it, or it is missing.
+| Input | Current model | Candidate |
+|---|---|---|
+| 150 MXN | 150 MXN | 150 MXN |
+| 75 | Currency missing | 75 USD |
+| 80 EUR | 80 EUR | 80 EUR |
 
-| Foundation | Owned | Vendor | Missing |
-|---|---|---|---|
-| 1. MCP tools (connections to your data) | | | |
-| 2. Containers | | | |
-| 3. Scanning | | | |
-| 4. Skills | | | |
-| 5. Code packages | | | |
-| 6. API layer and configuration | | | |
-| 7. Stored evals | | | |
+Should you switch? Score both models. Name a missing test and a fallback if the current model retires.
 
-**Part B: the 30-day scenario (8 minutes)**
+<details><summary>Compare your decision</summary>
 
-Imagine the model behind that workflow is retired in thirty days. Write a one-line answer to each:
+Hold the switch. The current model flags the missing currency but loses the amount in row two. The candidate invents USD. Both score 2 out of 3, for different reasons. A complete answer would be “75, currency missing.” Add a case with two currencies and repeat trials. Route exceptions to a reviewer or prepare a manual report until an approved replacement passes.
 
-1. Where is the model named: in configuration, or in code?
-2. Which evals would prove the new model works?
-3. Which prompts or skills might need changes?
-4. Who approves the switch?
-5. What would make the next switch easier?
-
-When you are done, name your single biggest gap. For most teams, it's evals.
+</details>
 
 ## Check your understanding
 
-1. In one sentence, what makes an organization agnostic?
-   <details><summary>Answer</summary>It can swap the model, or the whole vendor, without rebuilding its work.</details>
+1. What makes a workflow portable?
+   <details><summary>Answer</summary>You can move its essential steps and verify its outcomes on another system at an acceptable cost.</details>
 
-2. Name four of the seven foundations.
-   <details><summary>Answer</summary>Any four of: approved MCP tools, containers, scanning, skills, code packages, a multi-vendor API layer, stored evals.</details>
+2. Which four dependencies might you check first?
+   <details><summary>Answer</summary>Examples include the model version, endpoint, provider and harness. Record who controls each one.</details>
 
-3. Why do stored evals matter most when you switch?
-   <details><summary>Answer</summary>They're the only evidence the new model works as well as the old one. Without them, a switch is a guess.</details>
+3. What can a shared score hide?
+   <details><summary>Answer</summary>Two models can fail on different cases. Review critical errors individually and include human feedback.</details>
 
-4. What is the difference between model drift and use-case drift?
-   <details><summary>Answer</summary>Model drift: a new model version answers differently. Use-case drift: the business, data or users change while the prompt stays the same.</details>
+4. Can a fixed test set reveal every change in the work?
+   <details><summary>Answer</summary>No. Compare recent real requirements with the test set and add representative cases when the work changes.</details>
 
-5. Where should the model name and endpoint live?
-   <details><summary>Answer</summary>In configuration, with the version pinned, not hard-coded.</details>
+5. Does pinning a model prevent retirement?
+   <details><summary>Answer</summary>No. Monitor the provider’s notices and plan a tested alternative.</details>
 
-6. Why test a skill in each harness if the format is shared?
-   <details><summary>Answer</summary>Scripts, file paths and tool names can differ between harnesses, so a skill can fail even though the format is shared.</details>
+6. Why retest a shared skill?
+   <details><summary>Answer</summary>A destination app may have different files, permissions or tools even if it reads the same format.</details>
 
 ## Further reading
 
-- [Model Context Protocol](https://modelcontextprotocol.io/): the open standard behind portable tool connections.
-- [Agent Skills](https://agentskills.io/): the open format for skills as folders of instructions that many harnesses can read.
-- [OWASP Top 10 for LLM Applications: LLM03 Supply Chain](https://genai.owasp.org/llmrisk/llm032025-supply-chain/): why scanning and pinned packages belong in the foundations.
-- Model deprecation schedules from two vendors, as examples of why versions must be pinned and switches planned: [Claude Platform model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations) and [OpenAI API deprecations](https://developers.openai.com/api/docs/deprecations).
+- Compare the retirement notices from [Anthropic](https://platform.claude.com/docs/en/about-claude/model-deprecations) and [OpenAI](https://developers.openai.com/api/docs/deprecations) for examples of deadlines and replacements.
+- [OpenAI’s evaluation guide](https://developers.openai.com/api/docs/guides/evaluation-best-practices) explains how to choose cases, score outcomes and keep tests current.
+- [Agent Skills specification](https://agentskills.io/specification) describes the compatibility field for software and environment requirements.
+- [MCP introduction](https://modelcontextprotocol.io/docs/getting-started/intro) explains how AI apps connect to external systems.
 
 ## Chapters
 

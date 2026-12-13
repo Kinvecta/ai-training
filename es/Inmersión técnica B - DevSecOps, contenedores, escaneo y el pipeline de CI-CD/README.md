@@ -3,10 +3,11 @@
 [![Ver en YouTube](https://img.shields.io/badge/ver-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/aNNY7x1pb8c) [![Diapositivas](https://img.shields.io/badge/ver-diapositivas%20%28PDF%29-8A2BE2)](slides.pdf) [![Transcripción](https://img.shields.io/badge/leer-transcripci%C3%B3n-lightgrey)](transcripci%C3%B3n/Inmersi%C3%B3n%20t%C3%A9cnica%20B%20-%20DevSecOps%2C%20contenedores%2C%20escaneo%20y%20el%20pipeline%20de%20CI-CD%20-%20transcripci%C3%B3n.txt) [![Investigación](https://img.shields.io/badge/leer-investigaci%C3%B3n%20%28ingl%C3%A9s%29-blue)](../../Deep%20Dive%20B%20-%20DevSecOps%20Containers%2C%20Scanning%20and%20CI-CD/research-brief.md)
 
 <a href="https://youtu.be/aNNY7x1pb8c"><img src="thumbnail.png" width="560" alt="Ver Inmersión técnica B: DevSecOps, contenedores, escaneo y el pipeline de CI/CD"></a>
+<br><sub><a href="https://kinvecta.github.io/ai-training/es/sessions/b/">Lección</a> · <a href="https://kinvecta.github.io/ai-training/es/sessions/b/playground/">Simulador</a> · <a href="https://kinvecta.github.io/ai-training/es/sessions/b/summary.pdf">Resumen (PDF)</a> · <a href="https://kinvecta.github.io/ai-training/es/sessions/b/worksheet.pdf">Ejercicios y respuestas (PDF)</a></sub>
 
 **Duración:** 23:39 · **Para:** Quienes construyen y revisan · **Versión en aula:** 120 minutos
 
-¿Cómo liberas software en el que de verdad puedes confiar, y sigues confiando en él? Esta inmersión técnica de la Capacitación en IA de Kinvecta recorre DevSecOps (seguridad integrada en cada etapa del desarrollo y la operación) para cargas de trabajo de IA, de principio a fin: qué es realmente un contenedor, dónde corren los contenedores, cómo endurecer una imagen, dónde viven los secretos, cómo funcionan el escaneo y el triaje, cómo la firma demuestra que publicaste la misma caja que escaneaste, cómo el pipeline de CI/CD (la línea automática que lleva el código a producción) lo hace cumplir todo y cómo los firewalls lo cercan, en ambas direcciones.
+Sigue el recorrido del servidor ticket-desk desde el código hasta su publicación en un contenedor. Aprende a mantener las credenciales fuera de la imagen, decidir qué hallazgos deben detener la entrega y verificar que despliegues la misma imagen que aprobaste.
 
 ## Vas a aprender
 
@@ -18,7 +19,7 @@
 - Los tipos de escaneo (secretos, SAST, SCA, IaC, imagen, SBOM, DAST) y las herramientas de código abierto y comerciales para cada uno
 - Un triaje que funciona: primero KEV, luego EPSS, luego los críticos con corrección, y VEX para lo que no aplica
 - Firma, atestaciones y control de admisión (Cosign, SBOM, procedencia, Kyverno)
-- Un pipeline real de GitHub Actions, anotado, y por qué se fijan las actions por SHA de commit completo
+- Un ejemplo comentado de un pipeline de GitHub Actions, y por qué se fijan las actions por SHA de commit completo
 - Firewalls y controles de red: WAF, firewalls de nube y de host, la trampa de Docker y ufw, NetworkPolicy y listas de permitidos para el tráfico de salida (egress)
 - Puntos de control específicos de IA: modelos y prompts fijados, evals, escaneo de MCP y skills, y control de salida
 
@@ -26,16 +27,16 @@
 
 > **Fija todas las versiones. Escanea antes de publicar. Firma y publica el mismo digest.**
 
-Una imagen escaneada, firmada, promovida sin cambios y cercada en ambas direcciones es software en el que puedes confiar.
+El digest es la huella digital del contenido. Verifica que la firma, el informe del escaneo y el despliegue correspondan al mismo digest.
 
 ## Ideas clave
 
 - DevSecOps significa seguridad en cada etapa, no un solo punto de control al final: lleva la seguridad al inicio y sigue vigilando hasta producción.
-- Una imagen es una caja sellada; su digest es su identidad real, mientras que una etiqueta se puede mover. La misma imagen corre en una laptop, un servidor, contenedores serverless, Kubernetes o el edge; cambia quién parcha qué, pero tu imagen, tu código, tus llaves y tus reglas de red siguen siendo tuyos.
-- Endurece la imagen (base mínima fijada por digest, build multietapa, sin root) y mantén los secretos fuera de las imágenes y los repositorios: inyéctalos en tiempo de ejecución desde un gestor de secretos. Cada paso del Dockerfile es una capa permanente, así que una llave "borrada" sigue ahí.
-- Usa varios escáneres y luego haz el triaje por riesgo real: primero lo que se explota activamente (KEV), luego lo que probablemente se explotará (EPSS), luego lo crítico y alto que tiene corrección. Documenta con VEX lo que no aplica.
+- Una etiqueta puede apuntar a otra compilación. Guarda el digest del manifiesto aprobado. Si usas un índice para varias plataformas, revisa la imagen de cada arquitectura que vayas a desplegar.
+- Endurece la imagen (base mínima fijada por digest, build multietapa, sin root) y mantén los secretos fuera de las imágenes y los repositorios: inyéctalos en tiempo de ejecución desde un gestor de secretos. Si copias una llave a una capa de la imagen, borrarla en otra capa no elimina la copia original.
+- Usa varios escáneres y luego haz el triaje por riesgo real: considera la evidencia de explotación (KEV), la probabilidad estimada (EPSS), la gravedad, la exposición y las correcciones disponibles. El laboratorio propone una política de ejemplo.
 - Firma y atestigua el digest, verifícalo en la admisión y promueve el mismo digest de staging a producción, nunca reconstruido. Fija las actions de CI a SHAs de commit completos, porque tu escáner también es una dependencia.
-- Firewalls: denegar por defecto en ambas direcciones, capa por capa. Un puerto publicado con Docker se salta ufw, y las cargas de IA solo deben llegar a la API del LLM y a los backends aprobados, con una lista de permitidos para el tráfico de salida.
+- Firewalls: denegar por defecto en ambas direcciones, capa por capa. En Linux, el tráfico que reenvía Docker puede pasar por alto las reglas de ufw, y las cargas de IA solo deben llegar a la API del LLM y a los backends aprobados, con una lista de permitidos para el tráfico de salida.
 
 ## Términos clave
 
@@ -44,14 +45,14 @@ Una imagen escaneada, firmada, promovida sin cambios y cercada en ambas direccio
 | DevSecOps | Seguridad integrada en cada etapa del desarrollo y la operación, no una revisión al final |
 | Imagen y contenedor | La imagen es la caja sellada con tu código y sus dependencias; el contenedor es esa imagen corriendo |
 | Registry (registro de contenedores) | El almacén desde donde se publican y descargan las imágenes |
-| Digest | La huella sha256 que identifica los bytes exactos de una imagen; a diferencia de la etiqueta, no se puede mover |
+| Digest | La huella digital que identifica un manifiesto o un índice de varias plataformas en el registro. Puede diferir del ID local de la imagen |
 | Build multietapa | Un Dockerfile que compila en una etapa y copia solo lo necesario a una imagen final mínima |
 | Gestor de secretos | El servicio que guarda llaves y contraseñas y las inyecta en tiempo de ejecución, para que nunca vivan en la imagen ni en el repositorio |
-| SBOM | El inventario de todo lo que trae una imagen |
+| SBOM | El inventario de componentes identificados en una imagen |
 | CVE | El identificador de una falla conocida |
-| KEV | El catálogo de vulnerabilidades que ya se están explotando; lo primero que se corrige |
-| EPSS | La probabilidad de que una vulnerabilidad se explote en los próximos treinta días |
-| VEX | Una nota firmada que dice que un hallazgo no te afecta, y por qué |
+| KEV | El catálogo de CISA con vulnerabilidades que tienen evidencia de explotación en sistemas reales |
+| EPSS | La estimación diaria de FIRST de la probabilidad de observar la explotación de una vulnerabilidad en los próximos 30 días a escala mundial |
+| VEX | Evaluación de una vulnerabilidad para un producto específico. Indica si el producto está afectado, libre del problema, corregido o bajo investigación |
 | Atestación y procedencia | Declaraciones firmadas sobre cómo y de dónde se construyó una imagen |
 | Control de admisión | La revisión en el clúster que solo deja correr imágenes firmadas y verificadas |
 | Punto de control (gate) | Una estación del pipeline que detiene la línea si encuentra un problema por encima del límite |
@@ -59,31 +60,34 @@ Una imagen escaneada, firmada, promovida sin cambios y cercada en ambas direccio
 
 ## Pruébalo
 
-Un ejercicio de autoestudio de 20 minutos, basado en el ejercicio del video (capítulo 21:13). Las diapositivas del ejercicio están en `slides.pdf`.
+Un ejercicio de autoestudio de 20 minutos, basado en el ejercicio del video (capítulo 21:13). Consulta las partes 3 y 4 del [laboratorio en inglés](../../Deep%20Dive%20B%20-%20DevSecOps%20Containers%2C%20Scanning%20and%20CI-CD/lab/). Solo necesitas un editor de texto. No construyas la imagen del ejemplo con errores.
 
 1. **Encuentra los problemas (12 minutos).** Lee el Dockerfile y el pipeline del ejercicio y encuentra al menos ocho problemas. Revisa la etiqueta de la imagen base, lo que se copia adentro, dónde vive la llave y con qué usuario corre la app. Luego revisa cómo está fijada la action, el orden del push y del escaneo, y qué pasa cuando el escaneo falla. Una pista: fíjate bien en `|| true`. Nombra una corrección para cada problema.
-2. **Haz el triaje (8 minutos).** Aplica la política de la diapositiva a los seis hallazgos: bloquea todo lo que esté en KEV, todo lo que tenga un EPSS de 0.1 o más, y cualquier crítico con corrección. Si todavía no hay corrección, escribe una excepción con fecha límite y un responsable. Si el código nunca se llama, escribe una nota VEX.
-3. **Comprueba.** Un buen resultado: encontraste al menos ocho problemas con su corrección, y en el triaje tres hallazgos bloquean la liberación y puedes explicar por qué en cada caso.
+2. **Haz el triaje (8 minutos).** Aplica la política de la diapositiva a los seis hallazgos: bloquea todo lo que esté en KEV, todo lo que tenga un EPSS de 0.1 o más, y cualquier crítico con corrección. Si todavía no hay corrección, escribe una excepción con fecha límite y un responsable. Si verificaste que el código vulnerable es inaccesible, documenta la evidencia con VEX.
+3. **Decide si autorizas el despliegue.** El informe corresponde al digest A, pero el despliegue usa el digest B. Ambos provienen del mismo cambio de código. ¿Puedes aprobar B?
+
+**Comprueba tu resultado.** La política del ejercicio bloquea los hallazgos A, B y F. Si los digests difieren, detén el despliegue. Usa la imagen verificada con el digest A o repite las pruebas para B y guarda los resultados. Compartir el mismo código fuente no garantiza que las imágenes sean idénticas.
 
 ## Pon a prueba lo aprendido
 
 Las seis preguntas de repaso de la guía maestra. Intenta responder antes de abrir cada respuesta.
 
 1. ¿Por qué firmar y desplegar por digest y no por etiqueta?
-   <details><summary>Respuesta</summary>Una etiqueta es un rótulo que se puede mover; un digest es un hash de los bytes exactos. Garantiza que lo que se escaneó y aprobó es lo que corre.</details>
+   <details><summary>Respuesta</summary>La etiqueta puede cambiar de destino. Verifica que la firma provenga de quien esperas y que tanto la firma como el informe de escaneo indiquen el digest que vas a desplegar.</details>
 2. Se agregó una llave en un paso y se borró en el siguiente. ¿Es seguro publicar la imagen?
-   <details><summary>Respuesta</summary>No. Cada paso es una capa permanente, así que la llave sigue ahí. Rótala ya, reconstruye con inyección en tiempo de ejecución o montajes de secretos de build, y agrega escaneo de secretos.</details>
+   <details><summary>Respuesta</summary>No. Si se copió una llave a una capa, ahí queda aunque la borres en otra. Rótala ya, reconstruye con inyección en tiempo de ejecución o montajes de secretos de build, y agrega escaneo de secretos.</details>
 3. Un escaneo muestra 40 hallazgos HIGH. ¿Qué corriges primero?
-   <details><summary>Respuesta</summary>Primero KEV, luego EPSS alto, luego críticos y altos con corrección, enfocándote en lo que de verdad corre. Documenta el resto con VEX. Muchas veces una imagen base mínima más nueva es la corrección más rápida.</details>
+   <details><summary>Respuesta</summary>Primero KEV, luego EPSS alto, luego críticos y altos con corrección, enfocándote en lo que de verdad corre. Documenta con VEX lo que puedas demostrar e investiga los casos pendientes. Muchas veces una imagen base mínima más nueva es la corrección más rápida.</details>
 4. Escaneo contra firma: ¿por qué necesitas ambos?
-   <details><summary>Respuesta</summary>El escaneo revisa el contenido en busca de problemas conocidos; la firma demuestra la identidad y el origen, y que nada cambió. Sin firma, alguien puede cambiar la caja; sin escaneo, publicas fielmente algo vulnerable.</details>
+   <details><summary>Respuesta</summary>El escaneo busca problemas conocidos. Al verificar la firma compruebas quién firmó ese digest. Verifica por separado la procedencia y el informe del escaneo. Una firma válida por sí sola no demuestra que la imagen haya pasado las pruebas.</details>
 5. ufw niega lo entrante, pero un puerto publicado con `docker run -p` sigue accesible. ¿Por qué? Da dos correcciones.
-   <details><summary>Respuesta</summary>Docker publica los puertos con sus propias reglas NAT, que se saltan ufw. Enlaza el puerto a localhost detrás de un proxy inverso, o pon reglas en la cadena DOCKER-USER. Trata el grupo de seguridad de la nube como el perímetro real y prueba desde afuera con nmap.</details>
+   <details><summary>Respuesta</summary>En Linux, Docker puede reenviar el tráfico antes de que ufw procese la entrada local. Publica el puerto solo en localhost cuando sea posible. Si necesitas acceso externo, restringe el reenvío en el firewall del servidor. Docker ofrece la cadena DOCKER-USER con iptables y usa tablas separadas con nftables.</details>
 6. Secuestraron la GitHub Action de un escáner. ¿Qué dos controles limitan el daño?
    <details><summary>Respuesta</summary>Fijar las actions a SHAs de commit completos (y las imágenes de los escáneres por digest), y mantener CI con mínimo privilegio: credenciales OIDC de vida corta, permisos mínimos y rotación rápida de secretos.</details>
 
 ## Para leer más
 
+- [Digests de imágenes](https://docs.docker.com/dhi/explore/security-concepts/digests/), [Docker con nftables](https://docs.docker.com/engine/network/firewall-nftables/) y [especificación de OpenVEX](https://github.com/openvex/spec/blob/main/OPENVEX-SPEC.md) (en inglés)
 - [Referencia de uso seguro de GitHub Actions](https://docs.github.com/es/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions), la guía oficial de GitHub en español: fijar las actions a un SHA de commit completo, permisos mínimos y OIDC
 - [Políticas de red (NetworkPolicy)](https://kubernetes.io/es/docs/concepts/services-networking/network-policies/), la documentación oficial de Kubernetes en español para denegar por defecto en ambas direcciones
 - [Building best practices](https://docs.docker.com/build/building/best-practices/) (en inglés), la guía oficial de Docker: imagen base fijada, build multietapa y nada de secretos en la imagen; y [Docker and ufw](https://docs.docker.com/engine/network/packet-filtering-firewalls/) (en inglés) sobre por qué un puerto publicado se salta el firewall del host
