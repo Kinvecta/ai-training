@@ -58,11 +58,11 @@ def search_tickets(query: Query) -> list[Ticket]:
 
 ## 2. Write a test for the new tool
 
-Add a test to `test_server.py` (or a new `test_search.py`) that proves three things: the annotation is read-only, a normal query finds `TCK-1002`, and an injection string is a tool error, not a crash.
+Append the test below to `test_server.py`. It checks three things: the annotation is read-only, a normal query finds `TCK-1002`, and an injection string is a tool error, not a crash.
 
 Hints
 
-- Copy the `anyio_backend` fixture and the `Client(mcp, raise_exceptions=True)` pattern from `test_server.py`.
+- The existing test file already imports `pytest`, `Client` and `mcp` and provides the `anyio_backend` fixture.
 - A list return value arrives as `r.structured_content["result"]`.
 - The bad query sets `r.is_error`; with `raise_exceptions=True`, a schema rejection is still returned as a tool error, not raised.
 

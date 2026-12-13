@@ -55,7 +55,7 @@
 <div id="course">{{ catalog() }}</div>
 <h2 id="resources">{{ t('Teach or study on your own','Imparte el curso o estudia a tu ritmo') }}</h2>
 <p>{{ t('Use the master guide to plan a workshop. The quick reference collects the ten rules of thumb on one page.','Usa la guía maestra para preparar un taller. La guía rápida reúne las diez reglas de oro en una página.') }}</p>
-<p class="linkrow"><a href="https://www.youtube.com/playlist?list={{ t('PLQqgikRVyDAM','PLPYZqM8a_06M') }}">{{ t('YouTube playlist','Lista de YouTube') }}</a><a href="{{ home }}workbook.pdf">{{ t('Workbook','Cuaderno de prácticas') }} (PDF)</a><a href="{{ home }}master-guide.pdf">{{ t('Original guide','Guía original') }} (PDF)</a><a href="{{ home }}quick-reference.pdf">{{ t('Quick reference','Guía rápida') }} (PDF)</a><a href="{{ home }}glossary/">{{ menu.glossary }}</a><a href="{{ home }}course/">{{ t('All ten rules','Las diez reglas') }}</a><a href="{{ home }}sources/">{{ t('Sources','Fuentes') }}</a></p>
+<p class="linkrow"><a href="https://www.youtube.com/playlist?list={{ t('PLQqgikRVyDAM','PLPYZqM8a_06M') }}">{{ t('YouTube playlist','Lista de YouTube') }}</a><a href="{{ home }}workbook.pdf">{{ t('Workbook','Cuaderno de prácticas') }} (PDF)</a><a href="{{ home }}master-guide.pdf">{{ t('Original guide','Guía original') }} (PDF)</a><a href="{{ home }}quick-reference.pdf">{{ t('Quick reference','Guía rápida') }} (PDF)</a><a href="{{ home }}glossary/">{{ menu.glossary }}</a><a href="{{ home }}course/#rules">{{ t('All ten rules','Las diez reglas') }}</a><a href="{{ home }}sources/">{{ t('Sources','Fuentes') }}</a></p>
 {{ body|safe }}
 <h2 id="maintenance">{{ t('Maintenance and security','Mantenimiento y seguridad') }}</h2>
 <blockquote class="alert alert-warning">{{ warning|safe }}</blockquote>
@@ -69,7 +69,7 @@
 <h1>{{ title }}</h1>
 <blockquote class="plain"><strong>{{ t('In plain words','En pocas palabras') }}</strong>{{ lesson.case.plain }}</blockquote>
 <ul class="facts">{% for k,v in lesson.facts %}<li><span class="k">{{ k }}</span><span class="v">{{ v }}</span></li>{% endfor %}</ul>
-<div class="yt-facade" data-yt="{{ lesson.video }}"><a class="yt-link" href="https://youtu.be/{{ lesson.video }}"><img src="{{ lesson.url }}thumbnail.jpg" alt="{{ t('Play','Reproducir') }} · {{ title }}"><span class="yt-play"></span></a></div>
+<div class="yt-facade" data-yt="{{ lesson.video }}"><a class="yt-link" href="https://youtu.be/{{ lesson.video }}"><img src="{{ lesson.thumbnail }}" alt="{{ t('Play','Reproducir') }} · {{ title }}"><span class="yt-play"></span></a></div>
 <p class="linkrow"><a href="https://youtu.be/{{ lesson.video }}">{{ t('Watch on YouTube','Ver en YouTube') }}</a><a href="{{ lesson.url }}slides.pdf">{{ t('Slides','Diapositivas') }} (PDF)</a>
 <a href="{{ lesson.url }}transcript.txt">{{ t('Transcript','Transcripción') }} (TXT)</a></p>
 {{ watch(lesson) }}
@@ -97,10 +97,12 @@
 <h1>{{ c.title }}</h1><p>{{ c.plain }}</p>{{ diagram(lesson) }}
 <section class="sec"><h2>{{ t('Worked example','Ejemplo resuelto') }}</h2>
 <p>{{ c.scenario }}</p>
-<p><b>{{ c.controls[0][1] }} · {{ c.controls[1][2] }}</b></p>
-<p>{{ c.question }} <b>{{ c.labels[c.results[1][0]] }}.</b> {{ c.results[1][1] }}</p>
-<h3>{{ t('What changes if you switch the first setting?', '¿Qué cambia si modificas la primera opción?') }}</h3>
-<p><b>{{ c.controls[0][2] }} · {{ c.controls[1][2] }}</b></p><p>{{ c.results[3][1] }}</p>
+<p>{{ c.question }}</p>
+{% for i in lesson.examples %}
+{% if loop.last %}<h3>{{ t('What changes in the second run?', '¿Qué cambia en la segunda prueba?') }}</h3>{% endif %}
+<p><b>{{ c.controls[0][1 + i // 2] }} · {{ c.controls[1][1 + i % 2] }}</b></p>
+<p><b>{{ c.labels[c.results[i][0]] }}.</b> {{ c.results[i][1] }}</p>
+{% endfor %}
 </section>
 <blockquote class="plain"><strong>{{ t('What to check','Qué revisar') }}</strong>{{ c.lesson }}</blockquote>
 {{ reference(lesson) }}<p class="linkrow"><a href="{{ lesson.url }}playground/">{{ t('Test another combination','Prueba otra combinación') }}</a></p>

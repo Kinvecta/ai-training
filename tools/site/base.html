@@ -20,14 +20,12 @@
 {% else %}<meta name="robots" content="noindex">{% endif %}
 {% if page == 'home' %}<script type="application/ld+json">{{ schema|tojson }}</script>{% endif %}
 <link rel="icon" href="{{ base }}static/icon.svg">
-<link rel="stylesheet" href="{{ base }}static/site.css">
-<script src="{{ base }}static/site.js" defer></script>
-{% if page in ('home','playground') %}<script src="{{ base }}static/replay.js" defer></script>{% endif %}
+<style>{{ style|safe }}</style>
 </head>
 <body class="page-{{ page }}{{ ' has-sidebar' if lesson }}">
 <a class="skip" href="#main">{{ t('Skip to content','Ir al contenido') }}</a>
 <header class="topbar"><div class="topbar-in">
-<a class="brand" href="{{ home }}"><img class="brand-logo" src="{{ base }}static/kinvecta.svg" alt="Kinvecta"><span class="brand-sep"></span><span class="brand-name">{{ t('AI Training','Capacitación en IA') }}</span></a>
+<a class="brand" href="{{ home }}"><img class="brand-logo" src="{{ logo }}" alt="Kinvecta"><span class="brand-sep"></span><span class="brand-name">{{ t('AI Training','Capacitación en IA') }}</span></a>
 <a class="switch" lang="{{ other_lang }}" hreflang="{{ other_lang }}" href="{{ other }}">{{ t('Español','English') }}</a>
 <nav class="topnav" aria-label="{{ t('Site','Sitio') }}">
 {% for route, label in menu.items() %}
@@ -69,7 +67,9 @@
 </nav>
 {% endif %}
 <footer class="pagefoot">
-<p><a href="{{ home }}sources/">{{ t('Course sources','Fuentes del curso') }}</a> · <a href="{{ source }}">{{ t('View source on GitHub','Ver en GitHub') }}</a> · <a href="{{ home }}#maintenance">{{ t('Maintenance and security','Mantenimiento y seguridad') }}</a> · <a href="https://kinvecta.github.io/how-llms-work/{{ 'es/' if es }}">{{ t('How LLMs Work','Cómo funcionan los LLMs') }}</a></p>
+<p><a href="{{ home }}sources/">{{ t('Course sources','Fuentes del curso') }}</a> · <a href="{{ source }}">{% if page == 'sources' or (page == 'glossary' and es) %}{{ t('Course README on GitHub','Información del curso en GitHub') }}{% else %}{{ t('View source on GitHub','Ver en GitHub') }}{% endif %}</a> · <a href="{{ home }}#maintenance">{{ t('Maintenance and security','Mantenimiento y seguridad') }}</a> · <a href="https://kinvecta.github.io/how-llms-work/{{ 'es/' if es }}">{{ t('How LLMs Work','Cómo funcionan los LLMs') }}</a></p>
 <p>© 2026 Mark D. Espinoza / <a href="https://kinvecta.ai">Kinvecta</a> · <a href="{{ repo }}/blob/main/LICENSE-CONTENT.md">{{ t('Content','Contenido') }} CC BY 4.0</a> · <a href="{{ repo }}/blob/main/LICENSE">{{ t('Code','Código') }} MIT</a></p>
 </footer></main></div>
+<script>{{ script|safe }}</script>
+{% if page in ('home','playground') %}<script>{{ replay|safe }}</script>{% endif %}
 </body></html>

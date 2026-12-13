@@ -22,6 +22,8 @@ jobs:
     name: Build the site
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      hashes: ${{ steps.checksums.outputs.hashes }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -38,6 +40,9 @@ jobs:
           repo="${GITHUB_REPOSITORY#*/}"
           owner="${GITHUB_REPOSITORY_OWNER,,}"
           python tools/build_site.py --base "/${repo}/" --site-url "https://${owner}.github.io/${repo}/"
+      - name: Record expected page and asset hashes
+        id: checksums
+        run: echo "hashes=$(python tools/check_published.py --manifest)" >> "$GITHUB_OUTPUT"
       # No actions/configure-pages step: the base path is derived above, so the build job needs no Pages
       # permission. If the site ever moves to a custom domain, pass --base / and that domain's --site-url.
       - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
@@ -60,3 +65,21 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  verify:
+    name: Check public response bodies
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compare every published file to the build
+        env:
+          PAGES_HASHES: ${{ needs.build.outputs.hashes }}
+        run: |
+          test -n "$PAGES_HASHES"
+          python3 tools/check_published.py "https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/"

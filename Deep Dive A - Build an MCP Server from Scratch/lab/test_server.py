@@ -62,6 +62,20 @@ async def test_close_requires_confirmation(mode, monkeypatch):
     ticket_id = "TCK-1002"
     monkeypatch.setitem(TICKETS[ticket_id], "status", "open")
     arguments = {"ticket_id": ticket_id, "resolution": "Replaced toner"}
+    # Neither a malformed ID nor a well-formed but missing ticket should prompt.
+    unexpected_prompts = []
+
+    async def decline_unexpected(context, params):
+        unexpected_prompts.append(params.message)
+        return ElicitResult(action="decline")
+
+    async with Client(mcp, mode=mode, elicitation_callback=decline_unexpected) as c:
+        for invalid in ("TCK-102", "TCK-9999"):
+            result = await c.call_tool("close_ticket", {**arguments, "ticket_id": invalid})
+            assert result.is_error
+            assert unexpected_prompts == []
+            assert TICKETS[ticket_id]["status"] == "open"
+
     cases = [
         (ElicitResult(action="decline"), "open"),
         (ElicitResult(action="cancel"), "open"),

@@ -17,6 +17,15 @@ GOLD, LIGHT, LINE, WHITE = map(HexColor, ("#FFC400", "#EEF4F9", "#A0B2C3", "#FFF
 REG, BOLD = "Helvetica", "Helvetica-Bold"
 
 
+def worked_pair(case):
+    """Change one input and show opposite outcomes in both web and print."""
+    return next(
+        (i, i ^ bit)
+        for i, bit in product(range(4), (1, 2))
+        if case["results"][i][0] == 0 and case["results"][i ^ bit][0] == 1
+    )
+
+
 class Page:
     """Layout is measured from the top left in printer points."""
 
@@ -192,12 +201,7 @@ class Page:
         )
         self.paragraph(c["scenario"], 12.5, gap=15)
         self.paragraph(c["question"], 12, BOLD, NAVY, gap=13)
-        # Contrast two runs where exactly one input changes and flips the answer.
-        first, second = next(
-            (i, i ^ bit)
-            for i, bit in product(range(4), (1, 2))
-            if c["results"][i][0] == 0 and c["results"][i ^ bit][0] == 1
-        )
+        first, second = worked_pair(c)
         self.table([first, second], "worked")
         self.y += 6
         for row, i in enumerate((first, second), 1):

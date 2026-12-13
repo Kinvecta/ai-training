@@ -1,7 +1,7 @@
 {% macro diagram(item) %}
 <picture class="schematic">
-<source media="(max-width: 560px)" srcset="{{ item.url }}diagram-small.svg">
-<img src="{{ item.url }}diagram.svg" alt="{{ item.case.steps|join(' → ') }}" width="750" height="182">
+<source media="(max-width: 560px)" srcset="{{ item.compact }}">
+<img src="{{ item.diagram }}" alt="{{ item.case.steps|join(' → ') }}" width="750" height="182">
 </picture>
 {% endmacro %}
 

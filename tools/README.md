@@ -50,3 +50,7 @@ Set COURSE_URL to a URL ending in a slash to run the same tests against a deploy
 [The handout generator](handouts.py) produces two PDFs per session and a workbook per language. Print workbook pages 11–20 for participants. The answers start on page 21. The original slide decks, transcripts and guides remain available as companions to the recordings.
 
 The container CI check resolves the Python base digest for each run, builds the lab image, and checks its local listener and numeric user with a read-only filesystem and no external network. It never publishes or signs an image.
+
+## Check a deployment
+
+The Pages workflow compares every public page and asset against the SHA-256 hashes of the uploaded files. A successful status code with an empty body fails this check. The check runs **after** publication and retries delayed files. It cannot roll back a deployment. To compare a matching local build with the live site, run `python tools/check_published.py https://kinvecta.github.io/ai-training/`. Use the same build environment for byte comparisons, particularly for generated JPEGs and PDFs.

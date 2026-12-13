@@ -54,6 +54,8 @@ class Confirm(BaseModel):
 
 async def confirm_close(ticket_id: str) -> Elicit[Confirm]:
     """Resolver: request a decision from the client before closing."""
+    if ticket_id not in TICKETS:
+        raise ToolError(f"No ticket {ticket_id}.")
     return Elicit(f"Close ticket {ticket_id}? Lab only. No notification will be sent.", Confirm)
 
 

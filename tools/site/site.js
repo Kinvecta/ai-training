@@ -1,20 +1,36 @@
-// The only script this site loads. No tracking, and no request to another host until a visitor presses play.
 (function () {
-  // 1. Print: open every <details>, then put each one back.
-  var opened = [];
+  // Exclusive details groups only allow one open answer at a time.
+  let printState;
   window.addEventListener("beforeprint", function () {
-    opened = [];
-    document.querySelectorAll("details:not([open])").forEach(function (d) {
-      d.open = true;
-      opened.push(d);
-    });
+    if (printState) return;
+    printState = Array.from(document.querySelectorAll("details"), (el) => ({
+      el, open: el.open, name: el.getAttribute("name"),
+    }));
+    for (const { el } of printState) {
+      el.removeAttribute("name");
+      el.open = true;
+    }
   });
   window.addEventListener("afterprint", function () {
-    opened.forEach(function (d) {
-      d.open = false;
-    });
-    opened = [];
+    if (!printState) return;
+    for (const { el, open } of printState) el.open = open;
+    for (const { el, name } of printState)
+      if (name !== null) el.setAttribute("name", name);
+    printState = null;
   });
+
+  // Reveal the selected tab without scrolling the lesson vertically.
+  function revealCurrent() {
+    for (const row of document.querySelectorAll(".tabs, .topnav")) {
+      const active = row.querySelector("[aria-current]");
+      if (!active || row.scrollWidth <= row.clientWidth) continue;
+      const item = active.getBoundingClientRect();
+      const box = row.getBoundingClientRect();
+      row.scrollLeft += item.left - box.left + (item.width - box.width) / 2;
+    }
+  }
+  revealCurrent();
+  window.addEventListener("resize", revealCurrent);
 
   function ready(fn) {
     if (document.readyState === "loading")

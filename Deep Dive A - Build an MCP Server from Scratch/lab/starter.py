@@ -4,7 +4,7 @@ The finished version is server.py. Use this file if you want to type the two too
 yourself while following the video, then compare with server.py.
 
 Run it:            python starter.py              (stdio; it waits silently, which is correct)
-List its tools:    npx @modelcontextprotocol/inspector --cli python starter.py --method tools/list
+List its tools:    npx @modelcontextprotocol/inspector@2.19.0 --cli python starter.py --method tools/list
 """
 import logging
 from typing import Annotated, Literal
@@ -50,6 +50,7 @@ class Ticket(BaseModel):
 
 # Step 2: add close_ticket here.
 #   - a Confirm model with one bool field, and a resolver that returns Elicit("Close ticket ...?", Confirm)
+#   - reject unknown IDs before prompting and check again before updating the ticket
 #   - parameters: ticket_id: TicketId, resolution (5 to 500 characters),
 #     and confirm: Annotated[ElicitationResult[Confirm], Resolve(your_resolver)]
 #   - only AcceptedElicitation(data=Confirm(confirm=True)) closes the ticket; anything else returns "NOT closed"

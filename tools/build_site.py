@@ -1,6 +1,8 @@
 """Build a bilingual course from the checked-in session notes and handouts."""
 
 import argparse
+import base64
+import hashlib
 import json
 import re
 import shutil
@@ -14,7 +16,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from markdown_it import MarkdownIt
 from PIL import Image
 from figures import figure
-from handouts import write_handouts, write_workbook
+from handouts import worked_pair, write_handouts, write_workbook
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "_site"
@@ -32,6 +34,11 @@ PREFIX = ["", "es/"]
 
 def read(path):
     return path.read_text(encoding="utf-8")
+
+
+def image_data(path, mime="image/svg+xml"):
+    encoded = base64.b64encode(path.read_bytes()).decode("ascii")
+    return f"data:{mime};base64,{encoded}"
 
 
 def github(path):
@@ -177,6 +184,10 @@ def load_lessons(es, routes, base):
                     seconds=int(minute) * 60 + int(second),
                 ),
                 case=CASES[key][LANGS[es]],
+                examples=worked_pair(CASES[key][LANGS[es]]),
+                diagram=image_data(OUT / dest / "diagram.svg"),
+                compact=image_data(OUT / dest / "diagram-small.svg"),
+                thumbnail=image_data(OUT / dest / "thumbnail.jpg", "image/jpeg"),
                 ref=CASES[key],
                 url=url,
                 path=path,
@@ -313,6 +324,10 @@ def build_language(es, courses, routes, labs, base, site):
             },
         }
         html = TEMPLATE.render(
+            style=read(THEME / "site.css"),
+            script=read(THEME / "site.js"),
+            replay=read(THEME / "replay.js"),
+            logo=image_data(THEME / "kinvecta.svg"),
             base=base,
             home=home,
             es=es,
@@ -529,6 +544,33 @@ def build_language(es, courses, routes, labs, base, site):
         render("404.html", "notfound", "Page not found", "")
 
 
+def version_links(base):
+    # A browser may still have a successful but empty response for an old URL.
+    # Use a stable per-target revision. Leave canonical URLs and fragments intact.
+    pages = sorted(OUT.rglob("*.html"))
+    revisions = {
+        p: hashlib.sha256(p.read_bytes()).hexdigest()[:12]
+        for p in OUT.rglob("*") if p.is_file()
+    }
+
+    def rewrite(match):
+        link = match[1]
+        url = urlsplit(link)
+        if url.scheme or url.netloc or url.query or not url.path.startswith(base):
+            return match[0]
+        target = OUT / unquote(url.path[len(base):])
+        if target.is_dir():
+            target /= "index.html"
+        revision = revisions.get(target)
+        if not revision:
+            return match[0]  # check() reports missing files with their source page.
+        return 'href="' + url._replace(query="v=" + revision).geturl() + '"'
+
+    for page in pages:
+        html = re.sub(r'\bhref="([^"]+)"', rewrite, read(page))
+        page.write_text(html, encoding="utf-8")
+
+
 def check(base):
     pages = {p: BeautifulSoup(read(p), "html.parser") for p in OUT.rglob("*.html")}
     errors = []
@@ -653,6 +695,7 @@ def main():
             + "\n</urlset>\n",
             encoding="utf-8",
         )
+    version_links(base)
     check(base)
 
 
