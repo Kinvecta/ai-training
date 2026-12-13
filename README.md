@@ -133,6 +133,10 @@ Each video is also a 90-minute classroom module. Every session page has key idea
 
 **Compare five runs side by side.** [Score ten tickets](https://kinvecta.github.io/ai-training/sessions/2/playground/), [fill a context window](https://kinvecta.github.io/ai-training/sessions/4/playground/) or [measure review time](https://kinvecta.github.io/ai-training/sessions/8/playground/). Change your inputs, step through the chart and compare the arithmetic with the [source notes](https://kinvecta.github.io/ai-training/sources/).
 
+[**Run the workshop challenge**](https://kinvecta.github.io/ai-training/challenge/) · Compare a draft with a booking, catch a last-minute change and make ten decisions. Your score links back to the lessons worth revisiting.
+
+[Search the course library](https://kinvecta.github.io/ai-training/course/#browse) by topic, worked example or chapter. Mark completed sessions as you go. Your last lesson and completed sessions stay in this browser and carry over when you switch languages.
+
 A support ticket reports that a VPN disconnects every 30 minutes. Compare the draft reply to the record, test a workflow and decide which version of the software can ship. Each playground uses fictional data and runs locally in the browser. Change two settings, predict the result and check your reasoning against all four outcomes.
 
 [![A support ticket passes from the original record to a draft with two claims and a check against the source](docs/assets/verification.svg)](https://kinvecta.github.io/ai-training/sessions/3/playground/)

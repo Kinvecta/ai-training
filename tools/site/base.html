@@ -20,7 +20,8 @@
 {% else %}<meta name="robots" content="noindex">{% endif %}
 {% if page == 'home' %}<script type="application/ld+json">{{ schema|tojson }}</script>{% endif %}
 <link rel="icon" href="{{ base }}static/icon.svg">
-<style>{{ style|safe }}</style>
+<style>{{ style|safe }}
+{{ library_style|safe }}</style>
 </head>
 <body class="page-{{ page }}{{ ' has-sidebar' if lesson }}">
 <a class="skip" href="#main">{{ t('Skip to content','Ir al contenido') }}</a>
@@ -32,7 +33,7 @@
 <a href="{{ home }}{{ route }}/"{% if path.startswith(route+'/') %} aria-current="{{ 'page' if path==route+'/' else 'true' }}"{% endif %}>{{ label }}</a>
 {% endfor %}
 <a lang="{{ other_lang }}" hreflang="{{ other_lang }}" href="{{ other }}">{{ t('Español','English') }}</a>
-<a href="{{ repo }}">GitHub</a>
+<a href="{{ home }}course/#browse" class="find-course" aria-label="{{ t('Search lessons','Buscar lecciones') }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></a>
 </nav></div></header>
 {% macro contents() %}
 <nav class="eplist" aria-label="{{ menu.course }}">
@@ -50,23 +51,29 @@
 <nav aria-label="{{ lesson.label }}"><ul class="tabs">
 {% for url, label in tabs.items() %}<li><a href="{{ url }}"{% if url == home + path %} aria-current="page"{% endif %}>{{ label }}</a></li>{% endfor %}
 </ul></nav>
-<div class="handouts"><span class="lbl">{{ t('Print','Imprimir') }}</span>
-<a href="{{ lesson.url }}summary.pdf">{{ t('One-page summary','Resumen de una página') }} (PDF)</a>
-<a href="{{ lesson.url }}worksheet.pdf">{{ t('Worksheet and key','Ejercicios y respuestas') }} (PDF)</a>
-<a href="{{ home }}sources/">{{ t('Sources','Fuentes') }}</a>
-</div>
+{% endif %}
+{% if lesson %}
+<div class="track-lesson" hidden data-last="{{ lesson.key }}"><a href="{{ home }}course/#browse">{{ t('All sessions','Todas las sesiones') }}</a>
+<label><input type="checkbox" data-complete="{{ lesson.key }}"> {{ t('Mark complete','Marcar como completada') }}</label></div>
 {% endif %}
 <article class="content">
 {% block content %}{% endblock %}
 </article>
 {% if lesson %}
+<div class="handouts"><span class="lbl">{{ t('Print','Imprimir') }}</span>
+<a href="{{ lesson.url }}summary.pdf">{{ t('One-page summary','Resumen de una página') }} (PDF)</a>
+<a href="{{ lesson.url }}worksheet.pdf">{{ t('Worksheet and key','Ejercicios y respuestas') }} (PDF)</a>
+<a href="{{ home }}sources/">{{ t('Sources','Fuentes') }}</a>
+</div>
+
 <nav class="prevnext" aria-label="{{ t('Course navigation','Navegación del curso') }}">
-{% if previous %}<a href="{{ previous.url }}"><small>← {{ t('Previous','Anterior') }}</small>{{ previous.short }}</a>{% endif %}
-{% if following %}<a class="next" href="{{ following.url }}"><small>{{ t('Next','Siguiente') }} →</small>{{ following.short }}</a>
+{% if previous %}<a href="{{ previous.url }}{{ path[lesson.path|length:] }}"><small>← {{ t('Previous','Anterior') }}</small>{{ previous.short }}</a>{% endif %}
+{% if following %}<a class="next" href="{{ following.url }}{{ path[lesson.path|length:] }}"><small>{{ t('Next','Siguiente') }} →</small>{{ following.short }}</a>
 {% else %}<a class="next" href="{{ home }}practice/"><small>{{ t('Review','Repaso') }} →</small>{{ menu.practice }}</a>{% endif %}
 </nav>
 {% endif %}
 <footer class="pagefoot">
+<p><a href="{{ home }}challenge/">{{ t('Workshop challenge','Reto del taller') }}</a> · <a href="{{ home }}course/#browse">{{ t('Search the library','Buscar en la biblioteca') }}</a> · <a href="{{ repo }}">GitHub</a></p>
 <p><a href="{{ home }}sources/">{{ t('Course sources','Fuentes del curso') }}</a> · <a href="{{ source }}">{% if page == 'sources' or (page == 'glossary' and es) %}{{ t('Course README on GitHub','Información del curso en GitHub') }}{% else %}{{ t('View source on GitHub','Ver en GitHub') }}{% endif %}</a> · <a href="{{ home }}#maintenance">{{ t('Maintenance and security','Mantenimiento y seguridad') }}</a> · <a href="https://kinvecta.github.io/how-llms-work/{{ 'es/' if es }}">{{ t('How LLMs Work','Cómo funcionan los LLMs') }}</a></p>
 <p>© 2026 Mark D. Espinoza / <a href="https://kinvecta.ai">Kinvecta</a> · <a href="{{ repo }}/blob/main/LICENSE-CONTENT.md">{{ t('Content','Contenido') }} CC BY 4.0</a> · <a href="{{ repo }}/blob/main/LICENSE">{{ t('Code','Código') }} MIT</a></p>
 </footer></main></div>

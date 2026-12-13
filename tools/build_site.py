@@ -28,6 +28,7 @@ TEMPLATE = Environment(
 MD = MarkdownIt("commonmark", {"html": True}).enable("table")
 QUESTIONS = json.loads((THEME / "practice.json").read_text(encoding="utf-8"))
 CASES = json.loads((THEME / "cases.json").read_text(encoding="utf-8"))
+WORKSHOP = json.loads((THEME / "workshop.json").read_text(encoding="utf-8"))
 LANGS = ["en", "es-MX"]
 PREFIX = ["", "es/"]
 
@@ -183,6 +184,15 @@ def load_lessons(es, routes, base):
                     seconds=int(minute) * 60 + int(second),
                 ),
                 case=CASES[key][LANGS[es]],
+                example=re.search(r"(?m)^### (.+)$", notes)[1],
+                chapters=[(f"{m}:{s}", name) for m, s, name in chapters],
+                terms=[
+                    line.split("|")[1].strip("* ")
+                    for line in sections[
+                        ["Key terms", "Términos clave"][es]
+                    ].splitlines()
+                    if line.startswith("|")
+                ][2:],
                 examples=worked_pair(CASES[key][LANGS[es]]),
                 visuals=[
                     "data:image/svg+xml;base64,"
@@ -284,6 +294,26 @@ def build_language(es, courses, routes, labs, base, site):
         (t("Automation", "Automatización"), lessons[4:8]),
         (t("Technical deep dives", "Inmersiones técnicas"), lessons[8:]),
     ]
+    by_key = {item["key"]: item for item in lessons}
+    workshop = []
+    for step in WORKSHOP:
+        title, record, fields, question, choices, explanation = step[LANGS[es]]
+        if len(choices) != 3 or step["answer"] not in range(3):
+            raise ValueError(f"Check the options for {title}")
+        workshop.append(
+            dict(
+                lesson=by_key[step["key"]],
+                title=title,
+                record=record,
+                fields=fields,
+                question=question,
+                choices=choices,
+                answer=step["answer"],
+                explanation=explanation,
+            )
+        )
+    if sorted(row["key"] for row in WORKSHOP) != sorted(by_key):
+        raise ValueError("The workshop needs one decision per lesson")
     course_name = t("AI Training", "Capacitación en IA")
     description = t(
         "A free course for teams using AI at work. Start with everyday decisions and build up to workflows, tools and agents.",
@@ -326,9 +356,16 @@ def build_language(es, courses, routes, labs, base, site):
                 "url": "https://kinvecta.ai",
             },
         }
+        play = page in ("home", "challenge")
         html = TEMPLATE.render(
             style=read(THEME / "site.css"),
-            script=read(THEME / "site.js"),
+            script=read(THEME / "site.js")
+            + "\n"
+            + read(THEME / "library.js")
+            + ("\n" + read(THEME / "workshop.js") if play else ""),
+            library_style=read(THEME / "library.css")
+            + ("\n" + read(THEME / "workshop.css") if play else ""),
+            workshop=workshop,
             replay=read(THEME / "replay.js"),
             logo=image_data(THEME / "kinvecta.svg"),
             base=base,
@@ -373,6 +410,16 @@ def build_language(es, courses, routes, labs, base, site):
         "", "home", course_name, description, body=markdown(section, root, routes, t)
     )
     render("course/", "course", menu["course"], description)
+    render(
+        "challenge/",
+        "challenge",
+        t("Run the workshop", "Organiza el taller"),
+        t(
+            "Your team is running a workshop. Check the evidence and make ten decisions, from the first invitation to the software release.",
+            "Tu equipo organiza un taller. Revisa los datos y toma diez decisiones, desde la primera invitación hasta la publicación del software.",
+        ),
+        THEME / "workshop.json",
+    )
     render(
         "start/",
         "start",
@@ -439,6 +486,12 @@ def build_language(es, courses, routes, labs, base, site):
             if name == "Términos clave":
                 glossary += f"## {item['label']}\n\n[{item['title']}]({item['url']})\n\n{text}\n\n"
         notes_html = markdown(notes, source, routes, t, video)
+        example_id = slug(item["example"])
+        notes_html = notes_html.replace(
+            f'<h3 id="{example_id}">',
+            f'<div id="worked"></div><h3 id="{example_id}">',
+            1,
+        )
         if not es:
             for name in animations.get(item["key"], []):
                 filename = f"assets/{name}.gif"
@@ -489,16 +542,24 @@ def build_language(es, courses, routes, labs, base, site):
             )
         )
         paragraphs = []
+        chapter_count = 0
         for line in filter(str.strip, lines):
             match = re.match(r"^\[(\d+):(\d\d)\](.*)", line)
             if match:
                 m, s, _ = match.groups()
                 seconds = int(m) * 60 + int(s)
+                if chapter_count:
+                    paragraphs.append("</section>")
+                chapter_count += 1
                 paragraphs.append(
-                    f'<p><a href="https://youtu.be/{video}?t={seconds}">{m}:{s}</a> {escape(next(chapter_names))}</p>'
+                    f'<section class="transcript-section" id="clip-{chapter_count}"><h2>'
+                    f'<a href="https://youtu.be/{video}?t={seconds}">▶ {m}:{s}</a> {escape(next(chapter_names))}</h2>'
                 )
             else:
                 paragraphs.append(f"<p>{escape(line)}</p>")
+        if chapter_count != len(item["chapters"]):
+            raise ValueError(f"Chapter mismatch in {source}")
+        paragraphs.append("</section>")
         render(
             path + "transcript/",
             "transcript",

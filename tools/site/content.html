@@ -1,5 +1,7 @@
 {% extends "base.html" %}
 {% from "experiment.html" import diagram, experiment, reference with context %}
+{% from "library.html" import catalog, finder with context %}
+{% from "workshop.html" import game with context %}
 {% macro watch(item) %}
 <blockquote class="plain video-cue"><strong>{{ t('Watch for this','Fíjate en esto') }}</strong>{{ item.case.watch }}
 <a href="https://youtu.be/{{ item.video }}?t={{ item.clip.seconds }}">▶ {{ item.clip.stamp }} · {{ item.clip.title }}</a></blockquote>
@@ -19,31 +21,24 @@
 <a href="{{ item.url }}">{{ item.label }} · {{ item.short }}</a>
 </section>
 {% endmacro %}
-{% macro catalog() %}
-{% for label, group in groups %}
-<h2>{{ label }}</h2>
-<ul class="lessons">
-{% for item in group %}
-<li><a href="{{ item.url }}"><span class="number">{{ item.key }}</span><span>{{ item.title }}</span><span class="duration">{{ item.duration }}</span></a></li>
-{% endfor %}
-</ul>
-{% endfor %}
-{% endmacro %}
 {% block content %}
 {% if page == 'home' %}
-<section class="hero">
-<div><p class="eyebrow">{{ t('Kinvecta AI Training','Capacitación en IA de Kinvecta') }}</p>
-<h1>{{ t('Use generative AI well and safely at work','Usa bien y con seguridad la IA generativa en el trabajo') }}</h1>
-<p>{{ t('8 sessions · 2 deep dives · English and Spanish','8 sesiones · 2 inmersiones técnicas · Español e inglés') }}</p></div>
-<nav class="stages" aria-label="{{ t('Five stages of AI use','Cinco etapas de uso de la IA') }}">
-{% for i, label in [(0,'Chat'), (4,'API'), (5,t('Workflows','Flujos')), (6,t('Tools','Herramientas')), (7,t('Agents','Agentes'))] %}
-<a href="{{ lessons[i].url }}" style="--step:{{ loop.index }}"><span>{{ loop.index }}</span>{{ label }}</a>
-{% endfor %}</nav></section>
-<p align="center"><b>{{ description }}</b></p>
-<p class="linkrow" align="center"><a class="primary" href="{{ lessons[0].url }}">▶ {{ t('Start Session 1','Empieza la sesión 1') }} <small>({{ lessons[0].duration }})</small></a>
-<a href="{{ home }}start/">{{ t('Choose a learning path','Elige una ruta') }}</a>
-<a href="{{ home }}practice/">{{ t('Try a scenario','Practica con un caso') }}</a>
-<a href="{{ home }}labs/">{{ t('Explore the labs','Explora los laboratorios') }}</a></p>
+<section class="opening">
+<div class="introduction">
+<p class="series">{{ t('8 sessions · 2 technical deep dives','8 sesiones · 2 inmersiones técnicas') }}</p>
+<h1>{{ t('AI at work','IA en el trabajo') }}</h1>
+<p>{{ t('Learn to check an AI draft against its source, compare models on the same task and decide when an assistant needs permission to act.', 'Aprende a verificar un borrador con su fuente, comparar modelos con la misma tarea y decidir cuándo un asistente necesita permiso para actuar.') }}</p>
+<p class="linkrow"><a class="primary" href="{{ lessons[0].url }}">▶ {{ t('Start Session 1','Empieza la sesión 1') }} <small>{{ lessons[0].duration }}</small></a>
+<a href="{{ home }}start/">{{ t('Choose your path','Elige tu ruta') }}</a></p>
+<p class="try-case">{{ t('In the workshop challenge, check the draft against a fictional booking.','En el reto del taller, compara el borrador con una reserva ficticia.') }}</p>
+<a class="jump" href="#browse">{{ t('Browse the library','Explora la biblioteca') }} ↓</a>
+</div>
+{{ game() }}</section>
+<div id="course">
+<h2 class="index-title">{{ t('Course library','Biblioteca del curso') }}</h2>
+{{ catalog() }}
+</div>
+<h2>{{ t('Experiment with the numbers','Experimenta con los números') }}</h2>
 <section class="sec" data-replay="4" hidden></section>
 <p class="linkrow" align="center"><a href="{{ lessons[3].url }}playground/">{{ t('Try the context budget','Prueba la ventana de contexto') }}</a><a href="{{ lessons[1].url }}playground/">{{ t('Compare models','Compara modelos') }}</a><a href="{{ lessons[7].url }}playground/">{{ t('Measure review time','Mide el tiempo de revisión') }}</a></p>
 <section class="sec feature">
@@ -52,13 +47,17 @@
 {{ diagram(lessons[2]) }}
 <p class="linkrow"><a class="primary" href="{{ lessons[2].url }}playground/">{{ t('Check the reply','Revisa la respuesta') }}</a><a href="{{ home }}interactive/">{{ t('All ten playgrounds','Los diez simuladores') }}</a></p>
 </section>
-<div id="course">{{ catalog() }}</div>
+
 <h2 id="resources">{{ t('Teach or study on your own','Imparte el curso o estudia a tu ritmo') }}</h2>
 <p>{{ t('Use the master guide to plan a workshop. The quick reference collects the ten rules of thumb on one page.','Usa la guía maestra para preparar un taller. La guía rápida reúne las diez reglas de oro en una página.') }}</p>
 <p class="linkrow"><a href="https://www.youtube.com/playlist?list={{ t('PLQqgikRVyDAM','PLPYZqM8a_06M') }}">{{ t('YouTube playlist','Lista de YouTube') }}</a><a href="{{ home }}workbook.pdf">{{ t('Workbook','Cuaderno de prácticas') }} (PDF)</a><a href="{{ home }}master-guide.pdf">{{ t('Original guide','Guía original') }} (PDF)</a><a href="{{ home }}quick-reference.pdf">{{ t('Quick reference','Guía rápida') }} (PDF)</a><a href="{{ home }}glossary/">{{ menu.glossary }}</a><a href="{{ home }}course/#rules">{{ t('All ten rules','Las diez reglas') }}</a><a href="{{ home }}sources/">{{ t('Sources','Fuentes') }}</a></p>
 {{ body|safe }}
 <h2 id="maintenance">{{ t('Maintenance and security','Mantenimiento y seguridad') }}</h2>
 <blockquote class="alert alert-warning">{{ warning|safe }}</blockquote>
+{% elif page == 'challenge' %}
+<h1>{{ title }}</h1><p>{{ description }}</p>
+<p class="muted">{{ t('The records and results are fictional. Choose one answer per decision. Your score stays on this page.', 'Los registros y resultados son ficticios. Elige una respuesta en cada paso. Tu puntuación se queda en esta página.') }}</p>
+{{ game() }}
 {% elif page == 'course' %}
 <h1>{{ title }}</h1><p>{{ description }}</p>
 {{ catalog() }}
@@ -67,6 +66,8 @@
 {% for item in lessons %}<p><a href="{{ item.url }}">{{ item.label }}</a> · {{ item.rule }}</p>{% endfor %}
 {% elif page == 'lesson' %}
 <h1>{{ title }}</h1>
+<p class="lesson-jumps"><a href="#worked">{{ t('Worked example','Ejemplo resuelto') }} · {{ lesson.example }}</a>
+<a href="{{ lesson.url }}transcript/">{{ t('Search video chapters','Buscar en los capítulos') }}</a></p>
 <blockquote class="plain"><strong>{{ t('In plain words','En pocas palabras') }}</strong>{{ lesson.case.plain }}</blockquote>
 <ul class="facts">{% for k,v in lesson.facts %}<li><span class="k">{{ k }}</span><span class="v">{{ v }}</span></li>{% endfor %}</ul>
 <div class="yt-facade" data-yt="{{ lesson.video }}"><a class="yt-link" href="https://youtu.be/{{ lesson.video }}"><img src="{{ lesson.thumbnail }}" alt="{{ t('Play','Reproducir') }} · {{ title }}"><span class="yt-play"></span></a></div>
@@ -112,6 +113,9 @@
 {{ reference(lesson) }}<p class="linkrow"><a href="{{ lesson.url }}playground/">{{ t('Test another combination','Prueba otra combinación') }}</a></p>
 {% elif page == 'practice' %}
 <h1>{{ title }}</h1><p>{{ description }}</p>
+<section class="sec"><h2>{{ t('Run the workshop','Organiza el taller') }}</h2>
+<p>{{ t('Check a booking, compare two models and catch a last-minute room change. Make ten decisions and get a list of lessons to review.', 'Verifica una reserva, compara dos modelos y detecta un cambio de sala de último minuto. Toma diez decisiones y recibe una lista de lecciones para repasar.') }}</p>
+<p class="linkrow"><a class="primary" href="{{ home }}challenge/">{{ t('Start the challenge','Inicia el reto') }}</a></p></section>
 <p>{{ t('The workbook collects ten summaries, ten worksheets and ten answer keys. Print pages 11–20 for a class.', 'El cuaderno reúne diez resúmenes, diez hojas de trabajo y diez páginas de respuestas. Imprime las páginas 11 a 20 para tu grupo.') }}</p>
 <p class="linkrow"><a class="primary" href="{{ home }}workbook.pdf">{{ t('Workbook','Cuaderno de prácticas') }} (PDF)</a><a href="{{ home }}interactive/">{{ menu.interactive }}</a><a href="{{ home }}sources/">{{ t('Sources','Fuentes') }}</a></p>
 <ul class="cards">{% for item in lessons %}<li><span class="ep">{{ item.label }}</span><strong><a href="{{ item.url }}practice/">{{ item.quiz[0][es] }}</a></strong>
@@ -125,6 +129,10 @@
 {{ body|safe }}
 {% elif page == 'labs' %}
 <h1>{{ title }}</h1><p>{{ description }}</p>
+<h2>{{ t('Try it in your browser','Prueba desde el navegador') }}</h2>
+<p>{{ t('See what a declined ticket closure looks like or check which image a tag selects. You can do both before installing any tools.', 'Observa qué pasa al rechazar el cierre de un ticket o revisa qué imagen selecciona una etiqueta. Puedes probar ambos casos sin instalar herramientas.') }}</p>
+<p class="linkrow">{% for item in lessons[8:] %}<a href="{{ item.url }}playground/">{{ item.case.title }}</a>{% endfor %}</p>
+<h2>{{ t('Run the code','Ejecuta el código') }}</h2>
 <blockquote class="alert alert-warning">{{ warning|safe }}</blockquote>
 {% for item in lessons[8:] %}
 <section class="sec" id="{{ item.key }}"><h2>{{ item.short }}</h2>
@@ -143,7 +151,9 @@
 <h1>Page not found · Página no encontrada</h1><p><a href="{{ base }}">AI Training</a> · <a href="{{ base }}es/">Capacitación en IA</a></p>
 {% else %}
 <h1>{{ title }}</h1>
-{% if page == 'transcript' %}<p>{{ t('This transcript follows the 2026 recording. For corrections and updated exercises, see the','Esta transcripción corresponde a la grabación de 2026. Consulta las correcciones y los ejercicios actualizados en la') }} <a href="{{ lesson.url }}">{{ t('lesson notes','lección') }}</a>.</p>{% endif %}
+{% if page == 'glossary' %}{{ finder(t('Search terms and definitions','Busca términos y definiciones')) }}{% endif %}
+{% if page == 'sources' %}{{ finder(t('Find a reference','Busca una referencia')) }}{% endif %}
+{% if page == 'transcript' %}{{ finder(t('Find a moment in the video','Busca un momento del video')) }}<p>{{ t('This transcript follows the 2026 recording. For corrections and updated exercises, see the','Esta transcripción corresponde a la grabación de 2026. Consulta las correcciones y los ejercicios actualizados en la') }} <a href="{{ lesson.url }}">{{ t('lesson notes','lección') }}</a>.</p>{% endif %}
 {% if page == 'lab' %}<p class="linkrow"><a href="{{ source }}">{{ t('Open on GitHub','Ver en GitHub') }}</a><a href="{{ home }}labs/">All labs</a></p><blockquote class="alert alert-warning">{{ warning|safe }}</blockquote>{% endif %}
 {{ body|safe }}
 {% endif %}

@@ -36,6 +36,10 @@ El código del laboratorio (Inmersión técnica A) y la investigación de la Inm
 
 **Compara cinco resultados en una gráfica.** [Evalúa diez tickets](https://kinvecta.github.io/ai-training/es/sessions/2/playground/), [llena la ventana de contexto](https://kinvecta.github.io/ai-training/es/sessions/4/playground/) o [mide el tiempo de revisión](https://kinvecta.github.io/ai-training/es/sessions/8/playground/). Ajusta los valores y avanza paso a paso. Consulta también las [fuentes del curso](https://kinvecta.github.io/ai-training/es/sources/).
 
+[**Organiza el taller**](https://kinvecta.github.io/ai-training/es/challenge/) · Compara un borrador con una reserva, detecta un cambio de último minuto y toma diez decisiones. Al final, consulta los enlaces a las lecciones que conviene repasar.
+
+[Busca en la biblioteca](https://kinvecta.github.io/ai-training/es/course/#browse) por tema, ejemplo o capítulo. Marca cada sesión que termines. Tu última lección y tu avance se guardan en este navegador y se conservan al cambiar de idioma.
+
 Un cliente reporta que la VPN se desconecta cada 30 minutos. Revisa la respuesta, prueba un flujo y decide qué versión del software publicar. Cada simulador usa datos ficticios. Cambia dos opciones, predice el resultado y comprueba las cuatro combinaciones desde tu navegador.
 
 [![Compara las dos afirmaciones del borrador con el registro original](../docs/assets/verificacion.svg)](https://kinvecta.github.io/ai-training/es/sessions/3/playground/)
