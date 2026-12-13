@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title }} | Kinvecta</title>
+<meta name="description" content="{{ description }}">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0A1A2F">
+{% if canonical %}
+<link rel="canonical" href="{{ canonical }}">
+{% for code, url in alternates.items() %}<link rel="alternate" hreflang="{{ code }}" href="{{ url }}">
+{% endfor %}
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:title" content="{{ title }} | Kinvecta">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:image" content="{{ site }}assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+{% else %}<meta name="robots" content="noindex">{% endif %}
+{% if page == 'home' %}<script type="application/ld+json">{{ schema|tojson }}</script>{% endif %}
+<link rel="icon" href="{{ base }}static/icon.svg">
+<link rel="stylesheet" href="{{ base }}static/site.css">
+<script src="{{ base }}static/site.js" defer></script>
+</head>
+<body class="page-{{ page }}{{ ' has-sidebar' if lesson }}">
+<a class="skip" href="#main">{{ t('Skip to content','Ir al contenido') }}</a>
+<header class="topbar"><div class="topbar-in">
+<a class="brand" href="{{ home }}"><img class="brand-logo" src="{{ base }}static/kinvecta.svg" alt="Kinvecta"><span class="brand-sep"></span><span class="brand-name">{{ t('AI Training','Capacitación en IA') }}</span></a>
+<a class="switch" lang="{{ other_lang }}" hreflang="{{ other_lang }}" href="{{ other }}">{{ t('Español','English') }}</a>
+<nav class="topnav" aria-label="{{ t('Site','Sitio') }}">
+{% for route, label in menu.items() %}
+<a href="{{ home }}{{ route }}/"{% if path.startswith(route+'/') %} aria-current="{{ 'page' if path==route+'/' else 'true' }}"{% endif %}>{{ label }}</a>
+{% endfor %}
+<a lang="{{ other_lang }}" hreflang="{{ other_lang }}" href="{{ other }}">{{ t('Español','English') }}</a>
+<a href="{{ repo }}">GitHub</a>
+</nav></div></header>
+{% macro contents() %}
+<nav class="eplist" aria-label="{{ menu.course }}">
+{% for label, group in groups %}
+<h2>{{ label }}</h2><ul>
+{% for item in group %}<li><a href="{{ item.url }}"{% if item == lesson %} aria-current="true"{% endif %}><span class="n">{{ item.key }}</span>{{ item.short }}</a></li>{% endfor %}
+</ul>{% endfor %}
+</nav>
+{% endmacro %}
+<div class="layout">
+{% if lesson %}<aside class="sidebar">{{ contents() }}</aside>{% endif %}
+<main class="main" id="main">
+{% if lesson %}
+<details class="eps-mobile"><summary>{{ menu.course }}</summary>{{ contents() }}</details>
+<nav aria-label="{{ lesson.label }}"><ul class="tabs">
+{% for url, label in tabs.items() %}<li><a href="{{ url }}"{% if url == home + path %} aria-current="page"{% endif %}>{{ label }}</a></li>{% endfor %}
+</ul></nav>
+{% endif %}
+<article class="content">
+{% block content %}{% endblock %}
+</article>
+{% if lesson %}
+<nav class="prevnext" aria-label="{{ t('Course navigation','Navegación del curso') }}">
+{% if previous %}<a href="{{ previous.url }}"><small>← {{ t('Previous','Anterior') }}</small>{{ previous.short }}</a>{% endif %}
+{% if following %}<a class="next" href="{{ following.url }}"><small>{{ t('Next','Siguiente') }} →</small>{{ following.short }}</a>
+{% else %}<a class="next" href="{{ home }}practice/"><small>{{ t('Review','Repaso') }} →</small>{{ menu.practice }}</a>{% endif %}
+</nav>
+{% endif %}
+<footer class="pagefoot">
+<p><a href="{{ source }}">{{ t('View source on GitHub','Ver en GitHub') }}</a> · <a href="{{ home }}#maintenance">{{ t('Maintenance and security','Mantenimiento y seguridad') }}</a> · <a href="https://kinvecta.github.io/how-llms-work/{{ 'es/' if es }}">{{ t('How LLMs Work','Cómo funcionan los LLMs') }}</a></p>
+<p>© 2026 Mark D. Espinoza / <a href="https://kinvecta.ai">Kinvecta</a> · <a href="{{ repo }}/blob/main/LICENSE-CONTENT.md">{{ t('Content','Contenido') }} CC BY 4.0</a> · <a href="{{ repo }}/blob/main/LICENSE">{{ t('Code','Código') }} MIT</a></p>
+</footer></main></div>
+</body></html>

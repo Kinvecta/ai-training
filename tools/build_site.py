@@ -1,0 +1,585 @@
+"""Build a bilingual course from the checked-in session notes and handouts."""
+
+import argparse
+import json
+import re
+import shutil
+import unicodedata
+from html import escape
+from pathlib import Path
+from urllib.parse import quote, unquote, urlsplit
+
+from bs4 import BeautifulSoup
+from jinja2 import Environment, FileSystemLoader, StrictUndefined
+from markdown_it import MarkdownIt
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "_site"
+THEME = ROOT / "tools/site"
+REPO = "https://github.com/Kinvecta/ai-training"
+TEMPLATE = Environment(
+    loader=FileSystemLoader(THEME), autoescape=True, undefined=StrictUndefined
+).get_template("content.html")
+MD = MarkdownIt("commonmark", {"html": True}).enable("table")
+QUESTIONS = json.loads((THEME / "practice.json").read_text(encoding="utf-8"))
+LANGS = ["en", "es-MX"]
+PREFIX = ["", "es/"]
+
+
+def read(path):
+    return path.read_text(encoding="utf-8")
+
+
+def github(path):
+    kind = "tree" if path.is_dir() else "blob"
+    return f"{REPO}/{kind}/main/" + quote(
+        unicodedata.normalize("NFC", path.relative_to(ROOT).as_posix())
+    )
+
+
+def copy(src, dest):
+    file = OUT / dest
+    file.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(src, file)
+
+
+def slug(title):
+    return re.sub(r"[^\w -]", "", title.lower()).replace(" ", "-")
+
+
+def markdown(text, source, routes, t, video=None):
+    """Turn local Markdown links into course routes or links to the original code."""
+    if video:
+
+        def stamp(match):
+            m, s = match.groups()
+            return f"- [{m}:{s}](https://youtu.be/{video}?t={int(m) * 60 + int(s)}) "
+
+        text = re.sub(r"(?m)^- (\d+):(\d\d) ", stamp, text)
+    doc = BeautifulSoup(MD.render(text), "html.parser")
+    for a in doc.select("a[href]"):
+        url = urlsplit(a["href"])
+        if url.scheme or not url.path or url.path.startswith("/"):
+            continue
+        target = (source.parent / unquote(url.path)).resolve()
+        if not target.exists():
+            raise ValueError(f"{source}: missing {target}")
+        a["href"] = routes.get(target) or github(target)
+        if url.fragment:
+            a["href"] += "#" + url.fragment
+    for block in doc.find_all("pre"):
+        block["tabindex"] = "0"
+    for table in doc.find_all("table"):
+        box = doc.new_tag(
+            "div",
+            attrs={
+                "class": "table-wrap",
+                "tabindex": "0",
+                "data-hint": t("Scroll for more", "Desliza para ver más"),
+            },
+        )
+        table.wrap(box)
+    for heading in doc.select("h2,h3,h4"):
+        title = heading.get_text()
+        heading["id"] = slug(title)
+        if title in ("Check your understanding", "Pon a prueba lo aprendido"):
+            heading["id"] = "review"
+        if title in ("Chapters", "Capítulos"):
+            heading.find_next_sibling("ul")["class"] = "chapters"
+        if heading.name == "h2":
+            section = doc.new_tag("section", attrs={"class": "sec"})
+            heading.insert_before(section)
+            section.append(heading.extract())
+            while section.next_sibling and section.next_sibling.name != "h2":
+                section.append(section.next_sibling.extract())
+            if heading["id"] == "review":
+                answers = doc.new_tag(
+                    "div",
+                    attrs={
+                        "class": "answers-list",
+                        "data-open": t("Show all answers", "Ver todas las respuestas"),
+                        "data-close": t(
+                            "Hide all answers", "Ocultar todas las respuestas"
+                        ),
+                    },
+                )
+                section.append(answers)
+                for element in list(heading.next_siblings)[:-1]:
+                    answers.append(element.extract())
+                for answer in answers.select("details"):
+                    answer["class"] = "answer"
+    return str(doc)
+
+
+def load_lessons(es, routes, base):
+    folder = ROOT / PREFIX[es]
+    items = []
+    for key, quiz in QUESTIONS.items():
+        prefix = (
+            ["Session", "Sesión"]
+            if key.isdigit()
+            else ["Deep Dive", "Inmersión técnica"]
+        )[es]
+        # macOS and Linux use different Unicode forms for the Spanish folder names.
+        (directory,) = [
+            p
+            for p in folder.iterdir()
+            if unicodedata.normalize("NFC", p.name).startswith(f"{prefix} {key} - ")
+        ]
+        source = directory / "README.md"
+        raw = read(source)
+        title, _, _, facts, intro, notes = raw.split("\n\n", 5)
+        label, title = title[2:].split(" · ", 1)
+        facts = re.findall(r"\*\*(.+?):\*\* ([^·\n]+)", facts)
+        facts = [(name.strip(), value.strip()) for name, value in facts]
+        path = f"sessions/{key.lower()}/"
+        dest = PREFIX[es] + path
+        url = base + dest
+        (transcript,) = directory.glob("trans*/*.txt")
+        for src, name in [
+            (transcript, "transcript.txt"),
+            (directory / "slides.pdf", "slides.pdf"),
+        ]:
+            copy(src, dest + name)
+            routes[src] = url + name
+        with Image.open(directory / "thumbnail.png") as thumb:
+            thumb.convert("RGB").save(
+                OUT / dest / "thumbnail.jpg", quality=90, optimize=True
+            )
+        routes[directory] = routes[source] = url
+        sections = dict(
+            part.split("\n", 1) for part in re.split(r"(?m)^## ", notes)[1:]
+        )
+        sections.pop(["In this folder", "En esta carpeta"][es])
+        rule = re.search(
+            r"^> \*\*(.+?)\*\*",
+            sections[["Rule of thumb", "La regla de oro"][es]],
+            re.M,
+        )[1]
+        items.append(
+            dict(
+                key=key,
+                url=url,
+                path=path,
+                label=label,
+                title=title,
+                source=source,
+                short=unicodedata.normalize("NFC", directory.name.split(" - ", 1)[1]),
+                video=re.search(r"youtu.be/([\w-]{11})", raw)[1],
+                facts=facts,
+                duration=facts[0][1],
+                intro=intro,
+                sections=sections,
+                quiz=quiz,
+                rule=rule,
+                transcript=transcript,
+            )
+        )
+    return items
+
+
+def paths(t):
+    return [
+        (
+            t("Everyday AI", "Uso diario de la IA"),
+            t(
+                "Check claims, choose the right tool and understand what the model can see.",
+                "Verifica afirmaciones, elige la herramienta adecuada y revisa qué puede ver el modelo.",
+            ),
+            range(4),
+        ),
+        (
+            t("Automation", "Automatización"),
+            t(
+                "Turn a recurring task into a workflow with a human review step.",
+                "Convierte una tarea recurrente en un flujo de trabajo con revisión humana.",
+            ),
+            range(8),
+        ),
+        (
+            t("Developers", "Desarrollo"),
+            t(
+                "Connect a tool to a model, then test and package the service.",
+                "Conecta una herramienta a un modelo, prueba el servicio y empaquétalo.",
+            ),
+            [0, 4, 6, 8, 9],
+        ),
+        (
+            t("Team leads", "Liderazgo"),
+            t(
+                "Decide what to approve and how to measure a change in quality.",
+                "Decide qué autorizar y cómo medir un cambio en la calidad.",
+            ),
+            [0, 1, 2, 7, 5],
+        ),
+        (
+            t("Trainers", "Capacitación"),
+            t(
+                "Use the master guide for eight 90-minute sessions and two 120-minute workshops.",
+                "Usa la guía maestra para impartir ocho sesiones de 90 minutos y dos talleres de 120 minutos.",
+            ),
+            range(10),
+        ),
+    ]
+
+
+def build_language(es, courses, routes, labs, base, site):
+    def t(en, mx):
+        return mx if es else en
+
+    lessons = courses[es]
+    home = base + PREFIX[es]
+    root = ROOT / PREFIX[es] / "README.md"
+    raw = read(root)
+    warning = MD.renderInline(
+        re.search(r"(?m)^> \[!WARNING\]\n> (.+)", raw)[1]
+        .split(" See [maintenance")[0]
+        .split(" Consulta [")[0]
+    )
+    menu = dict(
+        course=t("Sessions", "Sesiones"),
+        start=t("Start here", "Empieza aquí"),
+        glossary=t("Glossary", "Glosario"),
+        practice=t("Practice", "Práctica"),
+        labs=t("Labs", "Laboratorios"),
+    )
+    groups = [
+        (t("Everyday AI", "Uso diario de la IA"), lessons[:4]),
+        (t("Automation", "Automatización"), lessons[4:8]),
+        (t("Technical deep dives", "Inmersiones técnicas"), lessons[8:]),
+    ]
+    course_name = t("AI Training", "Capacitación en IA")
+    description = t(
+        "A free course for teams using AI at work. Start with everyday decisions and build up to workflows, tools and agents.",
+        "Un curso gratuito para equipos que usan IA en el trabajo. Empieza con decisiones cotidianas y avanza hasta crear flujos de trabajo y usar herramientas y agentes.",
+    )
+
+    def render(path, page, title, desc, source=root, body="", index=None):
+        lesson = lessons[index] if index is not None else None
+        tabs = {}
+        if lesson:
+            url = lesson["url"]
+            tabs = {
+                url: t("Lesson", "Lección"),
+                url + "practice/": menu["practice"],
+                url + "transcript/": t("Transcript", "Transcripción"),
+                url + "slides.pdf": t("Slides", "Diapositivas") + " (PDF)",
+            }
+            if index >= 8:
+                tabs[home + "labs/#" + lesson["key"]] = menu["labs"]
+        file = PREFIX[es] + path
+        paired = page not in ("lab", "notfound")
+        other = base + PREFIX[1 - es] + (path if paired else "labs/")
+        alternates = (
+            {lang: site + PREFIX[i] + path for i, lang in enumerate(LANGS)}
+            if paired
+            else {}
+        )
+        canonical = site + file if site and page != "notfound" else ""
+        schema = {
+            "@context": "https://schema.org",
+            "@type": "Course",
+            "name": course_name,
+            "description": desc,
+            "inLanguage": LANGS[es],
+            "provider": {
+                "@type": "Organization",
+                "name": "Kinvecta",
+                "url": "https://kinvecta.ai",
+            },
+        }
+        html = TEMPLATE.render(
+            base=base,
+            home=home,
+            es=es,
+            lang=LANGS[es],
+            other_lang=LANGS[1 - es],
+            page=page,
+            path=path,
+            t=t,
+            title=title,
+            description=desc,
+            body=body,
+            repo=REPO,
+            source=github(source),
+            menu=menu,
+            site=site,
+            canonical=canonical,
+            alternates=alternates,
+            schema=schema,
+            other=other,
+            lesson=lesson,
+            lessons=lessons,
+            tabs=tabs,
+            warning=warning,
+            paths=paths(t),
+            groups=groups,
+            previous=lessons[index - 1] if lesson and index else None,
+            following=lessons[index + 1]
+            if lesson and index + 1 < len(lessons)
+            else None,
+        )
+        target = OUT / file
+        if path.endswith("/") or not path:
+            target /= "index.html"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(html, encoding="utf-8")
+
+    faq = t("FAQ", "Preguntas frecuentes")
+    section = "## " + faq + raw.split("## " + faq, 1)[1].split("\n## ", 1)[0]
+    render(
+        "", "home", course_name, description, body=markdown(section, root, routes, t)
+    )
+    render("course/", "course", menu["course"], description)
+    render(
+        "start/",
+        "start",
+        t("Choose a learning path", "Elige una ruta de aprendizaje"),
+        t(
+            "Pick a goal and follow the sessions in order.",
+            "Elige tu objetivo y sigue las sesiones en orden.",
+        ),
+    )
+    render(
+        "practice/",
+        "practice",
+        t("Practice at work", "Casos prácticos"),
+        t(
+            "Try a workplace decision, then check your understanding with the session questions.",
+            "Toma una decisión en un caso de trabajo y repasa lo aprendido con las preguntas de la sesión.",
+        ),
+    )
+    render(
+        "labs/",
+        "labs",
+        menu["labs"],
+        t(
+            "Build a ticket desk server and follow a container through review and release.",
+            "Construye un servidor de soporte y sigue el proceso de revisión y publicación de un contenedor. El código y las guías técnicas están en inglés.",
+        ),
+    )
+    glossary = ""
+    animations = {
+        "1": ["same-model-different-harness", "chatbot-workflow-agent"],
+        "2": ["one-line-model-switch"],
+        "4": ["six-finders"],
+        "6": ["workflow-anatomy"],
+        "7": ["prompt-injection"],
+        "8": ["five-stages"],
+        "A": ["mcp-trust-boundaries"],
+        "B": ["pipeline-gates"],
+    }
+    for index, item in enumerate(lessons):
+        title = item["label"] + " · " + item["title"]
+        source, video, path = item["source"], item["video"], item["path"]
+        notes, exercises = item["intro"] + "\n\n", ""
+        for name, text in item["sections"].items():
+            part = f"## {name}\n{text}\n\n"
+            if name in (
+                "Try it",
+                "Pruébalo",
+                "Check your understanding",
+                "Pon a prueba lo aprendido",
+            ):
+                exercises += part
+            else:
+                notes += part
+            if name == "Términos clave":
+                glossary += f"## {item['label']}\n\n[{item['title']}]({item['url']})\n\n{text}\n\n"
+        notes_html = markdown(notes, source, routes, t, video)
+        if not es:
+            for name in animations.get(item["key"], []):
+                filename = f"assets/{name}.gif"
+                copy(ROOT / "docs" / filename, filename)
+                alt = re.search(
+                    rf'src="docs/{filename}"[^>]+alt="Animation: ([^"]+)"', raw
+                )[1]
+                notes_html = notes_html.replace(
+                    '<section class="sec"><h2 id="key-ideas">',
+                    f'<details class="diagram"><summary>View animation · {name.replace("-", " ")}</summary>'
+                    f'<img loading="lazy" src="{base}{filename}" alt="{escape(alt)}"></details>'
+                    '<section class="sec"><h2 id="key-ideas">',
+                    1,
+                )
+        notes_html += f'<p class="linkrow"><a class="primary" href="{item["url"]}practice/">{menu["practice"]} · {item["label"]}</a></p>'
+        render(path, "lesson", title, item["intro"][:200], source, notes_html, index)
+        practice = markdown(exercises, source, routes, t)
+        if index >= 8:
+            practice = (
+                f'<p><a href="{home}labs/#{item["key"]}">{menu["labs"]} · {item["label"]}</a></p>'
+                + practice
+            )
+        render(
+            path + "practice/",
+            "exercise",
+            menu["practice"] + " · " + item["label"],
+            item["quiz"][1][es],
+            source,
+            practice,
+            index,
+        )
+        lines = read(item["transcript"]).splitlines()[1:]
+        chapter_names = iter(
+            re.findall(
+                r"(?m)^- \d+:\d\d (.*)", item["sections"][t("Chapters", "Capítulos")]
+            )
+        )
+        paragraphs = []
+        for line in filter(str.strip, lines):
+            match = re.match(r"^\[(\d+):(\d\d)\](.*)", line)
+            if match:
+                m, s, _ = match.groups()
+                seconds = int(m) * 60 + int(s)
+                paragraphs.append(
+                    f'<p><a href="https://youtu.be/{video}?t={seconds}">{m}:{s}</a> {escape(next(chapter_names))}</p>'
+                )
+            else:
+                paragraphs.append(f"<p>{escape(line)}</p>")
+        render(
+            path + "transcript/",
+            "transcript",
+            t("Transcript", "Transcripción") + " · " + title,
+            item["intro"][:200],
+            item["transcript"],
+            "\n".join(paragraphs),
+            index,
+        )
+
+    glossary_source = root if es else ROOT / "docs/glossary.md"
+    if not es:
+        glossary = read(glossary_source).split("\n", 1)[1]
+    render(
+        "glossary/",
+        "glossary",
+        menu["glossary"],
+        description,
+        glossary_source,
+        markdown(glossary, glossary_source, routes, t),
+    )
+    if not es:
+        for source, path in labs.items():
+            title, rest = read(source).split("\n", 1)
+            render(
+                path,
+                "lab",
+                title[2:],
+                title[2:],
+                source,
+                markdown(rest, source, routes, t),
+            )
+        render("404.html", "notfound", "Page not found", "")
+
+
+def check(base):
+    pages = {p: BeautifulSoup(read(p), "html.parser") for p in OUT.rglob("*.html")}
+    errors = []
+    count = 0
+    for path, doc in pages.items():
+        if len(doc.select("h1")) != 1:
+            errors.append(f"{path}: expected one title")
+        if doc.select_one(".page-exercise") and not (
+            doc.select_one("#review + .answers-list details")
+            and len(doc.select(".correct")) == 1
+        ):
+            errors.append(f"{path}: missing answer")
+        for element in doc.select("[href], [src]"):
+            link = element.get("href") or element.get("src")
+            url = urlsplit(link)
+            if url.scheme:
+                continue
+            if url.path and not url.path.startswith(base):
+                errors.append(f"{path}: unexpected relative link {link}")
+                continue
+            target = OUT / unquote(url.path[len(base) :]) if url.path else path
+            if target.is_dir():
+                target /= "index.html"
+            if not target.is_file() or (
+                url.fragment
+                and target in pages
+                and not pages[target].find(id=unquote(url.fragment))
+            ):
+                errors.append(f"{path}: broken link {link}")
+            count += 1
+    if errors:
+        raise ValueError("\n".join(errors))
+    print(f"Checked {len(pages)} pages and {count} local references.")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--base", default="/")
+    parser.add_argument("--site-url", default="")
+    args = parser.parse_args()
+    base, site = args.base, args.site_url
+    if (
+        not base.startswith("/")
+        or not base.endswith("/")
+        or (site and not site.endswith(base))
+    ):
+        parser.error(
+            "Use a base such as /ai-training/ and a site URL ending in the same path."
+        )
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    for name in ("site.css", "site.js", "kinvecta.svg", "icon.svg"):
+        copy(THEME / name, "static/" + name)
+    copy(ROOT / "docs/assets/social-preview.png", "assets/social-preview.png")
+    routes = {
+        ROOT / "docs/learning-paths.md": base + "start/",
+        ROOT / "docs/glossary.md": base + "glossary/",
+        ROOT / "course": base + "course/",
+    }
+    for es in range(2):
+        folder = ROOT / PREFIX[es]
+        routes[folder] = routes[folder / "README.md"] = base + PREFIX[es]
+        for src, name in [
+            (
+                folder / ("guia-maestra.pdf" if es else "master-guide.pdf"),
+                "master-guide.pdf",
+            ),
+            (
+                folder
+                / (
+                    "guia-rapida.pdf"
+                    if es
+                    else "docs/kinvecta-ai-training-cheat-sheet.pdf"
+                ),
+                "quick-reference.pdf",
+            ),
+        ]:
+            copy(src, PREFIX[es] + name)
+            routes[src] = base + PREFIX[es] + name
+    courses = [load_lessons(es, routes, base) for es in range(2)]
+    a, b = [item["source"].parent for item in courses[0][8:]]
+    labs = {
+        a / "lab/README.md": "labs/a/",
+        b / "lab/README.md": "labs/b/",
+        a / "lab/exercises.md": "labs/exercises/",
+        b / "research-brief.md": "labs/research/",
+    }
+    for source, route in labs.items():
+        routes[source] = base + route
+        if source.name == "README.md":
+            routes[source.parent] = base + route
+    for es in range(2):
+        build_language(es, courses, routes, labs, base, site)
+    if site:
+        urls = sorted(
+            p.parent.relative_to(OUT).as_posix() for p in OUT.rglob("index.html")
+        )
+        entries = [
+            f"<url><loc>{escape(site + (path + '/' if path != '.' else ''))}</loc></url>"
+            for path in urls
+        ]
+        (OUT / "sitemap.xml").write_text(
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + "\n".join(entries)
+            + "\n</urlset>\n",
+            encoding="utf-8",
+        )
+    check(base)
+
+
+if __name__ == "__main__":
+    main()

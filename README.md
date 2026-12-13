@@ -1,5 +1,17 @@
 <p align="center">
-  <a href="https://www.youtube.com/playlist?list=PLQqgikRVyDAM"><img src="docs/assets/banner.svg" alt="Kinvecta AI Training: use generative AI well and safely at work" width="100%"></a>
+  <a href="https://kinvecta.github.io/ai-training/"><img src="docs/assets/banner.svg" alt="Kinvecta AI Training: use generative AI well and safely at work" width="100%"></a>
+</p>
+
+<p align="center">
+  <b>A free course for teams using generative AI at work.</b> Learn to check a draft, choose the right tool, and decide where a person needs to approve an action. No coding is required for the eight core sessions.
+</p>
+
+<p align="center">
+  <a href="https://kinvecta.github.io/ai-training/"><b>Open the course website</b></a> ·
+  <a href="https://kinvecta.github.io/ai-training/sessions/1/">▶ Start Session 1</a> ·
+  <a href="https://kinvecta.github.io/ai-training/start/">Choose a learning path</a> ·
+  <a href="https://kinvecta.github.io/ai-training/practice/">Practice with 10 scenarios</a> ·
+  <a href="https://kinvecta.github.io/ai-training/es/">Curso en español</a>
 </p>
 
 <p align="center">
@@ -34,6 +46,7 @@
 
 - [hello](#hello)
 - [start here](#start-here)
+- [practice online](#practice-online)
 - [course](#course)
 - [how it works](#how-it-works)
   - [five stages of AI use](#five-stages-of-ai-use)
@@ -111,6 +124,12 @@ Each video is also a 90-minute classroom module. Every session page has key idea
 </td>
 </tr>
 </table>
+
+## practice online
+
+[Who picks the next step?](https://kinvecta.github.io/ai-training/sessions/1/practice/) Classify a weekly reporting task, then check your reasoning. You can also [verify a meeting summary](https://kinvecta.github.io/ai-training/sessions/3/practice/) or [decide what to do with a support ticket](https://kinvecta.github.io/ai-training/sessions/7/practice/). Each scenario gives feedback and leads into the session exercises and review questions.
+
+[All ten scenarios](https://kinvecta.github.io/ai-training/practice/) · [Labs](https://kinvecta.github.io/ai-training/labs/) · [How the website is built](tools/README.md)
 
 ## course
 
