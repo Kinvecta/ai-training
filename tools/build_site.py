@@ -319,6 +319,15 @@ def build_language(es, courses, routes, labs, base, site):
         (t("Technical deep dives", "Inmersiones técnicas"), lessons[8:]),
     ]
     by_key = {item["key"]: item for item in lessons}
+    scenes = {
+        row["key"]: row["es" if es else "en"]
+        for row in json.loads(read(THEME / "scenes.json"))
+    }
+    if set(scenes) != set(by_key) - {"1"}:
+        raise ValueError("Missing interactive diagram")
+    for scene in scenes.values():
+        if len(scene["choices"]) != 2 or not all(len(row) == 5 for row in scene["steps"]):
+            raise ValueError(scene["title"])
     workshop = []
     for step in WORKSHOP:
         title, record, fields, question, choices, explanation = step[LANGS[es]]
@@ -381,14 +390,18 @@ def build_language(es, courses, routes, labs, base, site):
             },
         }
         play = page in ("home", "challenge")
+        interactive = page in ("lesson", "playground")
         html = TEMPLATE.render(
+            scene=scenes.get(lesson["key"]) if lesson else None,
             style=read(THEME / "site.css"),
             script=read(THEME / "site.js")
             + "\n"
             + read(THEME / "library.js")
-            + ("\n" + read(THEME / "workshop.js") if play else ""),
+            + ("\n" + read(THEME / "workshop.js") if play else "")
+            + ("\n" + read(THEME / "scenes.js") if interactive else ""),
             library_style=read(THEME / "library.css")
-            + ("\n" + read(THEME / "workshop.css") if play else ""),
+            + ("\n" + read(THEME / "workshop.css") if play else "")
+            + ("\n" + read(THEME / "scenes.css") if interactive else ""),
             workshop=workshop,
             replay=read(THEME / "replay.js"),
             logo=image_data(THEME / "kinvecta.svg"),
@@ -482,16 +495,6 @@ def build_language(es, courses, routes, labs, base, site):
         THEME / "cases.json",
     )
     glossary = ""
-    animations = {
-        "1": ["same-model-different-harness", "chatbot-workflow-agent"],
-        "2": ["one-line-model-switch"],
-        "4": ["six-finders"],
-        "6": ["workflow-anatomy"],
-        "7": ["prompt-injection"],
-        "8": ["five-stages"],
-        "A": ["mcp-trust-boundaries"],
-        "B": ["pipeline-gates"],
-    }
     for index, item in enumerate(lessons):
         title = item["label"] + " · " + item["title"]
         source, video, path = item["source"], item["video"], item["path"]
@@ -516,20 +519,6 @@ def build_language(es, courses, routes, labs, base, site):
             f'<div id="worked"></div><h3 id="{example_id}">',
             1,
         )
-        if not es:
-            for name in animations.get(item["key"], []):
-                filename = f"assets/{name}.gif"
-                copy(ROOT / "docs" / filename, filename)
-                alt = re.search(
-                    rf'src="docs/{filename}"[^>]+alt="Animation: ([^"]+)"', raw
-                )[1]
-                notes_html = notes_html.replace(
-                    '<section class="sec"><h2 id="key-ideas">',
-                    f'<details class="diagram"><summary>View animation · {name.replace("-", " ")}</summary>'
-                    f'<img loading="lazy" src="{base}{filename}" alt="{escape(alt)}"></details>'
-                    '<section class="sec"><h2 id="key-ideas">',
-                    1,
-                )
         notes_html += f'<p class="linkrow"><a class="primary" href="{item["url"]}practice/">{menu["practice"]} · {item["label"]}</a></p>'
         render(path, "lesson", title, item["intro"][:200], source, notes_html, index)
         for mode, label in [

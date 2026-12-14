@@ -1,0 +1,65 @@
+{# The first frame and all paths are readable before the player loads. #}
+{% macro player(title,question,choices,notes,anchor) %}
+<section class="sec sequence" id="{{ anchor }}" aria-labelledby="{{ anchor }}-title">
+<div class="seq-meta"><span>{{ t('Interactive diagram','Diagrama interactivo') }}</span><a href="#{{ anchor }}">#{{ "02" if anchor == "decisions" else "01" }}</a></div>
+<h2 id="{{ anchor }}-title">{{ title }}</h2>
+<div class="seq-scenario"><strong>{{ question }}</strong>
+<div class="seq-switch" hidden>{% for choice in choices %}<button type="button" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ choice }}</button>{% endfor %}</div></div>
+<div class="seq-field">{{ caller() }}</div>
+<div class="seq-player" hidden>
+<button type="button" data-play>▶ {{ t('Play','Reproducir') }}</button>
+<button type="button" data-prev aria-label="{{ t('Previous step','Paso anterior') }}">←</button>
+<button type="button" data-next aria-label="{{ t('Next step','Siguiente paso') }}">→</button>
+<input type="range" aria-label="{{ t('Step','Paso') }}" min="1" max="{{ notes|length }}" value="1">
+<span data-count></span>
+<button type="button" data-reset aria-label="{{ t('Reset','Reiniciar') }}">↺</button></div>
+<div class="seq-note" aria-live="polite" aria-atomic="true">
+{% for row in notes %}<div data-note {{ 'hidden' if not loop.first }}><b>{{ row[0] }}</b>
+<span>{{ row[-2] }}</span><span hidden>{{ row[-1] }}</span></div>{% endfor %}
+</div>
+</section>
+{% endmacro %}
+{% if lesson.key == '1' %}
+{% set notes = [
+[t('One request','Una solicitud'),t('“Reserve Room 3 for Thursday at 10.” Each app sends the same request to the same model.','«Reserva la sala 3 el jueves a las 10». Las tres aplicaciones envían la misma solicitud al mismo modelo.'),t('You will decline the booking. Can any of these apps still check the calendar?','Vas a rechazar la reserva. ¿Alguna aplicación puede consultar el calendario de todas formas?')],
+[t('Read access','Permiso de lectura'),t('The calendar returns an open slot. Chat has no calendar connection, so even a confident “yes” would be a guess.','El calendario muestra un horario libre. El chat no tiene acceso al calendario, así que un «sí» sería una suposición.'),t('The two connected apps can read availability before you decide whether to book.','Las dos aplicaciones conectadas pueden consultar la disponibilidad antes de que decidas si quieres reservar.')],
+[t('Write access','Permiso de escritura'),t('Only the booking app has a tool that can create a reservation. Your approval lets it submit the request.','Solo la aplicación de reservas tiene una herramienta para crear la reserva. Con tu autorización envía la solicitud.'),t('You declined. The app has a booking tool, but the approval rule stops the write.','Rechazaste la reserva. Aunque la aplicación puede reservar, la regla de autorización impide el cambio.')],
+[t('Check the record','Revisa el registro'),t('The calendar returns R-318 for Room 3, Thursday at 10. That receipt is the evidence you need before sending invitations.','El calendario devuelve el folio R-318 para la sala 3, el jueves a las 10. Ya tienes evidencia para enviar las invitaciones.'),t('No reservation exists. An open slot and a well-written invitation still leave the room available to someone else.','No hay reserva. Aunque tengas una invitación lista, otra persona todavía puede reservar la sala.')]] %}
+{% call player(t('Same model, three different apps','Un modelo, tres aplicaciones'),t('Room 3 · Thursday at 10','Sala 3 · Jueves a las 10'),[t('Approve booking','Autorizar reserva'),t('Decline','Rechazar')],notes,'diagram') %}
+<div class="seq-chip"><svg width="28" height="28" viewBox="0 0 28 28" stroke="currentColor" fill="none" stroke-width="1.6" aria-hidden="true"><rect x="5" y="5" width="18" height="18" rx="4"/><path d="M9 1v4m5-4v4m5-4v4M9 23v4m5-4v4m5-4v4M1 9h4m-4 5h4m-4 5h4M23 9h4m-4 5h4m-4 5h4"/><circle cx="14" cy="14" r="4"/></svg> {{ t('One language model','Un modelo de lenguaje') }}</div>
+<svg class="seq-fork" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true">
+{% for x in [100,300,500] %}<path d="M300 0 V8 Q300 18 {{ 280+20*loop.index0 }} 18 H{{ x+20-20*loop.index0 }} Q{{ x }} 18 {{ x }} 30 V40" />{% endfor %}</svg>
+<div class="seq-cards">
+{% for title,path,scope,values in [
+(t('Chat only','Solo chat'),'M6 8h36v25H19l-9 7v-7H6z M13 16h22m-22 8h13',t('Draft text','Redactar'),[t('Room 3?','¿Sala 3?'),t('No access','Sin acceso'),t('Draft ready','Borrador listo'),t('Unverified','Sin verificar')]),
+(t('Calendar viewer','Calendario'),'M6 10h36v31H6z M6 20h36M15 5v10M33 5v10M14 28h4m5 0h4m5 0h4M14 34h4m5 0h4',t('Read openings','Consultar horarios'),[t('Room 3?','¿Sala 3?'),t('Free at 10','Libre a las 10'),t('Read only','Solo lectura'),t('No booking','Sin reserva')]),
+(t('Booking app','Reservas'),'M8 6h32v36l-8-4-8 4-8-4-8 4zM15 21l6 6 12-13',t('Read + write','Consultar y reservar'),[t('Room 3?','¿Sala 3?'),t('Free at 10','Libre a las 10'),t('Submitting…','Enviando…'),t('Booked · R-318','Reserva R-318')])] %}
+<div class="seq-app"><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path d="{{ path }}"/></svg>
+<div><b>{{ title }}</b><small>{{ scope }}</small></div>
+<div class="seq-result">{% for v in values %}<span data-frame="{{ loop.index0 }}" {{ 'hidden' if not loop.first }}{% if title == t('Booking app','Reservas') and loop.index0 >= 2 %} data-alt="{{ t('Declined','Rechazada') if loop.index0 == 2 else t('No booking','Sin reserva') }}"{% endif %}>{{ v }}</span>{% endfor %}</div></div>
+{% endfor %}</div>
+{% endcall %}
+{% set rows = [
+[t('Chat','Chat'),t('You choose','Tú decides'),[t('Ask','Pregunta'),t('Draft','Borrador'),t('You check','Tú revisas'),t('You decide','Tú decides')]],
+[t('Workflow','Flujo'),t('Rules choose','Deciden las reglas'),[t('Form','Formulario'),t('Check 3','Ver sala 3'),t('If free','Si está libre'),t('Review','Revisión')]],
+[t('Agent','Agente'),t('Model chooses','Decide el modelo'),[t('Goal','Objetivo'),t('Check 3','Ver sala 3'),t('Pick 3','Elegir sala 3'),t('Propose 3','Sugerir sala 3')]]] %}
+{% set notes = [
+[t('Set the goal','Define el objetivo'),t('Find a free room. Who picks the next step if the first choice is unavailable?','Busca una sala libre. Si la primera opción está ocupada, ¿quién elige el siguiente paso?'),t('Room 3 is taken. Watch for a fallback chosen in advance and one chosen during the search.','La sala 3 está ocupada. Compara la alternativa programada con la que se elige durante la búsqueda.')],
+[t('Look up availability','Consulta la disponibilidad'),t('Here the chat drafts a message. The other two apps consult the calendar. Both see Room 3 open.','Aquí el chat redacta un mensaje. Las otras dos aplicaciones consultan el calendario y ven la sala 3 libre.'),t('The calendar reports a conflict. The chat has no tool to see it. You must check for yourself.','El calendario indica un conflicto. El chat no puede consultarlo. Te toca comprobarlo.')],
+[t('Follow the decision','Sigue la decisión'),t('The workflow follows its “free” branch. The agent decides it has enough information to propose Room 3.','El flujo sigue la rama «libre». El agente decide que ya tiene datos para proponer la sala 3.'),t('The fixed rule sends conflicts to a person. The agent can choose another search and finds Room 4 open.','La regla envía los conflictos a una persona. El agente puede hacer otra búsqueda y encuentra la sala 4 libre.')],
+[t('Who chose?','¿Quién decidió?'),t('Both paths reach review. Look at who chose the steps along the way to tell them apart.','Ambas rutas llegan a revisión. Para distinguirlas, observa quién eligió cada paso.'),t('A workflow could also try Room 4 if its designer wrote that branch. Here the model chose to try it. A person still approves the final booking.','Un flujo también podría buscar la sala 4 si alguien programara esa opción. Aquí la eligió el modelo. Una persona aún debe aprobar la reserva.')]] %}
+{% call player(t('Chat, workflow or agent?','¿Chat, flujo o agente?'),t('Change the calendar','Cambia el calendario'),[t('Room 3 free','Sala 3 libre'),t('Room 3 taken','Sala 3 ocupada')],notes,'decisions') %}
+{% for name,actor,nodes in rows %}{% set line = loop.index0 %}
+<div class="seq-lane"><div><b>{{ name }}</b><small>{{ actor }}</small></div><div class="seq-path">
+{% for value in nodes %}<span data-node="{{ loop.index0 }}"{% if line > 0 and loop.index0 > 1 %} data-alt="{{ [[t('If busy','Si está ocupada'),t('Escalate','Derivar')],[t('Check 4','Ver sala 4'),t('Propose 4','Sugerir sala 4')]][line-1][loop.index0-2] }}"{% endif %}>{{ value }}</span>{% endfor %}</div></div>
+{% endfor %}
+{% endcall %}
+{% else %}
+{% call player(scene.title,scene.question,scene.choices,scene.steps,'diagram') %}
+<div class="seq-trace">
+<div class="seq-row seq-labels"><small>{{ t('Step','Paso') }}</small>{% for c in scene.choices %}<b>{{ c }}</b>{% endfor %}</div>
+{% for row in scene.steps %}
+<div class="seq-row" data-node="{{ loop.index0 }}"><b><i>{{ loop.index }}</i>{{ row[0] }}</b><span>{{ row[1] }}</span><span>{{ row[2] }}</span></div>
+{% endfor %}</div>
+{% endcall %}
+{% endif %}

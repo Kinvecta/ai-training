@@ -66,14 +66,19 @@
 {% for item in lessons %}<p><a href="{{ item.url }}">{{ item.label }}</a> · {{ item.rule }}</p>{% endfor %}
 {% elif page == 'lesson' %}
 <h1>{{ title }}</h1>
-<p class="lesson-jumps"><a href="#worked">{{ t('Worked example','Ejemplo resuelto') }} · {{ lesson.example }}</a>
-<a href="{{ lesson.url }}transcript/">{{ t('Search video chapters','Buscar en los capítulos') }}</a></p>
+<p class="lesson-jumps"><a href="#diagram">{{ t('Interactive diagram','Diagrama interactivo') }}</a>
+<a href="#worked">{{ t('Worked example','Ejemplo resuelto') }} · {{ lesson.example }}</a>
+<a href="{{ lesson.url }}transcript/">{{ t('Illustrated transcript','Transcripción ilustrada') }}</a></p>
+<p class="linkrow"><a class="primary" href="{{ lesson.url }}playground/">{{ t('Open playground','Abrir simulador') }}</a>
+<a href="{{ lesson.url }}summary.pdf">{{ t('Summary','Resumen') }} (PDF)</a>
+<a href="{{ lesson.url }}worksheet.pdf">{{ t('Worksheet','Ejercicios') }} (PDF)</a></p>
 <blockquote class="plain"><strong>{{ t('In plain words','En pocas palabras') }}</strong>{{ lesson.case.plain }}</blockquote>
 <ul class="facts">{% for k,v in lesson.facts %}<li><span class="k">{{ k }}</span><span class="v">{{ v }}</span></li>{% endfor %}</ul>
 <div class="yt-facade" data-yt="{{ lesson.video }}"><a class="yt-link" href="https://youtu.be/{{ lesson.video }}"><img src="{{ lesson.thumbnail }}" alt="{{ t('Play','Reproducir') }} · {{ title }}"><span class="yt-play"></span></a></div>
 <p class="linkrow"><a href="https://youtu.be/{{ lesson.video }}">{{ t('Watch on YouTube','Ver en YouTube') }}</a><a href="{{ lesson.url }}slides.pdf">{{ t('Slides','Diapositivas') }} (PDF)</a>
 <a href="{{ lesson.url }}transcript.txt">{{ t('Transcript','Transcripción') }} (TXT)</a></p>
 {{ watch(lesson) }}
+{% include 'scenes.html' %}
 <section class="sec">
 <h2>{{ lesson.case.title }}</h2>
 {{ diagram(lesson) }}<p>{{ lesson.case.scenario }}</p>
@@ -90,12 +95,19 @@
 <a class="enter" href="{{ item.url }}playground/">{{ t('Open playground','Abrir simulador') }} <span aria-hidden="true">→</span></a>
 </li>{% endfor %}</ul>
 {% elif page == 'playground' %}
-<h1>{{ t('Playground','Simulador') }} · {{ lesson.label }}</h1>
-{{ watch(lesson) }}
+<p class="series">{{ t('Playground','Simulador') }} · {{ lesson.label }}</p>
+<h1>{{ lesson.case.title }}</h1>
+<p>{{ lesson.case.plain }}</p>
+<p class="linkrow"><a href="#diagram">{{ t('1 · Explore','1 · Explora') }}</a>
+<a href="#predict">{{ t('2 · Test a prediction','2 · Haz una predicción') }}</a>
+<a href="#apply">{{ t('3 · Apply it','3 · Aplica lo aprendido') }}</a>
+<a href="{{ lesson.url }}worksheet.pdf">{{ t('Practice on paper','Practica en papel') }} (PDF)</a></p>
+{% include 'scenes.html' %}
 {% if lesson.key in ['2','4','8'] %}<section class="sec" data-replay="{{ lesson.key }}" hidden></section>{% endif %}
-{{ experiment(lesson) }}
-<section class="sec"><h2>{{ t('Change the case','Cambia el caso') }}</h2>
+<div id="predict">{{ experiment(lesson) }}</div>
+<section class="sec" id="apply"><h2>{{ t('Change the case','Cambia el caso') }}</h2>
 <p>{{ lesson.case.task }}</p><details><summary>{{ t('Check your reasoning','Revisa tu razonamiento') }}</summary><p>{{ lesson.case.answer }}</p></details>{{ reference(lesson) }}</section>
+{{ watch(lesson) }}
 <p class="linkrow"><a href="{{ lesson.url }}practice/">{{ t('Open worksheet','Abrir ejercicios') }}</a><a href="{{ home }}interactive/">{{ menu.interactive }}</a></p>
 {% elif page == 'summary' %}
 {% set c = lesson.case %}

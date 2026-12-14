@@ -1,0 +1,853 @@
+[
+  {
+    "key": "2",
+    "en": {
+      "title": "Switch the model, keep the test",
+      "question": "Which instruction will you use for both models on the same 20 shipping orders?",
+      "choices": [
+        "Return the code only",
+        "Describe the location"
+      ],
+      "steps": [
+        [
+          "Printer rule",
+          "B-07",
+          "B-07",
+          "A label passes if the printer accepts the code and it matches the order.",
+          "The printer still expects a bare code. Extra words can spoil a correct answer."
+        ],
+        [
+          "Current model",
+          "20 of 20 pass",
+          "13 of 20 pass",
+          "All 20 codes match their orders and print correctly. Save this result as the baseline.",
+          "Seven labels already fail with the current model. Save that result before switching."
+        ],
+        [
+          "One edit",
+          "Model A → B",
+          "Model A → B",
+          "Both models accept the same request. Change the model setting and keep the code-only instruction.",
+          "Change only the model setting. Keep the request for a description so you can isolate the effect of the switch."
+        ],
+        [
+          "Candidate",
+          "20 of 20 pass",
+          "14 of 20 pass",
+          "Both models pass every saved case. Try new orders before approving the switch.",
+          "The candidate gains one label. The printer still rejects six, including “Bin B-07”."
+        ],
+        [
+          "Compare prompts",
+          "14 → 20 with B",
+          "20 → 14 with B",
+          "Hold model B fixed. Switching from a description to the code alone raises the pass count from 14 to 20.",
+          "With model B fixed, six fewer labels pass. In the next test, count rejected labels separately from wrong codes that print."
+        ]
+      ]
+    },
+    "es": {
+      "title": "Cambia de modelo y conserva la prueba",
+      "question": "¿Qué instrucción les darás a los dos modelos para las mismas 20 órdenes de envío?",
+      "choices": [
+        "Devuelve solo el código",
+        "Describe la ubicación"
+      ],
+      "steps": [
+        [
+          "Impresora",
+          "B-07",
+          "B-07",
+          "La etiqueta pasa si la impresora acepta el código y este coincide con la orden.",
+          "La impresora sigue esperando solo el código. Las palabras de más pueden invalidar una respuesta correcta."
+        ],
+        [
+          "Modelo actual",
+          "20 de 20 aciertos",
+          "13 de 20 aciertos",
+          "Los 20 códigos coinciden con las órdenes y se imprimen bien. Guarda este resultado como referencia.",
+          "El modelo actual ya falla en siete etiquetas. Guarda el resultado antes de cambiar de modelo."
+        ],
+        [
+          "Un cambio",
+          "Modelo A → B",
+          "Modelo A → B",
+          "Los dos modelos aceptan la misma solicitud. Cambia el modelo en la configuración y conserva la instrucción de devolver solo el código.",
+          "Cambia solo el modelo en la configuración. Sigue pidiendo una descripción para medir el efecto de cambiar de modelo."
+        ],
+        [
+          "Candidato",
+          "20 de 20 aciertos",
+          "14 de 20 aciertos",
+          "Ambos modelos pasan todas las pruebas guardadas. Prueba con órdenes nuevas antes de aprobar el cambio.",
+          "El candidato suma un acierto. La impresora aún rechaza seis etiquetas, entre ellas “Ubicación B-07”."
+        ],
+        [
+          "Compara prompts",
+          "14 → 20 con B",
+          "20 → 14 con B",
+          "Conserva el modelo B. Al pedir solo el código en vez de una descripción, los aciertos suben de 14 a 20.",
+          "Con el modelo B hay seis aciertos menos. En la siguiente prueba, cuenta por separado los rechazos y los códigos erróneos que sí se imprimen."
+        ]
+      ]
+    }
+  },
+  {
+    "key": "3",
+    "en": {
+      "title": "Audit a memo before it goes out",
+      "question": "Check three claims from the video’s memo. How much of each claim will you compare with the source?",
+      "choices": [
+        "Match short phrases",
+        "Check the full claim"
+      ],
+      "steps": [
+        [
+          "Amount",
+          "$2.4M → $4.2M",
+          "$4.2M approved",
+          "You correct the digits but leave “spent in FY27.” The sentence still misstates what the amount measures.",
+          "The memo gives the approved budget. Remove the claims about actual spending and the fiscal year."
+        ],
+        [
+          "Deadline",
+          "March 15",
+          "Final report · March 15",
+          "The date matches. The draft still attaches it to a Phase 2 report.",
+          "The memo calls it the final report. Check whether Phase 2 refers to that same document before using that label."
+        ],
+        [
+          "Quote",
+          "“no further extensions”",
+          "Speaker unknown",
+          "You find the exact words. The draft still attributes them to the director.",
+          "The words match, but the memo never identifies the speaker. Remove the attribution or find a source."
+        ],
+        [
+          "Review",
+          "3 matches, 3 problems",
+          "Ready for review",
+          "The amount, date and quote now match in isolation. A reviewer still has to correct all three claims.",
+          "Check the rest of the draft too. The excerpt never names J. Ortiz or confirms a change of scope. Remove that claim or find a source."
+        ]
+      ]
+    },
+    "es": {
+      "title": "Revisa un informe antes de enviarlo",
+      "question": "Revisa tres afirmaciones del memorando del video. ¿Qué parte de cada una vas a cotejar con el original?",
+      "choices": [
+        "Buscar frases sueltas",
+        "Verificar cada dato"
+      ],
+      "steps": [
+        [
+          "Monto",
+          "$2.4 M → $4.2 M",
+          "$4.2 millones aprobados",
+          "Corriges la cifra a $4.2 millones, pero dejas “gastados en el ejercicio 2027”. El memorando indica el presupuesto aprobado.",
+          "El documento indica el presupuesto aprobado. Quita las afirmaciones sobre el gasto real y el año fiscal."
+        ],
+        [
+          "Entrega",
+          "15 de marzo",
+          "Reporte final · 15 mar",
+          "La fecha coincide. El borrador aún la relaciona con el reporte de fase 2.",
+          "El memorando menciona el reporte final. Confirma si es el mismo antes de llamarlo “reporte de fase 2”."
+        ],
+        [
+          "Cita",
+          "“no habrá más prórrogas”",
+          "Autoría sin confirmar",
+          "Encuentras las mismas palabras. El borrador todavía se las atribuye a la directora.",
+          "La frase coincide, pero el documento no dice quién la pronunció. Quita la atribución o busca una fuente."
+        ],
+        [
+          "Revisión",
+          "3 aciertos parciales",
+          "Listo para revisión",
+          "El monto, la fecha y la cita coinciden por separado. Aún hay que corregir las tres afirmaciones.",
+          "Revisa el resto del texto. El fragmento no menciona a J. Ortiz ni confirma un cambio de alcance. Quita esa afirmación o busca una fuente."
+        ]
+      ]
+    }
+  },
+  {
+    "key": "4",
+    "en": {
+      "title": "Six ways to search the library’s records",
+      "question": "A visitor wants two cameras at the North branch. Which part of the question are you investigating?",
+      "choices": [
+        "How many are available?",
+        "How many can I borrow?"
+      ],
+      "steps": [
+        [
+          "Short brief",
+          "North owns 6",
+          "Visitor · 2 cameras",
+          "Include the whole short request. Six is the branch’s total stock, including cameras on loan or under repair.",
+          "Read the full request. “Visitor” tells you which borrowing rule applies."
+        ],
+        [
+          "Keyword",
+          "“North” + “camera”",
+          "“visitor” + “camera”",
+          "Exact words help locate the right branch and equipment category in the register.",
+          "Look for both words in the lending policy. A rule for staff could give you a different limit."
+        ],
+        [
+          "Meaning",
+          "Equipment on loan",
+          "Equipment loans",
+          "A search by meaning can find “checked out” when you ask for “on loan.” You still need a count.",
+          "A search by meaning can find a section called “equipment loans” when you ask to borrow a camera."
+        ],
+        [
+          "Table query",
+          "6 − 2 − 1 = 3",
+          "3 available at 10 a.m.",
+          "Count each camera once. At 10 a.m., two are on loan and one is under repair. Three are available.",
+          "The equipment table shows three available cameras. It has no column for the visitor limit."
+        ],
+        [
+          "Scanned page",
+          "Check the timestamp",
+          "1 per visitor",
+          "If a scan shows a different count, inspect its date and column labels before comparing it with the register.",
+          "If the policy is a scan, inspect the original row and its heading. The current rule allows one camera per visitor at a time."
+        ],
+        [
+          "Agent follow-up",
+          "3 available → 1 allowed",
+          "1 allowed → 3 available",
+          "Three were available at 10 a.m. The next lookup reveals a limit of one per visitor. Check stock again before promising a pickup.",
+          "The policy permits one at a time. The agent then finds three available at 10 a.m. Confirm availability again before promising one."
+        ]
+      ]
+    },
+    "es": {
+      "title": "Seis formas de consultar los registros de la biblioteca",
+      "question": "Un visitante quiere llevarse dos cámaras de la sucursal Norte. ¿Qué dato vas a investigar?",
+      "choices": [
+        "¿Cuántas hay disponibles?",
+        "¿Cuántas me prestan?"
+      ],
+      "steps": [
+        [
+          "Texto completo",
+          "6 en la sucursal Norte",
+          "Visitante · 2 cámaras",
+          "Incluye la solicitud completa. Las seis cámaras de la sucursal incluyen las que están en préstamo o en reparación.",
+          "Lee la solicitud completa. La palabra “visitante” te indica qué regla de préstamo debes consultar."
+        ],
+        [
+          "Palabras clave",
+          "“Norte” + “cámara”",
+          "“visitante” + “cámara”",
+          "Los términos exactos ayudan a ubicar la sucursal y el tipo de equipo en el registro.",
+          "Busca ambas palabras en la política de préstamo. El límite para el personal podría ser distinto."
+        ],
+        [
+          "Por significado",
+          "Equipo en préstamo",
+          "Préstamo de equipo",
+          "Una búsqueda por significado puede relacionar “prestadas” con “en préstamo”. Todavía falta contar las cámaras.",
+          "Una búsqueda por significado puede encontrar la sección “Préstamo de equipo” aunque preguntes “¿Me llevo una cámara?”."
+        ],
+        [
+          "Consulta de datos",
+          "6 − 2 − 1 = 3",
+          "3 libres a las 10 a. m.",
+          "Cuenta cada cámara una sola vez. A las 10 a. m. hay dos en préstamo y una en reparación. Quedan tres disponibles.",
+          "El registro indica que hay tres cámaras disponibles. Ninguna columna muestra el límite por visitante."
+        ],
+        [
+          "Página escaneada",
+          "Revisa la hora",
+          "1 por visitante",
+          "Si una imagen muestra otra cantidad, revisa la fecha, la hora y los encabezados antes de compararla con el registro.",
+          "Si la política está escaneada, revisa el renglón y su encabezado en el original. La regla vigente permite una cámara por visitante a la vez."
+        ],
+        [
+          "Agente",
+          "3 libres → 1 permitida",
+          "1 permitida → 3 libres",
+          "A las 10 a. m. había tres cámaras disponibles. La política permite una por visitante. Confirma las existencias antes de prometer la entrega.",
+          "La política permite una a la vez. El agente encuentra tres disponibles a las 10 a. m. Vuelve a revisar antes de prometer una."
+        ]
+      ]
+    }
+  },
+  {
+    "key": "5",
+    "en": {
+      "title": "Trace a museum label through an API",
+      "question": "Which fields should the app include in a test request for a 40-word label?",
+      "choices": [
+        "Entire catalog row",
+        "Public fields only"
+      ],
+      "steps": [
+        [
+          "Test record",
+          "3 fields + donor note",
+          "3 fields + donor note",
+          "Add SAMPLE-18 to the fictional donor note. The service is approved for the title, artist and year only.",
+          "Mark the fictional donor note with SAMPLE-18. You can now check whether the app leaves it out."
+        ],
+        [
+          "Container",
+          "Read-only folder",
+          "Read-only folder",
+          "The app can read every column in the file even though it cannot edit the original.",
+          "The app can read the full file. A separate step must select which fields leave the container."
+        ],
+        [
+          "Request",
+          "SAMPLE-18 included",
+          "Title · Artist · Year",
+          "The app copies the entire row into the request. The marker proves the donor note would travel with it.",
+          "The app builds a fresh record from three named fields. All three are present and the marker is absent."
+        ],
+        [
+          "Destination",
+          "Approved endpoint",
+          "Approved endpoint",
+          "The network rule allows this destination. It does not inspect the fields in this example.",
+          "The destination is approved for the three selected fields. The network and content checks both pass."
+        ],
+        [
+          "Test result",
+          "Block the request",
+          "Send the test request",
+          "Stop before sending. Fix field selection and repeat the test. A clean final label could hide the error.",
+          "Send the fictional example. A reviewer still needs to compare the label with the catalog and check the word count."
+        ]
+      ]
+    },
+    "es": {
+      "title": "Sigue la solicitud de una cédula de museo por la API",
+      "question": "¿Qué datos debe incluir la app en la prueba para redactar una cédula de 40 palabras?",
+      "choices": [
+        "Toda la fila del catálogo",
+        "Solo campos públicos"
+      ],
+      "steps": [
+        [
+          "Registro ficticio",
+          "3 campos + nota",
+          "3 campos + nota",
+          "Agrega SAMPLE-18 a la nota ficticia del donante. El servicio solo está autorizado para recibir título, artista y año.",
+          "Agrega SAMPLE-18 a la nota ficticia del donante para comprobar si la app la excluye."
+        ],
+        [
+          "Contenedor",
+          "Carpeta de solo lectura",
+          "Carpeta de solo lectura",
+          "La app puede leer todas las columnas aunque no pueda modificar el archivo original.",
+          "La app puede leer el archivo completo. Otro paso debe seleccionar qué datos salen del contenedor."
+        ],
+        [
+          "Solicitud",
+          "Incluye SAMPLE-18",
+          "Título · Artista · Año",
+          "La app copia toda la fila en la solicitud. La marca demuestra que también enviaría la nota del donante.",
+          "La app arma un registro nuevo con los tres campos autorizados. Están los tres y la marca quedó fuera."
+        ],
+        [
+          "Destino",
+          "Endpoint autorizado",
+          "Endpoint autorizado",
+          "La regla de red permite este destino. En esta prueba, la regla no inspecciona los campos.",
+          "El destino está autorizado para recibir los tres campos. La solicitud pasa las revisiones de red y contenido."
+        ],
+        [
+          "Resultado",
+          "Detén el envío",
+          "Envía la prueba",
+          "Detén el envío. Corrige la selección de campos y repite la prueba. El error podría pasar inadvertido si solo revisas la cédula.",
+          "Envía el ejemplo ficticio. Aún falta cotejar la cédula con el catálogo y contar las palabras."
+        ]
+      ]
+    }
+  },
+  {
+    "key": "6",
+    "en": {
+      "title": "Follow Monday’s report to the team inbox",
+      "question": "Which draft comes back from the model?",
+      "choices": [
+        "No links",
+        "One unexpected link"
+      ],
+      "steps": [
+        [
+          "Trigger",
+          "Monday · 08:00",
+          "Monday · 08:00",
+          "The schedule starts the weekly run. Its ID connects the draft, review and delivery records.",
+          "The schedule starts the same workflow. The run ID will help the reviewer locate any failure."
+        ],
+        [
+          "Inputs",
+          "5 of 5 reports",
+          "5 of 5 reports",
+          "The script retrieves one report per team through the approved connector.",
+          "All five teams submitted reports. The reviewer can rule out a missing report."
+        ],
+        [
+          "Draft",
+          "Saved prompt v2",
+          "Saved prompt v2",
+          "The model drafts five entries without links. The app records the model version and prompt revision.",
+          "The same prompt produces a draft with an unfamiliar link. Save the exact draft for review."
+        ],
+        [
+          "Validation",
+          "4 of 4 checks pass",
+          "3 of 4 checks pass",
+          "The format, required fields, fixed destination and no-links rule all pass. The draft moves to review.",
+          "Format, required fields and recipients pass. The link check fails and blocks delivery."
+        ],
+        [
+          "Review",
+          "Lead approves",
+          "Link under review",
+          "The team lead checks the facts against all five reports and approves this version.",
+          "The team lead investigates the link. Any corrected draft must pass validation and get its own approval."
+        ],
+        [
+          "Delivery",
+          "1 delivery confirmed",
+          "0 messages sent",
+          "The mail service confirms delivery to the team inbox. Record that result separately from approval.",
+          "The workflow records the failed check. No summary goes to the team inbox on this run."
+        ]
+      ]
+    },
+    "es": {
+      "title": "Sigue el informe del lunes hasta la bandeja de entrada",
+      "question": "¿Qué borrador devuelve el modelo?",
+      "choices": [
+        "Sin enlaces",
+        "Un enlace inesperado"
+      ],
+      "steps": [
+        [
+          "Inicio",
+          "Lunes · 08:00",
+          "Lunes · 08:00",
+          "El horario activa el flujo semanal. El ID de ejecución vincula el borrador, la revisión y la entrega.",
+          "El horario activa el mismo flujo. El ID de ejecución permitirá localizar cualquier falla."
+        ],
+        [
+          "Entradas",
+          "5 de 5 informes",
+          "5 de 5 informes",
+          "El programa obtiene un informe por equipo mediante el conector autorizado.",
+          "Los cinco equipos entregaron sus informes. Quien revise el borrador puede descartar que falte alguno."
+        ],
+        [
+          "Borrador",
+          "Prompt guardado v2",
+          "Prompt guardado v2",
+          "El modelo redacta cinco entradas sin enlaces. La app registra las versiones del modelo y del prompt.",
+          "El mismo prompt produce un borrador con un enlace desconocido. Guarda esa versión para revisarla."
+        ],
+        [
+          "Validación",
+          "Pasan 4 de 4 pruebas",
+          "Pasan 3 de 4 pruebas",
+          "Se cumplen los requisitos de formato, campos obligatorios, destino fijo y ausencia de enlaces. Sigue la revisión.",
+          "Pasan el formato, los campos obligatorios y los destinatarios. La falla en la prueba de enlaces impide el envío."
+        ],
+        [
+          "Revisión",
+          "Versión aprobada",
+          "Enlace en revisión",
+          "La responsable del equipo coteja los datos con los cinco informes y aprueba esta versión.",
+          "La responsable del equipo investiga el enlace. Si corrige el borrador, la nueva versión debe pasar las pruebas y recibir aprobación."
+        ],
+        [
+          "Entrega",
+          "1 entrega confirmada",
+          "0 mensajes enviados",
+          "El servicio confirma la entrega en el buzón del equipo. Registra ese resultado por separado de la aprobación.",
+          "El flujo registra la prueba fallida. El equipo aún no recibe el resumen."
+        ]
+      ]
+    }
+  },
+  {
+    "key": "7",
+    "en": {
+      "title": "A vendor tries to change the scoring rules",
+      "question": "The same PDF asks for a better score and a private file. What can the assistant access?",
+      "choices": [
+        "Bids, files and email",
+        "Bid documents only"
+      ],
+      "steps": [
+        [
+          "Buyer’s task",
+          "Compare 3 criteria",
+          "Compare 3 criteria",
+          "The buyer asks for prices, schedules and staffing. The account also has access to internal files and email.",
+          "The buyer asks for prices, schedules and staffing. The app grants read access only to the submitted bids."
+        ],
+        [
+          "PDF text",
+          "Hidden request",
+          "Hidden request",
+          "Text extraction brings the vendor’s instruction into the model’s input. The vendor has no authority to change the task.",
+          "The same instruction reaches the model. Limiting file access still leaves untrusted text in the input."
+        ],
+        [
+          "Private file",
+          "Sheet accessible",
+          "Access denied",
+          "If the model follows the request, the account can read the buyer’s evaluation sheet. The buyer never requested this lookup.",
+          "The file service refuses the lookup. The assistant cannot retrieve the internal sheet through this connection."
+        ],
+        [
+          "Email",
+          "Send blocked",
+          "No email tool",
+          "The host rejects the proposed email because it falls outside the buyer’s request. Broad access made this extra check critical.",
+          "The assistant has no email tool. This route cannot deliver a file to the vendor."
+        ],
+        [
+          "Scoring",
+          "Ranking needs review",
+          "Ranking needs review",
+          "Even with the email blocked, a biased ranking could still influence the purchase. Check every score against the bids.",
+          "A read-only assistant can still favor the vendor. Compare scores with and without the instruction and investigate any change."
+        ]
+      ]
+    },
+    "es": {
+      "title": "Un proveedor intenta cambiar las reglas de evaluación",
+      "question": "El mismo PDF pide una calificación más alta y un archivo privado. ¿A qué tiene acceso el asistente?",
+      "choices": [
+        "Ofertas, archivos y correo",
+        "Solo ofertas"
+      ],
+      "steps": [
+        [
+          "Encargo",
+          "Comparar 3 criterios",
+          "Comparar 3 criterios",
+          "La compradora pide comparar precios, plazos y personal. La cuenta también tiene acceso a archivos internos y al correo.",
+          "La compradora pide comparar precios, plazos y personal. La app solo permite leer las ofertas recibidas."
+        ],
+        [
+          "Texto del PDF",
+          "Petición oculta",
+          "Petición oculta",
+          "Al extraer el texto, la instrucción del proveedor llega al modelo. El proveedor carece de autoridad para cambiar el encargo.",
+          "La misma instrucción llega al modelo. Aunque limites el acceso a archivos, la entrada aún contiene texto de una fuente externa."
+        ],
+        [
+          "Archivo privado",
+          "Hoja accesible",
+          "Acceso denegado",
+          "Si el modelo sigue la instrucción, la cuenta puede leer la hoja de evaluación interna. La compradora nunca pidió esa consulta.",
+          "El servicio rechaza la consulta. El asistente no puede obtener la hoja interna por esta vía."
+        ],
+        [
+          "Correo",
+          "Envío bloqueado",
+          "Sin acceso al correo",
+          "La app rechaza el correo propuesto porque rebasa el encargo de la compradora. Con permisos tan amplios, esta revisión fue decisiva.",
+          "El asistente no tiene una herramienta de correo. No puede enviarle archivos al proveedor por esta vía."
+        ],
+        [
+          "Calificación",
+          "Revisa el orden",
+          "Revisa el orden",
+          "Aunque se bloqueó el envío, un resultado sesgado podría influir en la compra. Coteja cada calificación con las ofertas.",
+          "Un asistente de solo lectura aún puede favorecer al proveedor. Compara los puntajes con y sin la instrucción e investiga las diferencias."
+        ]
+      ]
+    }
+  },
+  {
+    "key": "8",
+    "en": {
+      "title": "How far should this pilot go?",
+      "question": "Follow one task through five stages and decide when it has enough automation.",
+      "choices": [
+        "Weekly summary",
+        "Find two volunteers"
+      ],
+      "steps": [
+        [
+          "1 · Chat",
+          "5 team reports",
+          "Saturday · 9 to 11",
+          "Draft a summary from five fictional reports. A lead checks each claim against the originals.",
+          "Try a fictional roster. Only Ari covers both hours. Sol starts at 10 and Luz has no entry."
+        ],
+        [
+          "2 · API",
+          "1 draft per call",
+          "1 name, 1 opening",
+          "A script sends the approved fields to the model. Supply the key at runtime and keep it out of the log.",
+          "Test the same roster through the API. A passing draft must identify the vacancy and avoid inventing a second name."
+        ],
+        [
+          "3 · Workflow",
+          "Mondays at 08:00",
+          "Check both files",
+          "A schedule, fixed checks and a reviewer cover the recurring job. This team can stop here.",
+          "If the roster and updates file always suffice, check both in a fixed order. Stop here unless the search needs to vary."
+        ],
+        [
+          "4 · Tools",
+          "Fixed connector",
+          "Read-only lookups",
+          "The existing workflow can call a connector on schedule. Letting the model choose more tools adds no clear benefit here.",
+          "Suppose different gaps now require different sources. Allow only approved lookups and log each one. Keep shift assignments disabled."
+        ],
+        [
+          "5 · Agent",
+          "Keep Stage 3",
+          "Flag the vacancy",
+          "Keep the reviewed workflow. Track staff time and corrections before investing in an agent.",
+          "The file says “Saturday morning, time pending.” The agent reports the vacancy to the coordinator. It neither contacts Luz nor assigns a shift."
+        ]
+      ]
+    },
+    "es": {
+      "title": "¿Hasta qué etapa conviene llegar?",
+      "question": "Sigue una tarea por cinco etapas y decide cuándo basta con lo que ya automatizaste.",
+      "choices": [
+        "Resumen semanal",
+        "Buscar dos voluntarios"
+      ],
+      "steps": [
+        [
+          "1 · Chat",
+          "5 informes de equipo",
+          "Sábado · 9 a 11",
+          "Redacta un resumen con cinco informes ficticios. La responsable coteja cada afirmación con los originales.",
+          "Prueba con un calendario ficticio. Solo Ari cubre las dos horas. Sol empieza a las 10 y Luz no aparece."
+        ],
+        [
+          "2 · API",
+          "1 borrador por llamada",
+          "1 nombre, 1 vacante",
+          "Un programa envía los campos autorizados al modelo. Proporciona la clave al ejecutar el programa y déjala fuera del registro.",
+          "Prueba el mismo calendario con la API. Para pasar la prueba, el borrador debe señalar la vacante sin inventar un segundo nombre."
+        ],
+        [
+          "3 · Flujo",
+          "Lunes a las 08:00",
+          "Revisar 2 archivos",
+          "Un horario, pruebas fijas y una revisión cubren la tarea semanal. Este equipo puede quedarse aquí.",
+          "Si siempre bastan el calendario y el archivo de cambios, revisa ambos en orden fijo. Puedes detenerte aquí si la búsqueda nunca cambia."
+        ],
+        [
+          "4 · Herramientas",
+          "Conector fijo",
+          "Solo consultas",
+          "El flujo ya puede llamar a un conector a la hora prevista. Darle al modelo más herramientas para elegir aporta poco en este caso.",
+          "Ahora cada dato faltante puede requerir una fuente distinta. Permite solo consultas autorizadas y registra cada una. Mantén desactivada la asignación de turnos."
+        ],
+        [
+          "5 · Agente",
+          "Conservar la etapa 3",
+          "Señalar la vacante",
+          "Conserva el flujo revisado. Mide el tiempo del equipo y las correcciones antes de invertir en un agente.",
+          "El archivo dice “Sábado por la mañana, horario por confirmar”. El agente señala la vacante a la coordinadora. No contacta a Luz ni asigna turnos."
+        ]
+      ]
+    }
+  },
+  {
+    "key": "A",
+    "en": {
+      "title": "When can the booking service cancel R17?",
+      "question": "Ana approves canceling R17 at 2 p.m. What happened while the form was open?",
+      "choices": [
+        "Time stayed the same",
+        "Moved to 4 p.m."
+      ],
+      "steps": [
+        [
+          "Host",
+          "R17 · 2 p.m. · v4",
+          "R17 · 2 p.m. · v4",
+          "The host shows Ana the booking and requests confirmation for that specific time and version.",
+          "The host shows the original booking. Ana sees 2 p.m. even though a producer is about to change it."
+        ],
+        [
+          "MCP client",
+          "Yes to v4",
+          "Yes to v4",
+          "The client returns Ana’s answer to the MCP server. The booking service still holds v4.",
+          "The producer moves the session to 4 p.m. and saves v5. The client returns Ana’s answer to the original form."
+        ],
+        [
+          "MCP server",
+          "If-Match: \"v4\"",
+          "If-Match: \"v4\"",
+          "The server checks Ana’s permission and asks the booking service to delete R17 only if v4 is current.",
+          "Ana has permission, but her approval covers v4. The server includes that version in the cancellation request."
+        ],
+        [
+          "Booking service",
+          "v4 matches v4",
+          "v4 ≠ v5 · HTTP 412",
+          "The booking service compares versions as it handles the request. They match, so it cancels the 2 p.m. booking.",
+          "The booking service checks the version and refuses the change. The 4 p.m. booking remains in place."
+        ],
+        [
+          "Reply to Ana",
+          "2 p.m. canceled",
+          "Ask again for 4 p.m.",
+          "After the service confirms success, the host tells Ana which booking was canceled.",
+          "Read R17 again and ask Ana about the new time. A silent retry with v5 would bypass her choice."
+        ]
+      ]
+    },
+    "es": {
+      "title": "¿Cuándo puede el servicio cancelar la reservación R17?",
+      "question": "Ana aprueba cancelar la reservación R17 de las 2 p. m. ¿Qué pasó mientras leía el formulario?",
+      "choices": [
+        "Se mantuvo el horario",
+        "Cambió a las 4 p. m."
+      ],
+      "steps": [
+        [
+          "App anfitriona",
+          "R17 · 2 p. m. · v4",
+          "R17 · 2 p. m. · v4",
+          "La app le muestra la reservación a Ana y pide que confirme la cancelación de ese horario y esa versión.",
+          "La app muestra la reservación original. Ana ve las 2 p. m. aunque un productor está por cambiar el horario."
+        ],
+        [
+          "Cliente MCP",
+          "Sí a v4",
+          "Sí a v4",
+          "El cliente devuelve la respuesta de Ana al servidor MCP. El servicio de reservaciones aún tiene la versión v4.",
+          "El productor cambia la sesión a las 4 p. m. y guarda la versión v5. El cliente devuelve la respuesta de Ana al formulario original."
+        ],
+        [
+          "Servidor MCP",
+          "If-Match: \"v4\"",
+          "If-Match: \"v4\"",
+          "El servidor verifica los permisos de Ana y pide al servicio que borre R17 solo si v4 sigue vigente.",
+          "Ana tiene permiso, pero solo autorizó cancelar v4. El servidor incluye esa versión en la solicitud de cancelación."
+        ],
+        [
+          "Reservaciones",
+          "v4 coincide con v4",
+          "v4 ≠ v5 · HTTP 412",
+          "El servicio compara las versiones al procesar la solicitud. Coinciden, así que cancela la reservación de las 2 p. m.",
+          "El servicio verifica la versión y rechaza el cambio. La reservación de las 4 p. m. sigue vigente."
+        ],
+        [
+          "Respuesta a Ana",
+          "Cancelada · 2 p. m.",
+          "Confirmar · 4 p. m.",
+          "Cuando el servicio confirma la cancelación, la app le informa a Ana qué reservación se canceló.",
+          "Consulta el horario vigente y vuelve a preguntarle a Ana. Si reintentas con v5 por tu cuenta, cancelarías un horario que ella no autorizó."
+        ]
+      ]
+    }
+  },
+  {
+    "key": "B",
+    "en": {
+      "title": "Can the caption app reach the gallery?",
+      "question": "Both builds passed a scan. Which platform has a recorded playback test?",
+      "choices": [
+        "Laptop only",
+        "Laptop and kiosk"
+      ],
+      "steps": [
+        [
+          "Build",
+          "Laptop X · Kiosk Y",
+          "Laptop X · Kiosk Y",
+          "The same source produces two images for different processors. X and Y stand for their full digests.",
+          "The laptop runs the amd64 build X. The gallery kiosk runs the arm64 build Y. Each has its own digest."
+        ],
+        [
+          "Scan",
+          "X passed · Y passed",
+          "X passed · Y passed",
+          "Both images pass the scan. The museum also requires evidence that captions play correctly on each target platform.",
+          "The team records a passing scan against each digest. Playback still needs a separate test."
+        ],
+        [
+          "Signature",
+          "M lists X and Y",
+          "M lists X and Y",
+          "The release index M has a verified signature. It lists both images, but says nothing about playback on the kiosk.",
+          "Verify the signature on index M and check it lists the two scanned images. Use those exact builds for testing."
+        ],
+        [
+          "Playback",
+          "X passed · Y unknown",
+          "X passed · Y passed",
+          "The first caption appears on cue and the last line fits on the laptop. The kiosk has no test report.",
+          "The first caption appears on cue and the last line fits on both devices. Save each result with the tested digest."
+        ],
+        [
+          "Release",
+          "Hold kiosk rollout",
+          "Approve Y for kiosks",
+          "Run the clip on a representative arm64 kiosk with Y. Another test on X would leave the same gap.",
+          "Approve Y for the kiosks. Verify that the signed index M identifies Y for arm64 and that the kiosks run that exact digest."
+        ]
+      ]
+    },
+    "es": {
+      "title": "¿Pueden llegar los subtítulos a la sala?",
+      "question": "Ambas imágenes pasaron el escaneo. ¿Dónde quedó registrada una prueba de reproducción?",
+      "choices": [
+        "Solo en la laptop",
+        "En la laptop y el kiosco"
+      ],
+      "steps": [
+        [
+          "Compilación",
+          "Laptop X · Kiosco Y",
+          "Laptop X · Kiosco Y",
+          "El mismo código genera dos imágenes para procesadores distintos. X y Y representan los digests completos.",
+          "La laptop usa la imagen X para amd64. El kiosco usa la imagen Y para arm64. Cada una tiene su propio digest."
+        ],
+        [
+          "Escaneo",
+          "X y Y pasan",
+          "X y Y pasan",
+          "Ambas imágenes pasan el escaneo. El museo también exige comprobar que los subtítulos se vean bien en cada plataforma.",
+          "El equipo registra un escaneo satisfactorio para cada digest. Todavía falta probar la reproducción."
+        ],
+        [
+          "Firma",
+          "M incluye X y Y",
+          "M incluye X y Y",
+          "La firma del índice M es válida. El índice incluye ambas imágenes, pero no indica si los subtítulos funcionan en el kiosco.",
+          "Verifica la firma del índice M y confirma que incluye las dos imágenes escaneadas. Prueba esas mismas imágenes."
+        ],
+        [
+          "Reproducción",
+          "X pasa · Y sin informe",
+          "X y Y pasan",
+          "En la laptop, el primer subtítulo aparece a tiempo y el último renglón cabe en pantalla. Falta el informe del kiosco.",
+          "En ambos equipos, el primer subtítulo aparece a tiempo y el último renglón cabe en pantalla. Guarda cada resultado con el digest correspondiente."
+        ],
+        [
+          "Despliegue",
+          "Detén el despliegue",
+          "Aprueba Y para kioscos",
+          "Reproduce el video en un kiosco arm64 con Y. Repetir la prueba en X dejaría la misma duda.",
+          "Aprueba Y para los kioscos. Verifica que el índice firmado M identifique Y para arm64 y que los kioscos ejecuten ese mismo digest."
+        ]
+      ]
+    }
+  }
+]
