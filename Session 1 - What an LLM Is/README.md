@@ -91,9 +91,22 @@ A custom app can call a provider directly, through a cloud service or through an
 
 </details>
 
-**Map one app (10 minutes).** Pick an app your team uses. Record its owner, the model if known, what it can read and what it can change. Write down which data and uses your organization approved. Flag unknowns for follow-up.
+**Which app should the editor choose? (5 minutes)** A publisher wants a draft bio using only an author’s public profile. An editor must approve every publication. Two fictional apps use the same model.
 
-Finish this sentence for one action. “I know the app can ___ because I checked ___, and ___ must approve the next step.” If all you have is the app’s own claim, list the permission setting or record you still need. Use fictional data in an approved test environment.
+| App | What it sends to the model | What happens after drafting |
+|---|---|---|
+| A | The public profile and private editorial notes | The editor receives a draft. Only the editor can publish. |
+| B | The public profile only | A fixed rule publishes every draft under 80 words. |
+
+Which app exposes private notes to the model? Which can publish a 72-word draft on its own? Is that an agent decision? Change one setting to meet both requirements and name a test.
+
+<details><summary>Compare a working design and test</summary>
+
+A sends more than the task requires. B can publish automatically, but the designer chose the 80-word rule. This is a workflow. Remove B’s automatic publication and route every draft to the editor. Test a 72-word draft and withhold approval. Expect one draft in the review queue and zero posts in the publication log. Another valid fix is to give A a public-only input and verify the outgoing request.
+
+</details>
+
+**Transfer it to your team.** For one app, name the model if known, who approved it, what it can read and what it can change. Mark anything you cannot verify.
 
 ## Check your understanding
 

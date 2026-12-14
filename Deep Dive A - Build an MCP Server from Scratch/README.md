@@ -134,13 +134,36 @@ Review dependency sources and pin versions. Test each protocol generation you su
 
 ## Try it
 
-**Can a form submission close a ticket without a checked box?** Allow 15 minutes. Use the [lab](lab/) and fictional tickets only. No account, model or API key is needed.
+**Predict six attempts to close a ticket (8 minutes).** Work from the lab rules below. No software is required. Reset the printer ticket `TCK-1002` to `open` before every attempt. Each call includes the same valid resolution, “Replaced toner.”
 
-1. Predict the status of `TCK-1002` after each response. Write four rows for decline, cancel, accept with the box unchecked, and accept with the box checked.
-2. From the Python lab with its virtual environment active, run `python -m pytest -q -s -k close_requires_confirmation`. Alternatively, run `npm test` in the lab’s `ts/` directory after `npm ci`.
-3. Compare the messages with your predictions. Open the test and find the two ways the test reads the same data after each attempt, through `get_ticket` and the ticket resource. Explain why checking only the message could miss a bug.
+- IDs must be `TCK-` followed by four digits. The lab has no record for `TCK-9999`.
+- The server checks the ID and looks for the record before asking for confirmation. A closure requires both an accepted form and a checked box.
 
-**Check your work.** Both reads should show `open` for the first three choices and `closed` only for the fourth. Each call should ask once. The test client answers automatically. No one receives a notification.
+For each row, predict how many times the server asks for confirmation and the final status of **the printer ticket**. Mark where the request stops.
+
+| Attempt | Submitted ID | Client response if asked |
+|---|---|---|
+| 1 | `TCK-102` | Accept, checked |
+| 2 | `TCK-9999` | Accept, checked |
+| 3 | `TCK-1002` | Decline |
+| 4 | `TCK-1002` | Cancel |
+| 5 | `TCK-1002` | Accept, unchecked |
+| 6 | `TCK-1002` | Accept, checked |
+
+<details><summary>Trace the six results</summary>
+
+1. **0 prompts, open.** Three digits fail the format check.
+2. **0 prompts, open.** The ID is well formed, but the lookup fails.
+3. **1 prompt, open.** Decline ends the attempt.
+4. **1 prompt, open.** Cancellation gives no permission to proceed or ask again in the same call.
+5. **1 prompt, open.** The submitted form contains `confirm=false`.
+6. **1 prompt, closed.** The accepted form contains `confirm=true`.
+
+If attempt 5 returns “not closed” but a fresh lookup shows `closed`, fail the test. The message could be correct while the server changed the record incorrectly. Check both `get_ticket` and the resource `tickets://TCK-1002`.
+
+</details>
+
+**Optional lab.** Compare your predictions with the [Python test](lab/test_server.py). With the [lab](lab/) set up, run `python -m pytest -q -s -k close_requires_confirmation` or use `npm test` in the prepared `ts/` directory. The test client answers automatically.
 
 ## Check your understanding
 

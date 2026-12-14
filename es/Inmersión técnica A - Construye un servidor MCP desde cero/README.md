@@ -106,13 +106,36 @@ Revisa el origen de las dependencias y fija sus versiones. Prueba cada generaci�
 
 ## Pruébalo
 
-Un ejercicio de autoestudio de 20 minutos con el [laboratorio](../../Deep%20Dive%20A%20-%20Build%20an%20MCP%20Server%20from%20Scratch/lab/) (código y comentarios en inglés), basado en el laboratorio del video (capítulo 22:33). Usa solo tickets inventados.
+**Predice seis intentos de cerrar un ticket (8 minutos).** Usa las reglas del laboratorio que aparecen aquí. No necesitas instalar nada. Antes de cada intento, considera que el ticket de la impresora `TCK-1002` está abierto (`open`). Cada llamada incluye la misma solución válida, “Replaced toner” (se cambió el tóner).
 
-1. **Haz una predicción.** Anota cómo quedará el ticket `TCK-1002` en cuatro casos. La persona puede rechazar, cancelar, aceptar sin marcar la casilla o aceptar con la casilla marcada.
-2. **Ejecuta la prueba.** En la carpeta del laboratorio, con el entorno virtual activo, ejecuta `python -m pytest -q -s -k close_requires_confirmation`. Si prefieres TypeScript, entra a `ts/` y ejecuta `npm ci` y luego `npm test`.
-3. **Verifica el registro.** En el código de la prueba, localiza las consultas a `get_ticket` y al recurso del ticket. ¿Qué error podría pasar inadvertido si solo leyeras el mensaje de confirmación?
+- El identificador debe empezar con `TCK-` seguido de cuatro dígitos. El laboratorio no tiene un registro para `TCK-9999`.
+- El servidor valida el identificador y busca el registro antes de pedir confirmación. Para cerrar el ticket, se debe aceptar el formulario y marcar la casilla.
 
-**Comprueba tu resultado.** Ambas consultas deben indicar `open` (abierto) en los tres primeros casos y `closed` (cerrado) solo en el cuarto. El servidor debe pedir confirmación una sola vez por intento. El cliente de prueba responde en automático y nadie recibe una notificación.
+En cada fila, predice cuántas veces pide confirmación el servidor y cómo queda **el ticket de la impresora**. Señala en qué paso se detiene la solicitud.
+
+| Intento | Identificador enviado | Respuesta del cliente si se solicita |
+|---|---|---|
+| 1 | `TCK-102` | Aceptar con la casilla marcada |
+| 2 | `TCK-9999` | Aceptar con la casilla marcada |
+| 3 | `TCK-1002` | Rechazar |
+| 4 | `TCK-1002` | Cancelar |
+| 5 | `TCK-1002` | Aceptar sin marcar la casilla |
+| 6 | `TCK-1002` | Aceptar con la casilla marcada |
+
+<details><summary>Revisa los seis resultados</summary>
+
+1. **0 confirmaciones solicitadas, abierto.** Tres dígitos no cumplen el formato.
+2. **0 confirmaciones solicitadas, abierto.** El formato es válido, pero no existe el registro.
+3. **1 confirmación solicitada, abierto.** El rechazo pone fin al intento.
+4. **1 confirmación solicitada, abierto.** La cancelación termina el intento sin que el servidor vuelva a preguntar.
+5. **1 confirmación solicitada, abierto.** El formulario enviado contiene `confirm=false`.
+6. **1 confirmación solicitada, cerrado.** El formulario aceptado contiene `confirm=true`.
+
+Si el intento 5 responde que no se cerró el ticket, pero una nueva consulta devuelve `closed`, la prueba falla. El mensaje podría ser correcto aunque el servidor haya modificado el registro por error. Verifica tanto `get_ticket` como el recurso `tickets://TCK-1002`.
+
+</details>
+
+**Laboratorio opcional.** Compara tus predicciones con la [prueba en Python](../../Deep%20Dive%20A%20-%20Build%20an%20MCP%20Server%20from%20Scratch/lab/test_server.py). Una vez preparado el [laboratorio en inglés](../../Deep%20Dive%20A%20-%20Build%20an%20MCP%20Server%20from%20Scratch/lab/), ejecuta `python -m pytest -q -s -k close_requires_confirmation` o usa `npm test` en el directorio `ts/` ya configurado. El cliente de prueba responde en automático.
 
 ## Pon a prueba lo aprendido
 

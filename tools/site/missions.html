@@ -1,22 +1,38 @@
-<section class="sec missions" id="missions">
-<h2>{{ t('Four decisions to practice','Cuatro decisiones para practicar') }}</h2>
-<p>{{ t('Write your reasoning, then compare it with the example. Your notes stay on this page and disappear when you leave. Use fictional details.', 'Explica tu decisión y compárala con el ejemplo. Tus notas se quedan en esta página y se borran al salir. Usa datos ficticios.') }}</p>
-<div class="mission-tabs" hidden>
-{% for task in lesson.guide.practice %}<button type="button" aria-controls="task-{{ loop.index }}">{{ loop.index }}<span class="tick"></span></button>{% endfor %}
-<output aria-live="polite"></output>
+<section class="sec missions" id="missions" data-key="{{ lesson.key }}" data-title="{{ lesson.label }} · {{ lesson.title }}" aria-labelledby="missions-title">
+<h2 id="missions-title">{{ t('Four decisions to practice','Cuatro decisiones para practicar') }}</h2>
+<p>{{ t('Explain your decision, compare it with the example and rate your reasoning. Use fictional details. This page never saves or sends your answers.','Explica tu decisión, compárala con el ejemplo y evalúa tu razonamiento. Usa datos ficticios. Esta página no guarda ni envía tus respuestas.') }}</p>
+<noscript><p>{{ t('Open each hint and example below. Copy your answers before leaving this page.', 'Abre las pistas y los ejemplos. Copia tus respuestas antes de salir de esta página.') }}</p></noscript>
+<div class="mission-nav" hidden>
+<div class="mission-tabs" role="tablist" aria-labelledby="missions-title">
+{% for task in lesson.guide.practice %}
+<button type="button" role="tab" id="pick-{{ loop.index }}" aria-controls="task-{{ loop.index }}">{{ loop.index }}<span class="tick" aria-hidden="true"></span></button>
+{% endfor %}
+</div>
+<output aria-live="polite" aria-atomic="true"></output>
 </div>
 {% for question,hint,answer in lesson.guide.practice %}
-<div class="mission" id="task-{{ loop.index }}">
+<div class="mission{{ ' challenge' if loop.index > 2 }}" id="task-{{ loop.index }}">
 <h3>{{ t('Core','Fundamentos') if loop.index <= 2 else t('Challenge','Reto') }} · {{ loop.index }} / 4</h3>
 <label for="response-{{ loop.index }}">{{ question }}</label>
-<textarea id="response-{{ loop.index }}" rows="3" maxlength="2000" autocomplete="off" placeholder="{{ t('What would you do, and why?', '¿Qué harías y por qué?') }}"></textarea>
-<details><summary>{{ t('Hint','Pista') }}</summary><p>{{ hint }}</p></details>
+<textarea id="response-{{ loop.index }}" rows="4" maxlength="2000" autocomplete="off" spellcheck="false" placeholder="{{ t('What would you do, and why?', '¿Qué harías y por qué?') }}"></textarea>
+<div class="mission-print" aria-hidden="true"></div>
+<details class="hint"><summary>{{ t('Hint','Pista') }}</summary><p>{{ hint }}</p></details>
 <details class="solution"><summary>{{ t('Compare with a worked answer','Comparar con una respuesta razonada') }}</summary>
 <p>{{ answer }}</p>
-<div class="reflection" hidden><button type="button">{{ t('Revise my answer','Revisar mi respuesta') }}</button>
-<button type="button">{{ t('Mark reviewed','Marcar como revisado') }} ✓</button></div>
+<div class="reflection" hidden>
+<p class="mission-guide" role="status"></p>
+<button type="button" data-revise>{{ t('Revise my answer','Editar mi respuesta') }}</button>
+<button type="button" data-rate="retry">{{ t('Flag for practice','Necesito practicar') }}</button>
+<button type="button" data-rate="ready">{{ t('I can explain it','Puedo explicarlo') }}</button>
+</div>
 </details></div>
 {% endfor %}
-<div class="mission-end" hidden><b>{{ t('All four reviewed','Revisaste las cuatro decisiones') }}</b>
+<div class="mission-end" hidden tabindex="-1">
+<b>{{ t('All four reviewed','Revisaste las cuatro decisiones') }}</b>
+<button type="button" data-retry>{{ t('Revisit flagged answers','Repasar las respuestas marcadas') }}</button>
 <a href="{{ lesson.url }}summary/">{{ t('Review the lesson','Repasar la lección') }} →</a></div>
+<div class="mission-record" hidden>
+<button type="button" data-download disabled>{{ t('Download study notes','Descargar mis apuntes') }} (.txt)</button>
+<small role="status">{{ t('Download a copy before leaving. Closing this page can erase your work.', 'Descarga una copia antes de salir. Al cerrar la página puedes perder tu trabajo.') }}</small>
+</div>
 </section>

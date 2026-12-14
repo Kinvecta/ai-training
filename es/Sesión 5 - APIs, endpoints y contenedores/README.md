@@ -98,24 +98,31 @@ Una llamada autorizada corresponde a la etapa 2. Un programa que la repite en un
 
 <details><summary>Compara tus cinco correcciones</summary>
 
-1. Obtén la llave de un gestor de secretos al ejecutar el programa.
-2. Lee el endpoint aprobado desde la configuración.
-3. Especifica una versión probada si está disponible.
-4. Extrae solo la cláusula autorizada antes de llamar al modelo. Si no puedes identificarla, solicita una revisión antes de continuar. Sepárala de las instrucciones aprobadas.
-5. Envía el borrador a una persona autorizada para revisarlo. Imprimir toda la respuesta puede exponer texto confidencial en los registros.
+- **Línea 1.** Obtén la llave de un gestor de secretos al ejecutar el programa.
+- **Línea 2.** Lee el endpoint aprobado desde la configuración.
+- **Línea 3.** Especifica una versión probada si está disponible.
+- **Línea 4.** Extrae solo la cláusula autorizada antes de llamar al modelo. Si no puedes identificarla, solicita una revisión antes de continuar. Sepárala de las instrucciones aprobadas.
+- **Línea 6.** Envía el borrador a una persona autorizada para revisarlo. Imprimir toda la respuesta puede exponer texto confidencial en los registros.
 
 </details>
 
-**Prueba los límites (10 minutos).** Diseña un resumen semanal de contratos ficticios. Permite un solo endpoint del modelo, una carpeta de entrada de solo lectura y hasta tres llamadas por ejecución. Considera cada caso como una prueba independiente. Predice el resultado e identifica el control responsable.
+**Reconstruye la ejecución 27 (6 minutos).** La carpeta de contratos es de solo lectura. La política de red permite únicamente la puerta de enlace autorizada. La aplicación admite dos solicitudes al modelo por ejecución. Cada solicitud enviada cuenta, aunque no llegue la respuesta. Los bloqueos locales no cuentan.
 
-1. La primera llamada envía texto de prueba autorizado al servicio configurado.
-2. El programa intenta sobrescribir una entrada.
-3. Intenta contactar a otro servicio sin autorización.
-4. Solicita una cuarta llamada después de completar tres.
+Lee los eventos en orden. Para cada uno, anota la decisión, el control que interviene y cuántas solicitudes quedan.
 
-<details><summary>Resultados esperados</summary>
+1. El programa intenta guardar un borrador en la carpeta de entrada.
+2. Envía la cláusula de renovación a la puerta de enlace. Se agota el tiempo de espera.
+3. Intenta usar una dirección de respaldo fuera de la ruta permitida.
+4. Reintenta por la puerta de enlace y recibe un borrador.
+5. La persona que revisa pide al mismo servicio una versión más corta.
 
-Permite la primera llamada. El montaje de solo lectura bloquea la escritura, la política de red bloquea el segundo destino y el contador rechaza la cuarta llamada antes de enviarla. Registra las cuatro decisiones sin guardar el texto del contrato.
+<details><summary>Revisa el contador de solicitudes</summary>
+
+1. **Quedan 2.** El acceso de solo lectura impide guardar el archivo.
+2. **Queda 1.** La solicitud salió. Se desconoce si el servicio la procesó.
+3. **Queda 1.** La política de red bloquea la ruta de respaldo antes del envío.
+4. **Quedan 0.** El reintento consume la última solicitud. Pasa el borrador a revisión.
+5. **Quedan 0.** El contador impide otra llamada. La persona puede editar a mano. El registro debe mostrar dos solicitudes enviadas y una respuesta recibida. Eso no basta para calcular el cobro final.
 
 </details>
 

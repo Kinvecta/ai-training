@@ -94,23 +94,36 @@ La respuesta del ejemplo identifica al proveedor C con 2.1 de 5. Verifica la pos
 
 </details>
 
-**Elige un método (8 minutos).** Para cada tarea, anota dónde buscarías, cómo obtendrías la evidencia y qué verificarías antes de usar el resultado.
+**Elige la evidencia que cabe en la ventana (8 minutos).** Una coordinadora de viajes pregunta si se puede reembolsar un boleto de tren de $95 a una persona visitante. El modelo ficticio admite 2,000 tokens en total. Las instrucciones, la pregunta y las descripciones de herramientas ocupan 600. Reserva 300 para la respuesta. Los siguientes fragmentos están autorizados y su tamaño incluye las referencias.
 
-1. Busca la política vigente de trabajo a distancia.
-2. Localiza la solicitud INC-20418.
-3. Suma las facturas aprobadas este mes por proveedor.
-4. Identifica a la persona responsable de un área en un organigrama.
-5. Rastrea cómo se hacen los reintentos en el código.
-6. Resume un informe breve.
+| Fragmento | Tokens | Evidencia |
+|---|---|---|
+| A | 700 | Política vigente, sección 2. Se reembolsan boletos de tren de hasta $100, con las condiciones de la sección 5. |
+| B | 350 | Política vigente, sección 5. Las personas visitantes necesitan autorización por escrito antes de reservar. |
+| C | 300 | Guía del año pasado. Se reembolsan boletos de tren de hasta $80. |
 
-<details><summary>Métodos sugeridos</summary>
+Elige los fragmentos, calcula el espacio libre y redacta la respuesta. Si la búsqueda solo devuelve A y C, ¿qué buscarías después?
 
-1. Combina palabras clave y búsqueda semántica para la política. Verifica la fecha de entrada en vigor.
-2. Filtra por el identificador exacto de la solicitud. Confirma que pertenezca a la cuenta correcta.
-3. Agrupa y suma las facturas aprobadas con una consulta estructurada. Revisa monedas y duplicados.
-4. Usa recuperación multimodal para localizar el organigrama. Revisa en la imagen original quién le reporta a quién.
-5. Busca el nombre de la función o permite que un agente autorizado rastree archivos relacionados. Confirma la versión activa y las pruebas.
-6. Incluye el informe completo si tienes autorización y cabe en la ventana de contexto. Compara el resumen con el original.
+<details><summary>Revisa el cálculo y la condición</summary>
+
+Puedes enviar 2,000 − 600 − 300 = **1,100 tokens** de evidencia. A y B ocupan 1,050 y dejan 50 libres. Los tres excederían el límite por 250. Sigue la referencia de A a la sección 5 de la misma versión de la política. C es más corto que B, pero no aclara la condición vigente.
+
+“El boleto de $95 está dentro del límite de $100 de la sección 2. La sección 5 exige autorización por escrito antes de reservar. ¿Cuentas con esa autorización y su fecha?” Sin esa evidencia, el reembolso queda por confirmar.
+
+</details>
+
+**Relaciona las seis tareas del video con un método de búsqueda.** Elige cómo obtendrías la evidencia en cada caso antes de abrir la respuesta.
+
+Busca la política vigente de trabajo a distancia, localiza el ticket `INC-20418`, suma las facturas aprobadas por proveedor, identifica a la persona responsable de un área en el organigrama, rastrea los reintentos en el código y resume un informe breve.
+
+<details><summary>Compara los métodos</summary>
+
+1. Combina palabras clave y búsqueda semántica para la política de trabajo a distancia. Verifica la fecha de entrada en vigor.
+2. Filtra por el identificador exacto `INC-20418` y verifica la cuenta.
+3. Suma las facturas aprobadas por proveedor mediante una consulta estructurada. Separa monedas y revisa duplicados.
+4. Recupera la imagen original del organigrama y verifica quién le reporta a quién.
+5. Busca por nombre de función o deja que un agente autorizado rastree los reintentos en el código vigente y las pruebas.
+6. Incluye el informe breve completo si tienes autorización y cabe en la ventana. Coteja el resumen con el original.
 
 </details>
 

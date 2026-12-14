@@ -91,9 +91,22 @@ Una aplicación propia puede llamar al proveedor directamente, mediante un servi
 
 </details>
 
-**Revisa una aplicación (10 minutos).** Elige una que use tu equipo. Anota quién la administra, qué modelo usa si lo sabes, qué puede leer y qué puede cambiar. Registra los datos y usos que autorizó tu organización. Marca lo que te falta confirmar.
+**¿Qué aplicación le conviene a la editora? (5 minutos)** Una editorial necesita un borrador de semblanza basado únicamente en el perfil público del autor. La editora debe aprobar cada publicación. Dos aplicaciones ficticias usan el mismo modelo.
 
-Completa esta frase para una acción. “Sé que la aplicación puede ___ porque revisé ___ y quien debe aprobar el siguiente paso es ___”. Si solo tienes la palabra del asistente, anota qué permiso o registro falta comprobar. Usa datos ficticios en un entorno de pruebas autorizado.
+| Aplicación | Qué envía al modelo | Qué ocurre después de redactar |
+|---|---|---|
+| A | El perfil público y las notas privadas | La editora recibe un borrador. Solo ella puede publicar. |
+| B | Solo el perfil público | Una regla fija publica todo borrador de menos de 80 palabras. |
+
+¿Cuál expone las notas privadas al modelo? ¿Cuál puede publicar por su cuenta un texto de 72 palabras? ¿Esa decisión la toma un agente? Cambia un ajuste para cumplir ambos requisitos y propón una prueba.
+
+<details><summary>Compara tu diseño y tu prueba</summary>
+
+A envía más de lo necesario. B puede publicar en automático, pero quien diseñó el sistema fijó la regla de 80 palabras. Es un flujo de trabajo. Desactiva la publicación automática de B y manda cada borrador a la editora. Prueba con un texto de 72 palabras y deja la aprobación pendiente. Debe haber un borrador en revisión y cero publicaciones en el registro. Otra solución válida es darle a A solo el perfil público y verificar el contenido de la solicitud saliente.
+
+</details>
+
+**Llévalo a tu equipo.** Elige una aplicación. Anota el modelo si lo conoces, quién la autorizó, qué puede leer y qué puede cambiar. Marca lo que no puedas comprobar.
 
 ## Pon a prueba lo aprendido
 

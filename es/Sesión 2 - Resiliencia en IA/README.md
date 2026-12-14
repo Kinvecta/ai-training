@@ -85,13 +85,19 @@ Para cada uno de los siete fundamentos del video, indica si lo controla tu equip
 
 ## Pruébalo
 
-**Revisa un flujo (5 minutos).** Elige una tarea semanal. Revisa siete posibles dependencias y omite las que no correspondan.
+**¿Qué puedes conservar al cambiar de aplicación? (5 minutos)** El reporte semanal debe funcionar en otra aplicación en 30 días. El equipo tiene tres registros. Para cada uno, indica qué puedes reutilizar y qué falta probar.
 
-- ¿Qué conecta los sistemas? Revisa las herramientas autorizadas y la configuración de la interfaz entre sistemas (API).
-- ¿Qué permite ejecutar el trabajo? Revisa los contenedores, los paquetes de código y las herramientas de escaneo.
-- ¿Cómo sabes si el resultado es aceptable? Revisa las instrucciones reutilizables (skills) y las evaluaciones guardadas.
+1. El equipo guarda el prompt en una carpeta compartida. Dice “Usa la hoja activa”.
+2. La aplicación nueva acepta un archivo, pero no puede ver qué hoja está activa en la aplicación original.
+3. La aplicación anterior muestra una calificación del 97%. Nadie guardó las entradas de prueba ni los criterios de calificación.
 
-Elige una dependencia. Anota quién la administra, qué puedes exportar y cómo probarías un reemplazo.
+<details><summary>Prepara una comparación justa</summary>
+
+Reutiliza el prompt después de sustituir “hoja activa” por el nombre de la hoja. Prueba un archivo con dos pestañas, abril y mayo, con importes distintos. Pide mayo. El total correcto de abril cuenta como error. Verifica que la aplicación pueda leer la pestaña indicada o exporta solo mayo.
+
+Conserva el 97% como referencia histórica. Para comparar versiones, guarda casos nuevos y criterios de aceptación y prueba los dos sistemas mientras tengas acceso.
+
+</details>
 
 **Toma una decisión (10 minutos).** El reporte semanal debe conservar los importes y señalar las monedas faltantes. Asigna un punto por cada fila completamente correcta. Si el modelo inventa una moneda, se descarta el cambio sin importar el total. Compara estos resultados ficticios.
 
@@ -108,6 +114,8 @@ Elige una dependencia. Anota quién la administra, qué puedes exportar y cómo 
 Pospón el cambio. En la segunda fila, el modelo actual detecta que falta la moneda pero omite el importe. El candidato inventa que son dólares estadounidenses. Ambos aciertan en 2 de 3 casos por motivos distintos. Una respuesta completa sería “75, falta la moneda”. Agrega “20 MXN y 30 USD” como prueba. Exige que los importes se mantengan separados y repite la prueba. Envía las excepciones a revisión o prepara el reporte a mano hasta que pase las pruebas una alternativa autorizada.
 
 </details>
+
+**Amplía el inventario.** Para cada uno de los siete fundamentos de la lección, indica quién lo controla y qué evidencia podrías trasladar a la nueva aplicación.
 
 ## Pon a prueba lo aprendido
 

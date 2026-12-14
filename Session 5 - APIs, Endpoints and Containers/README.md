@@ -98,24 +98,31 @@ One approved call is Stage 2. A script that repeats it on a schedule with checks
 
 <details><summary>Compare your five fixes</summary>
 
-1. Obtain the key from a secrets store at run time.
-2. Load the approved endpoint from configuration.
-3. Specify a tested version when available.
-4. Extract only the authorized clause before calling the model. If you cannot identify it, stop for review. Pass it separately from the approved instructions.
-5. Route the draft to an authorized reviewer. Printing the whole reply can expose sensitive text in logs.
+- **Line 1.** Obtain the key from a secrets store at run time.
+- **Line 2.** Load the approved endpoint from configuration.
+- **Line 3.** Specify a tested version when available.
+- **Line 4.** Extract only the authorized clause before calling the model. If you cannot identify it, stop for review. Pass it separately from the approved instructions.
+- **Line 6.** Route the draft to an authorized reviewer. Printing the whole reply can expose sensitive text in logs.
 
 </details>
 
-**Test the boundaries (10 minutes).** Design a weekly summary job for fictional contracts. Allow one model endpoint, one read-only input folder and at most three calls per run. Treat these as independent tests. Predict each result and name the control responsible.
+**Reconstruct run 27 (6 minutes).** The contract folder is read-only. Network policy permits only the approved gateway. The app allows two outbound model requests per run. Every request sent uses one slot, even if the response never arrives. Local blocks use none.
 
-1. The first call sends approved sample text to the configured service.
-2. The program tries to overwrite an input.
-3. It contacts a second, unapproved service.
-4. It requests a fourth call after three completed calls.
+Read these events in order. For each, record the decision, the control responsible and the number of requests left.
 
-<details><summary>Expected results</summary>
+1. The program tries to save a draft in the input folder.
+2. It sends the renewal clause to the gateway. The request times out.
+3. It tries a backup address outside the allowed network route.
+4. It retries through the gateway and receives a draft.
+5. The reviewer requests a shorter draft from the same service.
 
-Allow the first call. The read-only mount blocks the write, the network policy blocks the second destination and the request counter refuses call four before sending it. Record all four decisions without storing contract text.
+<details><summary>Check the request counter</summary>
+
+1. **2 left.** The read-only mount blocks the write.
+2. **1 left.** The request went out. A timeout leaves the service’s processing status unknown.
+3. **1 left.** Network policy blocks the backup route locally.
+4. **0 left.** The retry uses the last slot. Send the draft to review.
+5. **0 left.** The counter prevents another call. The reviewer can edit by hand. The log should show two requests sent and one reply received. It cannot establish the final bill.
 
 </details>
 

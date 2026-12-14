@@ -111,16 +111,22 @@ Use the skill for 1, 3 and 5. Requests 2 and 4 require different capabilities. F
 
 </details>
 
-**Decide whether to expand (10 minutes).** Compare two groups of ten similar reports. Time includes drafting, review and corrections. Expand only if average time falls by at least 20%, the correction rate stays level or falls, and unauthorized sends remain at zero. Calculate the results. What is the slowest qualifying time for ten reports if quality recovers?
+**Which pilot earns a larger trial? (8 minutes)** Each row covers ten comparable reports. The team requires at least a 20% reduction in average time, no increase in the share needing correction and zero unauthorized sends. Count drafting, review and corrections. Assess each pilot against the manual process.
 
-| Process | Total minutes | Reports needing correction | Unauthorized sends |
-|---|---|---|---|
-| Manual | 200 | 1 | 0 |
-| Pilot | 150 | 2 | 0 |
+| Process | Drafting (min) | Review and fixes (min) | Reports corrected | Unauthorized sends |
+|---|---|---|---|---|
+| Manual | 150 | 50 | 1 | 0 |
+| A | 80 | 70 | 2 | 0 |
+| B | 95 | 65 | 1 | 0 |
 
-<details><summary>Compare your decision</summary>
+Which pilot drafts fastest? Which meets all three requirements? Now suppose the reviewer spent ten extra minutes checking B’s citations and forgot to record them. Recalculate your decision.
 
-Hold expansion. Average time fell from 20 to 15 minutes per report, a 25% saving. The correction rate rose from 10% to 20%. Both groups had zero unauthorized sends. Investigate the two corrections. In the next ten reports, the limits are **160 minutes** (200 × 0.80), **one report needing correction** and **zero unauthorized sends**.
+<details><summary>Check all three requirements</summary>
+
+- **Manual.** 200 minutes total, or 20 per report. The limit is 16 minutes per report (20 × 0.80), with at most one corrected report per ten and no unauthorized sends.
+- **A.** Drafting is fastest. The full process takes 15 minutes per report, a 25% saving. Corrections rise from 10% to 20%, so hold A.
+- **B.** 160 minutes meets the time limit exactly. One report needed correction and no sends were unauthorized. B qualifies on the original figures.
+- **Revised B.** 170 minutes means 17 per report, only 15% less than manual. Hold both pilots and include citation checks in the next timing sheet.
 
 </details>
 

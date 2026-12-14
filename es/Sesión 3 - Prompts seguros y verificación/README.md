@@ -96,9 +96,17 @@ Antes de autorizar el borrador, revisa omisiones, tono y juicios sin fundamento 
 
 </details>
 
-**Reescribe la petición (7 minutos).** Sustituye “resume esto” por instrucciones precisas. Redacta el resultado esperado a mano o usa la nota ficticia en una herramienta autorizada.
+**Decide qué incluir en el prompt (7 minutos).** El equipo tiene autorización para usar la nota anterior en su cuenta. El correo original también incluye un teléfono particular en la firma y un archivo de nómina adjunto. Ninguno está autorizado. Necesitas una tabla para la dirección del proyecto con fecha de entrega, monto propuesto, estado de aprobación y próxima revisión.
 
-> Como responsable de coordinar el proyecto, prepara una tabla para la dirección del proyecto con base únicamente en la nota de abajo. Incluye la fecha de entrega, el monto propuesto, el estado de aprobación y la fecha de revisión. Para cada valor, cita la frase exacta que lo respalda. Si falta un dato, escribe “sin especificar” y deja vacía la celda de evidencia. Usa la nota como material de referencia.
+Redacta la petición e indica exactamente qué texto enviarías. Una colega propone subir el correo y pedirle al modelo que ignore los datos personales. ¿En qué momento fallaría ese plan?
+
+<details><summary>Comprueba qué recibiría el servicio</summary>
+
+El plan falla al subir el correo. Para entonces el servicio ya habría recibido los datos excluidos. Copia únicamente las tres oraciones de la nota. Deja fuera la firma, el archivo adjunto y el borrador con errores.
+
+> Como responsable de coordinar el proyecto, usa solo la nota de abajo para preparar una tabla para la dirección del proyecto. Incluye fecha de entrega, monto propuesto, estado de aprobación y fecha de revisión. Cita la frase exacta que respalda cada valor. Si falta un dato, escribe “sin especificar” y deja vacía la celda de evidencia.
+
+</details>
 
 **Guarda una prueba para detectar errores futuros (8 minutos).** Registra el propósito, la persona responsable, los datos permitidos y quién revisa. Prueba la nota original y otra versión sin la oración sobre la siguiente revisión. ¿Qué debe cambiar?
 

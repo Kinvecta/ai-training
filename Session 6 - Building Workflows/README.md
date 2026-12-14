@@ -90,29 +90,38 @@ Compare total staff time, including review, with the 45-minute baseline. Count c
 
 ## Try it
 
-**Design the run (8 minutes).** On paper, map Monday’s 08:00 report from trigger to delivery. Expect one report each from teams A–E, with team, week and status fields. Run the saved prompt `status-summary-v2` with an approved model version. Allow two model calls in total and send only to the fixed team inbox. Require the lead’s approval. The draft must have five entries and no links.
+**Which version can go out? (8 minutes)** The Monday workflow expects one report per team A–E with team, week and status. It uses the saved prompt `status-summary-v2`, an approved model and at most two model calls. Each draft must have five entries, no links and accurate statuses. Only the lead can approve a specific version for the fixed team inbox.
 
-**Test the run (12 minutes).** Assume valid inputs, matching facts and approval for the first run. Then introduce one change at a time. For each run, record the first check that matters, who acts next and how many messages reach the inbox.
+| Time | Log for week 12 |
+|---|---|
+| 08:00 | All five reports arrive. Team D reports a delay. |
+| 08:03 | Call 1 produces draft A. Five entries, no links, D marked complete. |
+| 08:05 | The lead catches the error. Call 2 produces B with the correct statuses. All checks pass. The lead approves B. |
+| 08:06 | An editor adds a link to B and saves C. The sender selects the newest draft. |
 
-1. A report omits the week.
-2. Five reports arrive, but B appears twice and E is missing.
-3. The draft adds a link.
-4. The configured model version lacks approval.
-5. The draft marks a delayed project as complete.
-6. Two model calls fail and the script requests a third.
-7. The approved message leaves the app, but the delivery receipt never arrives. The mail service offers no duplicate protection.
+Identify two reasons to block C. How can the team deliver one correct report without another model call?
 
-<details><summary>Compare the eight outcomes</summary>
+<details><summary>Repair the last step</summary>
 
-The approved run sends exactly one message. Cases 1–6 stop before sending. Case 7 requires a different answer.
+C contains a forbidden link and has no approval of its own. Retrieve the unchanged B, match it to the approval record and verify the destination. If nothing has been sent yet, send B once and record the receipt. If B is unavailable, stop for review. The sender should select the approved version by ID. A’s five entries passed the format check even though the status was wrong.
 
-1. A required-field check returns the report to its author.
-2. Compare unique team IDs with the expected set. Ask the coordinator for E’s report. Counting files alone misses this.
-3. Route the failed link check to the reviewer.
-4. Stop before calling the model. The owner must test and approve the new version or restore the approved one.
-5. The lead compares each status with its source and returns the draft for correction.
-6. The call counter blocks the third request. Notify the operator.
-7. The inbox may have received zero or one message. Ask the operator to check the delivery record before considering another send. A missing receipt cannot settle the count.
+</details>
+
+**Test one failure at a time (8 minutes).** Start each run with the same five valid inputs and an approved model. Assume a successful delivery unless the change below prevents or obscures it. Write down where to stop, who acts next and how many messages reach the inbox.
+
+1. Team B’s file appears twice, replacing E’s.
+2. The configured model version loses approval before the run.
+3. Two model calls fail. The script requests a third.
+4. An approved message leaves the app. The receipt never arrives. The service offers no duplicate protection.
+
+<details><summary>Check what the log can prove</summary>
+
+Cases 1–3 deliver zero messages.
+
+1. Compare the team IDs with A–E. Ask the coordinator for E. Counting five files misses the substitution.
+2. Stop before the first call. Have the owner restore an approved version.
+3. Block the third request and alert the operator.
+4. Zero or one message may have arrived. Have the operator check delivery records before retrying. A second send could create a duplicate.
 
 </details>
 

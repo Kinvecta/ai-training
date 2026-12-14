@@ -110,13 +110,36 @@ Si administras el servidor, asigna las actualizaciones del sistema operativo, el
 
 ## Pruébalo
 
-Un ejercicio de autoestudio de 20 minutos, basado en el ejercicio del video (capítulo 21:13). Consulta las partes 3 y 4 del [laboratorio en inglés](../../Deep%20Dive%20B%20-%20DevSecOps%20Containers%2C%20Scanning%20and%20CI-CD/lab/). Solo necesitas un editor de texto. No construyas la imagen del ejemplo con errores.
+**Decide qué impide publicar la imagen (10 minutos).** Usa los seis hallazgos ficticios del [laboratorio de contenedores en inglés](../../Deep%20Dive%20B%20-%20DevSecOps%20Containers%2C%20Scanning%20and%20CI-CD/lab/). Aplica la política manual de ese ejercicio. Bloquea la publicación si se cumple **cualquiera** de estos criterios.
 
-1. **Encuentra los problemas (12 minutos).** Lee el Dockerfile y el pipeline del ejercicio y encuentra al menos ocho problemas. Revisa la etiqueta de la imagen base, lo que se copia adentro, dónde vive la llave y con qué usuario corre la app. Luego revisa cómo está fijada la action, el orden del push y del escaneo, y qué pasa cuando el escaneo falla. Una pista: fíjate bien en `|| true`. Nombra una corrección para cada problema.
-2. **Haz el triaje (8 minutos).** Aplica la política de la diapositiva a los seis hallazgos: bloquea todo lo que esté en KEV, todo lo que tenga un EPSS de 0.1 o más, y cualquier crítico con corrección. Si todavía no hay corrección, escribe una excepción con fecha límite y un responsable. Si verificaste que el código vulnerable es inaccesible, documenta la evidencia con VEX.
-3. **Decide si autorizas el despliegue.** El informe corresponde al digest A, pero el despliegue usa el digest B. Ambos provienen del mismo cambio de código. ¿Puedes aprobar B?
+- El hallazgo aparece en el catálogo de vulnerabilidades con explotación conocida (KEV).
+- La puntuación EPSS es de 0.10 o más.
+- La puntuación CVSS es de 9.0 o más **y** hay una corrección disponible.
 
-**Comprueba tu resultado.** La política del ejercicio bloquea los hallazgos A, B y F. Si los digests difieren, detén el despliegue. Usa la imagen verificada con el digest A o repite las pruebas para B y guarda los resultados. Compartir el mismo código fuente no garantiza que las imágenes sean idénticas.
+| Hallazgo | CVSS | EPSS | KEV | Hay corrección |
+|---|---|---|---|---|
+| A | 9.8 | 0.92 | Sí | Sí |
+| B | 9.1 | 0.01 | No | Sí |
+| C | 7.8 | 0.03 | No | No |
+| D | 8.1 | 0.02 | No | Sí |
+| E | 5.3 | 0.01 | No | Sí |
+| F | 7.5 | 0.61 | No | Sí |
+
+Cuenta una sola vez cada hallazgo que bloquee la publicación. Justifica cada fila. Para D, alguien del equipo dice que el código afectado nunca se ejecuta. ¿Qué evidencia pedirías? Si se corrigen todos los bloqueos y el nuevo escaneo corresponde al digest X, ¿pueden desplegar el digest Y generado a partir del mismo cambio de código?
+
+<details><summary>Revisa las decisiones y la evidencia de publicación</summary>
+
+**Tres hallazgos bloquean la publicación.** A cumple los tres criterios y se cuenta una sola vez. B es crítico y tiene corrección aunque su EPSS sea bajo. F supera el límite de EPSS aunque su CVSS sea menor de 9.0.
+
+- **C.** No hay corrección. Solicita una excepción temporal con una medida de mitigación, una persona responsable y otra que la autorice. La aprobación sigue pendiente.
+- **D.** Examina la compilación exacta y su configuración antes de documentar que el código afectado no puede ejecutarse. Si falta evidencia, sigue investigando.
+- **E.** No cumple ningún criterio de bloqueo. Programa la corrección disponible para el ciclo normal de actualizaciones.
+
+Detén el despliegue de Y. El escaneo corresponde a X. Despliega X si pasa las demás revisiones o repite las pruebas con Y. Compartir el mismo cambio de código no garantiza un contenido idéntico.
+
+</details>
+
+**Revisión opcional.** Lee [Dockerfile.naive](../../Deep%20Dive%20B%20-%20DevSecOps%20Containers%2C%20Scanning%20and%20CI-CD/lab/Dockerfile.naive) y los comentarios sobre el pipeline sin construir la imagen. Identifica ocho problemas, propón una corrección para cada uno y compara tu lista con la parte 3 del laboratorio.
 
 ## Pon a prueba lo aprendido
 

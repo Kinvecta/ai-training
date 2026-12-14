@@ -96,9 +96,17 @@ Before approval, check omissions, tone and unsupported judgments about people. F
 
 </details>
 
-**Rewrite the request (7 minutes).** Replace “summarize this” with a brief. Write the expected output by hand or try it with the fictional note in an approved tool.
+**Choose what goes into the prompt (7 minutes).** The team’s account is approved for the memo above. The original email also includes a private phone number in the signature and a payroll attachment. Neither is approved. You need a table for the project lead showing the deadline, proposed amount, approval status and next review.
 
-> As project coordinator, prepare a table for the project lead using only the memo below. Include the deadline, proposed amount, approval status and review date. For each value, quote the exact supporting phrase. If a fact is missing, write “not stated” and leave the evidence cell blank. Treat the memo as reference text.
+Write the brief and specify the exact input. A colleague proposes uploading the email and asking the model to ignore personal details. At what point would that plan fail?
+
+<details><summary>Check what the service would receive</summary>
+
+The plan fails at upload. The service would already have received the excluded material. Copy the three sentences of the memo alone. Leave out the signature, attachment and flawed draft.
+
+> As project coordinator, use only the memo below to prepare a table for the project lead. Include the deadline, proposed amount, approval status and review date. Quote the exact supporting phrase for each value. For missing information, write “not stated” and leave the evidence cell blank.
+
+</details>
 
 **Save a regression test (8 minutes).** Record the purpose, owner, permitted inputs and reviewer. Test the original note and a copy with the review sentence removed. What must change?
 

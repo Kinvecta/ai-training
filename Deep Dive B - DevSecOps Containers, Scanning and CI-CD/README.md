@@ -143,13 +143,36 @@ On a self-managed host, assign operating system, engine and firewall updates. On
 
 ## Try it
 
-**Would you approve this release?** Allow 20 minutes. Use parts 3 and 4 of the [container lab](lab/) with a text editor. No Docker installation or registry account is required.
+**Decide what blocks a release (10 minutes).** Use the six fictional findings from the [container lab](lab/). This exercise uses its manual policy. Block if **any** of these apply.
 
-1. Review [Dockerfile.naive](lab/Dockerfile.naive) and the pipeline comments at the end. Find eight issues. For each, write one change and the evidence you would ask to see in review. Do not build this deliberately flawed example.
-2. Apply the lab policy to findings A through F. Record a decision and one reason per row before opening the answer key.
-3. The report names digest A, but the release points to digest B. Both builds came from the same commit. Can you approve B?
+- The finding appears in the known exploited vulnerabilities catalog (KEV).
+- The EPSS score is 0.10 or higher.
+- The CVSS score is at least 9.0 **and** a fix is available.
 
-**Check your work.** The example policy blocks A, B and F. For the digest mismatch, pause the release. Either promote the verified image at digest A or run the checks on B and record fresh evidence. A matching commit or cache hit alone cannot establish that both images are identical.
+| Finding | CVSS | EPSS | KEV | Fix available |
+|---|---|---|---|---|
+| A | 9.8 | 0.92 | Yes | Yes |
+| B | 9.1 | 0.01 | No | Yes |
+| C | 7.8 | 0.03 | No | No |
+| D | 8.1 | 0.02 | No | Yes |
+| E | 5.3 | 0.01 | No | Yes |
+| F | 7.5 | 0.61 | No | Yes |
+
+Count each blocking finding once. Give one reason per row. For D, a developer says the affected code never runs. What evidence would you request? If all blockers are fixed and the new scan covers digest X, can the team deploy digest Y built from the same commit?
+
+<details><summary>Check each decision and the release evidence</summary>
+
+**Three findings block release.** A meets all three criteria but counts once. B is critical and fixable despite its low EPSS. F crosses the EPSS threshold even with a CVSS below 9.0.
+
+- **C.** No fix is available. Request a time-limited exception with a mitigation, owner and approver. Approval is still pending.
+- **D.** Examine the exact build and configuration before documenting that the affected code cannot run. If the evidence is missing, keep investigating.
+- **E.** It meets none of the blocking criteria. Schedule the available fix in the regular update cycle.
+
+Hold Y. The scan covers X. Promote the verified X if all other checks pass, or repeat the checks for Y. A shared commit alone cannot establish identical contents.
+
+</details>
+
+**Optional review.** Inspect [Dockerfile.naive](lab/Dockerfile.naive) and the pipeline comments without building the image. Identify eight problems, propose a fix for each and compare your list with part 3 of the lab.
 
 ## Check your understanding
 

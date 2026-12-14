@@ -94,23 +94,36 @@ The illustrated answer names Vendor C at 2.1 out of 5. Use the scores table to v
 
 </details>
 
-**Choose a method (8 minutes).** For each task, write down where you would look, how you would retrieve the evidence and one check before using the result.
+**Fit the evidence into the window (8 minutes).** A travel coordinator asks whether a visitor can claim a $95 rail ticket. This fictional model has a combined limit of 2,000 tokens. Instructions, the question and tool descriptions use 600. Reserve 300 for the reply. The following passages are authorized. Their sizes include source labels.
 
-1. Find the current remote work policy.
-2. Locate ticket INC-20418.
-3. Total this month’s approved invoices by vendor.
-4. Identify a manager on an org chart.
-5. Trace retry behavior in code.
-6. Summarize a short brief.
+| Passage | Tokens | Evidence |
+|---|---|---|
+| A | 700 | Current policy, section 2. Rail fares up to $100 are reimbursable, subject to section 5. |
+| B | 350 | Current policy, section 5. Visitors need written approval before booking. |
+| C | 300 | Last year’s guide. Rail fares up to $80 qualify. |
 
-<details><summary>Suggested approaches</summary>
+Choose the passages, calculate the unused capacity and draft a reply. What should the search do if it initially returns only A and C?
 
-1. Combine keyword and semantic search for the policy. Check the effective date.
-2. Filter by exact ticket ID. Check that the record belongs to the right account.
-3. Group and sum approved invoices in a structured query. Check currencies and duplicates.
-4. Use multimodal retrieval to find the chart and inspect the original image to confirm reporting lines.
-5. Search code by symbol or let an authorized agent trace related files. Verify the active version and tests.
-6. Include the whole brief if authorized and within the context limit. Compare the summary with the original.
+<details><summary>Check the arithmetic and the condition</summary>
+
+You can send 2,000 − 600 − 300 = **1,100 tokens** of evidence. A and B use 1,050, leaving 50. All three would exceed the limit by 250. Follow A’s reference to section 5 of the same policy version. C is shorter than B but cannot establish the current exception.
+
+“The $95 fare is within the $100 limit in section 2. Section 5 requires written approval before booking. Do you have a dated approval?” Without it, eligibility is still unconfirmed.
+
+</details>
+
+**Match the six tasks from the video.** Pick a way to retrieve the evidence for each one before opening the answer.
+
+Find the current remote work policy, locate ticket `INC-20418`, total approved invoices by vendor, identify a manager on an org chart, trace retry logic in code and summarize a short brief.
+
+<details><summary>Compare retrieval choices</summary>
+
+1. Combine keyword and semantic search for the current remote work policy. Check the effective date.
+2. Filter by exact ticket ID `INC-20418` and verify the account.
+3. Use a structured query to sum approved invoices by vendor, separating currencies and checking for duplicates.
+4. Retrieve the original org chart image and inspect the reporting lines.
+5. Search by symbol or let an authorized agent trace retries through the current code and tests.
+6. Include the entire short brief if permitted and within the limit. Check the summary against it.
 
 </details>
 

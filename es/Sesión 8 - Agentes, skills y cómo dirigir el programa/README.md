@@ -111,16 +111,22 @@ Usa la skill en 1, 3 y 5. Las peticiones 2 y 4 requieren otras funciones. Si la 
 
 </details>
 
-**Decide si amplías el piloto (10 minutos).** Compara dos grupos de diez informes similares. El tiempo incluye redacción, revisión y correcciones. Amplía el piloto solo si el tiempo promedio baja al menos 20%, la proporción de informes con correcciones se mantiene o disminuye y no hay envíos sin autorización. Calcula los resultados. Si se recupera la calidad, ¿cuál es el tiempo máximo permitido para los diez informes?
+**¿Qué piloto merece una prueba más amplia? (8 minutos)** Cada fila corresponde a diez informes comparables. El equipo exige reducir el tiempo promedio al menos un 20%, mantener o reducir la proporción de informes con correcciones y evitar todo envío sin autorización. Suma redacción, revisión y correcciones. Compara cada piloto con el proceso manual.
 
-| Proceso | Minutos totales | Informes con correcciones | Envíos sin autorización |
-|---|---|---|---|
-| Manual | 200 | 1 | 0 |
-| Piloto | 150 | 2 | 0 |
+| Proceso | Redacción (min) | Revisión y ajustes (min) | Informes corregidos | Envíos sin autorización |
+|---|---|---|---|---|
+| Manual | 150 | 50 | 1 | 0 |
+| A | 80 | 70 | 2 | 0 |
+| B | 95 | 65 | 1 | 0 |
 
-<details><summary>Compara tu decisión</summary>
+¿Qué piloto redacta más rápido? ¿Cuál cumple los tres requisitos? Ahora supón que quien revisó B olvidó registrar diez minutos adicionales que dedicó a verificar las citas. Repite el cálculo y decide de nuevo.
 
-Espera antes de ampliar el piloto. El promedio bajó de 20 a 15 minutos por informe, un ahorro del 25%. La proporción de informes con correcciones subió del 10% al 20%. Ambos grupos tuvieron cero envíos sin autorización. Investiga las dos correcciones. Para los siguientes diez informes, los límites son **160 minutos** (200 × 0.80), **un informe con correcciones** y **cero envíos sin autorización**.
+<details><summary>Comprueba los tres requisitos</summary>
+
+- **Manual.** 200 minutos en total, 20 por informe. El límite es de 16 minutos por informe (20 × 0.80), con un máximo de un informe corregido de cada diez y ningún envío sin autorización.
+- **A.** Redacta más rápido. El proceso completo tarda 15 minutos por informe, un ahorro del 25%. La proporción de informes corregidos sube del 10% al 20%. Detén la ampliación de A.
+- **B.** Los 160 minutos cumplen el límite exacto. Se corrigió un informe y no hubo envíos sin autorización. B cumple según los datos originales.
+- **B con el ajuste.** 170 minutos equivalen a 17 por informe, solo un 15% menos que el trabajo manual. Pausa la ampliación de ambos pilotos e incluye la verificación de citas en el siguiente registro de tiempos.
 
 </details>
 

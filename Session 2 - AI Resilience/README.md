@@ -85,13 +85,19 @@ For each of the video’s seven foundations, mark who controls it, your team or 
 
 ## Try it
 
-**Inventory a workflow (5 minutes).** Pick a weekly task. Review seven possible dependencies. Skip any that do not apply.
+**What would survive a switch? (5 minutes)** The weekly report must work in a new app in 30 days. A team has three records. For each, mark what you can reuse and what you still need to test.
 
-- What connects the systems? Check approved tools and the API configuration.
-- What runs the work? Check containers, code packages and scanning tools.
-- What tells you the result is acceptable? Check reusable instructions (skills) and saved evaluations.
+1. The team keeps its prompt in a shared folder. It says “Use the active sheet.”
+2. A replacement app accepts an uploaded file but cannot see which sheet is active in the original app.
+3. The old app shows a 97% score. Nobody saved the test inputs or scoring rules.
 
-Choose one dependency. Name its owner, what you can export and how you would test a replacement.
+<details><summary>Plan a fair comparison</summary>
+
+Reuse the prompt after replacing “active sheet” with an explicit sheet name. Test a file with two tabs, April and May, that contain different amounts. Ask for May. A correct total for April still fails. Check that the new app can read the named tab or export May alone.
+
+Keep the 97% as historical context. To compare versions, save fresh cases and pass criteria and run them on both systems while you still have access.
+
+</details>
 
 **Make a decision (10 minutes).** Your weekly report must preserve all amounts and flag missing currencies. Give one point for each fully correct row. Any invented currency blocks the switch regardless of the total. Compare these fictional results.
 
@@ -108,6 +114,8 @@ Should you switch? Score both models. Name a missing test and a fallback if the 
 Hold the switch. The current model flags the missing currency but loses the amount in row two. The candidate invents USD. Both score 2 out of 3, for different reasons. A complete answer would be “75, currency missing.” Add “20 MXN and 30 USD” as a test. Require the two amounts to stay separate and repeat the trial. Route exceptions to a reviewer or prepare a manual report until an approved replacement passes.
 
 </details>
+
+**Extend the inventory.** For each of the seven foundations in the lesson, record who controls it and one piece of evidence you could carry to the new app.
 
 ## Check your understanding
 

@@ -90,29 +90,38 @@ Compara el tiempo total del personal, incluida la revisión, con los 45 minutos 
 
 ## Pruébalo
 
-**Diseña el flujo (8 minutos).** En papel, traza el recorrido del reporte del lunes a las 08:00 desde el inicio hasta la entrega. Espera un reporte de cada equipo de la A a la E con los campos de equipo, semana y estado. Usa el prompt guardado `status-summary-v2` con una versión aprobada del modelo. Permite hasta dos llamadas al modelo en total y envía el resultado solo al buzón fijo del equipo. Exige la aprobación de quien dirige el equipo. El borrador debe incluir cinco entradas y ningún enlace.
+**¿Qué versión se puede enviar? (8 minutos)** El flujo del lunes requiere un reporte por equipo de la A a la E con equipo, semana y estado. Usa el prompt guardado `status-summary-v2`, un modelo autorizado y hasta dos llamadas al modelo. Cada borrador debe incluir cinco entradas, sin enlaces y con estados correctos. Solo quien dirige el equipo puede aprobar una versión específica para el buzón fijo del equipo.
 
-**Prueba el flujo (12 minutos).** Supón que en la primera ejecución los datos son válidos, los hechos coinciden y se aprueba la entrega. Después introduce un solo cambio por prueba. Registra qué validación aplica primero, quién debe actuar y cuántos mensajes llegan al buzón.
+| Hora | Registro de la semana 12 |
+|---|---|
+| 08:00 | Llegan los cinco reportes. El equipo D registra un retraso. |
+| 08:03 | La llamada 1 genera la versión A. Cinco entradas, sin enlaces, el proyecto de D figura como terminado. |
+| 08:05 | Quien dirige el equipo detecta el error. La llamada 2 genera B con los estados correctos. B pasa las revisiones y recibe aprobación. |
+| 08:06 | Una persona agrega un enlace a B y guarda C. El programa de envío selecciona la versión más reciente. |
 
-1. Un reporte omite la semana.
-2. Llegan cinco reportes, pero B se repite y falta E.
-3. El borrador agrega un enlace.
-4. La versión configurada del modelo carece de aprobación.
-5. El borrador presenta un proyecto atrasado como terminado.
-6. Fallan dos llamadas al modelo y el programa solicita una tercera.
-7. El mensaje aprobado sale de la aplicación, pero no llega el acuse de recibo. El servicio de correo no evita envíos duplicados.
+Identifica dos motivos para detener C. ¿Cómo puede el equipo entregar un solo reporte correcto sin volver a llamar al modelo?
 
-<details><summary>Compara los ocho resultados</summary>
+<details><summary>Corrige el último paso</summary>
 
-La ejecución aprobada envía un solo mensaje. Los casos del 1 al 6 se detienen antes del envío. El caso 7 requiere otra respuesta.
+C tiene un enlace prohibido y carece de aprobación propia. Recupera B sin cambios, coteja su identificador con el registro de aprobación y verifica el destino. Si todavía no se ha enviado nada, envía B una vez y registra el acuse. Si B ya no está disponible, detén el proceso para revisión. El programa debe elegir la versión aprobada por su identificador. Las cinco entradas de A pasaron la revisión de formato a pesar del estado incorrecto.
 
-1. La revisión de campos obligatorios devuelve el reporte a quien lo escribió.
-2. Compara los identificadores únicos con la lista esperada. Pide a coordinación el reporte de E. Contar archivos no detecta el problema.
-3. Envía el borrador a revisión porque contiene un enlace.
-4. Detén el flujo antes de llamar al modelo. La persona responsable debe probar y aprobar la versión nueva o restablecer la autorizada.
-5. Quien dirige el equipo compara cada estado con la fuente y devuelve el borrador para corregirlo.
-6. El contador bloquea la tercera llamada. Avisa a quien opera el flujo.
-7. Quizá el buzón recibió un mensaje o quizá no recibió ninguno. Pide a quien opera el flujo que consulte el registro de entrega antes de considerar un reenvío. La falta de acuse no aclara cuántos llegaron.
+</details>
+
+**Prueba una falla a la vez (8 minutos).** Inicia cada ejecución con los cinco reportes válidos y un modelo autorizado. Supón que la entrega funciona salvo que el cambio indicado la impida o deje dudas. Anota dónde detenerte, quién interviene y cuántos mensajes llegan al buzón.
+
+1. El archivo de B aparece dos veces y sustituye al de E.
+2. La versión configurada del modelo pierde su autorización antes del inicio.
+3. Fallan dos llamadas al modelo. El programa pide una tercera.
+4. Sale un mensaje aprobado, pero no llega el acuse. El servicio no evita duplicados.
+
+<details><summary>Comprueba qué demuestra el registro</summary>
+
+En los casos 1 a 3 llegan cero mensajes.
+
+1. Compara los identificadores con la lista de A a E. Pide a coordinación el reporte de E. Contar cinco archivos no detecta el cambio.
+2. Detén el flujo antes de la primera llamada. Pide a la persona responsable que restablezca una versión autorizada.
+3. Bloquea la tercera solicitud y avisa a quien opera el flujo.
+4. Pudieron llegar cero mensajes o uno. Pide a quien opera el flujo que revise el registro de entrega antes de reintentar. Otro envío podría crear un duplicado.
 
 </details>
 
