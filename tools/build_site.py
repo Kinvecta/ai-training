@@ -414,6 +414,14 @@ def build_language(es, courses, routes, labs, base, site):
         film = f'films/{lesson["key"]}.html' if interactive else None
         if film and not (THEME / film).exists():
             film = None
+        player = ""
+        if film:
+            exercise = (THEME / film).with_suffix(".js")
+            player = read(THEME / "studio.js").replace(
+                "/* exercise */ null", read(exercise) if exercise.exists() else "null"
+            )
+        elif interactive:
+            player = read(THEME / "scenes.js")
         html = TEMPLATE.render(
             film_template=film or "scenes.html",
             scene=scenes.get(lesson["key"]) if lesson else None,
@@ -424,7 +432,7 @@ def build_language(es, courses, routes, labs, base, site):
             + ("\n" + read(THEME / "video.js") if interactive or page == "transcript" else "")
             + ("\n" + read(THEME / "workshop.js") if play else "")
             + ("\n" + read(THEME / "benchmark.js") if page == "home" else "")
-            + ("\n" + read(THEME / ("studio.js" if film else "scenes.js")) if interactive else "")
+            + ("\n" + player if interactive else "")
             + ("\n" + read(THEME / "missions.js") if missions else "")
             + ("\n" + read(THEME / "practice.js") if practice else "")
             + ("\n" + read(THEME / "finders.js") if finders else ""),

@@ -77,3 +77,11 @@
   .film-tools [data-end] {display:none}
 }
 @media print {.film .film-table {display:none}}
+
+.film [data-custom],.film[data-adjusted] :is([data-preset],[data-route]) {display:none}
+.film[data-adjusted] [data-custom] {display:inline}
+.film .adjustment {margin:0 14px 12px;padding:12px;background:#122e4b;border-radius:12px;line-height:1.4}
+.adjustment label {display:grid;gap:4px;font-weight:650}
+.adjustment input {width:100%;height:30px;margin:0;accent-color:#ffcf41;cursor:pointer}
+.adjustment b {float:right;color:#ffcf41;font-family:var(--mono)}
+.film .film-note output {font-size:.96rem;color:#bbf2e3}

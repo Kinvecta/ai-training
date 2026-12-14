@@ -3,6 +3,7 @@
 (() => {
   const t = (en, es) =>
     document.documentElement.lang.startsWith("es") ? es : en;
+  const adjust = /* exercise */ null;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const clamp = (x) => Math.min(1, Math.max(0, x));
   const ease = (x) => x * x * (3 - 2 * x);
@@ -65,7 +66,7 @@
       buttons = all(".seq-switch button");
     const max = notes.length - 1,
       fork = Number(box.dataset.fork);
-    const seek = one("input"),
+    const seek = one(".film-seek input"),
       play = one("[data-play]"),
       speed = one("[data-speed]");
     const paths = all("[data-route]");
@@ -85,6 +86,16 @@
     const dialog = document.createElement("dialog");
     dialog.setAttribute("aria-label", box.querySelector("h2").textContent);
     box.append(dialog);
+    const slider = one("[data-adjust]");
+    if (slider)
+      slider.oninput = () => {
+        box.toggleAttribute("data-adjusted", true);
+        buttons.forEach((b) => b.setAttribute("aria-pressed", "false"));
+        one(".adjustment b").textContent = slider.value;
+        one(".film-note output").textContent = adjust(media, +slider.value, t);
+        one(".film-note output").hidden = false;
+        notes[max].hidden = true;
+      };
     function controls() {
       box.toggleAttribute("data-playing", !!frame);
       box.toggleAttribute("data-waiting", waiting());
@@ -130,6 +141,17 @@
       seek.value = time;
       if (stage === visible) return;
       visible = stage;
+      if (slider) {
+        box.removeAttribute("data-adjusted");
+        one(".film-note output").hidden = true;
+        one(".adjustment").hidden = stage !== max;
+        one(".film-note output").textContent = "";
+        slider.value = slider.dataset.presets.split(" ")[Math.max(0, route)];
+        one(".adjustment b").textContent = slider.value;
+        buttons.forEach((b, i) =>
+          b.setAttribute("aria-pressed", String(i === route)),
+        );
+      }
       box.dataset.step = String(stage);
       const current = notes[stage];
       for (const note of notes) note.hidden = note !== current;

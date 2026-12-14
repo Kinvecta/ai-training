@@ -1,0 +1,109 @@
+{% from 'studio.html' import film with context %}
+{% call film('diagram',
+  t('Which invoice reader wins?', '¿Qué lector de facturas conviene?'),
+  t('A store may replace reader A with B. Test both on the same 100 digital invoices and 100 paper scans. Only an exact invoice ID earns a point. The scores are fictional.',
+    'Una tienda quiere cambiar del lector A al B. Prueba ambos con las mismas 100 facturas digitales y 100 escaneadas. Solo cuenta el folio exacto. Los resultados son ficticios.'),
+  t('How much of next month’s work will come from scans?', '¿Qué porcentaje de las facturas llegará escaneado el próximo mes?'),
+  [t('10% scans','10 % escaneadas'), t('60% scans','60 % escaneadas')], [
+  [t('A fair test','Prueba justa'), t('Compare each extracted ID with a verified copy. A single wrong character could send a clerk to a different invoice.',
+    'Compara cada folio extraído con una copia verificada. Un solo carácter incorrecto podría llevarte a otra factura.')],
+  [t('Digital originals','Originales digitales'), t('B reads 95 of the 100 digital IDs correctly. A reads 90. Switching looks promising until you test the scans.',
+    'B acierta en 95 de los 100 folios digitales y A en 90. Antes de cambiar, falta probar las copias escaneadas.')],
+  [t('Scanned copies','Copias escaneadas'), t('On 100 scans, A gets 80 right and B gets 65. Each line projects correct IDs per 100 invoices as the mix changes.',
+    'En 100 copias escaneadas, A acierta en 80 y B en 65. Cada línea estima los aciertos por cada 100 facturas al variar la mezcla.')],
+  [t('Expected matches','Aciertos previstos'),
+    t('For 90 digital files and 10 scans, expect B to get 92 right and A to get 89. For B, that’s 90 × 0.95 + 10 × 0.65.',
+      'Con 90 digitales y 10 escaneadas, se esperan 92 aciertos de B y 89 de A. Para B se calcula 90 × 0.95 + 10 × 0.65.'),
+    t('For 40 digital files and 60 scans, expect A to get 84 right and B to get 77. For A, that’s 40 × 0.90 + 60 × 0.80.',
+      'Con 40 digitales y 60 escaneadas, se esperan 84 aciertos de A y 77 de B. Para A se calcula 40 × 0.90 + 60 × 0.80.')],
+  [t('The crossover','El cruce'), t('The projections tie at 25% scans. Above that, A leads. Try the other mix, then ask which better represents the store’s recent invoices.',
+    'Hay empate con un 25 % de copias escaneadas. Por encima gana A. Prueba la otra mezcla. ¿Cuál se parece más a las facturas recientes de la tienda?')]
+], 2, [('https://docs.cloud.google.com/document-ai/docs/evaluate', t('Google Cloud · Comparing extracted fields with labeled documents', 'Google Cloud · Comparación de campos con documentos etiquetados'))], [t('Try your own mix · scans (%)','Prueba otra mezcla · escaneadas (%)'), 100, 10, 60]) %}
+<svg viewBox="0 0 600 372" aria-hidden="true">
+  <defs>
+    <linearGradient id="inv-paper" x2="0" y2="1"><stop stop-color="#fff9e5"/><stop offset="1" stop-color="#e6d5b5"/></linearGradient>
+    <linearGradient id="inv-sweep" x2="0" y2="1"><stop stop-color="#22b0aa" stop-opacity="0"/><stop offset="1" stop-color="#22b0aa" stop-opacity=".6"/></linearGradient>
+    <pattern id="inv-dots" width="7" height="9" patternUnits="userSpaceOnUse"><circle r=".8" fill="#6d5331" opacity=".25"/></pattern>
+  </defs>
+  {% for side,title,code in [(0,t('Digital PDF','PDF digital'),'0318'),(1,t('Paper scan','Escaneada'),'1046')] %}
+  <g data-k="0 {{ 24+side*282 }} 104 1.05 1 {{ 3 if side else -3 }}; 0.54 {{ 18+side*308 }} 14 1 1 0">
+    <rect x="4" y="8" width="257" height="86" rx="5" fill="#030a12"/>
+    <path d="M0 0H237L258 21V88H0Z" fill="{{ 'url(#inv-paper)' if side else '#e2f1ff' }}"/>
+    <path d="M237 0V21H258" fill="{{ '#c5b38b' if side else '#aed1ed' }}"/>
+    <g transform="{{ 'translate(6 0) rotate(-1.5 123 44)' if side else 'translate(4 0)' }}">
+      <text x="11" y="29" font-size="23" fill="#233855">{{ title }}</text>
+      <path d="M12 40H223" stroke="#617f9d" opacity=".7"/>
+      <text x="11" y="73" class="digits" font-size="28" fill="#102641">#{{ code }}</text>
+      <path d="M128 51v23m9-23v23m4-23v23m14-23v23m13-23v23m4-23v23m9-23v23m12-23v23m9-23v23m7-23v23m13-23v23m5-23v23" stroke="#264259" stroke-width="2"/>
+      <path d="M132 51v23m17-23v23m11-23v23m15-23v23m13-23v23m10-23v23m19-23v23" stroke="#183047" stroke-width="4"/>
+      {% if side %}<path d="M3 66L233 46M4 68L238 48" stroke="#b19e75" stroke-opacity=".44"/><rect width="228" height="88" fill="url(#inv-dots)"/>{% endif %}
+    </g>
+    <g data-fade="{{ '1.02 1.16 1.43 1.52' if side else '0.04 0.16 0.44 0.54' }}">
+      <g data-k="{{ '1.02 0 0; 1.5 0 85' if side else '0.02 0 0; 0.50 0 85' }}">
+        <path d="M1 -16H256V0H1Z" fill="url(#inv-sweep)"/><path d="M0 0H258" stroke="#008b81" stroke-width="3"/>
+      </g>
+    </g>
+  </g>
+  {% endfor %}
+  <g data-fade="-1 0 0.1 0.45" text-anchor="middle">
+    <text x="300" y="65" font-size="28">{{ t('200 invoices · 2 readers','200 facturas · 2 lectores') }}</text>
+    <text x="300" y="256" font-size="25" fill="#9bceff">{{ t('One verified ID per invoice','Un folio verificado por factura') }}</text>
+    <path d="M144 211V224H456V211M300 224v9" stroke="#67daf8" stroke-width="2" fill="none"/>
+    <g font-size="24">
+      <text x="158" y="311" fill="#51e5b1">{{ t('100 digital','100 digitales') }}</text>
+      <text x="441" y="311" fill="#78c4ff">{{ t('100 scans','100 escaneadas') }}</text>
+    </g>
+  </g>
+  <g data-fade="0.49 0.76">
+    {% for k in range(11) %}<path d="M{{96+40.8*k}} 136V308" stroke="#436685" opacity="{{ 0.95 if k%5==0 else 0.38 }}"/>{% endfor %}
+    {% for y in [134,182,230,278] %}<path d="M96 {{ y }}H504" stroke="#3f6081" stroke-dasharray="3 5"/>{% endfor %}
+    <path d="M96 308H504" stroke="#7494b0" stroke-width="2"/>
+    <g text-anchor="middle" font-size="23">
+      <text x="96" y="361">0%</text><text x="504" y="361">100%</text>
+      <text x="300" y="361" fill="#bfd5ed">{{ t('Scanned invoices','Facturas escaneadas') }}</text>
+    </g>
+  </g>
+  {# The graph maps one point of accuracy to 4.8 SVG units, y = 614 − 4.8 times the score. #}
+  {% for name,color,left,right in [('A','#51e5b1',90,80),('B','#78c4ff',95,65)] %}
+  {% set yl = 614-4.8*left %}{% set yr = 614-4.8*right %}
+  <path d="M96 {{ yl }} L504 {{ yr }}" stroke="{{color}}" stroke-width="4.5" stroke-linecap="round" data-trace="1.18 1.9"/>
+  <g data-fade="0.64 0.85"><circle cx="96" cy="{{yl}}" r="6" fill="{{color}}"/>
+    <text x="82" y="{{yl + (17 if name=='A' else 1)}}" font-size="23" text-anchor="end" fill="{{color}}" class="digits">{{name}} {{left}}</text></g>
+  <g data-fade="1.63 1.93"><circle cx="504" cy="{{yr}}" r="6" fill="{{color}}"/>
+    <text x="518" y="{{yr+8}}" font-size="23" fill="{{color}}" class="digits">{{name}} {{right}}</text></g>
+  {% endfor %}
+  {% for route,share,scores in [(0,10,[89,92]),(1,60,[84,77])] %}
+  {% set x=96+4.08*share %}
+  <g data-route="{{route}}" data-fade="2.01 2.2">
+    <g data-k="2.04 96 0; 2.83 {{x}} 0">
+      <path d="M0 131V308" stroke="#ffcf41" stroke-width="2" stroke-dasharray="5 4"/>
+      <rect x="-34" y="307" width="68" height="31" rx="6" fill="#ffcf41"/>
+      <text y="331" text-anchor="middle" font-size="24" fill="#0c1b2a"><tspan data-number="2.04 2.83 0 {{share}}">0</tspan>%</text>
+    </g>
+    {% for name,color,start,score in [('A','#51e5b1',90,scores[0]),('B','#78c4ff',95,scores[1])] %}
+    {% set y=614-4.8*score %}
+    <g data-k="2.04 96 {{614-4.8*start}}; 2.83 {{x}} {{y}}">
+      <circle r="8" fill="{{color}}" stroke="#071626" stroke-width="3"/>
+    </g>
+    {% set direction=-1 if score==scores|max else 1 %}
+    <g data-fade="2.77 2.98" transform="translate({{x}} {{y+40*direction}})">
+      <rect x="-40" y="-18" width="80" height="36" rx="7" fill="{{color}}"/>
+      <text y="9" font-size="25" class="digits" text-anchor="middle" fill="#051829">{{name}} {{score}}</text>
+    </g>
+    {% endfor %}
+  </g>
+  {% endfor %}
+  <g data-custom>
+    <path d="M0 132V308" stroke="#ffcf41" stroke-width="2" stroke-dasharray="5 5"/>
+    <rect x="-39" y="306" width="78" height="32" rx="5" fill="#ffcf41"/>
+    <text text-anchor="middle" y="331" font-size="24" fill="#0a1b2a"></text>
+    <circle r="10" fill="#51e5b1" stroke="#061626" stroke-width="2"/>
+    <circle r="7" fill="#78c4ff" stroke="#061626" stroke-width="2"/>
+  </g>
+  <g data-fade="3.05 3.5" data-preset>
+    <path d="M198 194V269" stroke="#f2f7ff" stroke-width="2" stroke-dasharray="3 6"/>
+    <circle cx="198" cy="194" r="12" stroke="white" stroke-width="3" fill="none"/>
+    <text x="198" y="292" font-size="23" text-anchor="middle" stroke="#071626" stroke-width="6" paint-order="stroke">{{ t('Tie · 25%','Empate · 25%') }}</text>
+  </g>
+</svg>
+{% endcall %}

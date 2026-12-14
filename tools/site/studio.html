@@ -1,4 +1,4 @@
-{% macro film(anchor, title, setup, question, choices, steps, fork, sources) %}
+{% macro film(anchor, title, setup, question, choices, steps, fork, sources, exercise=None) %}
 <section class="sequence film" id="{{ anchor }}" data-lesson="{{ lesson.key }}" data-fork="{{ fork }}" aria-labelledby="{{ anchor }}-title">
 <header>
   <div class="film-index"><a href="#{{ anchor }}">{{ t('Interactive case','Caso interactivo') }} / {{ lesson.key }}{{ 'b' if anchor=='decisions' }}</a><span>{{ t('Simulation','Simulación') }}</span></div>
@@ -23,8 +23,16 @@
     </div>
   </div>
   <div class="film-note" aria-live="polite" aria-atomic="true">
+    {% if exercise %}<output hidden></output>{% endif %}
     {% for row in steps %}<div data-note hidden><b>{{ row[0] }}</b><span>{{ row[1] }}</span><span hidden>{{ row[-1] }}</span></div>{% endfor %}
   </div>
+  {% if exercise %}
+  <div class="adjustment" hidden>
+    <label><span>{{ exercise[0] }} <b></b></span>
+      <input data-adjust type="range" min="0" max="{{ exercise[1] }}" data-presets="{{ exercise[2] }} {{ exercise[3] }}">
+    </label>
+  </div>
+  {% endif %}
   <div class="film-choice">
     <strong id="{{ anchor }}-decision">{{ question }}</strong>
     <div class="seq-switch" role="group" aria-labelledby="{{ anchor }}-decision">

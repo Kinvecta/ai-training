@@ -26,7 +26,7 @@ async function run(browser, key, prefix) {
   for (const box of await boxes.all()) {
     await box.locator("[data-speed]").selectOption("2");
     const play = box.locator("[data-play]"),
-      input = box.locator("input");
+      input = box.locator(".film-seek input");
     await play.click();
     await page.waitForTimeout(450);
     assert.ok(+(await input.inputValue()) > 0);
@@ -55,6 +55,38 @@ async function run(browser, key, prefix) {
       !end.equals(await field.screenshot()),
       "identical outcomes at " + page.url(),
     );
+    const slider = box.locator("[data-adjust]");
+    if (await slider.count()) {
+      assert.ok(await slider.isVisible());
+      const custom = box.locator(".film-note output");
+      for (const value of [0, 1, 10, 25, +(await slider.getAttribute("max"))]) {
+        await slider.fill(String(value));
+        const text = await custom.innerText();
+        assert.ok(text.length > 10 && !/NaN|undefined/.test(text), text);
+        if (key === "2")
+          assert.ok(
+            text.includes(
+              "A " + (900 - value) / 10 + " · B " + (950 - 3 * value) / 10,
+            ),
+            text,
+          );
+        assert.ok(await field.locator("[data-custom]").first().isVisible());
+      }
+      await choices.first().click();
+      assert.ok(await custom.isHidden());
+      assert.equal(await box.getAttribute("data-variant"), "0");
+      assert.ok(await field.locator("[data-custom]").first().isHidden());
+      assert.ok(
+        await field
+          .locator('[data-route="0"]')
+          .first()
+          .evaluate((el) => getComputedStyle(el).display !== "none"),
+      );
+      assert.equal(
+        await slider.inputValue(),
+        (await slider.getAttribute("data-presets")).split(" ")[0],
+      );
+    }
     await box.locator("[data-zoom]").click();
     await page.keyboard.press("Escape");
     await box.locator("header + .film-table").waitFor();
