@@ -1,0 +1,37 @@
+{
+  "en": {
+    "topic": "Postconditions and execution traces",
+    "question": "An open ticket receives one close attempt. The client logs two requests, one confirmation form and one decline. After completion, get_ticket and the ticket resource both report open. Assuming current reads and no concurrent writers, which claim follows from these observations?",
+    "options": [
+      "The server processed the decline exactly once.",
+      "The ticket met the required final state after decline.",
+      "The server never wrote to the ticket."
+    ],
+    "feedback": [
+      "One displayed form counts a user interaction. It cannot establish how many times the server processed the answer carried by the second request.",
+      "Both reads confirm the expected open state at completion. This verifies the final-state condition while leaving the intermediate execution unobserved.",
+      "A server could close and reopen the ticket before either read. This hypothetical implementation would pass both state checks while violating the no-write rule."
+    ],
+    "method": "s(0) = s(T) ⇏ W = 0",
+    "interpretation": "Here s is ticket status, T is completion time and W counts writes during the operation. Equal endpoint states cannot rule out a change followed by a reversal.",
+    "limit": "The two views can share a data source. To test the stronger no-write invariant, instrument every write path and correlate events with the operation."
+  },
+  "es": {
+    "topic": "Poscondiciones y trazas de ejecución",
+    "question": "Se intenta cerrar un ticket abierto. El cliente registra dos solicitudes, un formulario de confirmación y un rechazo. Al terminar, get_ticket y el recurso del ticket indican que sigue abierto. Con lecturas actualizadas y sin escrituras concurrentes, ¿qué conclusión permiten estas observaciones?",
+    "options": [
+      "El servidor procesó el rechazo exactamente una vez.",
+      "El ticket quedó en el estado requerido tras el rechazo.",
+      "El servidor nunca escribió en el ticket."
+    ],
+    "feedback": [
+      "Un formulario registra una interacción con la persona. Esa cifra no revela cuántas veces procesó el servidor la respuesta de la segunda solicitud.",
+      "Ambas lecturas confirman el estado abierto esperado al terminar. Así se verifica la condición final, aunque la ejecución intermedia queda sin observar.",
+      "El servidor podría cerrar y reabrir el ticket antes de ambas lecturas. Esa implementación hipotética pasaría las verificaciones finales e incumpliría la prohibición de escribir."
+    ],
+    "method": "s(0) = s(T) ⇏ W = 0",
+    "interpretation": "La función s indica el estado, T marca el final y W cuenta las escrituras durante la operación. Aunque el estado final coincida con el inicial, pudo haber un cambio seguido de una reversión.",
+    "limit": "Ambas vistas pueden compartir una fuente de datos. Para comprobar que no hubo escrituras, registra cada vía de escritura y vincula los eventos con la operación."
+  },
+  "answer": 1
+}
