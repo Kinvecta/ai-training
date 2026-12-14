@@ -57,6 +57,61 @@
         ),
       );
   }
+  for (const panel of document.querySelectorAll(".inquiry")) {
+    const form = panel.querySelector("form");
+    const replies = [...form.querySelectorAll("[data-valid]")];
+    const submit = form.querySelector("button");
+    const show = (value) => {
+      replies.forEach((reply, i) => (reply.hidden = i !== value));
+      form.querySelectorAll("label").forEach((label, i) => {
+        if (i === value) label.dataset.result = replies[i].dataset.valid;
+        else delete label.dataset.result;
+      });
+    };
+    form.onchange = () => show(-1);
+    form.onsubmit = (event) => {
+      event.preventDefault();
+      const answer = +form.elements.claim.value;
+      show(answer);
+      if (replies[answer].dataset.valid === "1")
+        panel.querySelector("details").open = true;
+      submit.textContent = t("Check again", "Volver a comprobar");
+    };
+    form.hidden = false;
+  }
+  // Preview only the shared evidence. Keep both decisions for the full case.
+  for (const cover of document.querySelectorAll(".case-cover")) {
+    const art = cover.querySelector(".seq-field");
+    const update = Array.from(
+      art.querySelectorAll("[data-k],[data-fade],[data-number],[data-trace]"),
+      track,
+    );
+    let frame = 0;
+    const paint = (time) => update.forEach((fn) => fn(time));
+    const preview = () => {
+      if (reduced.matches || frame) return;
+      const start = performance.now();
+      const next = (now) => {
+        const progress = clamp((now - start) / 3250);
+        paint(progress * 2);
+        if (progress < 1) frame = requestAnimationFrame(next);
+      };
+      frame = requestAnimationFrame(next);
+    };
+    const finish = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      paint(0);
+    };
+    cover.onpointerenter = (e) => {
+      if (e.pointerType === "mouse") preview();
+    };
+    cover.onpointerleave = finish;
+    cover.onfocus = preview;
+    cover.onblur = finish;
+    paint(0);
+    art.hidden = false;
+  }
   for (const box of document.querySelectorAll(".film")) {
     const table = box.querySelector(".film-table");
     const one = (s) => table.querySelector(s),
@@ -181,7 +236,7 @@
     }
     function tick(now) {
       const n = Math.floor(time);
-      const dt = Math.min(100, now - previous) * rate();
+      const dt = Math.max(0, Math.min(100, now - previous)) * rate();
       previous = now;
       // Hold briefly at each complete piece of evidence before the next move.
       const next =

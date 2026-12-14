@@ -1,0 +1,29 @@
+{
+  "en": {
+    "topic": "Conditioning on a different group",
+    "question": "In a separate audit of 1,000 answers, 300 contain direct quotes. Of those 300, 36 have serious quotation errors. Across all answers, 90 have a serious error of any kind, including those 36. What fraction of the 90 contain a quote?",
+    "options": ["Exactly 12%", "Between 40% and 100%, inclusive", "Exactly 40%"],
+    "feedback": [
+      "36 divided by 300 measures quotation errors among answers containing quotes. The question starts with the 90 answers containing any serious error.",
+      "At least 36 of 90 contain a quote. All 54 others could contain accurate quotations alongside a serious error elsewhere. Both extremes fit.",
+      "36 divided by 90 gives the lower bound. To get exactly 40%, all 54 remaining answers must contain no quotes."
+    ],
+    "method": "36/90 ≤ P(Q | E) ≤ 90/90",
+    "interpretation": "Q means an answer contains a direct quote. E means it has any serious error. The overlap includes every answer with a serious quotation error and may also include answers with other errors.",
+    "limit": "These are hypothetical audit counts. To identify the exact percentage, check for direct quotes in the remaining 54 answers. The original report’s 12% cannot supply that information."
+  },
+  "es": {
+    "topic": "Probabilidad al cambiar el grupo de referencia",
+    "question": "En otra auditoría de 1,000 respuestas, 300 incluyen citas textuales. De esas 300, 36 contienen errores graves al citar. En total, 90 respuestas tienen algún error grave, incluidas esas 36. ¿Qué proporción de las 90 contiene alguna cita textual?",
+    "options": ["Exactamente el 12 %", "Entre 40 % y 100 %, inclusive", "Exactamente el 40 %"],
+    "feedback": [
+      "Dividir 36 entre 300 mide errores de citación entre respuestas con citas. La pregunta parte de las 90 respuestas con algún error grave.",
+      "Al menos 36 de 90 incluyen citas. Las otras 54 podrían contener citas correctas y un error grave en otra parte. Ambos extremos son posibles.",
+      "Dividir 36 entre 90 da el límite inferior. Supones que ninguna de las otras 54 respuestas con errores graves incluye citas."
+    ],
+    "method": "36/90 ≤ P(Q | E) ≤ 90/90",
+    "interpretation": "Q indica que una respuesta contiene una cita textual. E indica que tiene algún error grave. La intersección incluye los casos con errores graves al citar y puede incluir otros con errores de otro tipo.",
+    "limit": "Las cifras son hipotéticas. Para conocer la proporción exacta, busca citas en las 54 respuestas restantes. El 12 % del informe original no aporta ese dato."
+  },
+  "answer": 1
+}

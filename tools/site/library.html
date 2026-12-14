@@ -19,17 +19,18 @@
 {% for groupname, group in groups %}
 <section class="collection" data-group="{{ loop.index }}"><h2>{{ groupname }}</h2>
 {% for item in group %}
-<div class="entry" data-key="{{ item.key }}" data-min="{{ item.duration.split(':')[0] }}" data-terms="{{ item.terms|join(' ') }} {{ item.case.title }} {{ item.case.plain }}">
+<div class="entry" data-key="{{ item.key }}" data-min="{{ item.duration.split(':')[0] }}" data-terms="{{ item.terms|join(' ') }} {{ item.case.title }} {{ item.case.plain }} {{ item.film_search }} {{ item.example }}">
 <a class="preview-lesson" href="{{ item.url }}" aria-label="{{ t('Go to','Abrir') }} {{ item.label }} · ▶ {{ item.duration }}">
 <img loading="lazy" src="{{ item.url }}thumbnail.jpg" alt="" width="1920" height="1080">
 <span class="preview-time">▶ {{ item.duration }}</span></a>
 <div class="entry-copy">
 <div class="entry-meta"><span>{{ item.label }}</span> · {{ item.chapters|length }} {{ t('chapters','capítulos') }}</div>
 <h3><a class="lesson-link" href="{{ item.url }}">{{ item.title }}</a></h3>
-<a class="example-link" href="{{ item.url }}#worked">{{ item.example }}</a>
+<a class="example-link" href="{{ item.url }}playground/#diagram">{{ item.film_title }}</a>
 <nav aria-label="{{ item.label }}">
+<a href="{{ item.url }}#worked">{{ t('Worked example','Ejemplo resuelto') }}</a>
 {% for dest, name in [('playground/', t('Playground','Simulador')),('summary/', t('Summary','Resumen')),('practice/', t('Worksheet','Ejercicios')),('transcript/', t('Transcript','Transcripción')),('slides.pdf', t('Slides','Diapositivas')+' PDF')] %}
-<a href="{{ item.url }}{{ dest }}">{{ name }}</a>{% endfor %}
+<a data-resource="{{ dest }}" href="{{ item.url }}{{ dest }}">{{ name }}</a>{% endfor %}
 </nav>
 <div class="chapter-hits" hidden>{% for time, name in item.chapters %}<a href="{{ item.url }}transcript/#clip-{{ loop.index }}" data-speech="{{ item.narration[loop.index0] }}"><b>{{ time }}</b> {{ name }}</a>{% endfor %}</div>
 <button type="button" class="more-hits" hidden></button>

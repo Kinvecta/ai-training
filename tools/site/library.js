@@ -31,7 +31,7 @@
       if (event.relatedTarget && !top.contains(event.relatedTarget)) setMenu(false);
     });
   }
-  const resources = {playground:0, summary:1, exercise:2, transcript:3};
+  const resources = {playground:"playground/", summary:"summary/", exercise:"practice/", transcript:"transcript/"};
   const storageKey = "kinvecta.ai-training.reader.v1";
   let memory = { done: [], last: "" };
   const valid = (value) => typeof value === "string" && /^[1-8AB]$/.test(value);
@@ -260,8 +260,7 @@
     if (welcome) welcome.hidden = !last;
     if (last) {
       const entry = last.closest(".entry");
-      const links = entry.querySelectorAll("nav a");
-      const selected = links[resources[state.view]];
+      const selected = entry.querySelector('[data-resource="' + resources[state.view] + '"]');
       const clip = state.view === "transcript" && state.clip
         ? entry.querySelectorAll(".chapter-hits a")[state.clip - 1] : null;
       const resumeHere = welcome ? welcome.querySelector("a") : resume;

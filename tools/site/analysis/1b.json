@@ -1,0 +1,29 @@
+{
+  "en": {
+    "topic": "Causal effect of a model proposal",
+    "question": "Replay the closure 200 times. Randomly override only the model’s proposed first lookup, assigning 100 runs each to dock 5 or 6. The app checks dock 6 first in 20 and 85 runs respectively. What effect does switching the proposal from 5 to 6 suggest?",
+    "options": ["85 percentage points more checks of dock 6 first", "65 percentage points more bookings of dock 6", "65 percentage points more checks of dock 6 first"],
+    "feedback": [
+      "85% is the rate when the proposal names dock 6. Some runs checked it first even when the proposal named dock 5.",
+      "The difference is 65 points, but the experiment observes the first lookup. Dispatch still decides which dock to book.",
+      "Subtract 20% from 85%. The randomized change provides evidence that the proposal influences which tool call the app makes first."
+    ],
+    "method": "Δ = P(Y = 6 | X = 6) − P(Y = 6 | X = 5)",
+    "interpretation": "X is the randomly assigned proposal and Y the first dock checked. Compare the two observed rates to estimate how much changing X shifts the probability of checking dock 6 first.",
+    "limit": "Reset the yard state and cache between runs. A hardcoded router can follow a proposal, so this effect alone cannot establish that the model controls the entire workflow."
+  },
+  "es": {
+    "topic": "Efecto causal de la propuesta del modelo",
+    "question": "En 200 simulaciones del cierre, modifica al azar solo el andén propuesto por el modelo. Asigna 100 pruebas al 5 y 100 al 6. La aplicación consulta primero el 6 en 20 y 85 casos, respectivamente. ¿Qué efecto estimas al pasar del 5 al 6?",
+    "options": ["85 puntos porcentuales más de consultas iniciales al 6", "65 puntos porcentuales más de reservas del 6", "65 puntos porcentuales más de consultas iniciales al 6"],
+    "feedback": [
+      "El 85 % es la tasa al proponer el 6. Algunas veces la aplicación consultó primero el 6 aun cuando se propuso el 5.",
+      "La diferencia es de 65 puntos, pero medimos la primera consulta. Despacho sigue decidiendo qué andén reservar.",
+      "Resta el 20 % al 85 %. El cambio aleatorio aporta evidencia de que la propuesta influye en la primera consulta de la aplicación."
+    ],
+    "method": "Δ = P(Y = 6 | X = 6) − P(Y = 6 | X = 5)",
+    "interpretation": "X es el andén propuesto al azar y Y el primero que se consulta. Compara las tasas observadas para estimar cuánto cambia la probabilidad de consultar primero el 6 al modificar X.",
+    "limit": "Restablece el patio y la caché entre pruebas. Una regla fija puede seguir una propuesta. El efecto por sí solo no demuestra que el modelo controle todo el flujo."
+  },
+  "answer": 2
+}

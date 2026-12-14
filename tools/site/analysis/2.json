@@ -1,0 +1,29 @@
+{
+  "en": {
+    "topic": "Expected loss with unequal error costs",
+    "question": "Reader A gets 90% of digital invoice IDs and 80% of scanned IDs right. B gets 95% and 65%, respectively. A wrong digital ID costs $1 to correct. A wrong scanned ID costs $3. At what share of scans do expected correction costs tie?",
+    "options": ["10% scans", "25% scans", "50% scans"],
+    "feedback": [
+      "In 90 digital files and 10 scans, A costs $9 + $6 and B costs $4.50 + $10.50. Both total $15 in expectation.",
+      "That is the accuracy crossover. It counts all mistakes equally, even though correcting a scan error costs three times as much.",
+      "At a 50–50 mix the costs would tie if digital errors were three times as expensive. Here the more expensive errors occur on scans."
+    ],
+    "method": "5(1 − s) = 3 × 15s",
+    "interpretation": "Let s be the fraction scanned. Per 100 invoices, B avoids 5(1 − s) digital errors but adds 15s scan errors. Multiply each difference by its correction price and equate the costs.",
+    "limit": "This treats each reader’s accuracy within each format as stable. A supplier switching to blurrier scans could move the crossover even at identical correction prices."
+  },
+  "es": {
+    "topic": "Pérdida esperada con costos de error distintos",
+    "question": "El lector A acierta en 90 % de los folios digitales y 80 % de los escaneados. B acierta en 95 % y 65 %, respectivamente. Corregir un error digital cuesta $1 y uno de escaneo $3. ¿Con qué porcentaje de escaneos se igualan los costos esperados?",
+    "options": ["10 % de escaneos", "25 % de escaneos", "50 % de escaneos"],
+    "feedback": [
+      "Con 90 digitales y 10 escaneadas, A cuesta $9 + $6 y B cuesta $4.50 + $10.50. Ambos suman $15 en promedio.",
+      "Ese porcentaje iguala los aciertos. Da el mismo peso a cada error, aunque corregir uno de escaneo cueste el triple.",
+      "Con la mitad escaneada habría empate si el error digital costara el triple. Aquí el error de escaneo es el más caro."
+    ],
+    "method": "5(1 − s) = 3 × 15s",
+    "interpretation": "Sea s la fracción escaneada. Por cada 100 facturas, B evita 5(1 − s) errores digitales y agrega 15s errores de escaneo. Multiplica cada diferencia por su costo de corrección e iguala los resultados.",
+    "limit": "Suponemos tasas de acierto estables por formato. Si un proveedor envía escaneos más borrosos, el punto de equilibrio podría cambiar aunque los precios sigan iguales."
+  },
+  "answer": 0
+}

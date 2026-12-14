@@ -533,7 +533,7 @@ ul.facts li:nth-child(3) { flex: 3 1 18rem; }
 .gallery p { margin:14px 0 12px; line-height:1.45; }
 .enter { font-weight:650; text-decoration:none; color:var(--mint); margin-top:auto; padding:6px 0; }
 .enter span { display:inline-block; margin-left:4px; }
-.schematic.viz { margin:16px auto; max-width:540px; width:100%; background:#071526; border:1px solid #334b69; border-radius:13px; overflow:hidden; }
+.schematic.viz { margin:14px auto; max-width:416px; width:100%; background:#071526; border:1px solid #334b69; border-radius:13px; overflow:hidden; }
 .schematic.viz img { width:100%; max-width:none; aspect-ratio:2; border:none; border-radius:0; }
 .viz figcaption { text-align:left; padding:10px 14px; font-size:.9rem; color:#d0e1f5; line-height:1.35; border-top:1px solid #283f57; margin:0; display:flex; align-items:center; justify-content:space-between; gap:12px; }
 .gallery .viz { margin:0; }
@@ -542,3 +542,5 @@ ul.facts li:nth-child(3) { flex: 3 1 18rem; }
 @media(max-width:800px) { .gallery { grid-template-columns:minmax(0,1fr); max-width:540px; margin-inline:auto; } }
 @media(max-width:480px) { .content .gallery li { padding:12px; } .viz figcaption { padding:9px; gap:6px; font-size:.83rem; } .cycle { padding:6px; } }
 @media print { .cycle { display:none; } .gallery li { break-inside:avoid; } }
+
+.page-course .main {margin-inline:auto}

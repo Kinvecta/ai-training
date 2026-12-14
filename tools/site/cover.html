@@ -1,0 +1,30 @@
+{% from "inference.html" import inquiry with context %}
+<section class="course-cover">
+  <div>
+    <span class="imprint">{{ t('KINVECTA · APPLIED AI','KINVECTA · IA APLICADA') }}</span>
+    <h1>{{ t('Evaluating','Evaluación de') }} <br>{{ t('AI','sistemas de') }} <span>{{ t('systems','IA') }}</span>.</h1>
+    <p>{{ t('From model behavior to production decisions','Del comportamiento del modelo a su uso en producción') }}</p>
+    <small>{{ t('8 sessions · 2 technical deep dives','8 sesiones · 2 estudios técnicos') }}</small>
+  </div>
+  <div class="cover-data">
+    <div><b>{{ t('FIG. 1 · ID ACCURACY','FIG. 1 · ACIERTOS') }}</b> <span>{{ t('SIMULATION','SIMULACIÓN') }}</span></div>
+    <table aria-label="{{ t('Invoice ID accuracy','Proporción de folios correctos') }}">
+      <thead><tr><th>{{ t('Invoice format','Formato') }}</th><th>A</th><th>B</th></tr></thead>
+      <tbody><tr><th>{{ t('Digital PDF','PDF digital') }}</th><td>90%</td><td><strong>95%</strong></td></tr>
+      <tr><th>{{ t('Paper scan','Escaneada') }}</th><td><strong>80%</strong></td><td>65%</td></tr></tbody>
+    </table>
+    <small>{{ t('100 IDs per format · same test set','100 folios por formato · misma prueba') }}</small>
+  </div>
+</section>
+<div class="course-lead">
+  <p><b>{{ t('Study model evaluation, retrieval, tool use and deployment through reproducible experiments.', 'Estudia la evaluación de modelos, la recuperación de información, el uso de herramientas y el despliegue con experimentos reproducibles.') }}</b></p>
+  <p>{{ t('The core sessions use algebra and basic probability. The technical labs use Python, TypeScript and containers.', 'Las sesiones centrales usan álgebra y probabilidad básica. Los laboratorios técnicos usan Python, TypeScript y contenedores.') }}</p>
+  <p class="linkrow"><a class="primary" href="{{ lessons[0].url }}">{{ t('Start Session 1','Empieza la sesión 1') }} · {{ lessons[0].duration }}</a>
+    <a href="#browse">{{ t('Syllabus','Temario') }}</a><a href="{{ home }}interactive/">{{ t('Playgrounds','Simuladores') }}</a><a href="{{ home }}start/">{{ t('Study paths','Rutas de estudio') }}</a></p>
+  <div class="returning" hidden><a class="continue-link"></a><span></span></div>
+</div>
+<section class="sample-study" aria-label="{{ t('Model selection experiment','Experimento de selección de modelos') }}">
+  {% include 'risk.html' %}
+  {{ inquiry(lessons[1].analysis.diagram,'cost') }}
+</section>
+<p class="study-ref">{{ t('Session 2','Sesión 2') }} · <a href="{{ lessons[1].url }}playground/#diagram">{{ t('Compare expected cost with raw accuracy','Compara el costo esperado y la proporción de aciertos') }} →</a></p>

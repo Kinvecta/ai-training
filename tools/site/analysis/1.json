@@ -1,0 +1,29 @@
+{
+  "en": {
+    "topic": "Bounds from incomplete evidence",
+    "question": "Dispatch prepares one email per driver for 100 drivers. Gmail shows 20 unsent drafts and 80 sent messages. Of the 80, eight never arrived and 48 drivers confirmed reading theirs. What range of read rates among all 100 drivers fits these records?",
+    "options": ["48% to 80%", "48% to 72%", "60% to 90%"],
+    "feedback": [
+      "Sent records establish an upper bound, but eight confirmed delivery failures tighten it. Those eight drivers could never read their messages.",
+      "At least 48 read the email. Any of the 24 remaining possible readers could have read it silently. That gives 48 through 72.",
+      "These bounds use 80 sent messages as the denominator. Dispatch wants coverage across the original 100 drivers, including those whose messages stayed in Drafts."
+    ],
+    "method": "C/N ≤ p ≤ (S − F)/N",
+    "interpretation": "N counts drivers, S sent messages, F confirmed delivery failures and C confirmed readers. The read rate p can vary because a driver may read a message without acknowledging it.",
+    "limit": "Assume reliable individual confirmations and no forwarded copies. Reading the email still leaves open whether the driver followed the new dock assignment."
+  },
+  "es": {
+    "topic": "Límites con evidencia incompleta",
+    "question": "Despacho prepara un correo para cada uno de 100 conductores. Gmail muestra 20 borradores sin enviar y 80 mensajes enviados. De esos 80, ocho nunca llegaron y 48 conductores confirmaron la lectura. ¿Qué intervalo de lectura entre los 100 conductores es compatible con estos datos?",
+    "options": ["Del 48 % al 80 %", "Del 48 % al 72 %", "Del 60 % al 90 %"],
+    "feedback": [
+      "Los envíos dan un límite superior, pero ocho entregas fallidas lo reducen. Esos ocho conductores nunca recibieron el correo.",
+      "Al menos 48 lo leyeron. Los otros 24 posibles lectores pudieron leerlo sin avisar. Así se obtienen entre 48 y 72 lectores.",
+      "Ese cálculo usa los 80 envíos como denominador. Despacho pregunta por los 100 conductores, incluidos aquellos cuyo correo se quedó en borradores."
+    ],
+    "method": "C/N ≤ p ≤ (S − F)/N",
+    "interpretation": "N cuenta conductores, S envíos, F entregas fallidas confirmadas y C lectores confirmados. La proporción de lectores p puede variar porque alguien puede leer el mensaje sin confirmarlo.",
+    "limit": "Suponemos confirmaciones individuales confiables y ausencia de reenvíos. Aun si leyó el correo, el conductor pudo haber ido al andén anterior."
+  },
+  "answer": 1
+}

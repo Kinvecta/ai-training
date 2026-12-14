@@ -23,31 +23,15 @@
 {% endmacro %}
 {% block content %}
 {% if page == 'home' %}
-<section class="opening">
-<div class="introduction">
-<p class="series">{{ t('8 sessions · 2 technical deep dives','8 sesiones · 2 inmersiones técnicas') }}</p>
-<h1>{{ t('AI at work','IA en el trabajo') }}</h1>
-<p>{{ t('Decide whether to publish a fundraising appeal, switch models before payroll or stop a duplicate print run. Each lesson gives you a record to inspect and a decision to defend.', 'Decide si publicas una campaña de donativos, cambias de modelo antes de la nómina o detienes una impresión duplicada. Revisa la evidencia y justifica tu decisión en cada caso.') }}</p>
-<p class="linkrow"><a class="primary" href="{{ lessons[0].url }}">▶ {{ t('Start Session 1','Empieza la sesión 1') }} <small>{{ lessons[0].duration }}</small></a>
-<a href="{{ home }}start/">{{ t('Choose your path','Elige tu ruta') }}</a></p>
-<div class="returning" hidden><a class="continue-link"></a><span></span></div>
-<a class="jump" href="#browse">{{ t('Browse the library','Explora la biblioteca') }} ↓</a> · <a href="{{ home }}challenge/">{{ t('Try ten decisions','Toma diez decisiones') }}</a>
-</div>
-{% include 'benchmark.html' %}</section>
+{% include 'cover.html' %}
 <div id="course">
 <h2 class="index-title">{{ t('Course library','Biblioteca del curso') }}</h2>
 {{ catalog() }}
 </div>
 <h2>{{ t('Experiment with the numbers','Experimenta con los números') }}</h2>
+{% include 'benchmark.html' %}
 <section class="sec" data-replay="4" hidden></section>
 <p class="linkrow" align="center"><a href="{{ lessons[3].url }}playground/#compare">{{ t('Try the context budget','Prueba la ventana de contexto') }}</a><a href="{{ lessons[1].url }}playground/#compare">{{ t('Compare models','Compara modelos') }}</a><a href="{{ lessons[7].url }}playground/#compare">{{ t('Measure review time','Mide el tiempo de revisión') }}</a></p>
-<section class="sec feature">
-<h2>{{ t('One support desk, ten decisions','Una mesa de ayuda, diez decisiones') }}</h2>
-<p>{{ t('A customer reports that the VPN disconnects every 30 minutes. Can you spot the unsupported claim in the reply? Follow this fictional support desk from the first draft through software release.', 'Un cliente reporta que la VPN se desconecta cada 30 minutos. ¿Detectas el error en la respuesta? Sigue el trabajo de esta mesa de ayuda ficticia desde el primer borrador hasta la publicación del software.') }}</p>
-{{ diagram(lessons[2]) }}
-<p class="linkrow"><a class="primary" href="{{ lessons[2].url }}playground/">{{ t('Check the reply','Revisa la respuesta') }}</a><a href="{{ home }}interactive/">{{ t('All ten playgrounds','Los diez simuladores') }}</a></p>
-</section>
-
 <h2 id="resources">{{ t('Teach or study on your own','Imparte el curso o estudia a tu ritmo') }}</h2>
 <p>{{ t('Use the master guide to plan a workshop. The quick reference collects the ten rules of thumb on one page.','Usa la guía maestra para preparar un taller. La guía rápida reúne las diez reglas de oro en una página.') }}</p>
 <p class="linkrow"><a href="https://www.youtube.com/playlist?list={{ t('PLQqgikRVyDAM','PLPYZqM8a_06M') }}">{{ t('YouTube playlist','Lista de YouTube') }}</a><a href="{{ home }}workbook.pdf">{{ t('Workbook','Cuaderno de prácticas') }} (PDF)</a><a href="{{ home }}master-guide.pdf">{{ t('Original guide','Guía original') }} (PDF)</a><a href="{{ home }}quick-reference.pdf">{{ t('Quick reference','Guía rápida') }} (PDF)</a><a href="{{ home }}glossary/">{{ menu.glossary }}</a><a href="{{ home }}course/#stages">{{ t('Five stages of AI use','Cinco etapas del uso de IA') }}</a><a href="{{ home }}course/#rules">{{ t('All ten rules','Las diez reglas') }}</a><a href="{{ home }}sources/">{{ t('Sources','Fuentes') }}</a></p>
@@ -67,8 +51,8 @@
 {% for item in lessons %}<p><a href="{{ item.url }}">{{ item.label }}</a> · {{ item.rule }}</p>{% endfor %}
 {% elif page == 'lesson' %}
 <header class="lesson-intro">
-<div class="lesson-meta"><b>{{ lesson.label }}</b><span>{{ lesson.duration }}</span><span>{{ lesson.chapters|length }} {{ t('chapters','capítulos') }}</span></div>
-<h1>{{ lesson.title }}</h1>
+<div class="lesson-meta"><span>{{ lesson.duration }}</span><span>{{ lesson.chapters|length }} {{ t('chapters','capítulos') }}</span></div>
+<h1><em>{{ lesson.label }}</em> · {{ lesson.title }}</h1>
 <p>{{ lesson.intro }}</p>
 </header>
 <div class="yt-facade" data-yt="{{ lesson.video }}"><a class="yt-link" href="https://youtu.be/{{ lesson.video }}"><img src="{{ lesson.thumbnail }}" alt="{{ t('Play','Reproducir') }} · {{ title }}"><span class="yt-play"></span></a></div>
@@ -76,12 +60,12 @@
 <a href="{{ lesson.url }}transcript/">{{ t('Illustrated transcript','Transcripción ilustrada') }}</a>
 <a href="{{ lesson.url }}transcript.txt">{{ t('Transcript','Transcripción') }} (TXT)</a></div>
 <nav class="lesson-jumps" aria-label="{{ t('On this page','En esta página') }}">
-<a href="#diagram">{{ t('Diagrams','Diagramas') if lesson.key == '1' else t('Diagram','Diagrama') }}</a>
+<a href="#diagram">{{ t('Interactive case','Caso interactivo') }}</a>
 <a href="#{{ t('key-ideas','ideas-clave') }}">{{ t('Key ideas','Ideas clave') }}</a>
 <a href="#worked">{{ t('Worked example','Ejemplo resuelto') }}</a>
 <a href="#{{ t('chapters','capítulos') }}">{{ t('Chapters','Capítulos') }}</a></nav>
 {{ watch(lesson) }}
-{% include film_template %}
+{% if lesson.film %}{{ lesson.film | safe }}{% else %}{% include 'scenes.html' %}{% endif %}
 <section class="sec">
 <h2>{{ lesson.case.title }}</h2>
 <p>{{ lesson.case.plain }}</p>
@@ -96,7 +80,14 @@
 <a href="{{ lesson.url }}practice/#missions">{{ t('Practice with four cases','Practica con cuatro casos') }}</a></section>
 {% elif page == 'interactive' %}
 <h1>{{ title }}</h1><p>{{ description }}</p>
-<p>{{ t('These simulations use fictional data. No model, API key or installation is required.', 'Los simuladores usan datos ficticios. No necesitas un modelo, una clave de API ni instalar software.') }}</p>
+<p class="linkrow"><a href="#desk">{{ t('Jump to the support desk experiments','Ir a los experimentos de la mesa de ayuda') }} ↓</a></p>
+<div class="screenings">
+{% for item in lessons %}
+  {% if item.film %}{% with lesson=item, poster=true %}{% include 'films/' ~ item.key ~ '.html' %}{% endwith %}{% endif %}
+{% endfor %}
+</div>
+<h2 id="desk">{{ t('Support desk experiments','Experimentos de la mesa de ayuda') }}</h2>
+<p>{{ t('Use the same fictional records across ten experiments. No API key or installation is required.', 'Usa los mismos registros ficticios en diez experimentos. No necesitas clave de API ni instalar software.') }}</p>
 <p class="demo-hint">{{ t('Select Change to preview another setup. Test it in the playground or start with the interactive diagram.', 'Usa Cambiar para comparar opciones. Abre el simulador para hacer una predicción y comprobarla.') }}</p>
 <ul class="gallery">{% for item in lessons %}<li>
 <div class="game-head"><span>{{ item.label }}</span><h2><a href="{{ item.url }}playground/">{{ item.case.title }}</a></h2></div>
@@ -106,21 +97,16 @@
 <a href="{{ item.url }}playground/#diagram">{{ t('Explore diagram','Explorar diagrama') }}</a></div>
 </li>{% endfor %}</ul>
 {% elif page == 'playground' %}
-<p class="series">{{ t('Playground','Simulador') }} · {{ lesson.label }}</p>
-{% if film_template != "scenes.html" %}
-<h1>{{ lesson.nav }}</h1>
-<p>{{ t('Start the case and watch for the decision. Pick an action, then switch sides to see what would have changed.', 'Inicia el caso. Cuando se detenga, elige una acción. Después prueba la otra opción para comparar los resultados.') }}</p>
-{% else %}
-<h1>{{ lesson.case.title }}</h1>
-<p>{{ lesson.case.plain }}</p>
-{% endif %}
-<p class="linkrow"><a href="#diagram">{{ t('Explore the diagram','Explora el diagrama') }}</a>
+<h1><em>{{ lesson.label }}</em> · {{ lesson.nav }}</h1>
+<p>{{ t('Run the experiment, compare the two outcomes and test your inference under a new assumption.', 'Compara los dos resultados del experimento y comprueba tu razonamiento al cambiar un supuesto.') }}</p>
+<p class="linkrow"><a href="#diagram">{{ t('Experiment','Experimento') }}</a>
+{% if lesson.key=="1" %}<a href="#decisions">{{ t("Decision policy","Política de decisión") }}</a>{% endif %}
 {% if lesson.key in ['2','4','8'] %}<a href="#compare">{{ t('Compare scores','Compara resultados') if lesson.key == '2' else t('Test the token limit','Prueba el límite de tokens') if lesson.key == '4' else t('Compare review times','Compara tiempos de revisión') }}</a>{% endif %}
 {% if lesson.key == '4' %}<a href="#finders">{{ t('Match six methods','Relaciona seis métodos') }}</a>{% endif %}
 <a href="#predict">{{ t('Test a prediction','Haz una predicción') }}</a>
 <a href="#missions">{{ t('Four challenges','Cuatro retos') }}</a>
 <a href="{{ lesson.url }}worksheet.pdf">{{ t('Practice on paper','Practica en papel') }} (PDF)</a></p>
-{% include film_template %}
+{% if lesson.film %}{{ lesson.film | safe }}{% else %}{% include 'scenes.html' %}{% endif %}
 {% if lesson.key in ['2','4','8'] %}<section class="sec" id="compare" data-replay="{{ lesson.key }}" hidden></section>{% endif %}
 {% if lesson.key == '4' %}{% include 'finders.html' %}{% endif %}
 <div id="predict">{{ experiment(lesson) }}</div>

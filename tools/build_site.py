@@ -300,6 +300,38 @@ def paths(t):
     ]
 
 
+def check_film(doc, key):
+    """Catch missing decisions and malformed motion before uploading the site."""
+    expected = ["diagram", "decisions"] if key == "1" else ["diagram"]
+    if [box["id"] for box in doc.select(".film")] != expected:
+        raise ValueError(f"Missing interactive case for {key}")
+    for box in doc.select(".film"):
+        notes = box.select("[data-note]")
+        fork = int(box["data-fork"])
+        if not (0 < fork < len(notes) - 1
+                and len(box.select(".seq-switch button")) == 2
+                and box.select_one('footer a[href^="https://"]')
+                and {path["data-route"] for path in box.select("[data-route]")} == {"0", "1"}
+                and bool(box.select_one("[data-adjust]")) == (THEME / f"films/{key}.js").exists()):
+            raise ValueError(f"Check the decision, adjustment and source in {key}")
+        for node in box.select("[data-k],[data-number],[data-trace],[data-fade]"):
+            attrs = [a for a in ("data-k", "data-number", "data-trace", "data-fade") if node.has_attr(a)]
+            if len(attrs) != 1:
+                raise ValueError(f"Use a separate group per motion track in {key}")
+            attr = attrs[0]
+            rows = [list(map(float, row.split())) for row in node[attr].split(";") if row.strip()]
+            if attr == "data-k":
+                valid = (rows and all(1 <= len(row) <= 6 for row in rows)
+                         and all(a[0] < b[0] for a, b in zip(rows, rows[1:])))
+            else:
+                sizes = {"data-number": (4,), "data-trace": (2,), "data-fade": (2, 4)}
+                valid = (len(rows) == 1 and len(rows[0]) in sizes[attr]
+                         and rows[0][0] < rows[0][1]
+                         and (attr != "data-fade" or len(rows[0]) == 2 or rows[0][2] < rows[0][3]))
+            if not valid:
+                raise ValueError(f"Invalid {attr} in {key}: {rows}")
+
+
 def build_language(es, courses, routes, labs, base, site):
     def t(en, mx):
         return mx if es else en
@@ -336,15 +368,27 @@ def build_language(es, courses, routes, labs, base, site):
         hours, minutes = divmod((seconds + 59) // 60, 60)
         path_times.append((f"{hours} h " if hours else "") + f"{minutes} min")
     by_key = {item["key"]: item for item in lessons}
-    scenes = {
-        row["key"]: row["es" if es else "en"]
-        for row in json.loads(read(THEME / "scenes.json"))
-    }
-    if set(scenes) != set(by_key) - {"1"}:
-        raise ValueError("Missing interactive diagram")
-    for scene in scenes.values():
-        if len(scene["choices"]) != 2 or not all(len(row) == 5 for row in scene["steps"]):
-            raise ValueError(scene["title"])
+    scenes = {row["key"]: row["es" if es else "en"] for row in json.loads(read(THEME / "scenes.json"))}
+    for item in lessons:
+        key = item["key"]
+        if not (THEME / f"films/{key}.html").exists():
+            item.update(film=None, film_title=item["case"]["title"], film_search="")
+            continue
+        item["analysis"] = {}
+        for anchor, suffix in [("diagram", "")] + ([("decisions", "b")] if key == "1" else []):
+            task = json.loads(read(THEME / f"analysis/{key}{suffix}.json"))
+            lab = task["es" if es else "en"]
+            if len(lab["options"]) != 3 or len(lab["feedback"]) != 3 or task["answer"] not in range(3):
+                raise ValueError(f"Invalid analysis task for {key}{suffix}")
+            item["analysis"][anchor] = dict(lab, answer=task["answer"])
+        template = TEMPLATE.environment.get_template(f"films/{key}.html")
+        item["film"] = template.render(lesson=item, t=t)
+        doc = BeautifulSoup(item["film"], "html.parser")
+        check_film(doc, item["key"])
+        item["film_title"] = item["analysis"]["diagram"]["topic"]
+        item["film_search"] = " ".join(
+            node.get_text(" ", strip=True) for node in doc.select("header, .film-script, .task-heading, .prompt")
+        )
     workshop = []
     for step in WORKSHOP:
         title, record, fields, question, choices, explanation = step[LANGS[es]]
@@ -411,20 +455,15 @@ def build_language(es, courses, routes, labs, base, site):
         interactive = page in ("lesson", "playground")
         practice = page in ("lab", "labs", "glossary", "playground")
         finders = page == "playground" and lesson["key"] == "4"
-        film = f'films/{lesson["key"]}.html' if interactive else None
-        if film and not (THEME / film).exists():
-            film = None
+        legacy = interactive and not lesson["film"]
+        studio = (interactive and not legacy) or page in ("home", "interactive")
         player = ""
-        if film:
-            exercise = (THEME / film).with_suffix(".js")
-            player = read(THEME / "studio.js").replace(
-                "/* exercise */ null", read(exercise) if exercise.exists() else "null"
-            )
-        elif interactive:
-            player = read(THEME / "scenes.js")
+        if studio:
+            exercise = THEME / f"films/{lesson['key']}.js" if interactive else None
+            adjust = read(exercise) if exercise and exercise.exists() else "null"
+            player = read(THEME / "studio.js").replace("/* exercise */ null", adjust)
         html = TEMPLATE.render(
-            film_template=film or "scenes.html",
-            scene=scenes.get(lesson["key"]) if lesson else None,
+            scene=scenes.get(lesson["key"]) if legacy else None,
             style=read(THEME / "site.css"),
             script=read(THEME / "site.js")
             + "\n"
@@ -432,7 +471,9 @@ def build_language(es, courses, routes, labs, base, site):
             + ("\n" + read(THEME / "video.js") if interactive or page == "transcript" else "")
             + ("\n" + read(THEME / "workshop.js") if play else "")
             + ("\n" + read(THEME / "benchmark.js") if page == "home" else "")
-            + ("\n" + player if interactive else "")
+            + ("\n" + player if studio else "")
+            + ("\n" + read(THEME / "scenes.js") if legacy else "")
+            + ("\n" + read(THEME / "risk.js") if page == "home" else "")
             + ("\n" + read(THEME / "missions.js") if missions else "")
             + ("\n" + read(THEME / "practice.js") if practice else "")
             + ("\n" + read(THEME / "finders.js") if finders else ""),
@@ -440,7 +481,9 @@ def build_language(es, courses, routes, labs, base, site):
             + ("\n" + read(THEME / "replay.css") if page in ("home", "playground") else "")
             + ("\n" + read(THEME / "paths.css") if page == "start" else "")
             + ("\n" + read(THEME / "workshop.css") if play else "")
-            + ("\n" + read(THEME / ("studio.css" if film else "scenes.css")) if interactive else "")
+            + ("\n" + read(THEME / "studio.css") if studio else "")
+            + ("\n" + read(THEME / "scenes.css") if legacy else "")
+            + ("\n" + read(THEME / "risk.css") if page == "home" else "")
             + ("\n" + read(THEME / "missions.css") if missions else "")
             + ("\n" + read(THEME / "practice.css") if practice else "")
             + ("\n" + read(THEME / "finders.css") if finders else "")
@@ -533,8 +576,8 @@ def build_language(es, courses, routes, labs, base, site):
         "interactive",
         menu["interactive"],
         t(
-            "Follow a decision step by step, test four combinations at the support desk and try four new cases on your own.",
-            "Sigue una decisión paso a paso, prueba cuatro combinaciones en la mesa de ayuda y resuelve cuatro casos por tu cuenta.",
+            "Compare two system configurations, then test whether the conclusion holds under a different assumption.",
+            "Compara dos configuraciones y determina si la conclusión se sostiene cuando cambia un supuesto.",
         ),
         THEME / "cases.json",
     )

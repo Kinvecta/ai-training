@@ -1,0 +1,30 @@
+{% macro inquiry(lab, anchor) %}
+<section class="inquiry" aria-labelledby="{{ anchor }}-task">
+  <div class="task-heading" id="{{ anchor }}-task">{{ t('Analysis','Análisis') }} · {{ lab.topic }}</div>
+  <p class="prompt">{% if anchor=='cost' %}{{ t('Two readers extract invoice IDs. A digital error costs $1 to correct. Set the cost of correcting a scan to $3. At what share of scans do the readers have the same expected cost?', 'Dos lectores extraen folios de facturas. Corregir un error digital cuesta $1. Fija en $3 el costo de corregir un error de escaneo. ¿Con qué porcentaje de facturas escaneadas se igualan los costos esperados?') }}{% else %}{{ lab.question }}{% endif %}</p>
+  <form hidden>
+    <fieldset>
+      <legend class="sr-only">{{ t('Select a conclusion','Elige una conclusión') }}</legend>
+      {% for option in lab.options %}
+      <label><input name="claim" type="radio" value="{{ loop.index0 }}" required><span>{{ option }}</span></label>
+      {% endfor %}
+    </fieldset>
+    <button type="submit">{{ t('Check inference','Comprobar respuesta') }}</button>
+    <div role="status" aria-live="polite">
+    {% for msg in lab.feedback %}
+      <p data-valid="{{ 1 if loop.index0==lab.answer else 0 }}" hidden><b>{{ t('Correct.','Correcto.') if loop.index0==lab.answer else t('Reconsider.','Revisa tu respuesta.') }}</b> {{ msg }}</p>
+    {% endfor %}
+    </div>
+  </form>
+  <noscript><ol type="A">{% for option in lab.options %}<li>{{ option }}</li>{% endfor %}</ol></noscript>
+  <details>
+    <summary>{{ t('Derivation and limits','Derivación y límites') }}</summary>
+    <div class="working">
+      <code>{{ lab.method }}</code>
+      <p>{{ lab.interpretation }}</p>
+      <p><b>{{ t('Assumption','Supuesto') }}</b> · {{ lab.limit }}</p>
+      <noscript>{{ lab.options[lab.answer] }} · {{ lab.feedback[lab.answer] }}</noscript>
+    </div>
+  </details>
+</section>
+{% endmacro %}

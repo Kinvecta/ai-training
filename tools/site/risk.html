@@ -1,0 +1,42 @@
+{% set risk_caption = t('Expected cost per 100 invoices', 'Costo esperado por 100 facturas') %}
+<div class="risk-plot" id="risk-plot" role="group" aria-labelledby="risk-heading">
+  <div id="risk-heading" class="risk-heading">{{ risk_caption }}</div>
+  <div class="risk-totals" aria-live="polite" aria-atomic="true">
+    {% for key,total in [('A',14),('B',17)] %}
+    <div><span class="risk-symbol risk-{{key}}" aria-hidden="true"></span>
+      <span>{{ t('Reader','Lector') }} {{key}}</span>
+      <strong data-cost="{{key}}">${{total}}.00</strong>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="risk-chart" aria-hidden="true">
+    {% for i in range(5) %}
+    <span class="risk-tick-y" style="bottom:{{i*25}}%" data-tick="{{i}}">${{i*10}}</span>
+    <span class="risk-tick-x" style="left:{{i*25}}%">{{i*25}}%</span>
+    {% endfor %}
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+      <path class="risk-grid" d="M0 0H100V100M0 25H100M0 50H100M0 75H100M25 0V100M50 0V100M75 0V100"/>
+      <path class="risk-axis" d="M0 0V100H100"/>
+      <line class="risk-A" x1="0" y1="75" x2="100" y2="50"/>
+      <line class="risk-B" x1="0" y1="87.5" x2="100" y2="12.5"/>
+    </svg>
+    <div class="risk-cursor">
+      <span class="risk-symbol risk-A" style="bottom:35%"></span>
+      <span class="risk-symbol risk-B" style="bottom:42.5%"></span>
+    </div>
+  </div>
+  <label class="risk-share" for="risk-scan">
+    {{ t('Scanned invoices','Facturas escaneadas') }}
+    <strong data-share aria-hidden="true">40{{ t('%',' %') }}</strong>
+  </label>
+  <input type="range" id="risk-scan" min="0" max="100" step="1" value="40" aria-valuetext="40{{ t('%',' %') }}" disabled>
+  <div class="risk-price" role="radiogroup" aria-labelledby="risk-price-label" aria-describedby="risk-fixed">
+    <div>
+      <div id="risk-price-label">{{ t('Cost per scan error','Error de escaneo') }}</div>
+      <div id="risk-fixed">{{ t('Digital error · $1 fixed','Error digital · $1 fijo') }}</div>
+    </div>
+    {% for cost in [1,2,3] %}
+    <label><input type="radio" name="risk-scan-price" value="{{cost}}" {{'checked' if cost==1}} disabled><span>${{cost}}</span></label>
+    {% endfor %}
+  </div>
+</div>

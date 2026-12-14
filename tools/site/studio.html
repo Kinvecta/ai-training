@@ -1,7 +1,20 @@
+{% from "inference.html" import inquiry with context %}
 {% macro film(anchor, title, setup, question, choices, steps, fork, sources, exercise=None) %}
+{% set lab=lesson.analysis[anchor] %}
+{% if poster|default(false) %}
+<a class="case-cover" href="{{ lesson.url }}playground/#{{ anchor }}">
+  <div class="seq-field" aria-hidden="true" hidden>{{ caller() }}</div>
+  <div class="case-byline">
+    <span>{{ lesson.label }} · {{ lesson.nav }}</span>
+    <h2>{{ lab.topic }}</h2>
+    <p>{{ title }}</p>
+    <b>{{ t('Open experiment','Abrir experimento') }} <span aria-hidden="true">→</span></b>
+  </div>
+</a>
+{% else %}
 <section class="sequence film" id="{{ anchor }}" data-lesson="{{ lesson.key }}" data-fork="{{ fork }}" aria-labelledby="{{ anchor }}-title">
 <header>
-  <div class="film-index"><a href="#{{ anchor }}">{{ t('Interactive case','Caso interactivo') }} / {{ lesson.key }}{{ 'b' if anchor=='decisions' }}</a><span>{{ t('Simulation','Simulación') }}</span></div>
+  <div class="film-index"><a href="#{{ anchor }}">{{ t('Experiment','Experimento') }} / {{ lesson.key }}{{ 'b' if anchor=='decisions' }}</a><span>{{ t('Simulation','Simulación') }}</span></div>
   <h2 id="{{ anchor }}-title">{{ title }}</h2>
   <p>{{ setup }}</p>
 </header>
@@ -40,6 +53,7 @@
     </div>
   </div>
 </div>
+{{ inquiry(lab,anchor) }}
 <details class="film-script" open>
   <summary>{{ t('Compare both outcomes','Compara los dos resultados') }}</summary>
   <ol>{% for row in steps[:fork+1] %}<li><b>{{ row[0] }}</b> · {{ row[1] }}</li>{% endfor %}</ol>
@@ -50,4 +64,5 @@
 </details>
 <footer>{{ t('Based on','Fuentes') }}{% for url,name in sources %} <a href="{{ url }}">{{ name }}</a>{{ ' ·' if not loop.last }}{% endfor %}</footer>
 </section>
+{% endif %}
 {% endmacro %}
