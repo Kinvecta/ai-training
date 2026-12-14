@@ -61,7 +61,7 @@ The Pages workflow compares every public page and asset against the SHA-256 hash
 
 ## Check the library and workshop
 
-The [library](site/library.html) searches lesson names, worked examples, key terms and chapter transcripts in the browser. Path totals round the combined video duration up to the nearest minute. The saved path, last resource, chapter link and manually marked completions share a browser-local record across languages. Practice responses stay in memory until downloaded or discarded. Each lesson needs one worked example under a level-three heading. Completed sessions and the most recent session use one browser-local record shared by the English and Mexican Spanish pages. Clearing progress removes only that record.
+The [library](site/library.html) searches lesson names, worked examples, key terms and chapter transcripts in the browser. Path totals round the combined video duration up to the nearest minute. The saved path, last resource, chapter link and manually marked completions share a browser-local record across languages. Practice responses stay in the current page. Learners can download a plain-text copy. Each lesson needs one worked example under a level-three heading. Clearing progress removes only that record.
 
 The [workshop](site/workshop.json) has one decision per lesson. Each language contains a heading, source label, evidence rows, question, three options and a rationale. The zero-based answer index is shared between languages. Scores last only for the current page. The [illustrations](figures.py) use the same four input combinations as the playgrounds. Keep the labels and numerical examples in sync with [cases.json](site/cases.json).
 
@@ -74,3 +74,5 @@ node tools/test_missions.cjs
 node tools/test_library.cjs
 node tools/test_paths.cjs
 ~~~
+
+To exercise chart resizing in WebKit, install that Playwright browser with `npx playwright install webkit` and run `BROWSER=webkit node tools/test_scenes.cjs`. The test switches between 320 and 920 pixels and checks that each SVG follows its container.

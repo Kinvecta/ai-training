@@ -351,9 +351,7 @@ for (const host of document.querySelectorAll("[data-replay]")) {
           "</small></div>",
       )
       .join("");
-    const plot = find(".plot");
-    const w = Math.max(265, plot.clientWidth);
-    plot.innerHTML = chart(w, w < 420 ? 205 : 256, [0, 1, 2, 3, 4], false);
+    drawPlot();
     const total = val(4, n);
     const note = tokens
       ? "600 + 1,000 + " +
@@ -455,7 +453,22 @@ for (const host of document.querySelectorAll("[data-replay]")) {
       draw();
     }
   });
-  new ResizeObserver(draw).observe(find(".plot"));
+  // The SVG changes the plot height. A synchronous full redraw from a
+  // resize callback can schedule another observation in the same frame.
+  const plot = find(".plot");
+  let drawnWidth = 0;
+  let pendingResize = 0;
+  function drawPlot() {
+    drawnWidth = Math.max(265, plot.clientWidth);
+    plot.innerHTML = chart(drawnWidth, drawnWidth < 420 ? 205 : 256, [0, 1, 2, 3, 4], false);
+  }
+  new ResizeObserver(() => {
+    if (pendingResize || Math.max(265, plot.clientWidth) === drawnWidth) return;
+    pendingResize = requestAnimationFrame(() => {
+      pendingResize = 0;
+      if (Math.max(265, plot.clientWidth) !== drawnWidth) drawPlot();
+    });
+  }).observe(plot);
   host.hidden = false;
   draw();
 }

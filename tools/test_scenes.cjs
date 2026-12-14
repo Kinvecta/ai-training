@@ -1,9 +1,10 @@
 // Run against a preview or the deployed site using COURSE_URL.
-const { chromium } = require("playwright");
+const { chromium, webkit } = require("playwright");
 const assert = require("node:assert/strict");
 const root = process.env.COURSE_URL || "http://127.0.0.1:8000/";
 (async () => {
-  const browser = await chromium.launch();
+  const engine = process.env.BROWSER === "webkit" ? webkit : chromium;
+  const browser = await engine.launch();
   try {
     const page = await browser.newPage({reducedMotion:"reduce"});
     const errors = [];
@@ -15,6 +16,17 @@ const root = process.env.COURSE_URL || "http://127.0.0.1:8000/";
           await page.setViewportSize({width:mode ? 320 : 1200,height:600});
           const url = root + prefix + "sessions/" + key + "/" + mode;
           await page.goto(url);
+          if (mode && "248".includes(key)) {
+            const plot = page.locator(".plot");
+            for (const width of [920, 320]) {
+              await page.setViewportSize({width, height:660});
+              await page.waitForFunction(() => {
+                const el = document.querySelector(".plot");
+                return el?.querySelector("svg")?.viewBox.baseVal.width === Math.max(265, el.clientWidth);
+              },null,{timeout:4000});
+              assert.ok(await plot.isVisible());
+            }
+          }
           const figures = page.locator(".sequence");
           assert.equal(await figures.count(), key==="1"?2:1, url);
           assert.equal(await page.locator("details .sequence, img[src*='.gif']").count(),0);
