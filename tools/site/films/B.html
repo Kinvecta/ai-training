@@ -1,0 +1,150 @@
+{% from 'studio.html' import film with context %}
+{# Exact illustrative rows in Part 4, with EPSS expressed as a percentage.
+   x = CVSS severity, y = EPSS. A separate ring marks each matched rule. #}
+{% set rows = [
+ ('A', 9.8, 92, true,  true,  397, 87),
+ ('B', 9.1,  1, false, true,  490, 249),
+ ('C', 7.8,  3, false, false, 317, 249),
+ ('D', 8.1,  2, false, true,  400, 249),
+ ('E', 5.3,  1, false, true,  143, 249),
+ ('F', 7.5, 61, false, true,  320, 119)
+] %}
+{% call film('diagram',
+  t('Can we ship after fixing the two critical findings?', '¿Basta con corregir los dos hallazgos críticos?'),
+  t('A release engineer spots two critical scores in six fictional findings. Apply the lab’s manual policy. The automated build has a separate check.', 'Una ingeniera detecta dos casos críticos entre seis hallazgos ficticios. Aplica la política manual del laboratorio. La compilación automática tiene otro control.'),
+  t('Which EPSS cutoff should we try?', '¿Qué umbral de EPSS probamos?'),
+  [t('Lab rule · ≥ 0.10', 'Laboratorio · ≥ 0.10'), t('What if · ≥ 0.62', 'Alternativa · ≥ 0.62')], [
+  [t('Read the plot', 'Lee la gráfica'), t('Right means higher severity (CVSS). Up means greater estimated probability of exploitation in the wild over 30 days (EPSS). Find F.', 'A la derecha aumenta la gravedad (CVSS). Hacia arriba aumenta la probabilidad estimada de explotación en el mundo durante los próximos 30 días (EPSS). Ubica F.')],
+  [t('Known exploitation', 'Explotación conocida'), t('Each ring marks a rule. Only A appears in the simulated Known Exploited Vulnerabilities catalog (KEV). That alone blocks release.', 'Cada anillo indica una condición. Solo A figura en el catálogo simulado de vulnerabilidades con explotación conocida (KEV). Eso basta para bloquear la publicación.')],
+  [t('Fixable and critical', 'Críticos con solución'), t('A scores 9.8 and B scores 9.1. Both have fixes and meet the 9.0 severity threshold. Does a lower score put F in the clear?', 'A tiene 9.8 y B tiene 9.1. Ambos cuentan con una corrección y alcanzan el umbral de 9.0. ¿Basta una gravedad menor para descartar F?')],
+  [t('Move the cutoff', 'Ajusta el umbral'),
+   t('F scores 7.5 for severity, yet its EPSS of 0.61 easily clears 0.10. It blocks release. A also crosses this line at 0.92.', 'F tiene una gravedad de 7.5, pero su EPSS de 0.61 supera 0.10 y bloquea la publicación. A también supera este umbral con 0.92.'),
+   t('At a hypothetical 0.62, F falls just below the line. At 0.61 it would still count because the rule includes equality. A stays above.', 'Con un umbral hipotético de 0.62, F queda justo por debajo. Con 0.61 aún contaría porque la regla incluye la igualdad. A sigue por encima.')],
+  [t('Count each once', 'Cuenta cada uno una vez'),
+   t('A matches all three rules. B and F match one each. Five matches give three blockers. Fixing only A and B leaves F unresolved.', 'A cumple las tres condiciones. B y F cumplen una cada uno. Cinco coincidencias dan tres bloqueos. Si solo corriges A y B, queda pendiente F.'),
+   t('A matches three rules and B matches one. Two findings block under this alternative. F still needs review. Test the lab cutoff next.', 'A cumple tres condiciones y B cumple una. Dos hallazgos bloquean con esta alternativa. F aún requiere revisión. Prueba ahora el umbral del laboratorio.')],
+  [t('Plan the work', 'Planea el trabajo'),
+   t('Address A, B and F first. C has no fix, so seek a time-limited exception. Verify D’s claimed lack of impact. Schedule E.', 'Atiende primero A, B y F. C carece de solución, así que solicita una excepción temporal. Verifica la supuesta falta de impacto de D. Programa la corrección de E.'),
+   t('Changing a cutoff leaves the underlying findings unchanged. Review F alongside C, D and E. Other release checks still apply.', 'Cambiar el umbral deja intactos los hallazgos. Revisa F junto con C, D y E. Los demás controles de publicación siguen vigentes.')]
+], 2, [('https://github.com/Kinvecta/ai-training/blob/main/Deep%20Dive%20B%20-%20DevSecOps%20Containers%2C%20Scanning%20and%20CI-CD/lab/README.md?plain=1#L144-L171', t('Six lab findings', 'Seis hallazgos del laboratorio')), ('https://www.first.org/epss/', 'FIRST · EPSS'), ('https://github.com/cisagov/kev-data', 'CISA · KEV')], [t('Try a different EPSS cutoff (%)', 'Prueba otro umbral de EPSS (%)'), 100, 10, 62]) %}
+<svg viewBox="0 0 600 418" aria-hidden="true" text-anchor="middle">
+  <defs>
+    <g id="gate-stop">
+      <path d="M-6 -15H6L15 -6V6L6 15H-6L-15 6V-6Z" fill="#ff957e" stroke="#ffd1bf" stroke-width="1.5"/>
+      <path d="M-9 0H9" stroke="#421d25" stroke-width="5"/>
+    </g>
+    <clipPath id="gate-area"><rect x="85" y="60" width="470" height="240"/></clipPath>
+    <pattern id="gate-severity" width="11" height="11" patternTransform="rotate(33)" patternUnits="userSpaceOnUse">
+      <path d="M0 0V11" stroke="#ffce4a" stroke-opacity=".21" stroke-width="3"/>
+    </pattern>
+    <linearGradient id="gate-forecast" x2="0" y2="1">
+      <stop stop-color="#51cdf9" stop-opacity=".025"/><stop offset="1" stop-color="#51cdf9" stop-opacity=".17"/>
+    </linearGradient>
+    <radialGradient id="gate-beacon">
+      <stop stop-color="#ff876f" stop-opacity=".9"/><stop offset="1" stop-color="#ff876f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g font-size="24" fill="#dce9fa">
+    <text x="18" y="33" text-anchor="start">EPSS ↑</text>
+    <text x="576" y="32" text-anchor="end" fill="#bed1e9" data-fade="-1 0 .1 .32">{{ t('6 findings','6 hallazgos') }}</text>
+    <text x="576" y="32" text-anchor="end" fill="#ff9e84" data-fade=".35 .8 1.1 1.33">A · KEV</text>
+    <text x="576" y="32" text-anchor="end" fill="#ffcf41" data-fade="1.33 1.82">{{ t('Fix available','Con corrección') }} + CVSS ≥ 9.0</text>
+  </g>
+  {# Rectilinear plot. Both axes are linear, the x-axis starts at 5. #}
+  <g stroke="#365571" stroke-width="1.2" fill="none">
+    {% for i in range(6) %}<path d="M{{ 85+i*94 }} 60V302"/>{% endfor %}
+    {% for i in range(11) %}<path d="M79 {{ 60+i*24 }}H555" opacity="{{ 1 if i%5==0 else 0.4 }}"/>{% endfor %}
+    <path d="M85 60V300H555" stroke="#9ab7d5" stroke-width="2"/>
+  </g>
+  <g font-size="22" class="digits">
+    {% for i in range(6) %}<text x="{{ 85+i*94 }}" y="339" fill="#cbddf3">{{ 5+i }}</text>{% endfor %}
+
+  </g>
+  <text x="320" y="365" font-size="22">CVSS →</text>
+  <g clip-path="url(#gate-area)">
+    <g data-k="1.1 555 0 1 0;1.21 555 0;1.82 461 0">
+      <rect y="60" width="94" height="240" fill="url(#gate-severity)"/>
+      <path d="M0 60V300" stroke="#ffcf41" stroke-width="3" stroke-dasharray="7 5"/>
+    </g>
+  </g>
+  {% for cutoff in [10,62] %}
+  {% set line=300-cutoff*2.4 %}
+  <g data-route="{{ loop.index0 }}">
+    {% for i in [0,50,100] %}<text x="70" y="{{ 307-i*2.4 }}" text-anchor="end" fill="#cbddf3" class="digits" font-size="22">{{ i }}%</text>{% endfor %}
+    <g data-k="2.04 0 60 1 0;2.1 0 60 1 1;2.88 0 {{ line }}">
+      <path d="M84 0H556" stroke="#66d9fa" stroke-width="3"/>
+    </g>
+    <g transform="translate(0 {{ line }})" data-fade="2.86 2.99">
+      <path d="M80 0L68 -12H13V12H68Z" fill="#66d9fa"/>
+      <text x="42" y="7" class="digits" font-size="22" fill="#0c2642">{{ cutoff }}%</text>
+    </g>
+    <g clip-path="url(#gate-area)">
+      <g data-k="2.1 85 -180;2.88 85 {{ line-240 }}">
+        <rect width="470" height="240" fill="url(#gate-forecast)"/>
+      </g>
+    </g>
+    <text x="300" y="399" font-size="25" class="digits" fill="#80e0ff" data-fade="2.8 3 3.12 3.35">F · 61% {{ '≥' if cutoff==10 else '<' }} {{ cutoff }}%</text>
+    <text x="300" y="399" font-size="25" fill="#ffd062" data-fade="3.39 3.95 4.08 4.35">
+      {{ t('5 matches → 3 blockers','5 coincidencias → 3 bloqueos') if cutoff==10 else t('4 matches → 2 blockers','4 coincidencias → 2 bloqueos') }}
+    </text>
+    <text x="300" y="399" font-size="25" fill="#ffab94" data-fade="4.43 4.94">{{ t('Block release','Detienen la publicación') }} · {{ 'A, B, F' if cutoff==10 else 'A, B' }}</text>
+  </g>
+  {% endfor %}
+  {% for name,cvss,epss,kev,fix,lx,ly in rows %}
+    <path d="M{{ lx+55 if kev else lx }} {{ ly-8 if kev else ly+7 }}L{{ 85+(cvss-5)*94 }} {{ 300-epss*2.4 }}" stroke="#afc8df" stroke-width="1.8"/>
+  {% endfor %}
+  <g data-custom>
+    {% for i in [0,50,100] %}<text data-tick="{{ i }}" x="70" y="{{ 307-i*2.4 }}" text-anchor="end" fill="#cbddf3" class="digits" font-size="22">{{ i }}%</text>{% endfor %}
+    <rect data-band x="85" y="60" width="470" height="0" fill="url(#gate-forecast)"/>
+    <g data-limit>
+      <path d="M84 0H556" stroke="#66d9fa" stroke-width="3"/>
+      <path d="M80 0L68 -12H7V12H68Z" fill="#66d9fa"/>
+      <text x="38" y="7" class="digits" font-size="22" fill="#0c2642"></text>
+    </g>
+    {% for name,cvss,epss,kev,fix,lx,ly in rows %}
+      <g transform="translate({{ 85+(cvss-5)*94 }} {{ 300-epss*2.4 }})" data-finding="{{ name }}" data-epss="{{ epss }}" data-others="{{ (kev|int) + ((cvss>=9 and fix)|int) }}">
+        <use href="#gate-stop" transform="scale(.83)"/>
+        <g>
+          <circle r="12" fill="none" stroke="#d1e0f4" stroke-width="2" stroke-dasharray="5 5"/>
+          <circle r="6" fill="#eff7ff" stroke="#0b1b32" stroke-width="2.5"/>
+        </g>
+      </g>
+    {% endfor %}
+    <text data-blocked x="300" y="399" font-size="25" fill="#ffab94"></text>
+  </g>
+  {% for name,cvss,epss,kev,fix,lx,ly in rows %}
+    {% set x=85+(cvss-5)*94 %}{% set y=300-epss*2.4 %}
+    {% set critical=cvss>=9 and fix %}
+
+    <text x="{{ lx }}" y="{{ ly }}" font-size="24" class="digits" paint-order="stroke" stroke="#0a1c30" stroke-width="5" stroke-linejoin="round">{{ name }}{{ ' · KEV' if kev else ' · 9.1' if name=='B' else ' · 61%' if name=='F' else '' }}</text>
+    <g transform="translate({{ x }} {{ y }})">
+      {% if kev %}
+      <circle r="40" fill="url(#gate-beacon)" data-fade=".1 .54 .7 1"/>
+      <circle r="13" fill="none" stroke="#ff947d" stroke-width="3" data-k=".15 0 0 2.1 0;.7 0 0 1 1;3.15 0 0 1 1;3.8 0 0 .6 0"/>
+      {% endif %}
+      {% if critical %}
+      <circle r="{{ 18 if kev else 13 }}" fill="none" stroke="#ffcf41" stroke-width="3" data-k="1.53 0 0 1.9 0;1.95 0 0 1 1;3.15 0 0 1 1;3.8 0 0 .6 0"/>
+      {% endif %}
+      {% for cutoff in [10,62] %}
+      <g data-route="{{ loop.index0 }}">
+      {% if epss>=cutoff %}
+        <circle r="{{ 23 if kev else 13 }}" fill="none" stroke="#66d9fa" stroke-width="3" data-k="{{ 2.2 if kev else 2.46 }} 0 0 1.6 0;{{ 2.59 if kev else 2.92 }} 0 0 1 1;3.15 0 0 1 1;3.8 0 0 .6 0"/>
+      {% endif %}
+      {% if epss>=cutoff or kev or critical %}
+        <g data-k="3.4 0 0 .25 0;3.84 0 0 1.1 1;4 0 0 1 1">
+          <use href="#gate-stop"/>
+        </g>
+      {% else %}
+        <circle r="12" fill="none" stroke="#d1e0f4" stroke-width="2" stroke-dasharray="5 5" data-fade="4.12 4.85"/>
+        <circle r="6" fill="#eff7ff" stroke="#0b1b32" stroke-width="2.5" data-fade="3.3 3.54"/>
+      {% endif %}
+      </g>
+      {% endfor %}
+      <circle r="7" fill="#eff7ff" stroke="#0b1b32" stroke-width="2.5" data-fade="-1 0 3.33 3.53"/>
+    </g>
+  {% endfor %}
+  <text x="300" y="399" font-size="24" fill="#cbddf3" data-fade="-1 0 .12 .36">{{ t('Find F at CVSS 7.5','Ubica F en 7.5 de CVSS') }}</text>
+  <text x="300" y="399" font-size="24" fill="#ffab94" data-fade=".44 .96 1.11 1.42">{{ t('Known exploitation · A','Explotación conocida · A') }}</text>
+  <text x="300" y="399" font-size="24" fill="#ffcf41" data-fade="1.51 1.95 2.1 2.39">{{ t('Critical with fixes · A, B','Críticos con corrección · A, B') }}</text>
+</svg>
+{% endcall %}

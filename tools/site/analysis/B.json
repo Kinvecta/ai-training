@@ -1,0 +1,37 @@
+{
+  "en": {
+    "topic": "Probability bounds under unknown dependence",
+    "question": "Treat the fictional EPSS scores for A (0.92) and F (0.61) as exact probabilities of exploitation in the wild over the next 30 days. With no information about dependence, what is the tightest possible range for the probability that at least one is exploited?",
+    "options": [
+      "92% to 100%",
+      "Exactly 96.88%",
+      "53% to 61%"
+    ],
+    "feedback": [
+      "If every occurrence of F also includes A, the union is 92%. If the events overlap by only 53 percentage points, their union reaches 100%.",
+      "Subtracting 0.08 × 0.39 from one gives 96.88%. Multiplying the two probabilities of nonoccurrence silently assumes independence, which the scores alone cannot establish.",
+      "These bounds describe both events occurring together. Their overlap must be at least 53% and cannot exceed the smaller individual probability of 61%."
+    ],
+    "method": "max(p,q) ≤ P(A ∪ F) ≤ min(1,p+q)",
+    "interpretation": "The probabilities p and q describe A and F individually. Their union includes each event. Adding the probabilities counts any overlap twice, so the exact union depends on how often both occur.",
+    "limit": "EPSS estimates exploitation in the wild. Even a perfectly calibrated global estimate would leave local exposure, system impact and expected loss unresolved."
+  },
+  "es": {
+    "topic": "Cotas de probabilidad con dependencia desconocida",
+    "question": "Supón que los valores ficticios de EPSS para A (0.92) y F (0.61) son probabilidades exactas de explotación a escala mundial durante los próximos 30 días. Sin información sobre su dependencia, ¿cuál es el intervalo más estrecho para la probabilidad de explotación de al menos una?",
+    "options": [
+      "De 92% a 100%",
+      "Exactamente 96.88%",
+      "De 53% a 61%"
+    ],
+    "feedback": [
+      "Si siempre que ocurre F también ocurre A, la unión es 92%. Si coinciden en solo 53 puntos porcentuales, la unión llega a 100%.",
+      "Restar 0.08 × 0.39 de uno da 96.88%. Multiplicar las probabilidades de que no ocurran supone independencia, algo que los valores individuales no demuestran.",
+      "Estas cotas describen la ocurrencia conjunta. La intersección debe alcanzar al menos 53% y no puede superar la probabilidad individual más baja, de 61%."
+    ],
+    "method": "max(p,q) ≤ P(A ∪ F) ≤ min(1,p+q)",
+    "interpretation": "Las probabilidades p y q corresponden a A y F. Su unión incluye cada evento. Al sumar ambas probabilidades se cuenta dos veces la intersección. Por eso el valor exacto depende de cuánto coinciden.",
+    "limit": "EPSS estima la explotación a escala mundial. Incluso una estimación global perfectamente calibrada dejaría sin determinar la exposición local, el impacto y la pérdida esperada."
+  },
+  "answer": 0
+}
