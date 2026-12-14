@@ -30,7 +30,7 @@
 <p>{{ t('Learn to check an AI draft against its source, compare models on the same task and decide when an assistant needs permission to act.', 'Aprende a verificar un borrador con su fuente, comparar modelos con la misma tarea y decidir cuándo un asistente necesita permiso para actuar.') }}</p>
 <p class="linkrow"><a class="primary" href="{{ lessons[0].url }}">▶ {{ t('Start Session 1','Empieza la sesión 1') }} <small>{{ lessons[0].duration }}</small></a>
 <a href="{{ home }}start/">{{ t('Choose your path','Elige tu ruta') }}</a></p>
-<p class="try-case">{{ t('Try a live comparison, follow a lesson or run a ten-decision workshop with your team.','Compara resultados, estudia una lección u organiza un taller de diez decisiones con tu equipo.') }}</p>
+<div class="returning" hidden><a class="continue-link"></a><span></span></div>
 <a class="jump" href="#browse">{{ t('Browse the library','Explora la biblioteca') }} ↓</a> · <a href="{{ home }}challenge/">{{ t('Run the workshop','Organiza el taller') }}</a>
 </div>
 {% include 'benchmark.html' %}</section>
@@ -65,26 +65,28 @@
 <p>{{ t('These are memory aids from the recordings. Even read-only tools need authorization for each record. Configure network restrictions separately from container packaging. Human approval here is a course policy.', 'Son recordatorios de las grabaciones. Hasta las herramientas de lectura requieren autorización para cada registro. Configura las restricciones de red por separado del contenedor. La aprobación humana es una política de este curso.') }}</p>
 {% for item in lessons %}<p><a href="{{ item.url }}">{{ item.label }}</a> · {{ item.rule }}</p>{% endfor %}
 {% elif page == 'lesson' %}
-<h1>{{ title }}</h1>
-<p class="lesson-jumps"><a href="#diagram">{{ t('Interactive diagram','Diagrama interactivo') }}</a>
+<header class="lesson-intro">
+<div class="lesson-meta"><b>{{ lesson.label }}</b><span>{{ lesson.duration }}</span><span>{{ lesson.chapters|length }} {{ t('chapters','capítulos') }}</span></div>
+<h1>{{ lesson.title }}</h1>
+<p>{{ lesson.intro }}</p>
+</header>
+<div class="yt-facade" data-yt="{{ lesson.video }}"><a class="yt-link" href="https://youtu.be/{{ lesson.video }}"><img src="{{ lesson.thumbnail }}" alt="{{ t('Play','Reproducir') }} · {{ title }}"><span class="yt-play"></span></a></div>
+<div class="film-links"><a href="https://youtu.be/{{ lesson.video }}">YouTube ↗</a>
+<a href="{{ lesson.url }}transcript/">{{ t('Illustrated transcript','Transcripción ilustrada') }}</a>
+<a href="{{ lesson.url }}transcript.txt">{{ t('Transcript','Transcripción') }} (TXT)</a></div>
+<nav class="lesson-jumps" aria-label="{{ t('On this page','En esta página') }}">
+<a href="#diagram">{{ t('Diagrams','Diagramas') if lesson.key == '1' else t('Diagram','Diagrama') }}</a>
 <a href="#{{ t('key-ideas','ideas-clave') }}">{{ t('Key ideas','Ideas clave') }}</a>
 <a href="#worked">{{ t('Worked example','Ejemplo resuelto') }}</a>
-<a href="#{{ t('chapters','capítulos') }}">{{ t('Chapters','Capítulos') }}</a>
-<a href="{{ lesson.url }}transcript/">{{ t('Illustrated transcript','Transcripción ilustrada') }}</a></p>
-<p class="linkrow"><a class="primary" href="{{ lesson.url }}playground/">{{ t('Open playground','Abrir simulador') }}</a>
-<a href="{{ lesson.url }}summary.pdf">{{ t('Summary','Resumen') }} (PDF)</a>
-<a href="{{ lesson.url }}worksheet.pdf">{{ t('Worksheet','Ejercicios') }} (PDF)</a></p>
-<blockquote class="plain"><strong>{{ t('In plain words','En pocas palabras') }}</strong>{{ lesson.case.plain }}</blockquote>
-<ul class="facts">{% for k,v in lesson.facts %}<li><span class="k">{{ k }}</span><span class="v">{{ v }}</span></li>{% endfor %}</ul>
-<div class="yt-facade" data-yt="{{ lesson.video }}"><a class="yt-link" href="https://youtu.be/{{ lesson.video }}"><img src="{{ lesson.thumbnail }}" alt="{{ t('Play','Reproducir') }} · {{ title }}"><span class="yt-play"></span></a></div>
-<p class="linkrow"><a href="https://youtu.be/{{ lesson.video }}">{{ t('Watch on YouTube','Ver en YouTube') }}</a><a href="{{ lesson.url }}slides.pdf">{{ t('Slides','Diapositivas') }} (PDF)</a>
-<a href="{{ lesson.url }}transcript.txt">{{ t('Transcript','Transcripción') }} (TXT)</a></p>
+<a href="#{{ t('chapters','capítulos') }}">{{ t('Chapters','Capítulos') }}</a></nav>
 {{ watch(lesson) }}
 {% include 'scenes.html' %}
 <section class="sec">
 <h2>{{ lesson.case.title }}</h2>
+<p>{{ lesson.case.plain }}</p>
 {{ diagram(lesson) }}<p>{{ lesson.case.scenario }}</p>
 <p class="linkrow"><a class="primary" href="{{ lesson.url }}playground/">{{ t('Try it in the playground','Pruébalo en el simulador') }}</a><a href="{{ lesson.url }}summary/">{{ t('Review the worked example','Ver el ejemplo resuelto') }}</a></p></section>
+<div class="session-facts">{% for k,v in lesson.facts[1:] %}<span><b>{{ k }}</b> · {{ v }}</span>{% endfor %}</div>
 {{ body|safe }}
 <section class="sec"><h2>{{ t('What is easy to get wrong?', '¿En qué es fácil equivocarse?') }}</h2>
 <p>{{ lesson.guide.mistake }}</p>

@@ -91,9 +91,20 @@ const base = process.env.COURSE_URL || "http://127.0.0.1:8000/";
     await visit("es/");
     assert.ok(await page.locator('[data-complete="4"]').isChecked());
     assert.match(
-      await page.locator(".resume").getAttribute("href"),
+      await page.locator(".continue-link").getAttribute("href"),
       /sessions\/4\//,
     );
+    await page.locator(".menu-toggle").click();
+    assert.ok(await page.locator("#site-nav").isVisible());
+    await page.keyboard.press("Escape");
+    assert.ok(await page.locator("#site-nav").isHidden());
+    await visit("sessions/4/transcript/#clip-3");
+    await visit("es/course/");
+    await page.locator(".resume").click();
+    assert.match(page.url(), /es\/sessions\/4\/transcript\/.*#clip-3$/);
+    await visit("sessions/4/practice/");
+    await visit("es/");
+    assert.match(await page.locator(".continue-link").getAttribute("href"), /sessions\/4\/practice\//);
     await page.locator(".shelf select").selectOption("todo");
     assert.equal(await page.locator(".entry:visible").count(), 9);
     page.once("dialog", (dialog) => dialog.accept());

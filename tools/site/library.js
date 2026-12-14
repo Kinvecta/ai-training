@@ -10,6 +10,28 @@
       .trim();
   const matches = (value, query) =>
     query.split(/\s+/).every((word) => norm(value).includes(word));
+  // Without script all site links stay visible, including on small screens.
+  const menuButton = document.querySelector(".menu-toggle");
+  const top = document.querySelector(".topbar");
+  if (menuButton) {
+    menuButton.hidden = false;
+    top.classList.add("menu-ready");
+    const setMenu = open => menuButton.setAttribute("aria-expanded", String(open));
+    menuButton.onclick = () => setMenu(menuButton.getAttribute("aria-expanded") !== "true");
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+        setMenu(false);
+        menuButton.focus();
+      }
+    });
+    document.addEventListener("click", event => {
+      if (!top.contains(event.target)) setMenu(false);
+    });
+    top.addEventListener("focusout", event => {
+      if (event.relatedTarget && !top.contains(event.relatedTarget)) setMenu(false);
+    });
+  }
+  const resources = {playground:0, summary:1, exercise:2, transcript:3};
   const storageKey = "kinvecta.ai-training.reader.v1";
   let memory = { done: [], last: "" };
   const valid = (value) => typeof value === "string" && /^[1-8AB]$/.test(value);
@@ -23,6 +45,8 @@
           ...new Set(Array.isArray(item?.done) ? item.done.filter(valid) : []),
         ],
         last: valid(item?.last) ? item.last : "",
+        view: Object.hasOwn(resources, item?.view) ? item.view : "lesson",
+        clip: Number.isInteger(item?.clip) && item.clip > 0 ? item.clip : 0,
       };
     } catch {
       /* Storage is optional. */
@@ -55,7 +79,13 @@
   const checks = document.querySelectorAll("[data-complete]");
   if (track) {
     track.hidden = false;
-    save({ ...load(), last: track.dataset.last });
+    const remember = () => {
+      const clip = location.hash.match(/^#clip-(\d+)$/);
+      save({ ...load(), last: track.dataset.last, view: track.dataset.view, clip: clip ? +clip[1] : 0 });
+    };
+    remember();
+    window.addEventListener("hashchange", remember);
+    window.addEventListener("pageshow", e => { if (e.persisted) remember(); });
   }
 
   const sidebar = document.querySelector(".sidebar");
@@ -79,11 +109,22 @@
     const last =
       state.last &&
       shelf.querySelector('[data-key="' + state.last + '"] .lesson-link');
-    resume.hidden = !last;
+    const welcome = document.querySelector(".returning");
+    resume.hidden = !last || !!welcome;
+    if (welcome) welcome.hidden = !last;
     if (last) {
-      resume.href = last.href;
-      resume.textContent =
-        t("Return to ", "Volver a ") + last.textContent + " →";
+      const entry = last.closest(".entry");
+      const links = entry.querySelectorAll("nav a");
+      const selected = links[resources[state.view]];
+      const clip = state.view === "transcript" && state.clip
+        ? entry.querySelectorAll(".chapter-hits a")[state.clip - 1] : null;
+      const resumeHere = welcome ? welcome.querySelector("a") : resume;
+      resumeHere.href = (clip || selected || last).href;
+      const detail = clip ? clip.querySelector("b").textContent
+        : selected ? selected.textContent : t("Lesson","Lección");
+      const id = entry.querySelector(".entry-meta span").textContent;
+      resumeHere.textContent = t("Continue","Continuar") + " · " + id + " / " + detail + " →";
+      if (welcome) welcome.querySelector("span").textContent = last.textContent;
     }
     shelf.querySelector(".local-note button").hidden =
       !last && !state.done.length;

@@ -28,7 +28,9 @@
 <header class="topbar"><div class="topbar-in">
 <a class="brand" href="{{ home }}"><img class="brand-logo" src="{{ logo }}" alt="Kinvecta"><span class="brand-sep"></span><span class="brand-name">{{ t('AI Training','Capacitación en IA') }}</span></a>
 <a class="switch" lang="{{ other_lang }}" hreflang="{{ other_lang }}" href="{{ other }}">{{ t('Español','English') }}</a>
-<nav class="topnav" aria-label="{{ t('Site','Sitio') }}">
+<button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden>
+<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>{{ t('Menu','Menú') }}</button>
+<nav id="site-nav" class="topnav" aria-label="{{ t('Site','Sitio') }}">
 {% for route, label in menu.items() %}
 <a href="{{ home }}{{ route }}/"{% if path.startswith(route+'/') %} aria-current="{{ 'page' if path==route+'/' else 'true' }}"{% endif %}>{{ label }}</a>
 {% endfor %}
@@ -47,14 +49,15 @@
 {% if lesson %}<aside class="sidebar">{{ contents() }}</aside>{% endif %}
 <main class="main" id="main">
 {% if lesson %}
+<div class="lesson-toolbar">
 <details class="eps-mobile"><summary>{{ menu.course }}</summary>{{ contents() }}</details>
+<a class="all-sessions" href="{{ home }}course/#browse">← {{ t('All sessions','Todas las sesiones') }}</a>
+<div class="track-lesson" hidden data-last="{{ lesson.key }}" data-view="{{ page }}">
+<label><input type="checkbox" data-complete="{{ lesson.key }}"> {{ t('Complete','Completada') }}</label></div>
+</div>
 <nav aria-label="{{ lesson.label }}"><ul class="tabs">
 {% for url, label in tabs.items() %}<li><a href="{{ url }}"{% if url == home + path %} aria-current="page"{% endif %}>{{ label }}</a></li>{% endfor %}
 </ul></nav>
-{% endif %}
-{% if lesson %}
-<div class="track-lesson" hidden data-last="{{ lesson.key }}"><a href="{{ home }}course/#browse">{{ t('All sessions','Todas las sesiones') }}</a>
-<label><input type="checkbox" data-complete="{{ lesson.key }}"> {{ t('Mark complete','Marcar como completada') }}</label></div>
 {% endif %}
 <article class="content">
 {% block content %}{% endblock %}
