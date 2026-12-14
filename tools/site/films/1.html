@@ -1,0 +1,139 @@
+{% from 'studio.html' import film with context %}
+{% call film('diagram',
+ t('Did the carrier get the message?', '¿Le llegó el aviso al transportista?'),
+ t('Truck 18 is due at 09:30. Receiving moved it to dock 4. Your assistant says “Done.” What can you put in the dispatch log?', 'El camión 18 llega a las 09:30. Recepción lo cambió al andén 4. Tu asistente dice “Listo”. ¿Qué anotas en la bitácora?'),
+ t('Which version of the app do you want to test?', '¿Qué versión de la app quieres probar?'),
+ [t('Save a draft only','Solo guardar borrador'),t('Send with approval','Enviar con aprobación')],[
+ [t('Dock change','Cambio de andén'),t('The board shows truck 18 at dock 4 at 09:30. Ask the model to draft a notice for the carrier.', 'El tablero indica la asignación vigente. Pide al modelo que redacte un aviso para el transportista.')],
+ [t('Same model','Mismo modelo'),t('Both apps generate the same words. Read the dock number and time against the board.', 'Las dos apps generan el mismo texto. Coteja el andén y la hora con el tablero.')],
+ [t('Read the label','Lee la etiqueta'),t('The mail service created draft D18. The text is correct. Pick what this app is allowed to do next.', 'El servicio de correo creó el borrador D18. El texto es correcto. Elige qué puede hacer la app ahora.')],
+ [t('Tool access','Acceso a herramientas'),t('You approve the wording. This app can save drafts, but it has no send action.', 'Apruebas el texto. La app puede guardar borradores, pero carece de una acción para enviar.'),t('You approve the wording and authorize sending. The app submits D18 to the mail service.', 'Apruebas el texto y autorizas el envío. La app envía D18 al servicio de correo.')],
+ [t('Check the record','Verifica el registro'),t('D18 is still in Drafts. Log “prepared” and have dispatch send it. Try the other permission with the same text.', 'D18 sigue en Borradores. Anota “preparado” y pide a despacho que lo envíe. Prueba el otro permiso.'),t('Sent message M29 replaced D18. Log “sent.” To know the driver saw the change, ask for acknowledgment.', 'El mensaje enviado M29 sustituyó a D18. Anota “enviado”. Pide confirmación para saber si el conductor vio el cambio.')]
+ ],2,[('https://developers.google.com/workspace/gmail/api/guides/drafts',t('Gmail API · Drafts and sent messages','API de Gmail · Borradores y mensajes enviados'))]) %}
+<svg viewBox="0 0 640 330" aria-hidden="true">
+<defs>
+  <linearGradient id="dock-sky" x2="0" y2="1"><stop stop-color="#1a4267"/><stop offset="1" stop-color="#e19270"/></linearGradient>
+  <linearGradient id="dock-road" x2="0" y2="1"><stop stop-color="#142333"/><stop offset="1" stop-color="#39526b"/></linearGradient>
+  <linearGradient id="dock-box" x2=".1" y2="1"><stop stop-color="#eff6fa"/><stop offset="1" stop-color="#94badf"/></linearGradient>
+  <linearGradient id="dock-cab" x2=".7" y2="1"><stop stop-color="#ffdd68"/><stop offset="1" stop-color="#ff8e29"/></linearGradient>
+  <clipPath id="dock-clip"><rect width="640" height="330"/></clipPath>
+  <clipPath id="dock-type"><rect x="-280" width="278" height="38" data-k="0 0 0;.95 280 0"/></clipPath>
+</defs>
+<g clip-path="url(#dock-clip)">
+<g data-k="0 0 0;1 -59 0">
+<rect width="700" height="214" fill="url(#dock-sky)"/>
+<circle cx="330" cy="110" r="48" fill="#ffdfab"/>
+<path d="M0 128h120v-26h35v30h24v-20h90v12h30v16h20v-15h82v75H0Z" fill="#102541" opacity=".76"/>
+<rect y="180" width="720" height="150" fill="url(#dock-road)"/>
+<path d="M0 182H350M0 196H388" stroke="#587086" stroke-width="2"/>
+{% for i in range(3) %}
+<g transform="translate({{i*112-72}} 0)">
+<path d="M0 55H112V187H0" fill="#1b3550"/>
+<path d="M0 54H112 M0 104H112" stroke="#7197ad" stroke-width="4"/>
+<rect x="10" y="115" width="92" height="73" fill="#08192c"/>
+{% for y in range(119,180,7) %}<path d="M15 {{ y }}h82" stroke="#385975" stroke-width="5"/>{% endfor %}
+<text x="56" y="94" text-anchor="middle" class="digits" font-size="35" fill="{{ '#ffcf41' if i==2 else '#b5c7d7' }}">{% if i %}0{{ i+2 }}{% endif %}</text>
+{% if i==2 %}<path d="M8 188V112H104V188" stroke="#ffcf41" stroke-width="4" fill="none"/><path d="M12 190L-35 330M102 190L146 330" stroke="#d4ac60" stroke-width="3"/>{% endif %}
+</g>
+{% endfor %}
+<g data-k="0 16 245;1 72 245">
+<ellipse cx="125" cy="40" rx="141" ry="10" fill="#040d18" opacity=".68"/>
+<rect x="3" y="-2" width="240" height="21" fill="#142236" rx="4"/>
+<rect x="0" y="-68" width="173" height="77" rx="3" fill="url(#dock-box)" stroke="#92acc6" stroke-width="2"/>
+{% for i in range(9,169,8) %}<path d="M{{i}} -62v60" stroke="#759abc" opacity=".55" stroke-width="2"/>{% endfor %}
+<path d="M0 -24H173" stroke="#143255" stroke-width="29"/>
+<text x="85" y="-15" text-anchor="middle" font-size="26" class="digits">18 / 09:30</text>
+<path d="M177 7V-61Q211 -65 218 -42L226 -19L248 -11V15H178" fill="url(#dock-cab)"/>
+<path d="M196 -44H214L223 -20H196Z" fill="#103551"/><path d="M199 -41H212L214 -36H199" fill="#6da3be"/>
+<path d="M196 -14v17m-14 -58v51" stroke="#a35d21" stroke-width="2"/>
+<path d="M243 0h6v6h-6" fill="#fff9bc"/>
+{% for x in [22,55,164,224] %}
+<g transform="translate({{x}} 23)"><circle r="17" fill="#0a1725"/><circle r="9" fill="#aac2d8"/><circle r="4" fill="#294967"/></g>
+{% endfor %}
+</g>
+</g>
+<path d="M402 0H640V330H337Z" fill="#09172a"/>
+<g data-k="0 352 35;1 352 35 1;2 352 35 1;2.7 486 199 .1 0">
+<rect width="270" height="166" y="2" rx="9" fill="#061120"/>
+<rect width="270" height="160" rx="9" fill="#e7f3ff"/>
+<path d="M0 45h270" stroke="#adc6db" stroke-width="2"/>
+<path d="M20 14h30v21H20zM20 14l15 13 15-13" fill="none" stroke="#155483" stroke-width="2.5"/>
+<text x="65" y="33" fill="#0e3759" font-size="23">{{ t('Carrier','Transporte') }} · 18</text>
+<g transform="translate(14 60)"><g clip-path="url(#dock-type)"><text y="29" fill="#082848" font-size="27">{{ t('Use dock 4','Andén 4') }} · 09:30</text></g></g>
+<g data-fade="1 1.8"><rect x="15" y="107" width="237" height="40" rx="5" fill="#ffe5a4"/><text x="133" y="135" text-anchor="middle" font-size="24" fill="#593706">{{ t('Draft','Borrador') }} · D18</text></g>
+</g>
+<g data-fade="-1 0 .05 .4"><rect x="324" y="0" width="316" height="330" fill="#0c2036"/>
+<text x="351" y="78" font-size="24" fill="#91b8d6">{{ t('RECEIVING','RECEPCIÓN') }}</text>
+<text x="350" y="141" font-size="51" fill="#ffd76c">{{ t('Dock 4','Andén 4') }}</text>
+<path d="M352 164h250" stroke="#527995" stroke-width="2"/>
+<text x="351" y="215" class="digits" font-size="32">18 / 09:30</text>
+<text x="351" y="257" font-size="23">{{ t('Notify driver','Avisar al chofer') }}</text></g>
+<g data-fade=".52 1">
+<path d="M352 269H620" stroke="#547089" stroke-width="3" stroke-dasharray="6 5"/>
+{% for x in [386,586] %}
+<g transform="translate({{x}} 268)"><path d="M-29 -21h58v34h-58Z" fill="#0a1c33"/><path d="M-32 -15l5 27h54l5-27H15l-7 9H-8l-7-9Z" fill="#224565" stroke="#88a9c9" stroke-width="2.5"/>
+<text x="0" y="42" text-anchor="middle" font-size="21">{{ t('Drafts','Borradores') if loop.first else t('Sent','Enviados') }}</text></g>{% endfor %}
+</g>
+{% for route in [0,1] %}
+<g data-route="{{route}}">
+<g data-k="1 482 158 .4 0;1.3 419 212 1 1 -12;1.88 386 242 .9;2.5 386 242 .9;3 473 213 1 1 9;3.7 {{586 if route else 386}} 242 1">
+<path d="M-29 -18h58v36h-58Z" fill="#ffcf41"/><path d="M-29 -18L0 4l29-22" fill="none" stroke="#825411" stroke-width="3"/></g>
+<g data-fade="2.6 3.05">
+<rect x="347" y="33" width="275" height="132" rx="12" stroke="{{ '#51e5b1' if route else '#ffcf41' }}" stroke-width="2" fill="#102b43"/>
+<text x="484" y="80" text-anchor="middle" fill="{{ '#51e5b1' if route else '#ffcf41' }}" font-size="25">{{ t('Send authorized','Envío autorizado') if route else t('Draft only','Solo borrador') }}</text>
+<text x="484" y="130" text-anchor="middle" font-size="33" data-fade="3.6 4">{{ t('Sent · M29','Enviado · M29') if route else t('Draft · D18','Borrador · D18') }}</text>
+</g>
+</g>
+{% endfor %}
+</g></svg>
+{% endcall %}
+
+{% call film('decisions',
+ t('Who looks for another dock?', '¿Quién busca otro andén?'),
+ t('At 09:22, dock 4 closes. Truck 18 is eight minutes away. Both systems can check the yard map. Only dispatch can change a reservation.', 'Son las 09:22 y cierran el andén 4. Faltan ocho minutos para que llegue el camión 18. Ambos sistemas pueden consultar el patio. Solo despacho puede cambiar una reserva.'),
+ t('Who decides what to check after the closure?', '¿Quién decide qué consultar tras el cierre?'),
+ [t('Follow a fixed rule','Seguir una regla fija'),t('Let the model choose','Que el modelo elija')],[
+ [t('The plan','El plan'),t('Follow the dotted route from the gate to dock 4. The truck needs a refrigerated bay.', 'Sigue la línea punteada de la entrada al andén 4. El camión necesita un andén refrigerado.')],
+ [t('New evidence','Nuevo dato'),t('The yard reports a closure. A chat reply could describe it. Who should decide the next action?', 'El patio reporta un cierre. Un chat podría describirlo. ¿Quién debería elegir la siguiente acción?')],
+ [t('Same tools','Mismas herramientas'),t('The fixed rule says to alert dispatch on closure. The model can instead choose which bays to investigate. Try both.', 'La regla fija indica avisar a despacho. Otra opción es que el modelo elija qué andenes revisar. Prueba ambas.')],
+ [t('The next call','La siguiente consulta'),t('The workflow sends an alert to dispatch. A person must now check the other bays.', 'El flujo envía una alerta a despacho. Ahora una persona debe revisar los demás andenes.'),t('The model requests availability for dock 5 first. It is free but lacks refrigeration, so the model checks dock 6.', 'El modelo consulta primero el andén 5. Está libre pero no tiene refrigeración, así que consulta el 6.')],
+ [t('What changed?','¿Qué cambió?'),t('Dispatch has an alert and no alternative yet. A fixed workflow could also search bays if someone programmed that step.', 'Despacho tiene una alerta y aún no hay alternativa. El flujo fijo también podría buscar andenes si se programara ese paso.'),t('Dock 6 is free and cold. The agent proposes it. Dispatch must still approve and book it. Choosing a step and authorizing a change are separate decisions.', 'El andén 6 está libre y refrigerado. El agente lo propone. Despacho aún debe aprobarlo y reservarlo. Elegir un paso y autorizar un cambio son decisiones distintas.')]
+ ],2,[('https://www.anthropic.com/research/building-effective-agents',t('Anthropic · Workflows and agents','Anthropic · Flujos y agentes'))]) %}
+<svg viewBox="0 0 640 315" aria-hidden="true">
+<defs>
+ <pattern id="bay-lines" width="10" height="10" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><path d="M0 0V10" stroke="#426685" stroke-width="4"/></pattern>
+ <g id="bay-flake" stroke="#7ef3ff" stroke-width="3" fill="none" stroke-linecap="round">{% for i in range(6) %}<path transform="rotate({{i*60}})" d="M0 0V-16M-5 -12L0 -7L5 -12"/>{% endfor %}</g>
+</defs>
+<path fill="#122f48" d="M-10 185H108Q120 185 120 170V80Q120 50 150 50H600V248Q600 280 565 280H120Q106 280 106 251H-10Z"/>
+<path fill="none" stroke="#48708e" stroke-width="2" stroke-dasharray="15 9" d="M-5 218H588"/>
+<path fill="url(#bay-lines)" d="M0 161H130V183H0ZM0 251H105V273H0ZM130 265H580V278H130Z"/>
+<rect x="14" y="12" width="153" height="87" rx="8" fill="#1c405c" stroke="#67a3c9"/>
+<path stroke="#8ebdd8" stroke-width="6" stroke-dasharray="16 6" d="M34 89H152M34 21H152"/>
+<text x="90" y="63" text-anchor="middle" font-size="23">{{ t('Dispatch','Despacho') }}</text>
+{% for i in range(3) %}
+<g transform="translate({{249+i*146}} 0)">
+ <path d="M-60 0V82H60V0" fill="#234662" stroke="#5c89a7" stroke-width="2"/>
+ <rect x="-42" y="63" width="84" height="25" fill="#0b1a2f" stroke="#93b2c8" stroke-width="3"/>
+ <path stroke="#5e849d" stroke-width="4" d="M-38 71H38M-38 80H38M-55 92V175M55 92V175"/>
+ <text text-anchor="middle" font-size="36" x="0" y="48">{{i+4}}</text>
+ <g data-fade="{{ '-1 0 0.45 0.7' if i==0 else '2.35 2.65' if i==1 else '3.1 3.45' }}"{% if i %} data-route="1"{% endif %}>
+ {% if i != 1 %}<use href="#bay-flake" x="0" y="124"/>{% else %}<text text-anchor="middle" y="133" font-size="23" fill="#ffd378">{{t('Dry','Seco')}}</text>{% endif %}
+ </g>
+</g>
+{% endfor %}
+<path d="M74 218H195Q249 218 249 172V152" stroke="#ffcf41" fill="none" stroke-width="5" stroke-dasharray="8 8" data-fade="-1 0 0.45 1"/>
+<g data-k="0 38 218;.8 145 218"><rect x="-59" y="-21" width="86" height="42" rx="3" fill="#d6e9fd"/><rect x="30" y="-19" width="29" height="38" rx="6" fill="#faba38"/><path d="M46 -16V16" stroke="#122338" stroke-width="7"/><text fill="#132d4d" x="-31" y="9" font-size="26">18</text></g>
+<g data-k=".42 249 133 .1 0; .78 249 133 1.12 1;1 249 133"><circle r="32" fill="#612935" stroke="#ff9379" stroke-width="3"/><path d="M-13 -13L13 13M-13 13L13 -13" stroke="#ffa78b" stroke-width="8"/></g>
+<g data-route="0">
+ <path data-trace="2 3" d="M214 133H90V98" stroke="#ffca45" stroke-width="5" fill="none"/>
+ <g data-k="2 214 133 1 0;2.1 214 133;2.75 90 133;3 90 99;3.4 90 99 1 0"><circle r="10" fill="#ffca45"/></g>
+ <g data-fade="2.85 3.05"><rect x="13" y="11" width="155" height="89" fill="#3b3030" stroke="#ffca45" stroke-width="3" rx="8"/><text x="90" y="65" font-size="26" text-anchor="middle" fill="#ffcf41">{{t('Alert','Alerta')}}</text></g>
+ <text x="400" y="230" font-size="25" text-anchor="middle" fill="#ffdc8a" data-fade="3.2 3.8">{{t('Awaiting dispatch','En espera de despacho')}}</text>
+</g>
+<g data-route="1">
+ <g data-k="2 249 133 1 0;2.15 249 133;2.6 395 133;3 395 133;3.45 541 133;3.7 541 133 1 0"><circle r="39" stroke="#77daff" stroke-width="4" fill="#84e5ff1a"/><path d="M28 28l16 16" stroke="#77daff" stroke-width="8"/></g>
+ <path data-trace="3.35 3.95" d="M210 218H501Q541 218 541 177V156" fill="none" stroke="#51e5b1" stroke-linecap="round" stroke-width="5"/>
+ <text x="365" y="254" font-size="25" text-anchor="middle" fill="#61ecc1" data-fade="3.6 4">{{t('Proposed · 6','Propuesta · 6')}}</text>
+</g>
+</svg>
+{% endcall %}

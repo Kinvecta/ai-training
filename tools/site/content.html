@@ -81,7 +81,7 @@
 <a href="#worked">{{ t('Worked example','Ejemplo resuelto') }}</a>
 <a href="#{{ t('chapters','capítulos') }}">{{ t('Chapters','Capítulos') }}</a></nav>
 {{ watch(lesson) }}
-{% include 'scenes.html' %}
+{% include film_template %}
 <section class="sec">
 <h2>{{ lesson.case.title }}</h2>
 <p>{{ lesson.case.plain }}</p>
@@ -107,15 +107,20 @@
 </li>{% endfor %}</ul>
 {% elif page == 'playground' %}
 <p class="series">{{ t('Playground','Simulador') }} · {{ lesson.label }}</p>
+{% if film_template != "scenes.html" %}
+<h1>{{ lesson.nav }}</h1>
+<p>{{ t('Start the case and watch for the decision. Pick an action, then switch sides to see what would have changed.', 'Inicia el caso. Cuando se detenga, elige una acción. Después prueba la otra opción para comparar los resultados.') }}</p>
+{% else %}
 <h1>{{ lesson.case.title }}</h1>
 <p>{{ lesson.case.plain }}</p>
+{% endif %}
 <p class="linkrow"><a href="#diagram">{{ t('Explore the diagram','Explora el diagrama') }}</a>
 {% if lesson.key in ['2','4','8'] %}<a href="#compare">{{ t('Compare scores','Compara resultados') if lesson.key == '2' else t('Test the token limit','Prueba el límite de tokens') if lesson.key == '4' else t('Compare review times','Compara tiempos de revisión') }}</a>{% endif %}
 {% if lesson.key == '4' %}<a href="#finders">{{ t('Match six methods','Relaciona seis métodos') }}</a>{% endif %}
 <a href="#predict">{{ t('Test a prediction','Haz una predicción') }}</a>
 <a href="#missions">{{ t('Four challenges','Cuatro retos') }}</a>
 <a href="{{ lesson.url }}worksheet.pdf">{{ t('Practice on paper','Practica en papel') }} (PDF)</a></p>
-{% include 'scenes.html' %}
+{% include film_template %}
 {% if lesson.key in ['2','4','8'] %}<section class="sec" id="compare" data-replay="{{ lesson.key }}" hidden></section>{% endif %}
 {% if lesson.key == '4' %}{% include 'finders.html' %}{% endif %}
 <div id="predict">{{ experiment(lesson) }}</div>

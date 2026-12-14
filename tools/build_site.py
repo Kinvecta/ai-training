@@ -411,7 +411,11 @@ def build_language(es, courses, routes, labs, base, site):
         interactive = page in ("lesson", "playground")
         practice = page in ("lab", "labs", "glossary", "playground")
         finders = page == "playground" and lesson["key"] == "4"
+        film = f'films/{lesson["key"]}.html' if interactive else None
+        if film and not (THEME / film).exists():
+            film = None
         html = TEMPLATE.render(
+            film_template=film or "scenes.html",
             scene=scenes.get(lesson["key"]) if lesson else None,
             style=read(THEME / "site.css"),
             script=read(THEME / "site.js")
@@ -420,7 +424,7 @@ def build_language(es, courses, routes, labs, base, site):
             + ("\n" + read(THEME / "video.js") if interactive or page == "transcript" else "")
             + ("\n" + read(THEME / "workshop.js") if play else "")
             + ("\n" + read(THEME / "benchmark.js") if page == "home" else "")
-            + ("\n" + read(THEME / "scenes.js") if interactive else "")
+            + ("\n" + read(THEME / ("studio.js" if film else "scenes.js")) if interactive else "")
             + ("\n" + read(THEME / "missions.js") if missions else "")
             + ("\n" + read(THEME / "practice.js") if practice else "")
             + ("\n" + read(THEME / "finders.js") if finders else ""),
@@ -428,7 +432,7 @@ def build_language(es, courses, routes, labs, base, site):
             + ("\n" + read(THEME / "replay.css") if page in ("home", "playground") else "")
             + ("\n" + read(THEME / "paths.css") if page == "start" else "")
             + ("\n" + read(THEME / "workshop.css") if play else "")
-            + ("\n" + read(THEME / "scenes.css") if interactive else "")
+            + ("\n" + read(THEME / ("studio.css" if film else "scenes.css")) if interactive else "")
             + ("\n" + read(THEME / "missions.css") if missions else "")
             + ("\n" + read(THEME / "practice.css") if practice else "")
             + ("\n" + read(THEME / "finders.css") if finders else "")

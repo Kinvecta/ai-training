@@ -1,0 +1,269 @@
+// Every drawing, caption and decision is a function of one continuous playhead.
+// Normalized stage times let the learner rewind through motion, not just stills.
+(() => {
+  const t = (en, es) =>
+    document.documentElement.lang.startsWith("es") ? es : en;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const ease = (x) => x * x * (3 - 2 * x);
+  const between = (a, b, x) => a + (b - a) * x;
+
+  function track(el) {
+    const { k, fade, number, trace } = el.dataset;
+    if (k) {
+      const points = k
+        .split(";")
+        .filter((row) => row.trim())
+        .map((row) => {
+          const [time, x = 0, y = 0, scale = 1, alpha = 1, angle = 0] = row
+            .trim()
+            .split(/\s+/)
+            .map(Number);
+          return [time, x, y, scale, alpha, angle];
+        });
+      return (time) => {
+        const i = points.findIndex((p) => p[0] >= time);
+        const b = points[i] || points.at(-1);
+        const a = points[i - 1] || b;
+        const f = a === b ? 0 : ease((time - a[0]) / (b[0] - a[0]));
+        const v = (j) => between(a[j], b[j], f);
+        el.setAttribute(
+          "transform",
+          `translate(${v(1)} ${v(2)}) rotate(${v(5)}) scale(${v(3)})`,
+        );
+        el.setAttribute("opacity", v(4));
+      };
+    }
+    const [a, b, c, d] = (fade || trace || number)
+      .trim()
+      .split(/\s+/)
+      .map(Number);
+    const ratio = (time) => clamp((time - a) / (b - a));
+    if (number)
+      return (time) =>
+        (el.textContent = Math.round(between(c, d, ease(ratio(time)))));
+    if (trace) {
+      el.setAttribute("pathLength", "1");
+      el.setAttribute("stroke-dasharray", "1 1");
+      return (time) => el.setAttribute("stroke-dashoffset", 1 - ratio(time));
+    }
+    return (time) =>
+      el.setAttribute(
+        "opacity",
+        Math.min(
+          ratio(time),
+          d === undefined ? 1 : clamp((d - time) / (d - c)),
+        ),
+      );
+  }
+  for (const box of document.querySelectorAll(".film")) {
+    const table = box.querySelector(".film-table");
+    const one = (s) => table.querySelector(s),
+      all = (s) => Array.from(table.querySelectorAll(s));
+    const media = one(".seq-field"),
+      notes = all("[data-note]"),
+      buttons = all(".seq-switch button");
+    const max = notes.length - 1,
+      fork = Number(box.dataset.fork);
+    const seek = one("input"),
+      play = one("[data-play]"),
+      speed = one("[data-speed]");
+    const paths = all("[data-route]");
+    const tracks = all("[data-k],[data-fade],[data-number],[data-trace]").map(
+      track,
+    );
+    let hold = 0,
+      time = 0,
+      route = -1,
+      frame = 0,
+      previous = 0,
+      visible = -1,
+      lastPaint = -1;
+    const waiting = () => time === fork && route === -1;
+    const rate = () => Number(speed.value);
+    const zoom = one("[data-zoom]");
+    const dialog = document.createElement("dialog");
+    dialog.setAttribute("aria-label", box.querySelector("h2").textContent);
+    box.append(dialog);
+    function controls() {
+      box.toggleAttribute("data-playing", !!frame);
+      box.toggleAttribute("data-waiting", waiting());
+      const [icon, label] = frame
+        ? ["Ⅱ", t("Pause", "Pausa")]
+        : waiting()
+          ? ["↓", t("Choose", "Elige")]
+          : time >= max
+            ? ["↻", t("Replay", "Repetir")]
+            : time === 0
+              ? ["▶", t("Play", "Iniciar")]
+              : ["▶", t("Resume", "Seguir")];
+      play.textContent = icon + " " + label;
+      play.setAttribute("aria-label", label);
+      one("[data-prev]").disabled = time <= 0;
+      one("[data-next]").disabled = one("[data-end]").disabled = time === max;
+      if (
+        document.activeElement?.disabled &&
+        table.contains(document.activeElement)
+      )
+        play.focus({ preventScroll: true });
+    }
+    function select(value) {
+      route = value;
+      box.dataset.variant = String(route);
+      buttons.forEach((b, i) =>
+        b.setAttribute("aria-pressed", String(i === route)),
+      );
+      paths.forEach(
+        (el) =>
+          (el.style.display =
+            Number(el.dataset.route) === Math.max(0, route) ? "" : "none"),
+      );
+      visible = -1;
+    }
+    function draw() {
+      const stage = Math.floor(time);
+      const position = reduced.matches ? stage : time;
+      if (position !== lastPaint) {
+        for (const update of tracks) update(position);
+        lastPaint = position;
+      }
+      seek.value = time;
+      if (stage === visible) return;
+      visible = stage;
+      box.dataset.step = String(stage);
+      const current = notes[stage];
+      for (const note of notes) note.hidden = note !== current;
+      Array.from(current.querySelectorAll("span")).forEach(
+        (s, i) => (s.hidden = i !== Math.max(0, route)),
+      );
+      const label = stage + 1 + " / " + (max + 1);
+      one("[data-count]").textContent = label;
+      seek.setAttribute(
+        "aria-valuetext",
+        label + " · " + current.querySelector("b").textContent,
+      );
+      controls();
+    }
+    function stop() {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      controls();
+    }
+    function jump(n) {
+      stop();
+      hold = 0;
+      time = Math.max(0, Math.min(max, n));
+      if (time > fork && route === -1) select(0);
+      draw();
+      controls();
+    }
+    function tick(now) {
+      const n = Math.floor(time);
+      const dt = Math.min(100, now - previous) * rate();
+      previous = now;
+      // Hold briefly at each complete piece of evidence before the next move.
+      const next =
+        time + Math.max(0, dt - hold) / (n === max - 1 ? 3000 : 2700);
+      hold = Math.max(0, hold - dt);
+      if (Math.floor(next) > n) hold = 600;
+      if (route === -1 && next >= fork) time = fork;
+      else time = Math.min(next, max);
+      draw();
+      if (waiting() || time === max) {
+        stop();
+        if (
+          waiting() &&
+          one(".film-choice").getBoundingClientRect().bottom > innerHeight
+        )
+          one(".film-choice").scrollIntoView({
+            block: "end",
+            behavior: "instant",
+          });
+      } else frame = requestAnimationFrame(tick);
+    }
+    function start() {
+      stop();
+      hold = 0;
+      document.dispatchEvent(new CustomEvent("kin-play", { detail: box }));
+      previous = performance.now();
+      frame = requestAnimationFrame(tick);
+      controls();
+      if (!dialog.open && media.getBoundingClientRect().top < 55)
+        media.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+    function choose() {
+      buttons[0].focus({ preventScroll: true });
+      one(".film-choice").scrollIntoView({
+        block: "nearest",
+        behavior: "instant",
+      });
+    }
+    play.onclick = () => {
+      if (frame) return stop();
+      if (waiting()) return choose();
+      if (time === max) jump(0);
+      start();
+    };
+    buttons.forEach(
+      (b, i) =>
+        (b.onclick = () => {
+          const run = waiting() || !!frame || (time === 0 && !reduced.matches);
+          stop();
+          select(i);
+          draw();
+          if (run) start();
+        }),
+    );
+    one("[data-prev]").onclick = () => jump(Math.ceil(time) - 1);
+    one("[data-next]").onclick = () =>
+      waiting() ? choose() : jump(Math.floor(time) + 1);
+    one("[data-end]").onclick = () => jump(max);
+    one("[data-reset]").onclick = () => {
+      select(-1);
+      jump(0);
+    };
+    seek.oninput = () => jump(+seek.value);
+    seek.onkeydown = (e) => {
+      if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key))
+        return;
+      e.preventDefault();
+      jump(
+        ["ArrowLeft", "ArrowDown"].includes(e.key)
+          ? Math.ceil(time) - 1
+          : Math.floor(time) + 1,
+      );
+    };
+    const expand = zoom.getAttribute("aria-label");
+    zoom.onclick = () => {
+      if (dialog.open) return dialog.close();
+      dialog.append(table);
+      dialog.showModal();
+      zoom.setAttribute(
+        "aria-label",
+        (zoom.title = t("Close expanded view", "Cerrar vista ampliada")),
+      );
+      zoom.focus({ preventScroll: true });
+    };
+    dialog.onclose = () => {
+      box.querySelector("header").after(table);
+      zoom.setAttribute("aria-label", (zoom.title = expand));
+      zoom.focus({ preventScroll: true });
+    };
+    dialog.onclick = (e) => {
+      if (e.target === dialog) dialog.close();
+    };
+    document.addEventListener("kin-play", (e) => {
+      if (e.detail !== box && frame) stop();
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stop();
+    });
+    all("button[aria-label]").forEach(
+      (b) => (b.title = b.getAttribute("aria-label")),
+    );
+    select(-1);
+    draw();
+    table.hidden = false;
+    box.querySelector("details").open = false;
+  }
+})();
