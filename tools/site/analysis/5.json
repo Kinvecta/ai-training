@@ -1,0 +1,29 @@
+{
+  "en": {
+    "topic": "Marginal effect of a privacy control",
+    "question": "All 100 application logs hide phone numbers. A test API finds fictional numbers in the bodies of 30 requests and the headers of 12. Seven requests contain numbers in both places. If a filter removes numbers only from bodies before transmission, how many previously exposed requests become phone-free?",
+    "options": ["30 requests", "23 requests", "35 requests"],
+    "feedback": [
+      "The filter cleans 30 bodies. Seven of those requests still expose numbers through headers, so counting every cleaned body overstates the benefit.",
+      "Only the 30 minus seven requests with exposure confined to the body become clean. The receiving API still sees numbers in 12 requests.",
+      "Adding 30 and 12, then subtracting seven, counts all exposed requests before filtering. To find the reduction, subtract the residual exposures."
+    ],
+    "method": "|B ∖ H| = |B| − |B ∩ H|",
+    "interpretation": "B and H are sets of requests with numbers in bodies and headers respectively. Count requests in B outside H. The receiving API supplies evidence of transmission even when application logs omit the numbers.",
+    "limit": "Assume perfect body filtering, unchanged headers and no other location carrying a phone number. A clean request may still contain other sensitive data."
+  },
+  "es": {
+    "topic": "Efecto marginal de un control de privacidad",
+    "question": "Los 100 registros locales ocultan los teléfonos. Una API de prueba detecta números ficticios en el cuerpo de 30 solicitudes y en los encabezados de 12. Siete los llevan en ambos lugares. Al filtrar solo el cuerpo antes del envío, ¿cuántas solicitudes dejan de exponer teléfonos?",
+    "options": ["30 solicitudes", "23 solicitudes", "35 solicitudes"],
+    "feedback": [
+      "El filtro limpia 30 cuerpos. Siete de esas solicitudes aún exponen teléfonos en los encabezados. Contar todos los cuerpos filtrados exagera el beneficio.",
+      "De las 30 solicitudes afectadas, siete aún exponen teléfonos en sus encabezados. Al restarlas quedan 23. La API todavía recibe teléfonos en 12 solicitudes.",
+      "Sumar 30 y 12 y restar siete da el total de solicitudes que exponían teléfonos antes del filtro. Esa cifra es el punto de partida."
+    ],
+    "method": "|B ∖ H| = |B| − |B ∩ H|",
+    "interpretation": "B agrupa las solicitudes con teléfonos en el cuerpo y H las que los llevan en los encabezados. Cuenta las que pertenecen solo a B. La API receptora permite verificar lo transmitido aunque el registro local oculte los números.",
+    "limit": "Supón un filtro perfecto en el cuerpo, encabezados sin cambios y teléfonos ausentes del resto de la solicitud. Todavía podrían viajar otros datos sensibles."
+  },
+  "answer": 1
+}

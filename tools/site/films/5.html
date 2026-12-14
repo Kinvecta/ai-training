@@ -1,0 +1,117 @@
+{% from 'studio.html' import film with context %}
+{% call film('diagram', t('Where did the phone number go?', '¿A dónde llegó el número?'),
+  t('An airline uses AI to route customer calls. The service needs the flight code and the issue. Phone numbers must stay out of both the request and the log.',
+    'Una aerolínea usa IA para canalizar llamadas. El servicio necesita el código del vuelo y el motivo. El teléfono debe quedar fuera de la solicitud y del registro.'),
+  t('Where will the app remove the number?', '¿Dónde quitará el número la aplicación?'),
+  [t('When writing the log','Al guardar el registro'),t('When building the request','Al armar la solicitud')], [
+  [t('The call','La llamada'), t('A traveler reports a cancellation and leaves a callback number. The app will classify the call for the rebooking desk.',
+    'Una persona reporta una cancelación y deja un teléfono. La aplicación clasificará la llamada para el equipo de reservas.')],
+  [t('Local copy','Copia local'), t('The app reads all three fields from a local transcript. The contact center keeps the original so staff can call back.',
+    'La aplicación lee los tres datos de una transcripción local. El centro de atención conserva el original para devolver la llamada.')],
+  [t('The boundary','El límite'), t('A network rule allows connections only to the approved API. Docker containers normally allow outbound connections. Which fields will cross?',
+    'Una regla de red solo permite llamar a la API aprobada. Por defecto, Docker permite conexiones salientes. ¿Qué datos cruzarán?')],
+  [t('The request','La solicitud'), t('The app copies the transcript fields into the request. The airline has shared a phone number with a service that never needed it.',
+    'La aplicación copia todos los datos en la solicitud. El teléfono llega al servicio autorizado aunque no lo necesita.'),
+    t('The app builds the request from two allowed fields. The callback number stays in the original transcript.',
+    'La aplicación arma la solicitud con los dos datos permitidos. El teléfono permanece en la transcripción original.')],
+  [t('The response','La respuesta'), t('The API returns HTTP 200. The request succeeded even though it included a field the airline prohibits.',
+    'La API devuelve HTTP 200. La solicitud tuvo éxito aunque incluía un dato que la aerolínea prohíbe enviar.'),
+    t('The API returns HTTP 200. The service can classify this case using the flight code and issue alone.',
+    'La API devuelve HTTP 200. Con el código y el motivo basta para clasificar este caso.')],
+  [t('The audit','La auditoría'), t('The log hides the number after the API received it. Switch paths and compare the service copy. Both logs look identical.',
+    'El registro oculta el número después del envío. Cambia de opción y compara la copia del servicio. Los dos registros se ven iguales.'),
+    t('Both logs omit the number. To test what actually leaves the app, inspect the outgoing request with a fictional caller.',
+    'Ambos registros omiten el teléfono. Para comprobar qué sale de la aplicación, inspecciona la solicitud con una llamada ficticia.')]
+], 2, [('https://docs.docker.com/engine/network/','Docker · Networking'), ('https://aws.amazon.com/blogs/machine-learning/how-to-redact-pii-data-in-conversation-transcripts/', t('AWS · Transcript redaction','AWS · Ocultar datos en transcripciones'))]) %}
+<svg viewBox="0 0 600 352" aria-hidden="true" font-size="23">
+  <defs>
+    <linearGradient id="call-stock" x2="0" y2="1"><stop stop-color="#fffdfa"/><stop offset="1" stop-color="#d2e1ec"/></linearGradient>
+    <linearGradient id="call-sweep"><stop stop-color="#41d8ff" stop-opacity="0"/><stop offset="1" stop-color="#41d8ff" stop-opacity=".44"/></linearGradient>
+    <pattern id="call-seam" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7L7 0" stroke="#77e9ff" opacity=".55"/></pattern>
+  </defs>
+  <!-- The seam is the app's network boundary. The source record remains on the local side. -->
+  <path d="M300 13V261" stroke="#59daff" stroke-opacity=".16" stroke-width="16"/>
+  <rect x="292" y="13" width="16" height="248" fill="url(#call-seam)"/>
+  <path d="M300 13V261" stroke="#8deaff" stroke-width="2" data-trace="1 1.6"/>
+  <g text-anchor="middle">
+    <text x="145" y="33" fill="#91cfff">{{ t('In the container','En el contenedor') }}</text>
+    <text x="455" y="33" fill="#84e5ce">{{ t('Service copy','Copia del servicio') }}</text>
+  </g>
+
+  <path d="M46 50H244Q261 50 261 67V196a10 10 0 0 0 0 20v26q0 14-14 14H43q-14 0-14-14v-26a10 10 0 0 0 0-20V67Q29 50 46 50Z" fill="url(#call-stock)"/>
+  <path d="M29 94V66q0-16 16-16h200q16 0 16 16V94Z" fill="#61d7fa"/>
+  <!-- An audio waveform maps a caller's words to the three extracted fields. -->
+  <path fill="#0c3052" transform="translate(39 53) scale(.81)" d="M2 22L18 18L5 3L11 3L30 16L42 16Q51 18 51 21Q51 24 42 25L30 25L11 38H5L18 23L2 26Z"/>
+  {% for h in [4,7,5,12,7,5,8,17,12,5,3,7,4,5,8,5,7,13,9,4,7,16,11,5,4,9,6,12,10,6,3] %}
+    <path d="M93 {{72-h}}v{{h*2}}" transform="translate({{loop.index0 * 5}} 0)" stroke="#154161" stroke-width="2.8" stroke-linecap="round"/>
+  {% endfor %}
+  <g data-k="0 90 72 1 0;.05 90 72;1 246 72;1.07 246 72 1 0">
+    <rect x="-38" y="-21" width="38" height="42" fill="url(#call-sweep)"/>
+    <path d="M0 -22V22" stroke="#fff" stroke-width="4"/>
+  </g>
+  <path d="M43 206H247" stroke="#67809b" stroke-dasharray="4 4" stroke-width="1.5"/>
+  {% for x,w in [(56,3),(62,6),(73,2),(79,3),(85,1),(89,6),(98,2),(103,4),(112,1),(117,2),(122,6),(131,1),(136,4),(143,2),(148,7),(158,2),(164,3),(170,1),(174,7),(185,3),(192,1),(197,4),(204,2),(209,6),(218,2),(223,4),(230,3)] %}
+    <rect x="{{x}}" y="220" width="{{w}}" height="23" fill="#294766"/>
+  {% endfor %}
+
+  <rect x="338" y="50" width="234" height="206" rx="15" fill="#0d2b40" stroke="#378090" stroke-width="2"/>
+  <g fill="none" stroke="#47889d" stroke-width="2" stroke-dasharray="4 6">
+    {% for y in [99,133,167] %}<rect x="353" y="{{y}}" width="204" height="30" rx="6"/>{% endfor %}
+  </g>
+  <text x="455" y="81" class="digits" text-anchor="middle" fill="#bcdef5">/classify</text>
+  <g data-fade="-1 0 2.05 2.25">
+    <text x="455" y="235" text-anchor="middle" fill="#a7c4dc">{{ t('Waiting','En espera') }}</text>
+  </g>
+  <g data-k="1 299 148 .35 0;1.7 299 148;2.08 299 148;2.25 299 148 .5 0">
+    <circle r="24" fill="#51e5b1" stroke="#071626" stroke-width="4"/>
+    <path d="M-10 1l7 7 14-16" stroke="#082332" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  {% for label,c in [('KX 82','#87d4ff'),(t('Canceled','Cancelado'),'#87d4ff'),('555-0172','#ffa394')] %}
+    {% set i = loop.index0 %}
+    {% set y = 114 + i * 34 %}
+    <g transform="translate(145 {{ y }})">
+      {% if i == 2 %}<g data-route="0">{% endif %}
+      <g data-k="{{ 2.04+i*0.1 }};{{ 2.11+i*0.1 }} 0 0 1 0;{{ 2.51+i*0.1 }} 0 0 1 0;{{ 2.68+i*0.1 }}">
+      <rect x="-96" y="-15" width="192" height="30" rx="5" fill="{{c}}" data-fade="{{ 0.18 + 0.24 * i }} {{ 0.4 + 0.24 * i }}"/>
+      <text text-anchor="middle" fill="#092138" y="8" {% if i != 1 %}class="digits"{% endif %}>{{label}}</text>
+      </g>
+      {% if i == 2 %}</g>
+        <g data-route="1">
+          <rect x="-96" y="-15" width="192" height="30" rx="5" fill="{{c}}" data-fade=".66 .88"/>
+          <text text-anchor="middle" fill="#092138" y="8" class="digits">{{label}}</text>
+        </g>
+      {% endif %}
+    </g>
+    <g {% if i == 2 %}data-route="0"{% endif %}>
+      <g data-k="{{ 2.04+i*0.1 }} 145 {{ y }} 1 0;{{ 2.11+i*0.1 }} 145 {{y}};{{ 2.74+i*0.12 }} 455 {{y}}">
+        <rect x="-96" y="-15" width="192" height="30" rx="5" fill="{{c}}"/>
+        <text text-anchor="middle" fill="#092138" y="8" {% if i != 1 %}class="digits"{% endif %}>{{label}}</text>
+      </g>
+    </g>
+  {% endfor %}
+  <g data-route="1" data-fade="2.55 2.98">
+    <path d="M287 180L313 206M313 180L287 206" stroke="#ffcf41" stroke-width="5" stroke-linecap="round"/>
+    <text x="455" y="190" text-anchor="middle" fill="#97eccb">{{ t('Omitted','Omitido') }}</text>
+  </g>
+  <g data-k="3.05 455 229 .85 0;3.55 455 229">
+    <path d="M-84 0l8 8 15-16" fill="none" stroke="#51e5b1" stroke-width="4" stroke-linejoin="round"/>
+    <text x="-48" y="8" class="digits" fill="#74f2c2">HTTP 200</text>
+  </g>
+  <!-- Both requests yield the SAME redacted log, the closing clue. -->
+  <g transform="translate(300 308)">
+    <rect x="-269" y="-25" width="538" height="50" fill="#142c45" stroke="#527397" rx="9"/>
+    <text x="-251" y="8" fill="#afc9e6">{{ t('Log','Registro') }}</text>
+    <text x="-85" y="8" fill="#a7c4dc" data-fade="-1 0 3.52 3.96">{{ t('Awaiting response','Sin respuesta aún') }}</text>
+    <text x="-85" y="8" class="digits" data-fade="4.05 4.46">KX 82 · 200 · ***-****</text>
+    <g data-k="3.47 156 -79 0 0;3.67 81 -62 .8;3.98 51 0 1;4.12 51 0 .6 0">
+      <circle r="17" fill="#51e5b1"/>
+      <path d="M-8 0l6 6 11-12" stroke="#0d2b40" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" fill="none"/>
+    </g>
+  </g>
+  <g fill="none" stroke-width="3" data-fade="4.5 4.85">
+    <path d="M483 281V259Q483 250 499 250H553Q564 250 564 239V196" stroke="#ffcf41"/>
+    <rect x="350" y="164" width="210" height="36" rx="8" stroke="#ffcf41"/>
+    <rect x="399" y="289" width="136" height="38" rx="7" stroke="#ffcf41"/>
+  </g>
+</svg>
+{% endcall %}
