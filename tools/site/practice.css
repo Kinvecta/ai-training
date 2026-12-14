@@ -1,0 +1,50 @@
+/* Show each term and its definition together. With no script the glossary
+   retains the same reading order and lab tables can scroll horizontally. */
+.study-field { display:none; }
+@media screen and (max-width:760px) {
+  :is(.page-glossary,.page-lab) .table-wrap:not(:has(.study-table)) th { min-width:8rem; }
+  :is(.page-glossary article table,.page-lab .study-table) :is(tbody,tr,td),
+  :is(.page-glossary article table,.page-lab .study-table) {
+    display:block; width:100%; min-width:0; max-width:100%; text-align:left;
+  }
+  :is(.page-glossary article table,.page-lab .study-table) thead {
+    position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden;
+  }
+  :is(.page-glossary article table,.page-lab .study-table) tbody tr {
+    padding: .8rem; border-bottom:1px solid var(--line);
+  }
+  :is(.page-glossary article table,.page-lab .study-table) tbody tr:last-child { border-bottom:0; }
+  :is(.page-glossary article table,.page-lab .study-table) tbody td {
+    padding:0; border:0; font-size:1rem; overflow-wrap:anywhere;
+  }
+  :is(.page-glossary article table,.page-lab .study-table) td + td { margin-top:.45rem; }
+  .page-glossary article tbody td:first-child, .page-glossary article tbody td:first-child strong { color:var(--gold); font-weight:700; }
+  .page-glossary article td a { display:inline-block; padding:.3rem 0; }
+  .study-field {
+    display:block; color:var(--steel); font-weight:700; font-size:.85rem; margin-bottom:.1rem;
+  }
+  .page-lab .study-table td.study-empty { display:none; }
+  .page-lab .study-short .study-field { display:inline-block; min-width:6.5rem; padding-right:.75rem; }
+  .page-lab article :is(pre,pre code) { white-space:pre-wrap; overflow-wrap:anywhere; }
+}
+.code-tools {
+  display:flex; align-items:center; gap:.55rem; flex-wrap:wrap;
+  padding:.4rem .75rem; background:var(--panel2); color:var(--muted);
+  border:1px solid var(--line); border-bottom:0;
+  border-radius:var(--r2) var(--r2) 0 0; font:650 .83rem/1.4 var(--sans);
+}
+.code-tools + pre { border-radius:0 0 var(--r2) var(--r2); }
+.code-tools button, .controls .next-run {
+  border:1px solid #527395; background:#142e4c; color:#edf4ff;
+  border-radius:10px; cursor:pointer; min-height:44px;
+  font:650 .95rem/1.4 var(--sans); padding:.5rem .8rem; max-width:100%;
+}
+.code-tools button { margin-left:auto; }
+.code-tools [role=status]:empty { display:none; }
+.code-tools [role=status] { color:var(--mint); }
+.code-tools button:hover, .controls .next-run:hover { border-color:var(--gold); }
+.controls .next-run { margin-top:.6rem; scroll-margin-bottom:1rem; }
+.trace .prediction-status { display:block; color:var(--steel); font-weight:650; }
+@media print {
+  .code-tools,.trace .prediction-status { display:none; }
+}

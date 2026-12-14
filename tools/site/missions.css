@@ -39,3 +39,6 @@
   .missions .mission-print { display:block; white-space:pre-wrap; overflow-wrap:anywhere; margin:.6rem 0; }
   .missions .mission { break-inside:avoid; }
 }
+.share-result:empty {display:none}
+.share-result {overflow-wrap:anywhere;color:var(--mint)}
+.mission-nav {scroll-margin-top:5rem}

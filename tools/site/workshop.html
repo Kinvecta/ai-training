@@ -5,7 +5,7 @@
   <div class="kw-round kw-type-{{ key }}" data-key="{{ item.answer }}">
     <div class="kw-head">
       <h2 tabindex="-1">{{ item.title }}</h2>
-      <span class="kw-index">{{ loop.index }} {{ t('of','de') }} {{ loop.length }}</span>
+      <span class="kw-index" data-of="{{ t('of','de') }}">{{ loop.index }} {{ t('of','de') }} {{ loop.length }}</span>
     </div>
     <div class="kw-meter" aria-hidden="true">
       {% for tick in workshop %}<i></i>{% endfor %}
@@ -66,17 +66,32 @@
       <a href="{{ item.lesson.url }}">{{ item.lesson.label }} · {{ item.title }}</a>
     </details>
     <div class="kw-response" hidden>
-      <p tabindex="-1"><strong data-yes="{{ t('Correct. You kept the room provisional.','Acertaste. Dejaste claro que la sala puede cambiar.') if key == '3' else t('Correct','Acertaste') }}" data-no="{{ t('Check the revised draft','Revisa el borrador corregido') if key == '3' else t('Better choice','Mejor opción') }}"></strong>{{ item.explanation }}</p>
-      <button type="button" class="kw-go">{{ t('See results','Ver resultados') if loop.last else t('Next decision','Siguiente decisión') }} <span aria-hidden="true">→</span></button>
+      <p tabindex="-1"><strong data-yes="{{ t('Correct. You kept the room provisional.','Acertaste. Dejaste claro que la sala puede cambiar.') if key == '3' else t('Correct','Acertaste') }}" data-no="{{ t('Check the revised draft','Revisa el borrador corregido') if key == '3' else t('Better choice','Mejor opción') }}"></strong><span class="kw-why">{{ item.explanation }}</span></p>
+      <button type="button" class="kw-go"><span data-next-label>{{ t('Next decision','Siguiente decisión') }}</span> <span aria-hidden="true">→</span></button>
     </div>
   </div>
   {% endfor %}
   <div class="kw-result" hidden>
     <h2 tabindex="-1">{{ t('Your decisions','Tus decisiones') }} · <span></span></h2>
-    <p class="kw-review">{{ t('Revisit these decisions in the lessons.','Repasa estas decisiones en las lecciones.') }}</p>
-    <div class="kw-links"></div>
+    <p class="kw-first" hidden>{{ t('First attempt','Primer intento') }} · <span></span></p>
+    <p class="kw-review">{{ t('Compare your choices with the corrections. Use Back after a lesson to return to this review.', 'Compara tus respuestas con las correcciones. Al terminar una lección, usa Atrás para volver a este repaso.') }}</p>
     <p class="kw-perfect">{{ t('You got every question right. Try the hands-on labs next.','Acertaste en todas las preguntas. Continúa con los laboratorios.') }} <a href="{{ home }}labs/">{{ t('Explore the labs','Explora los laboratorios') }}</a></p>
-    <button type="button" class="kw-go">{{ t('Play again','Volver a jugar') }} <span aria-hidden="true">↻</span></button>
+    <div class="kw-actions">
+      <input type="button" class="kw-go kw-retry" value="{{ t('Retry missed decisions','Reintentar solo los errores') }}">
+      <button type="button" class="kw-go kw-restart">{{ t('Start over','Volver a empezar') }} <span aria-hidden="true">↻</span></button>
+    </div>
+    <div class="kw-links" data-end="{{ t('See results','Ver resultados') }}" data-retry="{{ t('Retry','Reintento') }}"></div>
+    <template>
+      <article class="kw-item">
+        <h3></h3>
+        <p class="kw-prompt"></p>
+        <dl>
+          <dt>{{ t('Your choice','Tu respuesta') }}</dt><dd class="kw-picked"></dd>
+          <dt>{{ t('Correction','Corrección') }}</dt><dd class="kw-correct"></dd>
+        </dl>
+        <details><summary>{{ t('Why this works','Por qué funciona') }}</summary><p></p></details>
+      </article>
+    </template>
   </div>
 </section>
 {% endmacro %}

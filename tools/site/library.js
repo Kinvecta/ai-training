@@ -125,6 +125,13 @@
       });
       const controls = routes[i].querySelector(".route-actions");
       controls.hidden = false;
+      // Choosing a lesson starts the selected path. Browsing the tabs alone
+      // never changes the learner's saved path or completion record.
+      routes[i].addEventListener("click", e => {
+        if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        if (!e.target.closest(".route-start, [data-id] a")) return;
+        save({...load(), route: i + 1});
+      });
       controls.querySelector("button").onclick = () => {
         const current = load();
         save({...current,route:current.route === i + 1 ? 0 : i + 1});
@@ -133,6 +140,45 @@
     });
     choose();
     window.addEventListener("hashchange", choose);
+  }
+  // Keep the original full-course destinations, including the corresponding
+  // transcript/worksheet, as secondary links. Paths always open lesson pages.
+  const courseNav = document.querySelector("nav.prevnext");
+  const pathNext = document.querySelector(".next-in-path");
+  const pathNav = document.createElement("nav");
+  pathNav.className = "path-neighbors";
+  pathNav.hidden = true;
+  courseNav?.before(pathNav);
+  function pathNeighbors(path, forward) {
+    if (!courseNav || !track || !pathNext) return;
+    const order = path?.dataset.order || "";
+    const position = order.indexOf(track.dataset.last);
+    const active = position >= 0;
+    courseNav.classList.toggle("course-neighbors", active);
+    courseNav.classList.toggle("prevnext", !active);
+    pathNav.classList.toggle("prevnext", active);
+    pathNav.hidden = !active;
+    if (!active) return;
+    const name = path.textContent;
+    pathNav.setAttribute("aria-label", name);
+    const label = (link, direction, text) => {
+      const small = document.createElement("small");
+      small.textContent = direction;
+      link.replaceChildren(small, text);
+    };
+    const sibling = id => document.querySelector('.eplist [data-lesson="' + id + '"]');
+    const previous = sibling(order[position - 1]);
+    const next = sibling(order[position + 1]);
+    const back = document.createElement("a");
+    back.href = (previous || path).href;
+    label(back, "← " + (previous ? t("Previous", "Anterior") : t("Your path", "Tu ruta")),
+      previous?.title || name);
+    pathNext.className = "next-in-path next";
+    pathNext.hidden = false;
+    pathNext.href = (next || forward).href;
+    const direction = next ? t("Next", "Siguiente") + " · " + name : name;
+    label(pathNext, direction + " →", next?.title || forward.textContent.replace(/ →$/, ""));
+    pathNav.replaceChildren(back, pathNext);
   }
   function pathStatus(state) {
     routes.forEach((route,i) => {
@@ -161,12 +207,13 @@
       }
     });
     if (!pinned) return;
-    const pathNext = document.querySelector(".next-in-path");
-    if (pathNext) pathNext.hidden = true;
     const paths = [...pinned.querySelectorAll("[data-order]")];
     const path = paths[state.route-1];
     pinned.hidden = !path;
-    if (!path) return;
+    if (!path) {
+      pathNeighbors(null);
+      return;
+    }
     paths.forEach(link => link.hidden = link !== path);
     const order = [...path.dataset.order];
     const pending = order.filter(id => !state.done.includes(id));
@@ -182,11 +229,7 @@
       forward.href = path.href;
       forward.textContent = t("Final activity","Actividad final") + " →";
     }
-    if (pathNext && state.done.includes(track.dataset.last)) {
-      pathNext.hidden = false;
-      pathNext.href = forward.href;
-      pathNext.textContent = forward.textContent;
-    }
+    pathNeighbors(path, forward);
   }
   function refresh(state) {
     pathStatus(state);
@@ -357,7 +400,7 @@
   // These anchors refer to the same content in both editions.
   function languageLinks() {
     const hash = location.hash;
-    const shared = /^#(clip-\d+|route-[1-5]|diagram|decisions|missions|worked|compare|predict|browse|run-[0-3])$/.test(hash);
+    const shared = /^#(clip-\d+|route-[1-5]|diagram|decisions|missions|task-[1-4]|worked|compare|predict|browse|run-[0-3])$/.test(hash);
     for (const link of document.querySelectorAll(".topbar a[hreflang]"))
       link.hash = shared && document.getElementById(hash.slice(1)) ? hash : "";
   }

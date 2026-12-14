@@ -6,27 +6,34 @@
 <div class="seq-scenario"><strong>{{ question }}</strong>
 <div class="seq-switch" role="group" aria-label="{{ question }}" hidden>{% for choice in choices %}<button type="button" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ choice }}</button>{% endfor %}</div></div>
 <div class="seq-field">{{ caller() }}</div>
-<div class="seq-player" hidden>
-<button type="button" data-play>▶ {{ t('Play','Reproducir') }}</button>
-<button type="button" data-prev aria-label="{{ t('Previous step','Paso anterior') }}">←</button>
-<button type="button" data-next aria-label="{{ t('Next step','Siguiente paso') }}">→</button>
+<div class="seq-player" hidden role="group" aria-label="{{ t('Playback','Reproducción') }}">
+<div class="seq-timeline">
 <input type="range" aria-label="{{ t('Step','Paso') }}" min="1" max="{{ notes|length }}" value="1">
 <span data-count></span>
-<button type="button" data-reset aria-label="{{ t('Reset','Reiniciar') }}">↺</button></div>
+</div>
+<div class="seq-buttons">
+<button type="button" data-prev aria-label="{{ t('Previous step','Paso anterior') }}">←</button>
+<button type="button" data-play><span aria-hidden="true">▶</span> <span data-action>{{ t('Play','Reproducir') }}</span></button>
+<button type="button" data-next aria-label="{{ t('Next step','Siguiente paso') }}">→</button>
+<button type="button" data-end aria-label="{{ t('Skip to the end','Ir al final') }}"><svg width="19" height="19" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M3 3v14l10-7zM14 3h2v14h-2z"/></svg></button>
+<button type="button" data-reset aria-label="{{ t('Reset','Reiniciar') }}">↺</button>
+<select data-speed aria-label="{{ t('Playback speed','Velocidad de reproducción') }}">
+<option value="0.5">0.5×</option><option selected value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option>
+</select>
+</div>
+</div>
 <div class="seq-note" aria-live="polite" aria-atomic="true">
 {% for row in notes %}<div data-note {{ 'hidden' if not loop.first }}><b>{{ row[0] }}</b>
-<span>{% if row|length == 5 %}<em>{{ row[1] }}</em>{% endif %}{{ row[-2] }}</span><span hidden>{% if row|length == 5 %}<em>{{ row[2] }}</em>{% endif %}{{ row[-1] }}</span></div>{% endfor %}
+<span>{% if row|length == 5 %}<em>{{ row[1] }}</em> · {% endif %}{{ row[-2] }}</span><span hidden>{% if row|length == 5 %}<em>{{ row[2] }}</em> · {% endif %}{{ row[-1] }}</span></div>{% endfor %}
 </div>
-{% if lesson.key != '1' %}
 <details class="seq-compare">
 <summary>{{ t('Compare both paths','Compara las dos opciones') }}</summary>
 {% for choice in choices %}
 {% set n = loop.index %}
 <h3>{{ choice }}</h3>
-<ol>{% for row in notes %}<li><b>{{ row[0] }} · {{ row[n] }}</b> {{ row[n + 2] }}</li>{% endfor %}</ol>
+<ol>{% for row in notes %}<li><b>{{ row[0] }}{% if row|length == 5 %} · {{ row[n] }}{% endif %}</b> {{ row[n + 2] if row|length == 5 else row[n] }}</li>{% endfor %}</ol>
 {% endfor %}
 </details>
-{% endif %}
 </section>
 {% endmacro %}
 {% if lesson.key == '1' %}
@@ -67,9 +74,6 @@
 {% else %}
 {% call player(scene.title,scene.question,scene.choices,scene.steps,'diagram') %}
 <svg class="seq-art" viewBox="0 0 336 132" aria-hidden="true" hidden></svg>
-<div class="seq-index" hidden aria-hidden="true">
-{% for row in scene.steps %}<i data-node="{{ loop.index0 }}"></i>{% endfor %}
-</div>
 <noscript>{{ scene.choices[0] }}</noscript>
 {% endcall %}
 {% endif %}

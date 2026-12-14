@@ -22,11 +22,19 @@ const base = process.env.COURSE_URL || "http://127.0.0.1:8000/";
       }
     }
     await p.goto(base+"start/#route-3");
-    await p.locator(".route:visible button").click();
+    // Starting a path must be enough. No separate Save click is required.
     await p.locator(".route:visible .route-start").click();
     for (const id of "157ab") {
       assert.equal(new URL(p.url()).pathname.endsWith("/sessions/"+id+"/"),true);
       assert.equal(await p.locator("[data-complete]").isChecked(),false);
+      if (id === "1") {
+        assert.match(await p.locator(".prevnext .next").getAttribute("href"),/sessions\/5\//);
+        assert.match(await p.locator(".course-neighbors .next").getAttribute("href"),/sessions\/2\//);
+      }
+      if (id === "5") {
+        assert.match(await p.locator(".prevnext a").first().getAttribute("href"),/sessions\/1\//);
+        assert.match(await p.locator(".prevnext .next").getAttribute("href"),/sessions\/7\//);
+      }
       await p.locator("[data-finish]").click();
       assert.ok(await p.locator("[data-complete]").isChecked());
       assert.equal(await p.locator(".path-continue").getAttribute("href"),
@@ -42,6 +50,22 @@ const base = process.env.COURSE_URL || "http://127.0.0.1:8000/";
     await p.goto(base);
     assert.ok(await p.locator(".saved-path").isHidden());
     assert.equal(await p.locator("[data-complete]:checked").count(),5);
+    // Choosing an individual session also follows the path, even when it
+    // reverses the course order. The language switch retains that decision.
+    await p.goto(base+"es/start/#route-4");
+    await p.locator(".route:visible [data-id='8'] a").click();
+    assert.match(await p.locator(".prevnext .next").getAttribute("href"),/es\/sessions\/6\//);
+    await p.locator(".switch").click();
+    assert.match(await p.locator(".prevnext .next").getAttribute("href"),/sessions\/6\//);
+    assert.match(await p.locator(".prevnext a").first().getAttribute("href"),/sessions\/3\//);
+    await p.goto(base+"start/#route-3");
+    const pin = p.locator(".route:visible button");
+    assert.equal(await pin.getAttribute("aria-pressed"), "false");
+    await pin.click();
+    assert.equal(await pin.getAttribute("aria-pressed"), "true");
+    await pin.click();
+    await p.goto(base+"sessions/1/");
+    assert.match(await p.locator(".prevnext .next").getAttribute("href"),/sessions\/2\//);
     await p.goto(base+"course/");
     const find = p.locator(".shelf-tools input");
     await find.fill("safely");

@@ -82,6 +82,15 @@ const root = process.env.COURSE_URL || "http://127.0.0.1:8000/";
           assert(notes.includes(language ? "Respuesta razonada" : "Worked answer"));
           assert(notes.includes(await panel.locator(".solution > p").first().textContent()));
           await result.delete();
+          await page.goto(lesson + view + "#task-3");
+          assert.equal(await panel.locator(".mission:visible").getAttribute("id"), "task-3");
+          await page.evaluate(() => Object.defineProperty(navigator, "clipboard", {configurable:true, value:{writeText: value => window.copied = value}}));
+          await panel.locator("[data-share]").click();
+          assert.equal(await page.evaluate(() => window.copied), lesson + view + "#task-3");
+          await tabs.last().click();
+          await panel.locator("[data-share]").click();
+          assert.equal(await page.evaluate(() => window.copied), lesson + view + "#task-4");
+          await tabs.first().click();
           assert.deepEqual(errors, []);
         }
       }

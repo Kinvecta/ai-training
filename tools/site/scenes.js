@@ -93,7 +93,7 @@
               yy = y + Math.floor(i / 10) * 18;
             reveal(
               rect(x, yy, 14, 14, !passed ? ink : i < passed ? mint : red, passed ? "none" : muted, 3),
-              i * 18,
+              i * 43,
             );
             if (passed && i >= passed) line(`M${x + 4} ${yy + 4}l6 6m-6 0 6-6`, navy, 1.5);
           }
@@ -200,8 +200,12 @@
           text(66, y + 18, name, navy, 15);
           if (omit) line(`M13 ${y + 12}h107`, navy, 2.3);
           if (step >= 2 && !omit) {
-            reveal(rect(157, y, 45, 24, i === 3 ? red : mint), i * 65);
-            line(`M166 ${y + 12}h27`, ink, 3);
+            const field = rect(157, y, 45, 24, i === 3 ? red : mint);
+            const value = line(`M166 ${y + 12}h27`, ink, 3);
+            if (step === 2) {
+              reveal(field, i * 230 + 470);
+              reveal(value, i * 230 + 470);
+            }
           }
         });
         if (step === 1) {
@@ -227,7 +231,8 @@
         for (let i = 0; i < 5; i++) {
           const x = 95 + i * 6,
             y = 12 + i * 4;
-          reveal(rect(x, y, 38, 43, ink, step >= 1 ? steel : muted, 4), i * 44);
+          const sheet = rect(x, y, 38, 43, ink, step >= 1 ? steel : muted, 4);
+          if (step === 1) reveal(sheet, i * 70);
         }
         line("M127 40h22m-22 9h17m-17 9h20", steel);
         text(126, 95, step >= 2 ? "v2" : t("5 files", "5 archivos"), step >= 2 ? gold : white);
@@ -313,8 +318,8 @@
           rect(122, 25, 118, 101, "#243e57", gold, 6);
           for (let i = 0; i <= 4; i++) text(63 + i * 59, 18, 8 + i, i >= 1 && i <= 3 ? gold : steel, 15);
           ["Ari", "Sol", "Luz"].forEach((name, i) => text(27, 49 + 32 * i, name, white));
-          reveal(rect(63, 34, 236, 19, mint));
-          reveal(rect(181, 66, 118, 19, steel), 70);
+          rect(63, 34, 236, 19, mint);
+          rect(181, 66, 118, 19, steel);
           const pending = rect(63, 98, 236, 19, "none", step === 4 ? gold : muted);
           pending.setAttribute("stroke-dasharray", "5 4");
           text(181, 113, step === 4 ? t("Morning?", "¿Por la mañana?") : "?", gold, 15);
@@ -342,7 +347,8 @@
         ].forEach(([hour, y], index) => {
           const active = Number(moved) === index;
           const cancelled = active && step >= 3 && !moved;
-          reveal(rect(222, y, 102, 32, active && !cancelled ? accent : navy, active ? accent : muted));
+          const slot = rect(222, y, 102, 32, active && !cancelled ? accent : navy, active ? accent : muted);
+          if (step === 1 && moved && active) reveal(slot);
           text(273, y + 23, hour + ":00", active && !cancelled ? navy : steel, 18);
           if (cancelled) line(`M234 ${y + 16}h79`, red, 3);
         });
@@ -386,39 +392,142 @@
         break;
       }
     }
+    // Carry a marker only along the active connection. A denied action stops at the check.
+    function travel(d, color = gold, delay = 0) {
+      const marker = dot(0, 0, 5, color, navy);
+      marker.setAttribute("class", "seq-moving");
+      marker.style.offsetPath = 'path("' + d + '")';
+      marker.style.animationDelay = delay + "ms";
+    }
+    function focus(x, y, w, h, delay = 0, color = gold) {
+      const ring = rect(x, y, w, h, "none", color, 6);
+      reveal(ring, delay, "seq-emphasis");
+    }
+    switch (lesson) {
+      case "2":
+        if (step === 1 || step === 3) travel("M118 75 Q138 75 149 31", accent);
+        if (step === 4) focus(147, alt ? 5 : 66, 186, 59);
+        break;
+      case "3":
+        if (step < 3) {
+          travel("M128 62H205", gold);
+          if (alt) travel("M128 91H205", mint, 350);
+          focus(204, 75, 109, 30, 750, alt ? "#12765a" : "#c2472a");
+        } else [0, 1, 2].forEach((i) => travel("M136 " + (56 + i * 24) + "h59", alt ? mint : red, i * 270));
+        break;
+      case "4":
+        if (step === 1 || step === 2) travel(alt ? "M264 52V84" : "M" + (31 + 62 * (step - 1)) + " 33h62");
+        if (step === 3) focus(3, 5, 179, 49, 120, mint);
+        if (step === 4 && alt) focus(226, 74, 76, 29);
+        if (step === 5) travel(alt ? "M220 81H182" : "M192 81H225", mint);
+        break;
+      case "5":
+        if (step === 1) focus(131, 22, 96, 86);
+        if (step === 2)
+          for (let i = 0; i < (alt ? 3 : 4); i++)
+            travel("M116 " + (22 + i * 29) + "h60", i === 3 ? red : mint, i * 230);
+        if (step === 3) focus(260, 27, 74, 78, 0, mint);
+        if (step === 4) travel(alt ? "M203 63H264" : "M203 63H224", alt ? mint : red);
+        break;
+      case "6":
+        if (step === 1) travel("M62 44H101");
+        if (step === 2) travel("M150 45H190");
+        if (step === 3) travel("M208 17V64", alt ? red : mint);
+        if (step === 4) travel("M220 43H237", alt ? red : mint);
+        if (step === 5) {
+          if (alt) focus(232, 29, 26, 28, 0, red);
+          else travel("M256 43H297", mint);
+        }
+        break;
+      case "7":
+        if (step === 1) travel("M52 59H126");
+        if (step === 2) travel("M186 52H204Q213 52 213 43V32H" + (alt ? 232 : 277), alt ? red : mint);
+        if (step === 3) travel("M186 70H204Q213 70 213 79V99H232", red);
+        if (step === 4) focus(110, 92, 99, 38);
+        break;
+      case "8":
+        if (!alt) {
+          if (step === 1)
+            for (let i = 0; i < 5; i++) travel("M70 " + (16 + i * 24) + " Q92 65 120 65", mint, i * 175);
+          if (step === 2) travel("M160 65H220", mint);
+          if (step > 2) focus(299, 39, 32, 48, 0, step === 3 ? gold : mint);
+        } else if (step > 0) {
+          const y = step === 1 ? 44 : step === 2 ? 75 : 108;
+          travel("M122 " + y + "H240", step === 1 ? mint : step === 2 ? red : gold);
+        }
+        break;
+      case "A":
+        if (step === 1) {
+          if (alt) travel("M224 54V100");
+          else focus(218, 36, 110, 40, 0, mint);
+        }
+        if (step === 2) travel("M119 56H210");
+        if (step === 3) travel("M216 76H179", alt ? red : mint);
+        if (step === 4) focus(218, alt ? 76 : 36, 110, 40, 0, alt ? gold : mint);
+        break;
+      case "B":
+        if (step === 1 || step === 2) {
+          travel("M135 20H66V42", mint);
+          travel("M201 20H270V34", mint, 300);
+        }
+        if (step === 3) {
+          focus(24, 80, 84, 18, 0, mint);
+          focus(242, 80, 56, 20, 390, alt ? mint : gold);
+        }
+        if (step === 4) travel("M234 86H180", alt ? mint : red);
+        break;
+    }
+
     svg.replaceChildren(frame);
     svg.removeAttribute("hidden");
   }
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   for (const box of document.querySelectorAll(".sequence")) {
     const one = (selector) => box.querySelector(selector);
     const all = (selector) => box.querySelectorAll(selector);
     const notes = all("[data-note]");
     const range = one('input[type="range"]');
+    const speed = one("[data-speed]");
     const last = notes.length - 1;
     const play = one("[data-play]");
+    const art = one(".seq-art");
     let step = 0,
       variant = 0,
-      timer;
+      elapsed = 0,
+      frame = 0,
+      started = 0,
+      duration = 0,
+      rate = 1;
     for (const el of all("[data-alt]")) el.dataset.base = el.textContent;
-    function draw() {
-      range.value = step + 1;
-      one("[data-count]").textContent = step + 1 + " / " + notes.length;
-      play.textContent = timer
-        ? t("Ⅱ Pause", "Ⅱ Pausa")
+    for (const el of all(".seq-buttons [aria-label]")) el.title = el.getAttribute("aria-label");
+    function controls() {
+      const label = frame
+        ? t("Pause", "Pausar")
         : step === last
-          ? t("↻ Replay", "↻ Repetir")
-          : t("▶ Play", "▶ Reproducir");
-      one("[data-prev]").disabled = !step;
-      one("[data-next]").disabled = step === last;
-      const changed = box.dataset.step !== String(step) || box.dataset.variant !== String(variant);
+          ? t("Replay", "Repetir")
+          : elapsed
+            ? t("Resume", "Continuar")
+            : t("Play", "Reproducir");
+      play.firstElementChild.textContent = frame ? "Ⅱ" : "▶";
+      one("[data-action]").textContent = label;
+      play.title = label;
+      play.setAttribute("aria-label", label);
+      box.toggleAttribute("data-playing", !!frame);
+      box.toggleAttribute("data-paused", !frame && elapsed > 0);
+      one("[data-prev]").disabled = step === 0;
+      one("[data-next]").disabled = one("[data-end]").disabled = step === last;
+    }
+    function draw(still = false) {
+      elapsed = 0;
+      play.style.setProperty("--played", 0);
+      box.toggleAttribute("data-still", still);
       box.dataset.variant = variant;
       box.dataset.step = step;
-      const current = notes[step].querySelector("b").textContent;
-      range.setAttribute("aria-valuetext", step + 1 + " / " + notes.length + " · " + current);
-      if (changed && one(".seq-art")) {
-        illustrate(one(".seq-art"), box.dataset.lesson, step, variant);
-        one(".seq-index").hidden = false;
-      }
+      range.value = step + 1;
+      const count = step + 1 + " / " + notes.length;
+      one("[data-count]").textContent = count;
+      range.setAttribute("aria-valuetext", count + " · " + notes[step].querySelector("b").textContent);
+      if (art) illustrate(art, box.dataset.lesson, step, variant);
       for (const el of all("[data-alt]")) el.textContent = variant ? el.dataset.alt : el.dataset.base;
       for (const el of all("[data-frame]")) el.hidden = +el.dataset.frame !== step;
       for (const el of all("[data-node]")) {
@@ -430,51 +539,98 @@
         el.hidden = i !== step;
         el.querySelectorAll("span").forEach((span, j) => (span.hidden = j !== variant));
       });
+      // A changing branch should show which app actually has permission at this point.
+      all(".seq-app").forEach((app, i) => {
+        const allowed = step === 0 || (step === 1 ? i > 0 : i === 2 && !variant);
+        app.classList.toggle("can-act", allowed);
+        all(".seq-fork path")[i].classList.toggle("can-act", allowed);
+      });
+      for (const [selector, target] of [
+        ["[data-next]", step + 1],
+        ["[data-prev]", step - 1],
+        ["[data-end]", last],
+      ]) {
+        const action = one(selector);
+        action.title =
+          action.getAttribute("aria-label") +
+          (notes[target] ? " · " + notes[target].querySelector("b").textContent : "");
+      }
+      const words = notes[step].querySelectorAll("span")[variant].textContent.trim().split(/\s+/).length;
+      duration = Math.max(3000, Math.min(6000, 900 + words * 190));
+      controls();
+      syncAnimations();
+    }
+    function syncAnimations() {
+      if (reduced.matches) return;
+      for (const animation of one(".seq-field").getAnimations({ subtree: true })) animation.playbackRate = rate;
     }
     function pause() {
-      clearInterval(timer);
-      timer = null;
-      box.removeAttribute("data-playing");
+      if (frame) elapsed = Math.max(elapsed, 1);
+      cancelAnimationFrame(frame);
+      frame = 0;
+      controls();
     }
-    function seek(value) {
+    function seek(value, still = false) {
       pause();
       step = Math.max(0, Math.min(value, last));
-      draw();
+      draw(still);
+    }
+    function tick(now) {
+      elapsed += Math.max(0, now - started) * rate;
+      started = now;
+      if (elapsed >= duration) {
+        step++;
+        if (step === last) frame = 0;
+        draw();
+      } else if (!reduced.matches) play.style.setProperty("--played", elapsed / duration);
+      if (frame) frame = requestAnimationFrame(tick);
     }
     all(".seq-switch button").forEach(
       (el, i) =>
         (el.onclick = () => {
+          if (variant === i) return;
           variant = i;
           seek(step);
         }),
     );
     one("[data-reset]").onclick = () => {
       variant = 0;
-      seek(0);
+      seek(0, true);
     };
-    range.oninput = () => seek(+range.value - 1);
+    one("[data-end]").onclick = () => seek(last);
+    range.oninput = () => seek(+range.value - 1, true);
     one("[data-prev]").onclick = () => seek(step - 1);
     one("[data-next]").onclick = () => seek(step + 1);
-    play.onclick = () => {
-      if (timer) pause();
-      else {
-        document
-          .querySelectorAll(".sequence[data-playing]")
-          .forEach((el) => el.dispatchEvent(new Event("halt")));
-        if (step === last) step = 0;
-        box.setAttribute("data-playing", "");
-        timer = setInterval(() => {
-          if (++step === last) pause();
-          draw();
-        }, 7500);
-      }
-      draw();
+    speed.onchange = () => {
+      rate = Number(speed.value);
+      syncAnimations();
     };
-    box.addEventListener("halt", () => seek(step));
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden && timer) seek(step);
+    play.onclick = () => {
+      if (frame) {
+        pause();
+        return;
+      }
+      document.dispatchEvent(new CustomEvent("kin-play", { detail: box }));
+      started = performance.now();
+      frame = requestAnimationFrame(tick);
+      if (elapsed) controls();
+      else {
+        // The opening frame is already visible. Play starts its first transition immediately.
+        step = step === last ? 0 : step + 1;
+        if (step === last) {
+          cancelAnimationFrame(frame);
+          frame = 0;
+        }
+        draw();
+      }
+    };
+    document.addEventListener("kin-play", (event) => {
+      if (event.detail !== box && frame) pause();
     });
-    draw();
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && frame) pause();
+    });
+    draw(true);
     one(".seq-player").hidden = one(".seq-switch").hidden = false;
   }
 })();

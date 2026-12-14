@@ -53,13 +53,25 @@
     end.hidden = ratings.size !== tasks.length;
     download.disabled = !inputs.some(input => input.value.trim());
   }
+  const share = host.querySelector("[data-share]");
+  const status = host.querySelector(".share-result");
+  const shareText = t("Copy link to question ", "Copiar enlace a la pregunta ");
   function show(index, focus = true) {
+    share.dataset.target = tasks[index].id;
+    share.textContent = shareText + (index + 1);
+    status.replaceChildren();
     tasks.forEach((task, i) => {
       task.hidden = i !== index;
       tabs[i].tabIndex = i === index ? 0 : -1;
       tabs[i].setAttribute("aria-selected", String(i === index));
     });
-    if (focus) tabs[index].focus();
+    if (focus) {
+      tabs[index].focus({preventScroll:true});
+      const bounds = tabs[index].getBoundingClientRect();
+      if (bounds.top < 75 || bounds.bottom > innerHeight - 120) {
+        host.querySelector(".mission-nav").scrollIntoView({block:"start"});
+      }
+    }
   }
   tasks.forEach((task, i) => {
     const tab = tabs[i];
@@ -135,5 +147,25 @@
   host.querySelector(".mission-nav").hidden = false;
   host.querySelector(".mission-record").hidden = false;
   refresh();
+  // Share a question, never the learner’s answer, ratings or other URL parameters.
+  share.onclick = async () => {
+    const url = new URL(location.href);
+    url.search = "";
+    url.hash = share.dataset.target;
+    try {
+      await navigator.clipboard.writeText(url.href);
+      status.textContent = t("Link copied", "Enlace copiado");
+    } catch {
+      const link = document.createElement("a");
+      link.href = link.textContent = url.href;
+      status.replaceChildren(t("Copy this link ", "Copia este enlace "), link);
+    }
+  };
+  function fromLink() {
+    const index = tasks.findIndex(task => "#" + task.id === location.hash);
+    if (index !== -1) show(index, false);
+  }
   show(0, false);
+  fromLink();
+  window.addEventListener("hashchange", fromLink);
 })();

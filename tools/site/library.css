@@ -565,3 +565,42 @@ input[data-complete] {
 .end-lesson button[aria-pressed=true] { background:#102d39; color:var(--mint); border-color:#378671; }
 .next-in-path { width:100%; text-align:right; font-weight:600; }
 @media print { .end-lesson,.saved-path:not([hidden]),.chapter-select:not([hidden]) { display:none; } }
+
+/* In a chosen path the large cards follow its order. Keep the full course nearby. */
+.path-neighbors .next-in-path { width:auto; }
+.course-neighbors {
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 20px;
+  margin-top:20px; font-size:.9rem; color:var(--muted);
+}
+.course-neighbors::before { content:"Full course"; font-weight:600; }
+:lang(es) .course-neighbors::before { content:"Curso completo"; }
+.course-neighbors a { padding-block:8px; overflow-wrap:anywhere; }
+.course-neighbors small { font-size:inherit; padding-right:5px; }
+@media print { .course-neighbors { display:none; } }
+
+/* The lesson and transcript both offer native timestamp links without JS. */
+.yt-facade { scroll-margin-top:10px; }
+.yt-facade:has(+ .watch-controls), .inline-video .yt-facade { margin-bottom:10px; }
+.watch-controls {
+  display:flex; align-items:stretch; flex-wrap:wrap; gap:8px; margin-bottom:4px;
+}
+.watch-controls select {
+  min-width:0; flex:1 1 220px; min-height:44px; width:100%; padding:9px;
+  border:1px solid #486385; color:#fff; background:#10243d;
+  border-radius:10px; font:500 1rem var(--sans);
+}
+.watch-controls button,.inline-video button {
+  flex:0 0 auto; min-height:44px; padding:9px 13px; border-radius:10px;
+  font:650 .95rem var(--sans); cursor:pointer; border:1px solid #486385;
+}
+.watch-controls button { background:var(--gold); color:var(--navy); border-color:transparent; }
+.watch-controls button:hover { background:#ffd85c; }
+.inline-video button { margin-left:auto; color:white; background:#10243d; }
+.inline-video { margin:14px 0; }
+.inline-video .film-links { gap:6px 12px; }
+.film-links .video-fallback { color:var(--mint); font-weight:650; }
+@media (max-width:430px) {
+  .watch-controls button { flex:1 1 auto; }
+  .watch-controls select { flex-basis:100%; }
+}
+@media print { .watch-controls,.inline-video { display:none; } }

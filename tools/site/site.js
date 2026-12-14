@@ -39,28 +39,6 @@
   }
 
   ready(function () {
-    // 2. Click-to-load video: the page shows the thumbnail; YouTube (no-cookie domain) loads on press.
-    document.querySelectorAll(".yt-facade").forEach(function (box) {
-      var link = box.querySelector(".yt-link");
-      if (!link) return;
-      link.addEventListener("click", function (e) {
-        e.preventDefault();
-        var f = document.createElement("iframe");
-        f.src =
-          "https://www.youtube-nocookie.com/embed/" +
-          encodeURIComponent(box.dataset.yt) +
-          "?autoplay=1&rel=0";
-        f.title = (link.querySelector("img") || {}).alt || "Video";
-        f.allow =
-          "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-        f.allowFullscreen = true;
-        f.referrerPolicy = "strict-origin-when-cross-origin";
-        box.classList.add("playing");
-        box.replaceChildren(f);
-        f.focus();
-      });
-    });
-
     // 3. A wide table that scrolls sideways gets a visible cue.
     function tableCues() {
       document.querySelectorAll(".table-wrap").forEach(function (w) {

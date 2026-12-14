@@ -409,22 +409,26 @@ def build_language(es, courses, routes, labs, base, site):
         play = page == "challenge"
         missions = page in ("playground", "exercise")
         interactive = page in ("lesson", "playground")
+        practice = page in ("lab", "labs", "glossary", "playground")
         html = TEMPLATE.render(
             scene=scenes.get(lesson["key"]) if lesson else None,
             style=read(THEME / "site.css"),
             script=read(THEME / "site.js")
             + "\n"
             + read(THEME / "library.js")
+            + ("\n" + read(THEME / "video.js") if interactive or page == "transcript" else "")
             + ("\n" + read(THEME / "workshop.js") if play else "")
             + ("\n" + read(THEME / "benchmark.js") if page == "home" else "")
             + ("\n" + read(THEME / "scenes.js") if interactive else "")
-            + ("\n" + read(THEME / "missions.js") if missions else ""),
+            + ("\n" + read(THEME / "missions.js") if missions else "")
+            + ("\n" + read(THEME / "practice.js") if practice else ""),
             library_style=read(THEME / "library.css")
             + ("\n" + read(THEME / "replay.css") if page in ("home", "playground") else "")
             + ("\n" + read(THEME / "paths.css") if page == "start" else "")
             + ("\n" + read(THEME / "workshop.css") if play else "")
             + ("\n" + read(THEME / "scenes.css") if interactive else "")
-            + ("\n" + read(THEME / "missions.css") if missions else ""),
+            + ("\n" + read(THEME / "missions.css") if missions else "")
+            + ("\n" + read(THEME / "practice.css") if practice else ""),
             workshop=workshop,
             replay=read(THEME / "replay.js"),
             logo=image_data(THEME / "kinvecta.svg"),
@@ -601,7 +605,9 @@ def build_language(es, courses, routes, labs, base, site):
         for line in filter(str.strip, lines):
             match = re.match(r"^\[(\d+):(\d\d)\](.*)", line)
             if match:
-                m, s, _ = match.groups()
+                # Keep timestamps aligned with the chapter links and selector.
+                stamp, _ = item["chapters"][chapter_count]
+                m, s = stamp.split(":")
                 seconds = int(m) * 60 + int(s)
                 if chapter_count:
                     paragraphs.append("</section>")
