@@ -1,0 +1,87 @@
+{# Adapt the build-your-own portions of the original course exercises. #}
+{% set cards = {
+'1': [
+ t('Map an assistant’s permissions','Identifica los permisos de un asistente'),
+ t('Imagine a calendar assistant that says it booked a room. What evidence would you need before inviting anyone?','Un asistente de calendario dice que reservó una sala. ¿Qué evidencia pedirías antes de invitar a alguien?'),
+ t('Which app and model are involved? Mark anything unknown.','¿Qué aplicación y modelo intervienen? Señala lo que desconoces.'),
+ t('What can it read or change? Which data and actions have approval?','¿Qué puede leer o modificar? ¿Qué datos y acciones están autorizados?'),
+ t('Who must approve the booking? Where would you verify it?','¿Quién debe autorizar la reserva? ¿Dónde la verificarías?'),
+ t('An available room can still be unbooked. Look for a reservation ID and confirm the room and time in the calendar.','Una sala disponible puede seguir sin reserva. Busca el folio y confirma la sala y la hora en el calendario.')],
+'2': [
+ t('Plan a model change in 30 days','Planea un cambio de modelo en 30 días'),
+ t('A vendor is retiring the model behind your weekly report. Give a teammate a plan they could test.','Un proveedor retirará el modelo que genera tu informe semanal. Prepara un plan que otra persona pueda probar.'),
+ t('Where is the model selected? Which settings and tools could change with it?','¿Dónde se elige el modelo? ¿Qué ajustes y herramientas podrían cambiar?'),
+ t('Name a routine report and a difficult one. Define the required results for each.','Describe un informe habitual y otro difícil. Define el resultado necesario para cada uno.'),
+ t('Who approves the change? What failure would make you stop, and what is your fallback?','¿Quién aprueba el cambio? ¿Qué falla te haría detenerlo y qué alternativa tendrías?'),
+ t('Make your fallback usable after retirement. For example, prepare a manual report template while a replacement is tested.','La alternativa debe funcionar después del retiro. Puedes preparar una plantilla manual mientras pruebas el reemplazo.')],
+'3': [
+ t('Write a reusable briefing prompt','Crea un prompt reutilizable para informes'),
+ t('A memo says the review is in early April. A previous summary turned that into April 1. Write an instruction you can reuse in Session 8.','Un aviso dice que la revisión será a principios de abril. Un resumen anterior decía el 1 de abril. Escribe una instrucción para reutilizarla en la sesión 8.'),
+ t('Name the prompt, its owner and the kind of memo it may receive.','Dale un nombre al prompt e indica quién lo mantiene y qué avisos puede recibir.'),
+ t('Write the instruction. How should it handle missing dates, owners or amounts?','Redacta la instrucción. ¿Qué debe hacer si faltan fechas, responsables o montos?'),
+ t('Give one exact date and one approximate date as tests. Write the expected summary of each.','Prueba una fecha exacta y otra aproximada. Escribe el resumen esperado de cada una.'),
+ t('Keep “early April” intact. A reader should be able to trace every specific date to the memo.','Conserva “a principios de abril”. Cada fecha concreta debe aparecer en el aviso.')],
+'4': [
+ t('Budget a monthly report','Calcula el consumo de un informe mensual'),
+ t('Start with a fictional run of 600 instruction tokens, 2,400 reference tokens and up to 1,000 reply tokens. The team runs it 20 times.','Cada ejecución usa 600 tokens de instrucciones, 2,400 de referencia y hasta 1,000 de respuesta. El equipo la repite 20 veces.'),
+ t('How many input tokens and how much reply capacity does the team plan for in a month?','¿Cuántos tokens de entrada y cuánta capacidad de respuesta prevé el equipo al mes?'),
+ t('Choose a smaller excerpt. Which claims still need evidence from it?','Elige un fragmento más corto. ¿Qué afirmaciones debe respaldar?'),
+ t('Calculate the new monthly input total. What would you verify before estimating a price?','Calcula el nuevo total mensual de entrada. ¿Qué verificarías antes de estimar el precio?'),
+ t('The original plan has 60,000 input tokens and room for up to 20,000 output tokens. Actual output and the applicable rates determine the cost.','El plan original contempla 60,000 tokens de entrada y hasta 20,000 de salida. El costo depende de la salida real y de las tarifas aplicables.')],
+'5': [
+ t('Specify a weekly summary service','Define un servicio de resúmenes semanales'),
+ t('A script summarizes fictional contracts. Draw the boundary between what ships in the container and what the operator supplies.','Un programa resume contratos ficticios. Distingue lo que incluye el contenedor de lo que proporciona el operador.'),
+ t('What code, pinned dependencies and tests belong in the build?','¿Qué código, versiones de dependencias y pruebas corresponden a la compilación?'),
+ t('Where are the destination and credential configured? What enforces the network limit?','¿Dónde se configuran el destino y la credencial? ¿Qué aplica el límite de red?'),
+ t('Choose a request limit, a stop condition and a log entry safe for review.','Elige un límite de solicitudes, una condición de parada y un registro seguro para revisión.'),
+ t('Keep secret values out of this plan and the image. A destination in configuration still needs an enforced network rule.','Excluye los secretos del plan y de la imagen. El destino configurado también necesita una regla de red que limite las conexiones.')],
+'6': [
+ t('Design a weekly workflow','Diseña un flujo semanal'),
+ t('Five reports should arrive every Monday. A team lead reviews the summary before it goes to the group.','Cada lunes deben llegar cinco informes. La persona responsable revisa el resumen antes de enviarlo al grupo.'),
+ t('Set the trigger, input sources, saved prompt, reviewer and delivery destination.','Define el disparador, las fuentes, el prompt guardado, quién revisa y el destino.'),
+ t('Test a changed template, a missing report and an unknown link. Which check catches each?','Prueba un cambio de plantilla, un informe ausente y un enlace desconocido. ¿Qué control detecta cada caso?'),
+ t('Now try a model change, an instruction inside a report and a retry loop. Add a stop or review step for each.','Prueba un cambio de modelo, una instrucción dentro de un informe y un ciclo de reintentos. Define cuándo detener o revisar cada caso.'),
+ t('Four valid reports can produce a convincing incomplete summary. Check the five expected sources by name before drafting.','Cuatro informes válidos pueden producir un resumen convincente pero incompleto. Verifica las cinco fuentes por nombre antes de redactar.')],
+'7': [
+ t('Trace an untrusted request','Sigue una solicitud no confiable'),
+ t('A vendor document asks a reviewer to send back an internal score sheet. The approved task is to summarize pricing.','Un documento de un proveedor pide que le envíen la evaluación interna. La tarea autorizada es resumir precios.'),
+ t('Separate the user’s instruction from the content of the document.','Separa la instrucción del usuario del contenido del documento.'),
+ t('Which records and tools does this task actually require? What should remain unavailable?','¿Qué registros y herramientas necesita la tarea? ¿Qué debe quedar fuera de su alcance?'),
+ t('Describe the allowed output and the evidence a reviewer would inspect.','Describe el resultado permitido y la evidencia que revisaría otra persona.'),
+ t('Pricing can be summarized without either the score sheet or a sending tool. A document cannot authorize a new action.','El resumen de precios no requiere la evaluación ni una herramienta de envío. El documento no puede autorizar una acción nueva.')],
+'8': [
+ t('Turn a prompt into a pilot','Convierte un prompt en una prueba piloto'),
+ t('Reuse your Session 3 briefing prompt or invent a similar one. Decide when the team should use it and how to measure its effect.','Retoma el prompt de la sesión 3 o inventa uno parecido. Decide cuándo usarlo y cómo medir su efecto.'),
+ t('Give the skill a name, purpose, input limits and owner. Who approves the output?','Nombra la habilidad, su propósito, límites de entrada y responsable. ¿Quién aprueba el resultado?'),
+ t('Write three requests it should handle and two it should decline. Test the description against all five.','Escribe tres solicitudes que deba atender y dos que deba rechazar. Prueba la descripción con las cinco.'),
+ t('Set the roles, three baseline measures and a review date. Which result would stop the pilot?','Define los roles, tres valores de referencia y una fecha de revisión. ¿Qué resultado detendría la prueba?'),
+ t('Compare time per approved brief, corrections per brief and unsupported claims on comparable work. Count review time too.','Compara el tiempo por informe aprobado, las correcciones por informe y las afirmaciones sin respaldo en tareas similares. Incluye el tiempo de revisión.')],
+'A': [
+ t('Prove a canceled action left no change','Comprueba que una cancelación no cambió el registro'),
+ t('Use the fictional ticket desk in Lab A. Start each trial with an open ticket. Label predictions separately from observations.','Usa la mesa ficticia del laboratorio A. Empieza cada prueba con un ticket abierto. Distingue predicciones de observaciones.'),
+ t('Which ticket and initial status did you read?','¿Qué ticket consultaste y cuál era su estado inicial?'),
+ t('Record the result of declining and then canceling separate close requests.','Registra qué ocurre al rechazar una solicitud de cierre y cancelar otra.'),
+ t('Compare a fresh get_ticket lookup and the ticket resource after each choice.','Compara una consulta nueva a get_ticket con el recurso del ticket tras cada decisión.'),
+ t('Both reads should still say open. A confirmation message alone cannot establish the stored state.','Ambas lecturas deben indicar que sigue abierto. Un mensaje de confirmación por sí solo no demuestra el estado guardado.')],
+'B': [
+ t('Prepare a release decision','Prepara una decisión de publicación'),
+ t('A tag now points to a different image than the one tested. Write a handoff that lets a reviewer decide what can ship.','Una etiqueta apunta a una imagen distinta de la probada. Prepara un registro para decidir qué se puede publicar.'),
+ t('Name the source revision, platform, build inputs and image identifier you tested.','Identifica la revisión del código, la plataforma, las entradas y la imagen que probaste.'),
+ t('Which tests and scans ran? Record versions, dates and unresolved findings.','¿Qué pruebas y análisis ejecutaste? Registra versiones, fechas y hallazgos pendientes.'),
+ t('Compare the proposed registry digest with verified evidence. Who can approve or stop release?','Compara el digest propuesto en el registro con la evidencia verificada. ¿Quién puede aprobar o detener la publicación?'),
+ t('Hold an unverified replacement. An unchanged tag does not establish that the artifact is the one you tested.','Detén el reemplazo sin verificar. Conservar la etiqueta no garantiza que el artefacto sea el que probaste.')]
+} %}
+{% set card = cards[lesson.key] %}
+<section class="transfer" id="project">
+<p class="series">{{ t('Take it to work','Aplícalo en tu trabajo') }}</p>
+<h3>{{ card[0] }}</h3>
+<p>{{ card[1] }}</p>
+<p class="muted">{{ t('Use fictional details only. Download your notes below to keep a copy.', 'Usa solo datos ficticios. Descarga tus apuntes al final para guardar una copia.') }}</p>
+{% for question in card[2:5] %}
+<label for="draft-{{ loop.index }}"><b>{{ loop.index }}</b> {{ question }}</label>
+<textarea id="draft-{{ loop.index }}" rows="3" autocomplete="off" maxlength="2000"></textarea>
+<div class="mission-print" aria-hidden="true"></div>
+{% endfor %}
+<details><summary>{{ t('Check your plan','Revisa tu plan') }}</summary><p>{{ card[5] }}</p></details>
+{% if lesson.key in ['A','B'] %}<a href="{{ home }}labs/">{{ t('Open the labs','Abrir los laboratorios') }} →</a>{% endif %}
+</section>

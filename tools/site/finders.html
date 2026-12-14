@@ -1,0 +1,73 @@
+{# The six methods stay in the recording's order. Task numbers refer to a method index. #}
+{% set methods = [
+  (t('Full context','Contexto completo'), t('Include all the text','Incluir todo el texto'), 'M5 3h10l4 4v14H5z M14 3v6h5 M8 12h8m-8 4h6'),
+  (t('Semantic search','Búsqueda semántica'), t('Match the meaning','Buscar por significado'), 'M9 5h6M5 9v6m14-6v6M9 19h6M8 8l8 8M8 16l8-8 M2 2h6v6H2zM16 2h6v6h-6zM2 16h6v6H2zM16 16h6v6h-6z'),
+  (t('Keyword search','Palabras clave'), t('Look for a term or ID','Buscar un término o ID'), 'M3 9a7 7 0 1 0 14 0a7 7 0 1 0-14 0M15 14l6 7M7 9h6'),
+  (t('Agentic search','Búsqueda agéntica'), t('Choose the next lookup','Decidir qué consultar'), 'M3 3h6v6H3zM15 3h6v6h-6zM15 15h6v6h-6zM6 9v9h9m-9-6h6V6h3'),
+  (t('Structured query','Consulta estructurada'), t('Filter and group records','Filtrar y agrupar filas'), 'M3 4h18v16H3zM3 9h18M3 14h18M9 9v11M15 9v11'),
+  (t('Multimodal retrieval','Búsqueda multimodal'), t('Inspect images and layout','Ver imagen y diseño'), 'M3 4h18v16H3z M3 17l6-6 4 4 3-3 5 5 M15 8a1 1 0 1 0 2 0a1 1 0 1 0-2 0')
+] %}
+{% set cases = [
+  (1, t('Which policy covers remote work? The current handbook may call it “working off-site.”',
+        '¿Qué política regula el trabajo a distancia? El manual vigente podría llamarlo “trabajo fuera de la oficina”.'),
+      t('The same idea can appear under several names. Which method finds related wording?',
+        'La misma idea puede aparecer con varios nombres. ¿Qué método encuentra frases con un sentido parecido?'),
+      t('Search by meaning, then add exact policy terms to narrow the results. Open the source to verify the effective date and exceptions.',
+        'Busca por significado y agrega términos exactos para acotar los resultados. Abre la fuente y revisa la fecha de entrada en vigor y las excepciones.')),
+  (2, t('Find ticket INC-20418 in a folder of text notes. There is no separate ticket ID field.',
+        'Localiza el ticket INC-20418 en una carpeta de notas de texto. No hay un campo separado para el ID.'),
+      t('You have the exact characters. A related incident could have a different number.',
+        'Ya tienes los caracteres exactos. Otro incidente parecido podría tener un número distinto.'),
+      t('Search for the literal ID and verify the full match and account. If the ticket system offers an ID field, an exact filter there is preferable.',
+        'Busca el ID literal y comprueba que coincidan el número completo y la cuenta. Si el sistema ofrece un campo de ID, conviene filtrar ahí por el valor exacto.')),
+  (4, t('How much did each vendor invoice this year? Use approved rows from the finance table.',
+        '¿Cuánto facturó cada proveedor este año? Usa las filas aprobadas de la tabla de finanzas.'),
+      t('You need all eligible rows and a reproducible total. A handful of relevant passages could miss invoices.',
+        'Necesitas todas las filas que cumplan los criterios y una suma reproducible. Una selección de fragmentos puede omitir facturas.'),
+      t('Filter by approval and invoice date. Check for duplicates and sum by vendor ID and currency. Invoiced amounts alone cannot establish what was paid.',
+        'Filtra por aprobación y fecha de factura. Revisa duplicados y suma por ID de proveedor y moneda. Lo facturado por sí solo no indica cuánto se pagó.')),
+  (5, t('Who manages the design team? A scanned org chart shows reporting lines with arrows.',
+        '¿Quién dirige al equipo de diseño? Un organigrama escaneado indica con flechas quién le reporta a quién.'),
+      t('A list of names would lose the connections between boxes. What preserves the layout?',
+        'Una lista de nombres perdería las conexiones entre los recuadros. ¿Qué método conserva el diseño?'),
+      t('Retrieve the original slide. Follow the arrows and check the legend, date and any dotted lines. Text extraction alone can lose those relationships.',
+        'Recupera la diapositiva original. Sigue las flechas y revisa la leyenda, la fecha y las líneas punteadas. Al extraer solo el texto puedes perder esas relaciones.')),
+  (3, t('Trace the retry logic in a codebase. Each function you find determines which file to open next.',
+        'Rastrea los reintentos en el código. Cada función que encuentres indica qué archivo debes abrir después.'),
+      t('A name lookup can locate the first function. Which approach can choose a new search after seeing its callers?',
+        'Una búsqueda por nombre puede localizar la primera función. ¿Qué método puede elegir la siguiente consulta al ver dónde se usa?'),
+      t('An agent with read access can follow calls through approved files. Check the current revision and tests. For a known function in one file, a symbol search may be enough.',
+        'Un agente con acceso de lectura puede seguir las llamadas entre archivos autorizados. Revisa la versión vigente y las pruebas. Para una función conocida puede bastar una búsqueda por nombre.')),
+  (0, t('Summarize a three-page brief, including its footnotes. All pages are approved and fit with room for the answer.',
+        'Resume un informe de tres páginas con sus notas al pie. Las páginas están autorizadas y queda espacio para la respuesta.'),
+      t('Everything you need is in one small document. What avoids dropping a footnote during retrieval?',
+        'Todo lo necesario está en un documento breve. ¿Qué opción evita dejar fuera una nota al seleccionar fragmentos?'),
+      t('Include the brief in full and check the summary against each page. The model can still miss details. For longer files, count tokens and select relevant sections.',
+        'Incluye el informe completo y coteja el resumen con cada página. El modelo aún puede omitir detalles. Para archivos largos, cuenta los tokens y selecciona las secciones pertinentes.'))
+] %}
+<section class="sec finders" id="finders" aria-labelledby="finder-title">
+<h2 id="finder-title">{{ t('Six ways to find evidence','Seis formas de encontrar evidencia') }}</h2>
+<p>{{ t('Choose a starting method for each task. You can combine methods on the job.','Elige un método inicial para cada tarea. En el trabajo puedes combinar varios.') }}</p>
+<div class="finder-turn" hidden>
+<div class="finder-head"><span id="finder-count"></span><span></span></div>
+<p class="finder-question" tabindex="-1" aria-describedby="finder-count"></p>
+</div>
+<ul class="finder-options" aria-label="{{ t('Search methods','Métodos de búsqueda') }}">
+{% for title, hint, path in methods %}
+<li><svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="{{ path }}"/></svg><strong>{{ title }}</strong><span>{{ hint }}</span></li>
+{% endfor %}
+</ul>
+<div class="finder-feedback" id="finder-feedback" role="status" aria-atomic="true"></div>
+<div class="finder-actions" hidden>
+<button type="button" class="finder-next" aria-describedby="finder-feedback">{{ t('Next task','Siguiente tarea') }} →</button>
+<button type="button" class="finder-reset" hidden>{{ t('Try again','Volver a practicar') }}</button>
+</div>
+<ol class="finder-review">
+{% for index, task, hint, why in cases %}
+<li data-method="{{ index }}" data-clue="{{ hint }}"><details><summary>{{ task }}</summary>
+<p><strong>{{ methods[index][0] }}.</strong> <span>{{ why }}</span></p></details></li>
+{% endfor %}
+</ol>
+<p class="finder-access">{{ t('Check access first. Search results and index entries must respect the same permissions as the original files.',
+'Verifica los permisos antes de buscar. Los resultados y el índice deben respetar los mismos permisos que los archivos originales.') }}</p>
+</section>

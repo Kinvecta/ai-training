@@ -22,7 +22,7 @@ const root = process.env.COURSE_URL || "http://127.0.0.1:8000/";
           await Promise.all([page.goto(url), plain.goto(url)]);
           const panel = page.locator(".missions");
           const staticPanel = plain.locator(".missions");
-          assert.equal(await staticPanel.locator("textarea:visible").count(), 4);
+          assert.equal(await staticPanel.locator(".mission textarea:visible").count(), 4);
           assert.equal(await staticPanel.locator("button:visible").count(), 0);
           await staticPanel.locator(".solution summary").last().click();
           assert(await staticPanel.locator(".solution > p").last().isVisible());
@@ -73,11 +73,18 @@ const root = process.env.COURSE_URL || "http://127.0.0.1:8000/";
           await page.keyboard.press("Home");
           await page.keyboard.press("Tab");
           assert(await panel.locator("textarea").first().evaluate(input => input === document.activeElement));
+          const fields = panel.locator(".transfer textarea");
+          assert.equal(await fields.count(),view === "practice/" ? 3 : 0);
+          if (view === "practice/") {
+            await fields.first().fill("Plan 7820");
+            assert(!await page.evaluate(()=>JSON.stringify([localStorage,sessionStorage]).includes("Plan 7820")));
+          }
           const file = page.waitForEvent("download");
           await download.click();
           const result = await file;
           const notes = await require("node:fs/promises").readFile(await result.path(), "utf8");
           assert(result.suggestedFilename().endsWith(language ? "-es-MX.txt" : "-en.txt"));
+          if (view === "practice/") assert(notes.includes("Plan 7820"));
           assert(notes.includes(probe + " 1!"));
           assert(notes.includes(language ? "Respuesta razonada" : "Worked answer"));
           assert(notes.includes(await panel.locator(".solution > p").first().textContent()));

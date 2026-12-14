@@ -1,0 +1,238 @@
+.ks-stages {
+  container-type: inline-size;
+  margin: 2.5rem 0;
+  line-height: 1.5;
+  scroll-margin-top: 1rem;
+}
+.ks-stages h2 {
+  margin: 0 0 0.6rem;
+}
+.ks-order,
+.ks-batch span,
+.ks-options label > span,
+.ks-links {
+  display: flex;
+  align-items: center;
+}
+.ks-order {
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  padding: 16px 20px;
+  border-radius: 14px 14px 0 0;
+  border: 1px solid #345676;
+  border-bottom: 0;
+  background: linear-gradient(100deg, #0d213a, #102c4b);
+}
+.ks-order > b {
+  color: white;
+}
+.ks-order > span {
+  margin-left: auto;
+  color: #d4e3f8;
+  font-size: 0.93rem;
+}
+.ks-batch {
+  color: #6fe3bb;
+  font-size: 0.9rem;
+  font-weight: 670;
+}
+.ks-batch + .ks-batch {
+  color: #ffda6e;
+}
+.ks-batch span {
+  gap: 3px;
+  margin-bottom: 4px;
+}
+.ks-stages fieldset {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  border: 1px solid #345676;
+  border-radius: 0 0 14px 14px;
+  background: #0a1c32;
+}
+.ks-options {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.ks-options label {
+  position: relative;
+  cursor: pointer;
+  min-width: 0;
+}
+.ks-options label + label {
+  border-left: 1px solid #45688e;
+}
+.ks-options input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+.ks-options label > span {
+  min-height: 52px;
+  height: 100%;
+  padding: 8px 3px;
+  gap: 8px;
+  justify-content: center;
+  background: #183554;
+  color: #e3efff;
+  font-size: 0.98rem;
+  font-weight: 620;
+}
+.ks-options label:hover > span {
+  background: #264e79;
+}
+.ks-options label b {
+  font: 700 1rem var(--mono);
+  color: #a7cbfe;
+}
+.ks-options input:checked + span {
+  background: var(--gold);
+  color: #07162a;
+}
+.ks-options input:checked + span b {
+  color: inherit;
+}
+.ks-options input:focus-visible + span {
+  outline: 3px solid white;
+  outline-offset: -4px;
+  box-shadow: inset 0 0 0 6px #14568f;
+}
+.ks-panel {
+  padding: clamp(14px, 3cqi, 28px);
+}
+.ks-panel h3 {
+  margin: 0 0 0.55rem;
+  font-size: 1.25rem;
+}
+.ks-panel p {
+  margin: 0;
+}
+.ks-evidence {
+  margin: 16px 0;
+  border-left: 3px solid #98bfef;
+  background: #142f4e;
+  color: #f5f8ff;
+  padding: 12px 14px;
+  font-weight: 620;
+}
+.ks-checks {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 24px;
+}
+.ks-checks b {
+  display: block;
+  color: #ffc09e;
+  margin-bottom: 3px;
+}
+.ks-checks div + div b {
+  color: var(--mint);
+}
+.ks-links {
+  gap: 5px 22px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+.ks-links a {
+  color: #bad8ff;
+  padding: 8px 0;
+  font-size: 0.97rem;
+  font-weight: 620;
+}
+.ks-stages .ks-stop {
+  color: #c6d8ee;
+  margin: 14px 0 0;
+  font-size: 1rem;
+}
+.ks-stop b {
+  color: white;
+}
+@supports selector(:has(*)) {
+  @media screen {
+    .ks-panel {
+      display: none;
+    }
+    .ks-stages fieldset:has([value="1"]:checked) #stage-1,
+    .ks-stages fieldset:has([value="2"]:checked) #stage-2,
+    .ks-stages fieldset:has([value="3"]:checked) #stage-3,
+    .ks-stages fieldset:has([value="4"]:checked) #stage-4,
+    .ks-stages fieldset:has([value="5"]:checked) #stage-5 {
+      display: block;
+    }
+  }
+}
+@container (max-width:740px) {
+  .ks-order {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 8px 10px;
+    padding: 14px;
+  }
+  .ks-order > b,
+  .ks-order > span {
+    grid-column: 1/-1;
+    margin: 0;
+  }
+  .ks-batch svg {
+    width: min(24px, 5.6cqi);
+  }
+  .ks-options label > span {
+    flex-direction: column;
+    line-height: 1.15;
+    gap: 4px;
+    font-size: 0.86rem;
+  }
+  .ks-checks {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+@container (max-width:520px) {
+  .ks-options label > span > span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .ks-options label > span {
+    min-height: 46px;
+  }
+  .ks-options label b {
+    font-size: 1.12rem;
+  }
+  .ks-panel {
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+  .ks-panel h3 {
+    font-size: 1.14rem;
+  }
+  .ks-evidence {
+    padding: 9px 10px;
+    margin: 12px 0;
+  }
+  .ks-batch span {
+    gap: 1px;
+  }
+  .ks-batch {
+    font-size: 0.86rem;
+  }
+}
+@media (forced-colors: active) {
+  .ks-options input:checked + span {
+    outline: 3px solid Highlight;
+    outline-offset: -3px;
+  }
+}
+@media print {
+  .ks-options {
+    display: none;
+  }
+  .ks-panel {
+    break-inside: avoid;
+  }
+}

@@ -91,3 +91,8 @@
   .scope select {padding:0;font-size:.75rem}
   .scope button {min-width:27px}
 }
+.scope .transport {scroll-margin-top:76px;margin:5px 0 12px;padding-top:4px}
+.scope .equation {margin-top:16px}
+.scope td:nth-child(2), .scope th:nth-child(2) {color:var(--gold);background:#172c42}
+.scope .dials label:has([type=checkbox]) {white-space:nowrap}
+.scope .scroll-cue {font-size:.86rem;color:#c9ddf4}

@@ -410,6 +410,7 @@ def build_language(es, courses, routes, labs, base, site):
         missions = page in ("playground", "exercise")
         interactive = page in ("lesson", "playground")
         practice = page in ("lab", "labs", "glossary", "playground")
+        finders = page == "playground" and lesson["key"] == "4"
         html = TEMPLATE.render(
             scene=scenes.get(lesson["key"]) if lesson else None,
             style=read(THEME / "site.css"),
@@ -421,14 +422,17 @@ def build_language(es, courses, routes, labs, base, site):
             + ("\n" + read(THEME / "benchmark.js") if page == "home" else "")
             + ("\n" + read(THEME / "scenes.js") if interactive else "")
             + ("\n" + read(THEME / "missions.js") if missions else "")
-            + ("\n" + read(THEME / "practice.js") if practice else ""),
+            + ("\n" + read(THEME / "practice.js") if practice else "")
+            + ("\n" + read(THEME / "finders.js") if finders else ""),
             library_style=read(THEME / "library.css")
             + ("\n" + read(THEME / "replay.css") if page in ("home", "playground") else "")
             + ("\n" + read(THEME / "paths.css") if page == "start" else "")
             + ("\n" + read(THEME / "workshop.css") if play else "")
             + ("\n" + read(THEME / "scenes.css") if interactive else "")
             + ("\n" + read(THEME / "missions.css") if missions else "")
-            + ("\n" + read(THEME / "practice.css") if practice else ""),
+            + ("\n" + read(THEME / "practice.css") if practice else "")
+            + ("\n" + read(THEME / "finders.css") if finders else "")
+            + ("\n" + read(THEME / "stages.css") if page == "course" else ""),
             workshop=workshop,
             replay=read(THEME / "replay.js"),
             logo=image_data(THEME / "kinvecta.svg"),

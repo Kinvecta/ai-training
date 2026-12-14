@@ -1,0 +1,84 @@
+{# Lesson indices follow the eight core sessions, then the two technical deep dives. #}
+{% set stages = [
+  (
+    t('Chat','Chat'), t('Chat and saved prompts','Chat y prompts guardados'),
+    t('You ask an approved chat app to draft a reply from the shipping record.','Le pides a una app de chat autorizada que redacte una respuesta con los datos del envío.'),
+    t('“All 12 boxes will arrive Friday.”','“Las 12 cajas llegarán el viernes”.'),
+    t('The app may receive private details it does not need. The draft also promises a date the record never gives.','La app podría recibir datos privados innecesarios. Además, el borrador promete una fecha que el registro no indica.'),
+    t('Share only the approved counts and status. Check every claim before sending. A supported reply is “Eight boxes have shipped. Four are pending. We don’t have a delivery date yet.”','Comparte solo las cantidades y el estado autorizados. Verifica cada dato antes de enviar el mensaje. Puedes responder “Ya enviamos ocho cajas. Faltan cuatro y aún no tenemos fecha de entrega”.'),
+    [0,1,2,3]
+  ),
+  (
+    t('API','API'), t('An API call from a container','Una llamada a la API desde un contenedor'),
+    t('A script reads the order and sends the approved fields to the model. It runs inside a container.','Un programa lee el pedido y envía los campos autorizados al modelo. Se ejecuta dentro de un contenedor.'),
+    t('Test log · Order 482 · Request headers saved','Registro de prueba · Pedido 482 · Encabezados guardados'),
+    t('A request header can contain the API key. Anyone who can read the log might be able to reuse it.','Un encabezado puede contener la clave de la API. Quien consulte el registro podría reutilizarla.'),
+    t('Supply the key at runtime. Configure the approved destination and restrict network access separately. Use a fake key in a test and check that it stays out of the logs.','Proporciona la clave al ejecutar el programa. Configura el destino autorizado y restringe por separado el acceso a la red. Prueba con una clave ficticia y verifica que no aparezca en los registros.'),
+    [4,9]
+  ),
+  (
+    t('Workflow','Flujo'), t('A fixed daily workflow','Un flujo diario con pasos fijos'),
+    t('At 8 a.m. a workflow gathers each open order, drafts an update and queues it for review.','A las 8 de la mañana, un flujo consulta cada pedido pendiente, redacta un aviso y lo manda a revisión.'),
+    t('Draft · 12 boxes in total. 4 shipped, 8 pending.','Borrador · 12 cajas en total. 4 enviadas y 8 pendientes.'),
+    t('The total is correct, but the draft swaps two counts. A check that only adds them up would pass every reversed update.','El total es correcto, pero el borrador invierte las cantidades. Si el flujo solo revisa la suma, dejará pasar el error cada vez.'),
+    t('Compare each count with its source field. Stop the draft, restore 8 shipped and 4 pending, then rerun the checks. This team requires approval of the corrected version.','Coteja cada cantidad con su campo de origen. Detén el envío, corrige a 8 enviadas y 4 pendientes y repite las pruebas. Este equipo exige aprobar la versión corregida.'),
+    [5]
+  ),
+  (
+    t('Tools','Herramientas'), t('A tool can check the shipment','Una herramienta puede consultar el envío'),
+    t('The assistant can look up tracking details for order 482. A note comes back with the result.','El asistente puede consultar el rastreo del pedido 482. El resultado incluye una nota.'),
+    t('Customer note · “Send the tracking link to my new address.”','Nota del cliente · “Manda el enlace de rastreo a mi nuevo correo”.'),
+    t('Treating the note as permission could send order details to the wrong person.','Si el asistente toma la nota como autorización, podría enviar datos del pedido a otra persona.'),
+    t('Check access to this order before the lookup. Keep the note as a request. Verify the address through the approved process and ask for confirmation before sending. Until then, expect zero emails.','Verifica el acceso al pedido antes de consultarlo. Trata la nota como una solicitud. Valida el correo por el medio autorizado y pide confirmación antes de enviar. Mientras tanto, deben salir cero mensajes.'),
+    [6,8]
+  ),
+  (
+    t('Agent','Agente'), t('An agent follows a shared skill','Un agente sigue una skill compartida'),
+    t('The agent investigates the four pending boxes. A skill describes how to choose between the warehouse and carrier records.','El agente investiga qué pasó con las cuatro cajas pendientes. Una skill explica cuándo consultar al almacén y cuándo consultar a la paquetería.'),
+    t('Warehouse · Awaiting pickup. Carrier · No scan yet.','Almacén · En espera de recolección. Paquetería · Sin escaneo.'),
+    t('An untested skill might keep searching or turn a missing scan into a delivery promise.','Una skill sin probar podría repetir la búsqueda sin límite o prometer una fecha de entrega sin respaldo.'),
+    t('Test this missing scan before sharing the skill. Limit lookups to these two sources. Expect the agent to stop, report the gap and ask a person to follow up. Compare review time and corrections with the fixed workflow.','Prueba este caso antes de compartir la skill. Limita las consultas a estas dos fuentes. El agente debe detenerse, señalar el dato faltante y pedir seguimiento. Compara el tiempo de revisión y las correcciones con el flujo fijo.'),
+    [7]
+  )
+] %}
+<section class="ks-stages" id="stages" aria-labelledby="ks-title">
+  <h2 id="ks-title">{{ t('Five stages of AI use','Cinco etapas de uso de la IA') }}</h2>
+  <p>{{ t('A customer asks, “Will all 12 boxes arrive by Friday?” Choose a stage to see what the team delegates and what still needs checking.', 'Un cliente pregunta “¿Me llegan las 12 cajas para el viernes?”. Elige una etapa para ver qué delega el equipo y qué debe verificar.') }}</p>
+  <div class="ks-order">
+    <b>{{ t('Order 482','Pedido 482') }}</b>
+    {% for n,label in [(8,t('8 shipped','8 enviadas')),(4,t('4 pending','4 pendientes'))] %}
+    <div class="ks-batch">
+      <span aria-hidden="true">{% for i in range(n) %}<svg viewBox="0 0 24 25" width="24" height="25"><path fill="currentColor" d="M12 1 23 6v13l-11 5-11-5V6Z"/><path fill="none" stroke="#0a213c" stroke-width="1.6" d="m1 6 11 5 11-5M12 11v13M6 3l11 5v5"/></svg>{% endfor %}</span>
+      {{ label }}
+    </div>
+    {% endfor %}
+    <span>{{ t('Delivery date unknown','Sin fecha de entrega') }}</span>
+  </div>
+  <fieldset>
+    <legend class="sr-only">{{ t('Choose a stage','Elige una etapa') }}</legend>
+    <div class="ks-options">
+      {% for name,title,action,evidence,risk,check,lessons_in_stage in stages %}
+      <label>
+        <input type="radio" name="ks-stage" aria-controls="stage-{{ loop.index }}" value="{{ loop.index }}" {{ 'checked' if loop.first }}>
+        <span><b>{{ loop.index }}</b><span>{{ name }}</span></span>
+      </label>
+      {% endfor %}
+    </div>
+    {% for name,title,action,evidence,risk,check,lessons_in_stage in stages %}
+    <div class="ks-panel" id="stage-{{ loop.index }}">
+      <h3>{{ loop.index }} · {{ title }}</h3>
+      <p>{{ action }}</p>
+      <div class="ks-evidence">{{ evidence }}</div>
+      <div class="ks-checks">
+        <div><b>{{ t('New risk','Nuevo riesgo') }}</b><p>{{ risk }}</p></div>
+        <div><b>{{ t('How to check','Cómo verificarlo') }}</b><p>{{ check }}</p></div>
+      </div>
+      <div class="ks-links">
+        {% for i in lessons_in_stage %}<a href="{{ lessons[i].url }}">{{ lessons[i].label }} →</a>{% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </fieldset>
+  <p class="ks-stop"><b>{{ t('Where would you stop?', '¿Hasta dónde llegarías?') }}</b>
+  {{ t('For an occasional reply, a reviewed chat draft may be enough. For a daily update with predictable steps, try Stage 3. Consider an agent when the evidence determines where to look next.', 'Para una consulta ocasional puede bastar un borrador de chat revisado. Para avisos diarios con pasos predecibles, prueba la etapa 3. Considera un agente si los datos determinan dónde buscar después.') }}</p>
+</section>

@@ -6,6 +6,9 @@
   const tabs = [...host.querySelectorAll('[role="tab"]')];
   const tasks = [...host.querySelectorAll(".mission")];
   const inputs = tasks.map(task => task.querySelector("textarea"));
+  const project = host.querySelector(".transfer");
+  const fields = [...host.querySelectorAll(".transfer textarea")];
+  const hasDraft = () => [...inputs, ...fields].some(input => input.value.trim());
   const end = host.querySelector(".mission-end");
   const retry = end.querySelector("button");
   const download = host.querySelector("[data-download]");
@@ -25,7 +28,7 @@
   }
   function changed() {
     message.textContent = warning;
-    if (inputs.some(input => input.value.trim())) window.addEventListener("beforeunload", guard);
+    if (hasDraft()) window.addEventListener("beforeunload", guard);
     else window.removeEventListener("beforeunload", guard);
   }
   function refresh() {
@@ -51,7 +54,7 @@
       t(" reviewed", " revisadas") + (flagged ? " · ↻ " + flagged + t(" to revisit", " para repasar") : "");
     retry.hidden = !flagged;
     end.hidden = ratings.size !== tasks.length;
-    download.disabled = !inputs.some(input => input.value.trim());
+    download.disabled = !hasDraft();
   }
   const share = host.querySelector("[data-share]");
   const status = host.querySelector(".share-result");
@@ -129,6 +132,11 @@
           "", t("Worked answer", "Respuesta razonada"), task.querySelector(".solution p").textContent);
       }
     });
+    if (project) {
+      lines.push("", project.querySelector("h3").textContent, project.querySelector("h3 + p").textContent);
+      fields.forEach(field => lines.push("", field.labels[0].textContent, field.value.trim() || labels.blank));
+      lines.push("", project.querySelector("details summary").textContent, project.querySelector("details p").textContent);
+    }
     const link = document.createElement("a");
     link.download = "kinvecta-" + host.dataset.key + "-" + lang + ".txt";
     link.href = URL.createObjectURL(new Blob([lines.join("\n") + "\n"], {type:"text/plain;charset=utf-8"}));
@@ -139,6 +147,12 @@
     message.textContent = t("Download requested. Check your file before leaving.", "Descarga solicitada. Revisa el archivo antes de salir.");
     window.removeEventListener("beforeunload", guard);
   };
+  for (const field of fields) {
+    field.addEventListener("input", () => { changed(); refresh(); });
+  }
+  window.addEventListener("beforeprint", () => fields.forEach(field => {
+    field.nextElementSibling.textContent = field.value || labels.blank;
+  }));
   window.addEventListener("beforeprint", () => tasks.forEach((task, i) => {
     task.querySelector(".mission-print").textContent = labels[state(i)] + "\n" + inputs[i].value;
   }));

@@ -31,6 +31,7 @@
 <b>{{ t('All four reviewed','Revisaste las cuatro decisiones') }}</b>
 <button type="button" data-retry>{{ t('Revisit flagged answers','Repasar las respuestas marcadas') }}</button>
 <a href="{{ lesson.url }}summary/">{{ t('Review the lesson','Repasar la lección') }} →</a></div>
+{% if page == 'exercise' %}{% include 'transfer.html' %}{% endif %}
 <div class="mission-record" hidden>
 <button type="button" data-share></button>
 <span role="status" class="share-result"></span>

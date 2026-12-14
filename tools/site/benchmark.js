@@ -6,6 +6,10 @@
   const initial = result.textContent;
   function compare() {
     const ticket = +input.value;
+    const experiment = box.querySelector("a");
+    const destination = new URL(experiment.href);
+    destination.searchParams.set("urgent", ticket);
+    experiment.href = destination.href;
     box.querySelector("[data-ticket]").textContent = String(ticket).padStart(2, "0");
     for (const row of box.querySelectorAll(".bench-grid > :not(.bench-model)")) {
       Array.from(row.children).forEach((mark, i) => {

@@ -29,6 +29,8 @@ const base = process.env.COURSE_URL || "http://127.0.0.1:8000/";
       }
       await page.locator(".benchmark a").click();
       assert.ok(await page.locator("#compare:target").isVisible());
+      assert.equal(new URL(page.url()).searchParams.get("urgent"),"10");
+      assert.equal(await page.locator(".tracks > div:first-child .urgent:nth-child(10)").count(),1);
       await visit(language + "challenge/");
       for (const success of [false, true]) {
         for (const right of [1, 2, 0, 2, 1, 0, 2, 1, 0, 1]) {
