@@ -1,0 +1,29 @@
+{
+  "en": {
+    "topic": "Sensitivity of a ranking to verified costs",
+    "question": "Both kitchens meet the deadline. Signed bids show A at $1,850 plus $200 delivery and B at $1,980 delivered. Ignore an unsigned waiver. Under a $2,000 cap, what minimum signed delivery discount in whole dollars would make A strictly cheaper than B?",
+    "options": ["$50 off delivery", "$71 off delivery", "$70 off delivery"],
+    "feedback": [
+      "A $50 discount brings A to $2,000. That meets the budget, but B still costs $20 less.",
+      "At $71 off, A costs $1,979 and beats B by $1. A smaller whole-dollar discount can only tie or lose.",
+      "A $70 discount equalizes the delivered prices at $1,980. A tie fails the requirement that A cost strictly less."
+    ],
+    "method": "2050 − d ≤ 2000 ∧ 2050 − d < 1980",
+    "interpretation": "d is the signed discount in dollars. Both constraints must hold. The budget requires at least $50 off, while the ranking requires more than $70. Recalculate from signed evidence independently of the AI summary.",
+    "limit": "Assume the discount is valid and all other charges remain fixed. The buyer still needs separate authorization to award the contract."
+  },
+  "es": {
+    "topic": "Sensibilidad de la clasificación a costos verificados",
+    "question": "Ambas cocinas llegan a tiempo. Las ofertas firmadas indican $1,850 más $200 de entrega para A y $1,980 con entrega para B. Descarta una exención sin firma. Con un tope de $2,000, ¿qué descuento firmado mínimo sobre la entrega, en dólares enteros, haría que A costara menos que B?",
+    "options": ["$50 de descuento en la entrega", "$71 de descuento en la entrega", "$70 de descuento en la entrega"],
+    "feedback": [
+      "Con $50 de descuento, A llega a $2,000. Cumple el presupuesto, pero B todavía cuesta $20 menos.",
+      "Al descontar $71, A cuesta $1,979, un dólar menos que B. Con un descuento entero menor, A empata o pierde.",
+      "Al descontar $70, ambas ofertas cuestan $1,980 con entrega. El empate incumple el requisito de que A cueste menos."
+    ],
+    "method": "2050 − d ≤ 2000 ∧ 2050 − d < 1980",
+    "interpretation": "d es el descuento firmado en dólares. Deben cumplirse ambas condiciones. El presupuesto exige descontar al menos $50 y la comparación exige más de $70. Recalcula con los documentos firmados, independientemente del resumen de IA.",
+    "limit": "Se supone que el descuento es válido y los demás cargos permanecen fijos. La comparación orienta a Compras. La adjudicación requiere autorización aparte."
+  },
+  "answer": 1
+}
