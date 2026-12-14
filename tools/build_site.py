@@ -6,6 +6,7 @@ import hashlib
 import json
 import re
 import shutil
+import subprocess
 import unicodedata
 from html import escape
 from pathlib import Path
@@ -174,10 +175,33 @@ def load_lessons(es, routes, base):
         chapters = re.findall(
             r"(?m)^- (\d+):(\d\d) (.+)", sections[["Chapters", "Capítulos"][es]]
         )
+        # Each source slide is one full-page JPEG. Keep the original bytes.
+        frames = OUT / dest / "frames"
+        frames.mkdir()
+        subprocess.run(
+            ["pdfimages", "-j", str(directory / "slides.pdf"), str(frames / "slide")],
+            check=True,
+        )
+        if sorted(f.name for f in frames.iterdir()) != [
+            f"slide-{n:03d}.jpg" for n in range(len(chapters))
+        ]:
+            raise ValueError(f"Expected one JPEG per chapter in {directory}")
         minute, second, topic = chapters[CASES[key]["chapter"]]
         items.append(
             dict(
                 key=key,
+                nav={
+                    "1": ("What is an LLM?", "¿Qué es un LLM?"),
+                    "2": ("Switching models", "Cambiar de modelo"),
+                    "3": ("Checking claims", "Verificar respuestas"),
+                    "4": ("Context and search", "Contexto y búsqueda"),
+                    "5": ("APIs and containers", "API y contenedores"),
+                    "6": ("Building workflows", "Flujos de trabajo"),
+                    "7": ("Tools and permissions", "Permisos de acceso"),
+                    "8": ("Agents and skills", "Agentes y skills"),
+                    "A": ("Build an MCP server", "Crear un servidor MCP"),
+                    "B": ("Secure releases", "Publicación segura"),
+                }[key][es],
                 clip=dict(
                     stamp=f"{minute}:{second}",
                     title=topic,
@@ -554,6 +578,9 @@ def build_language(es, courses, routes, labs, base, site):
                 paragraphs.append(
                     f'<section class="transcript-section" id="clip-{chapter_count}"><h2>'
                     f'<a href="https://youtu.be/{video}?t={seconds}">▶ {m}:{s}</a> {escape(next(chapter_names))}</h2>'
+                    f'<a class="chapter-art" href="{item["url"]}slides.pdf#page={chapter_count}">'
+                    f'<img src="{item["url"]}frames/slide-{chapter_count-1:03d}.jpg" width="1920" height="1080" '
+                    f'loading="lazy" decoding="async" alt="{t("Open original slide", "Abrir diapositiva original")} {chapter_count} (PDF)"></a>'
                 )
             else:
                 paragraphs.append(f"<p>{escape(line)}</p>")

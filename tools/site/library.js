@@ -58,7 +58,15 @@
     save({ ...load(), last: track.dataset.last });
   }
 
+  const sidebar = document.querySelector(".sidebar");
+  const current = sidebar?.querySelector("[aria-current]");
+  if (current && sidebar.clientHeight) {
+    sidebar.scrollTop = Math.max(0, current.offsetTop - sidebar.clientHeight / 2);
+  }
   function refresh(state) {
+    document.querySelectorAll(".eplist [data-lesson]").forEach((link) => {
+      link.querySelector(".completed").hidden = !state.done.includes(link.dataset.lesson);
+    });
     for (const box of checks) {
       box.checked = state.done.includes(box.dataset.complete);
       box.closest("label").hidden = false;

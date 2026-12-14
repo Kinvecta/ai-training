@@ -49,6 +49,44 @@ La firma de `M` cubre la lista de imágenes. Por sí sola no demuestra que los s
 
 </details>
 
+## Lee el Dockerfile desde la compilación hasta la ejecución
+
+Abre el [Dockerfile de ticket-desk](../../Deep%20Dive%20B%20-%20DevSecOps%20Containers%2C%20Scanning%20and%20CI-CD/lab/Dockerfile). Imagina que te entregan la imagen terminada y te preguntan si contiene una llave, con qué usuario arranca el servidor y qué demuestra la prueba de estado.
+
+1. **Identifica la base.** El laboratorio parte de `python:3.13-slim`. Obtén su digest y fíjalo antes de construir la imagen. El digest abreviado de la diapositiva es ilustrativo. Al fijarlo, conservas el mismo contenido hasta que apruebes una actualización. Programa esas revisiones.
+2. **Sigue las copias.** La primera etapa instala las dependencias en `/opt/venv`. La etapa de ejecución parte de una base limpia y copia ese entorno, `server.py` y `app.py`. La base aún incluye una shell y un gestor de paquetes. El video también propone reducir la imagen de ejecución y verificar los hashes de las dependencias.
+3. **Revisa el arranque.** `USER 65532:65532` selecciona un usuario y un grupo sin privilegios de administrador. La prueba TCP confirma que hay un proceso escuchando en el puerto 8000. Para comprobar que la aplicación funciona, usa un cliente MCP para listar las herramientas y consultar un ticket.
+
+**Cambia una llave sin reconstruir la imagen.** Mantenla fuera del código, los argumentos de compilación, las capas de la imagen y los registros de CI. Usa credenciales de corta duración para que la aplicación se identifique ante un gestor de secretos. Entrega la llave durante la ejecución, recarga o reinicia el servicio según se requiera, comprueba que funciona la llave nueva y revoca la anterior. Asigna a cada servicio sus propias llaves, límites de gasto y registros de acceso.
+
+## Convierte el informe del escaneo en una decisión de publicación
+
+| Etapa | Qué debes buscar | Qué evidencia conservar |
+|---|---|---|
+| Commit y revisión | Credenciales expuestas, código inseguro, bibliotecas vulnerables y configuraciones riesgosas | Informes de secretos, código, dependencias y configuración vinculados al commit |
+| Construcción de la imagen | Componentes que sí se incluyen y vulnerabilidades conocidas | Inventario de Syft o una herramienta similar y el informe fechado de Grype o Trivy para esa imagen |
+| Pruebas previas a producción | Comportamiento del servicio en ejecución, incluido el acceso de alguien sin autorización | Resultados de las pruebas del digest desplegado y su configuración |
+
+**Reconstruye los 40 hallazgos del video.** El ejemplo parte de un inventario de 214 componentes. Una vulnerabilidad con evidencia de explotación y otras tres con alta probabilidad de explotación detienen la entrega. El equipo programa para el sprint seis hallazgos de gravedad alta o crítica que ya tienen solución. En nueve casos documenta por qué no afectan al producto y deja 21 en la lista de pendientes. Así se completan los 40. Un hallazgo puede cumplir varios criterios. Registra una sola decisión por hallazgo.
+
+**Ahora cambia la política.** En el [laboratorio de seis casos](../../Deep%20Dive%20B%20-%20DevSecOps%20Containers%2C%20Scanning%20and%20CI-CD/lab/), basta con que una vulnerabilidad esté en KEV, tenga un EPSS de al menos 0.10 o sea crítica y tenga solución para detener la entrega. Un CVSS de 7.5 con EPSS de 0.61 la detiene. EPSS estima la probabilidad de explotación en el mundo real durante los próximos 30 días. No predice la exposición particular de tu servicio. Sustenta cada declaración VEX con evidencia de esa compilación. Si queda un riesgo pendiente, documenta la mitigación, quién se hace responsable, la aprobación y la fecha de vencimiento.
+
+## Del primer fallo a la publicación de la imagen corregida
+
+El [flujo de trabajo de ejemplo](../../Deep%20Dive%20B%20-%20DevSecOps%20Containers%2C%20Scanning%20and%20CI-CD/lab/ci-pipeline.yml.example) aplica otra regla. El escaneo incluye vulnerabilidades altas y críticas **aunque todavía no tengan solución**. El código de salida 1 detiene la publicación. Agregar `|| true` ocultaría el fallo. Si una base actualizada resuelve el problema, genera una imagen nueva y repite las verificaciones.
+
+- **Protege el proceso.** Empieza con permisos de lectura. Reserva los permisos de publicación y firma para la tarea de entrega. El [aviso de Trivy de marzo de 2026](https://github.com/aquasecurity/trivy/security/advisories/GHSA-69fq-xp46-6x23) explica cómo se cambiaron las etiquetas de las acciones. Sustituye los marcadores del ejemplo por los SHA completos de los commits revisados. Verifica también qué descarga cada acción.
+- **Comprueba qué se publicó.** Publica la imagen escaneada, anota el digest del registro y descarga la imagen por ese digest. El ejemplo compara los ID locales de las imágenes para esa plataforma. Cosign firma el digest del registro. [Verifica la identidad y el emisor esperados](https://docs.sigstore.dev/cosign/verifying/verify/). Revisa el inventario y comprueba que la procedencia de la compilación coincida con el commit y el flujo previstos.
+- **Pasa a producción el mismo digest que probaste.** Exige evidencia al desplegar y prueba la imagen antes de pasarla a producción sin cambios. Junto al digest, registra la versión del modelo, la revisión del prompt y las definiciones de las herramientas. Repite casos representativos a intervalos regulares y cuando cambie cualquiera de esos elementos. Una respuesta con formato válido todavía puede incluir una acción sin autorización.
+
+## Asigna responsabilidades después del lanzamiento
+
+Si administras el servidor, asigna las actualizaciones del sistema operativo, el motor de contenedores y el firewall. Si usas infraestructura administrada, confirma qué actualiza el proveedor. Tu equipo sigue a cargo de la aplicación, sus permisos, las llaves y las imágenes. Vuelve a escanear los digests desplegados cuando surjan vulnerabilidades. Para ejecutar código generado que aún no sea de confianza, considera un aislamiento mayor al de un contenedor que comparte el núcleo del sistema.
+
+**Entrada.** Permite el acceso por el punto previsto y limita la frecuencia de las llamadas costosas. En el laboratorio local, publica el puerto en la interfaz local. Docker puede redirigir el tráfico antes de que ufw lo revise. Comprueba desde un cliente de prueba autorizado qué servicios son accesibles.
+
+**Salida.** Permite las consultas DNS necesarias, las API aprobadas y los servicios internos autorizados. [NetworkPolicy de Kubernetes](https://kubernetes.io/docs/concepts/services-networking/network-policies/) requiere un complemento de red compatible. Para filtrar por nombre de host, usa un proxy o una solución de red que admita esas reglas. Investiga los bloqueos inesperados. Un error de configuración y una aplicación comprometida pueden generar la misma alerta.
+
 ## Términos clave
 
 | Término | Qué significa |

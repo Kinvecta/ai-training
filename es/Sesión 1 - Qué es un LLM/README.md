@@ -41,6 +41,27 @@ La coordinadora de un evento le pide a una aplicación que reserve una sala para
 
 **Aplícalo en otras tareas.** Subraya el verbo de acción en una respuesta de IA. Si dice “envié”, “guardé” o “cancelé”, identifica qué registro independiente demostraría que la acción se realizó.
 
+## ¿Qué pasa entre la pregunta y la respuesta?
+
+**Cómo aprende el modelo.** Durante el preentrenamiento, un modelo de lenguaje aprende patrones al predecir tokens en grandes colecciones de textos. Con el entrenamiento posterior puede aprender a seguir instrucciones, solicitar herramientas o rechazar ciertas peticiones. Una vez en uso, normalmente genera respuestas con los pesos ya aprendidos. Este paso se llama inferencia.
+
+En el video, “El reporte se entrega el” se completa con “viernes” y después con “temprano”. Cada elección influye en la siguiente predicción. La ilustración toma la opción con mayor puntuación. Otros métodos de selección pueden producir respuestas distintas a la misma pregunta. Para confirmar la fecha, proporciona el calendario vigente o permite que una herramienta autorizada lo consulte. Una instrucción guardada puede indicar dónde buscar sin volver a entrenar el modelo.
+
+**Una solicitud, varios modelos.** Para comparar propuestas escaneadas con las calificaciones del trimestre pasado, la aplicación puede filtrar la solicitud con un clasificador y leer las imágenes con un modelo de visión. Un modelo de embeddings ayuda a encontrar fragmentos por su significado. Otro modelo los ordena por relevancia. El LLM redacta la comparación y un segundo clasificador la revisa. Una persona aún debe cotejar cada cifra con el original. Un punto decimal mal leído puede pasar por todas las etapas sin que nadie lo detecte.
+
+| Seis tipos de arnés del video | Qué conviene revisar |
+|---|---|
+| Asistente de chat | ¿Qué búsquedas y conexiones están activas? |
+| Asistente integrado en otra aplicación | ¿Ve un correo o todo el buzón? |
+| Plataforma interna o puerta de enlace | ¿Quién puede usar cada modelo y qué se registra? |
+| Agente de programación | ¿Qué cambios y comandos requieren autorización? |
+| Agente de código abierto en servidores propios | ¿Quién revisa las dependencias e instala las actualizaciones? |
+| Software propio | ¿Qué envía tu código y qué acciones puede iniciar? |
+
+Una aplicación propia puede llamar al proveedor directamente, mediante un servicio en la nube o por una puerta de enlace autorizada. Revisa la versión, el manejo de datos y las condiciones de cada vía. Un estándar de conexión como MCP (Model Context Protocol) permite que la aplicación identifique las herramientas disponibles. Revisa los permisos de cada una.
+
+**¿Hasta dónde conviene automatizar?** De las diez tareas del video, una persona dirige cuatro chats (responder, explicar una norma, proponer nombres y reescribir). Tres flujos siguen pasos definidos (resumir reportes semanales, extraer datos de facturas cada noche y traducir cada formulario). Tres agentes eligen qué investigar (contratos por vencer, fallas en un reporte y posibles proveedores). Si puedes definir los pasos, puede bastar un flujo programado. Pruébalo con entradas distintas. Si un agente elige el camino, pide una revisión antes de que un error desencadene otras acciones.
+
 ## Términos clave
 
 | Término | Qué significa |

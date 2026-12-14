@@ -41,6 +41,40 @@ El flujo de una librería redacta una nota de empaque. La supervisora aprueba un
 
 Si la consulta no aclara qué pasó, revisa las reglas de reintento del servicio. Reutiliza el mismo identificador y la solicitud sin cambios solo durante el plazo de protección documentado. Si el servicio no ofrece esa protección, pide a una persona que coteje el pedido con los registros del almacén antes de reintentar.
 
+## Evalúa la tarea antes de automatizarla
+
+En tres lunes consecutivos, alguien modifica el prompt, se salta un paso u olvida la revisión. Una plantilla guardada ayuda con el primer problema. Un flujo también puede exigir los pasos omitidos y dejar constancia de lo ocurrido.
+
+Dale un punto al reporte semanal por cada condición que puedas comprobar.
+
+- Se repite cada lunes.
+- Cinco equipos usan la misma plantilla.
+- El resumen aprobado del mes pasado sirve de referencia.
+- Quien dirige el equipo ya revisa cada borrador.
+- El servicio está autorizado para procesar esos reportes internos.
+- El equipo midió 45 minutos de trabajo manual por resumen.
+
+El ejemplo suma seis de seis. La grabación sugiere considerar un prototipo a partir de cuatro puntos. Es una guía para planear. Si falta la autorización para los datos, usa entradas ficticias aunque tengas cinco puntos.
+
+## Lee las seis entradas del registro del lunes
+
+1. **Inicio.** A las 08:00, el programa inicia una ejecución y le asigna un identificador.
+2. **Entradas.** Un conector trae cinco reportes. El programa lo llama en este paso fijo. Puede ser un servidor MCP, un servicio que ofrece herramientas a aplicaciones compatibles.
+3. **Borrador.** El programa llama al modelo aprobado con la versión 2 del prompt guardado. Registra ambas versiones.
+4. **Validación.** Revisa formato, campos obligatorios, enlaces y destinatarios. En la prueba fallida pasan tres revisiones. Un enlace inesperado detiene la entrega.
+5. **Revisión.** Una persona investiga el enlace. Valida de nuevo el borrador corregido y registra quién aprobó esa versión.
+6. **Entrega.** Envía el borrador aprobado al buzón del equipo. Registra el resultado de la entrega por separado de la aprobación.
+
+Además de la llamada al modelo de la sesión 5, el flujo necesita acceso al conector. Restringe ambas rutas, proporciona las credenciales durante la ejecución e incluye los reintentos en el presupuesto.
+
+## Decide si la versión 3 está lista
+
+Conserva la versión 2. Prueba el nuevo prompt con una semana normal, una semana corta, dos responsables, un reporte tardío y notas vacías. Define el resultado esperado de cada caso. Por ejemplo, si faltan notas, el resumen debe señalar el dato pendiente y evitar inventar avances.
+
+Un sexto reporte incluye texto que pide al modelo omitir las reglas. Verifica que el resumen respete la fuente, que los destinatarios sigan fijos y que la revisión siga siendo obligatoria. Repite las pruebas si cambia el modelo. Publica la versión revisada en la biblioteca compartida y registra la fecha de publicación.
+
+Compara el tiempo total del personal, incluida la revisión, con los 45 minutos iniciales. Cuenta las correcciones por reporte. Registra por separado los flujos programados en producción y los equipos que reutilizan el prompt para distinguir la adopción de la calidad.
+
 ## Términos clave
 
 | Término | Qué significa |

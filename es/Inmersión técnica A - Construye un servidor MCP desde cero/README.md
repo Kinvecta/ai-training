@@ -49,6 +49,42 @@ En este ejemplo, el servicio de reservaciones admite solicitudes HTTP condiciona
 
 </details>
 
+## Sigue un ticket desde la aplicación hasta el servidor
+
+Imagina que le pides a la aplicación de IA que evalúe una falla de la impresora. El host tiene un cliente para el servidor local de tickets y otro para una wiki remota. El host decide qué contexto comparte. Conectar ambos servidores no les da acceso automático a los datos del otro ni a toda tu conversación.
+
+1. **Elige la plantilla.** Seleccionas `triage_ticket`. Pide una prioridad, un equipo responsable y el siguiente paso. Leer la plantilla deja intacto el ticket.
+2. **Obtén el contexto.** El host puede adjuntar el recurso JSON `tickets://TCK-1002`. El modelo también puede proponer una llamada a `get_ticket`. El host decide si la envía.
+3. **Sigue el intercambio.** Con la [revisión 2026-07-28 de MCP](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports), el cliente puede consultar las versiones y capacidades con `server/discover`, revisar las definiciones con `tools/list` e invocar `get_ticket` mediante `tools/call`. Cada solicitud JSON-RPC incluye la versión del protocolo y las capacidades del cliente. Ante el error `-32022`, el cliente debe buscar una versión compatible con ambos o detenerse.
+
+El propio título del ticket podría pedir que cierres otros tickets. Trátalo como texto que escribió un cliente. Aunque el modelo siga esa instrucción, el servidor debe verificar quién tiene acceso a cada registro.
+
+## Lee la definición de la herramienta y sigue un rechazo
+
+Compara [`MCPServer` en Python](../../Deep%20Dive%20A%20-%20Build%20an%20MCP%20Server%20from%20Scratch/lab/server.py) con [`registerTool` en TypeScript](../../Deep%20Dive%20A%20-%20Build%20an%20MCP%20Server%20from%20Scratch/lab/ts/server.ts). El nombre y la descripción orientan al modelo al elegir la herramienta. Las anotaciones de tipo en Python y los esquemas de Zod en TypeScript limitan los argumentos. Al consultar un ticket, el esquema de salida describe los campos que el host puede usar directamente.
+
+| Dato que recibe el laboratorio | Dónde se toma la decisión |
+|---|---|
+| `TCK-102` | El esquema lo rechaza. Después de `TCK-` deben ir cuatro dígitos. |
+| `TCK-9999` | El formato es válido. La consulta indica que el ticket no existe. |
+| `TCK-1002` | La consulta devuelve el ticket de la impresora y conserva su estado. |
+
+**¿Por qué se repetía el formulario?** El modelo envía a `close_ticket` el ID del ticket y una nota de resolución de 5 a 500 caracteres. La confirmación llega por separado. En la primera llamada, el servidor devuelve `input_required`. El cliente repite la solicitud con la respuesta y un ID de solicitud nuevo.
+
+En TypeScript, `acceptedContent` por sí solo no distingue entre una respuesta pendiente y un rechazo. Consulta primero `inputResponse`. Rechazar o cancelar termina la llamada. Si se deja la casilla sin marcar, el ticket también sigue abierto. Python usa `Resolve(confirm_close)` y solo cambia el registro si el cliente acepta con la casilla marcada. El cliente de prueba puede contestar sin intervención humana. El laboratorio cambia el estado en memoria, registra la acción y no envía avisos.
+
+## Conecta el servidor local y diseña los controles del servicio remoto
+
+- **Un equipo.** Para stdio, indica al host las rutas absolutas del intérprete y del script. Si el servidor está en silencio, espera datos. Envía los diagnósticos a `stderr` para que el host pueda interpretar `stdout`. Antes de usar Inspector, [revisa las versiones del laboratorio](../../Deep%20Dive%20A%20-%20Build%20an%20MCP%20Server%20from%20Scratch/lab/). Los requisitos de Node cambiaron desde la grabación.
+- **Un servicio compartido.** Envía las solicitudes de Streamable HTTP al endpoint HTTPS configurado. La respuesta puede llegar como JSON o como flujo de eventos. Si ves `-32020` al invocar una herramienta, compara los encabezados de versión, método y nombre con el cuerpo de la solicitud. La aplicación local de Python responde con HTTP `421` si no reconoce el encabezado Host. Limita los hosts y orígenes aceptados aun detrás de un proxy.
+- **Un servicio protegido.** En el [flujo de OAuth](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization), una respuesta `401` puede apuntar a los metadatos del recurso protegido. El cliente localiza el servicio de inicio de sesión, usa un código de autorización con PKCE e indica el recurso MCP. Verifica que el token se haya emitido para ese servidor, identifica a la organización a partir de la identidad verificada y revisa los permisos de la operación. Si el alcance es insuficiente, el cliente puede recibir `403`. La API de tickets requiere otra credencial. El laboratorio no incluye inicio de sesión.
+
+## Detecta cambios en una herramienta antes de publicar
+
+Guarda una copia revisada de `tools/list`, modifica una descripción en una copia local y [compara ambas versiones](../../Deep%20Dive%20A%20-%20Build%20an%20MCP%20Server%20from%20Scratch/lab/exercises.md). Cambiar unas palabras puede alterar la decisión del modelo aunque todos los argumentos sigan siendo válidos. La comparación detecta cambios en la definición. Las pruebas y los controles de acceso también deben contemplar **resultados** inesperados de herramientas que siguen iguales.
+
+Revisa el origen de las dependencias y fija sus versiones. Prueba cada generación del protocolo que admitas. Antes de cambiar el nombre de una herramienta, explica cómo migrar a quienes la usan. Después del despliegue, vigila los cambios inesperados, limita la frecuencia de las llamadas y registra las decisiones sin guardar credenciales ni texto sensible de los tickets.
+
 ## Términos clave
 
 | Término | Qué significa |

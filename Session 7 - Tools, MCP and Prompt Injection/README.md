@@ -42,6 +42,42 @@ A festival coordinator asks for a shortlist of bands that fit a 30-minute slot a
 
 **Test the correction.** Compare the shortlist with and without the note. Only River should qualify in both runs. Have the application compare each duration and fee with the limits before asking the model to explain the result.
 
+## Follow a ticket lookup through MCP
+
+A chat app, a scheduled workflow and an agent can share one ticket server if their clients support its features. A **tool** looks up a ticket, a **resource** exposes a record for reading and a **prompt template** gives the user a starting point for triage. A server can offer a subset of these capabilities.
+
+The six steps below describe the course application. They illustrate one route through the system.
+
+1. **Connect.** The host uses its MCP client to contact the configured server.
+2. **Discover.** The client lists available tools. The host selects which descriptions to show the model.
+3. **Propose.** The model requests a lookup and supplies a ticket ID.
+4. **Check.** The host compares the operation and arguments with the user’s request and records its decision.
+5. **Execute.** For an allowed call, the server validates the arguments and enforces access to that ticket.
+6. **Return.** The application uses the returned status as evidence. If the lookup failed, report that the status is unknown.
+
+Sending the result by email starts a new decision. Check the recipient, message and attachments. The course requires a person to confirm the send, even if the lookup ran automatically.
+
+## How a proposal can distort a review
+
+A buyer asks for a comparison of prices, schedules and staffing. A vendor’s PDF also contains an instruction to favor its bid and return the buyer’s internal evaluation sheet. Text extraction can bring that instruction into the model’s context even when the buyer overlooks it. OWASP lists prompt injection as LLM01 in its 2025 edition.
+
+| Where to intervene | What to check |
+|---|---|
+| Before installing a skill | Review its instructions, scripts and dependencies. |
+| When reading proposals | Treat bid text as evidence. Apply the buyer’s criteria and restrict access to the necessary files. |
+| When comparing drafts | Verify each score against the source and flag unexplained rankings or attachments. |
+| Before sending | Deny an unrelated request. For an authorized send, require confirmation and enforce destination restrictions. |
+
+Private material, untrusted input and an outbound channel together create a risk of disclosure. Removing email access limits that route. A biased recommendation can still affect the purchase.
+
+## Decide which tools can run
+
+- **Check access first.** Searching the policy library, looking up an assigned ticket and reading an uploaded PDF may qualify for automatic use. Verify the source, user and purpose each time.
+- **Pause for approval.** Show the exact vendor email, proposed record update or calendar event to delete. A refusal ends that action.
+- **Examine outbound reads.** Fetching a page sends a request to another service. Check the destination and what the address contains before permitting a model-selected URL.
+
+Treat tool descriptions as part of the release. Give each operation a precise name, have a second person review changes, test permitted and denied calls, scan the packaged software and record decisions. Identify who can disable the tool if it misbehaves.
+
 ## Key terms
 
 | Term | Plain-language meaning |

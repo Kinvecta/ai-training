@@ -6,7 +6,7 @@ The static site uses the session READMEs, local PDFs, thumbnails, transcripts an
 
 ## Preview locally
 
-From the repository root, use Python 3.12.
+From the repository root, use Python 3.12 and Poppler (the `pdfimages` command). Install Poppler with `brew install poppler` on macOS or `sudo apt install poppler-utils` on Ubuntu. Each chapter uses the original JPEG from the corresponding PDF page.
 
 ~~~sh
 python3 -m venv .venv

@@ -41,6 +41,40 @@ A bookstore’s workflow drafts a packing note. A supervisor approves one parcel
 
 If the lookup is inconclusive, check the service’s retry rules. Reuse the same ID and unchanged request only within its documented protection period. If the service offers no such protection, have a person reconcile the order before retrying.
 
+## Score a task before you automate it
+
+On three successive Mondays, someone edits the prompt, skips a step or forgets the review. A saved template helps with the first problem. A workflow can also require the missing steps and record what happened.
+
+Give the weekly report one point for each condition you can verify.
+
+- It repeats every Monday.
+- Five teams use the same template.
+- Last month’s approved summary shows what good work looks like.
+- The team lead already reviews each draft.
+- The service is approved for these internal reports.
+- The team measured 45 minutes of manual work per summary.
+
+This example scores six out of six. The recording suggests considering a prototype at four. That is a planning shortcut. If approval for the data is missing, use fictional inputs even with five points.
+
+## Read the six entries in Monday’s log
+
+1. **Trigger.** The schedule starts a run at 08:00 and assigns an ID.
+2. **Inputs.** A connector retrieves five reports. The script calls it at this fixed point. The connector can be an MCP server, a service that exposes tools to compatible applications.
+3. **Draft.** The script calls the approved model with version 2 of the saved prompt. Record both versions.
+4. **Validation.** Check the format, required fields, links and recipients. In the failed run, three checks pass. One unexpected link stops delivery.
+5. **Review.** A person investigates the link. Validate the corrected draft again and record who approved that version.
+6. **Delivery.** Send the approved draft to the team inbox. Record the delivery result separately from approval.
+
+Compared with the single model call in Session 5, the workflow also needs access to the connector. Restrict both routes, supply credentials at run time and count retries against the run’s budget.
+
+## Decide whether version 3 is ready
+
+Keep version 2 available. Test the draft prompt on a normal week, a short week, two owners, a late report and empty notes. Define what counts as a pass for each. For example, flag missing notes and leave the update blank.
+
+A sixth report contains text telling the model to disregard the rules. Check that the summary still matches the source, recipients stay fixed and review remains mandatory. Repeat the tests after a model change. Publish the reviewed version in the shared library and record the release.
+
+Compare total staff time, including review, with the 45-minute baseline. Count corrections per report. Track scheduled workflows in production and teams reusing the prompt separately to distinguish adoption from quality.
+
 ## Key terms
 
 | Term | Plain-language meaning |

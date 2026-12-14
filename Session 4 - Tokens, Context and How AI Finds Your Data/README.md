@@ -40,6 +40,32 @@ At 10 a.m., a librarian asks, “Can a visitor borrow two cameras from the North
 
 **Use the same approach elsewhere.** Split “how many are available?” from “how many are allowed?” Give the model the timestamped counts and the relevant policy passage. The answer needs no borrower names or complete loan history.
 
+## Follow three chat turns and one search
+
+**Read the token counts.** The slide splits “The quarterly report is due Friday.” into eight tokens and a purchase order code plus an amount into fourteen. These are illustrations. Codes and punctuation can split into many small pieces. A different tokenizer can split the same sentence differently.
+
+The video shows an app that resends the conversation with each request. Read across each row, then add the columns to estimate the entire exchange.
+
+| Turn | What goes in | Input tokens | Output tokens |
+|---|---|---|---|
+| 1 | Instructions and first question | 1,200 | 300 |
+| 2 | Previous exchange and new question, plus instructions | 2,600 | 300 |
+| 3 | Both exchanges and new question, plus instructions | 4,100 | 300 |
+| **Total** | **Three requests** | **7,900** | **900** |
+
+The last request alone misses 3,800 input tokens from earlier calls. Start a fresh chat when the topic changes. For related work, preserve the facts you need. Check how much repeated input qualified for a cache discount. Some services also charge for reasoning, images, audio, tool calls or creating embeddings for search. Compare actual charges before deciding which part to shorten.
+
+Longer answers can take more time to generate. Many simultaneous requests can hit a limit on requests or tokens per minute even when each request fits the context window. Test at the busiest expected hour and repeat the measurements after switching models.
+
+**Which vendor scored lowest on site safety last quarter?** The recording combines four ways to find evidence.
+
+1. Semantic search finds a related passage on page 4 of a memo, even if it uses different wording.
+2. An exact search for the vendor ID helps distinguish similar names.
+3. A structured query retrieves the quarter’s scores. Check the date range, missing rows, scoring scale and ties before ranking vendors.
+4. Multimodal search finds a chart on a scanned page. Inspect the axes and labels on the original.
+
+The illustrated answer names Vendor C at 2.1 out of 5. Use the scores table to verify the ranking and the memo for context. Two other approaches complete the six in the video. Include a short authorized brief in full, or let an agent choose successive searches through approved files when one result determines where to look next.
+
 ## Key terms
 
 | Term | Plain-language meaning |

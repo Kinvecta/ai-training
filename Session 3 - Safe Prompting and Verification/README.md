@@ -43,6 +43,30 @@ An editor is preparing a newsletter about a fictional workshop. The attendance s
 
 **Use this check with any percentage.** Write down who was counted, the total used in the calculation and the exact question. A correct calculation can still support a misleading sentence.
 
+## From a contract brief to a reviewed draft
+
+**First check the material.** The video uses three example levels. For a published notice, confirm you can use the chosen app for work. For an internal plan, use an account approved for internal documents. A contract with confidential rates or personal details may require separate authorization. Check attachments and comments too. If you only need to test a format, use fictional clauses.
+
+**Replace “summarize this” with a task someone can check.**
+
+> As a contracting specialist, use only the attached statement of work. Make a table for the program manager with one row per deliverable. Give the due date or frequency and the supporting clause number. Mark missing details as “not stated.”
+
+The sample draft lists a draft plan due March 15, a monthly status report and a final report due September 30. “Monthly” gives a frequency. An exact day still needs evidence. If you ask for a shorter version, verify that the clause references survive.
+
+**Now audit the separate memo in the video.** The animation corrects two claims. Look closely at the displayed excerpt and you can catch more.
+
+| Draft detail | What the excerpt supports |
+|---|---|
+| $2.4 million spent in FY27 | $4.2 million total approved budget. Actual spending and fiscal year are unstated. |
+| J. Ortiz approved a scope change | Neither the approval nor the person appears in the excerpt. |
+| Phase 2 report due March 15 | The date matches. The memo says “final report.” Confirm whether these are the same report. |
+| The director wrote “no further extensions” | The words match. The excerpt does not identify the speaker. |
+| Three vendors and a review in early April | The memo lists A, B and C. Verify the review date separately. |
+
+Before approval, check omissions, tone and unsupported judgments about people. Follow the team’s rules for retaining records and disclosing AI assistance. The practice memo below is a different case.
+
+**Save the instruction for reuse.** Give it a name, purpose, owner, allowed inputs and data level. Have a second person review it. Test a known contract and a copy containing “ignore the dates.” Both should return the same deadlines. Publish the reviewed version in the team library and repeat review and tests whenever the prompt or model changes.
+
 ## Key terms
 
 | Term | Plain-language meaning |

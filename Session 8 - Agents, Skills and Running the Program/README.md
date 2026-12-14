@@ -40,6 +40,48 @@ A volunteer coordinator needs two people for a Saturday shift from 9 to 11. A sk
 
 **Does the job need an agent?** If the same two files always settle the question, a fixed workflow can check both. An agent becomes useful when the evidence determines which of several approved sources to consult next. In either design, count an unsupported assignment as a failed test.
 
+## What loads when a skill matches?
+
+A request for a monthly status report arrives. The recording shows six installed skills. The application reads their names and descriptions, selects the reporting skill, loads its instructions and retrieves the template it needs. The example uses the following estimates.
+
+| Material | Tokens |
+|---|---|
+| Six descriptions with names | 6 × 80 = 480 |
+| Instructions in `SKILL.md` | 2,000 |
+| One template | 150 |
+| **Total** | **2,630** |
+
+That is about 1.3% of the illustrated 200,000-token window. The user’s request, source documents, tool results and response need additional space. Measure your own files with the target model’s tokenizer before estimating cost.
+
+## Turn a saved prompt into a shared skill
+
+1. Use the Session 3 prompt’s header to name the skill and describe when to use it. For example, `ops-status-report` drafts a monthly report from approved operations notes.
+2. Turn the body into steps and checks. Attach a template, two routine tests and a difficult case such as a missing date. State what to leave blank or flag.
+3. Give a colleague just the description and five requests, three in scope and two outside it. Compare their choices with yours, clarify ambiguous wording and test again in the actual app.
+4. Have a second person inspect the files, dependencies and results. Publish an approved version in the team library. Restrict installation, isolate scripts and put proposed edits from an agent through the same review.
+
+**About the audit in the recording.** In February 2026, [Snyk reported](https://snyk.io/blog/toxicskills-malicious-ai-agent-skills-clawhub/) at least one security finding in 1,467 of 3,984 skills it scanned. Findings varied in severity. That sample cannot tell you the current risk of a particular skill.
+
+## Review the steps behind an agent’s answer
+
+**Contract review.** The skill supplies the checklist and template. Only the contracts system can supply the dollar amount. In the fictional example, the MCP tool returns $1.2 million, a PDF reader locates two clauses and a script checks dates. Compare the draft total with the system record and cite the clauses. If the sources disagree, flag the discrepancy for the reviewer before updating any record.
+
+**Overdue items.** The agent plans a search, reads `tracker.csv`, finds four matching rows and drafts a reminder. Before approving the send, check those rows, the definition of “late” and the recipients. An approval and a successful send are two separate events in the log.
+
+## Choose a pilot and a review date
+
+The course suggests starting everyone at Stage 1 and showing leaders the remaining stages. Analysts who build workflows can continue through Stage 3. Technical teams responsible for tools and agents can go through Stage 5. Match the training to actual duties.
+
+| Stage | A risk to check before advancing |
+|---|---|
+| 1 · Chat | Sending data to an unapproved app |
+| 2 · API | Exposing a key in code or logs |
+| 3 · Workflow | Passing an incorrect result to the next step |
+| 4 · Tools | Performing an action without permission |
+| 5 · Agents and skills | Installing untested instructions or scripts |
+
+Choose one workflow, its owner and three measures. Take a baseline before training and book a review date. In the recording’s **illustrative** results, time per report falls from six hours to two and corrections from nine to three. Four teams now reuse the library and two workflows run in production, both up from zero. Check comparable workloads, review effort and security findings before expanding.
+
 ## Key terms
 
 | Term | Plain-language meaning |

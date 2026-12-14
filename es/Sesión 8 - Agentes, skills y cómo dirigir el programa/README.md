@@ -40,6 +40,48 @@ Una coordinadora necesita a dos personas para un turno de voluntariado el sábad
 
 **¿Hace falta un agente?** Si siempre basta con revisar los mismos dos archivos, un flujo fijo puede consultar ambos. Un agente puede ser útil cuando los hallazgos determinan cuál de varias fuentes autorizadas conviene revisar después. En ambos diseños, marca como falla cualquier asignación sin respaldo.
 
+## ¿Qué se carga al elegir una skill?
+
+Llega una petición de un reporte mensual de avance. La grabación muestra seis skills instaladas. La aplicación lee sus nombres y descripciones, elige la del reporte, carga sus instrucciones y recupera la plantilla necesaria. El ejemplo usa estas estimaciones.
+
+| Material | Tokens |
+|---|---|
+| Seis descripciones con sus nombres | 6 × 80 = 480 |
+| Instrucciones de `SKILL.md` | 2,000 |
+| Una plantilla | 150 |
+| **Total** | **2,630** |
+
+Eso equivale a cerca del 1.3% de la ventana de 200,000 tokens del ejemplo. La petición, los documentos de referencia, los resultados de las herramientas y la respuesta ocupan espacio adicional. Para estimar el costo, mide tus archivos con el contador de tokens del modelo que usarás.
+
+## Convierte un prompt guardado en una skill compartida
+
+1. Usa el encabezado del prompt de la sesión 3 para nombrar la skill y describir cuándo usarla. Por ejemplo, `ops-status-report` redacta un reporte mensual a partir de notas de operaciones aprobadas.
+2. Convierte el cuerpo del prompt en pasos y verificaciones. Agrega una plantilla, dos pruebas habituales y un caso difícil, como una fecha faltante. Indica qué dejar en blanco o señalar.
+3. Dale a otra persona solo la descripción y cinco solicitudes, tres dentro del alcance y dos fuera. Comparen sus decisiones, aclaren las frases ambiguas y repitan la prueba en la aplicación.
+4. Pide a otra persona que examine los archivos, las dependencias y los resultados. Publica una versión aprobada en la biblioteca del equipo. Limita la instalación, aísla los programas y somete los cambios propuestos por un agente a la misma revisión.
+
+**Sobre la auditoría de la grabación.** En febrero de 2026, [Snyk informó](https://snyk.io/blog/toxicskills-malicious-ai-agent-skills-clawhub/) que detectó al menos un problema de seguridad en 1,467 de las 3,984 skills analizadas. La gravedad varió. Esa muestra no permite saber qué riesgo presenta hoy una skill específica.
+
+## Revisa los pasos detrás de la respuesta de un agente
+
+**Revisión de un contrato.** La skill aporta la lista de verificación y la plantilla. El monto en dólares debe salir del sistema de contratos. En el ejemplo ficticio, la herramienta MCP devuelve 1.2 millones de dólares, un lector de PDF localiza dos cláusulas y un programa verifica las fechas. Compara el total del borrador con el registro y cita las cláusulas. Si las fuentes discrepan, señala la diferencia para que se revise antes de modificar el registro.
+
+**Pendientes vencidos.** El agente planea la búsqueda, lee `tracker.csv`, encuentra cuatro filas que cumplen el criterio y redacta un recordatorio. Antes de aprobar el envío, revisa las filas, el criterio de atraso y los destinatarios. La aprobación y el envío exitoso son dos eventos distintos en el registro.
+
+## Elige un piloto y una fecha de revisión
+
+El curso sugiere que todo el personal empiece en la etapa 1 y que quienes dirigen vean una demostración de las demás. Quienes diseñan flujos pueden llegar a la etapa 3. El personal técnico responsable de herramientas y agentes puede avanzar hasta la etapa 5. Ajusta la capacitación a las tareas reales.
+
+| Etapa | Riesgo que debes revisar antes de avanzar |
+|---|---|
+| 1 · Chat | Enviar datos a una aplicación sin autorización |
+| 2 · API | Exponer una llave en el código o los registros |
+| 3 · Flujo | Pasar un resultado incorrecto al siguiente paso |
+| 4 · Herramientas | Ejecutar una acción sin permiso |
+| 5 · Agentes y skills | Instalar instrucciones o programas sin probar |
+
+Elige un flujo, una persona responsable y tres indicadores. Mide la situación inicial antes de capacitar al equipo y agenda una revisión. En el **ejemplo ilustrativo** de la grabación, el tiempo por reporte baja de seis horas a dos y las correcciones de nueve a tres. Cuatro equipos reutilizan la biblioteca y hay dos flujos en producción. Ambos indicadores empezaron en cero. Compara cargas de trabajo similares, tiempo de revisión y hallazgos de seguridad antes de ampliar el piloto.
+
 ## Términos clave
 
 | Término | Qué significa |

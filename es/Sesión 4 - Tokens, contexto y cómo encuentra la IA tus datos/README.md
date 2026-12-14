@@ -40,6 +40,32 @@ A las 10 de la mañana, una persona le pregunta a la bibliotecaria si puede llev
 
 **Aplícalo en otros casos.** Responde dos preguntas por separado. ¿Cuántas unidades hay disponibles? ¿Cuántas se permiten por persona? Dale al modelo las cantidades con la hora de consulta y el fragmento pertinente de la política. Puedes omitir los nombres de quienes pidieron préstamos y su historial.
 
+## Sigue tres turnos de chat y una búsqueda
+
+**Interpreta el conteo de tokens.** La diapositiva divide “El cierre trimestral es el viernes.” en ocho tokens y una clave de orden de compra con un importe en catorce. Son ejemplos ilustrativos. Los códigos y signos de puntuación pueden dividirse en muchos fragmentos. Otro tokenizador puede dividir la misma frase de otra manera.
+
+El video muestra una aplicación que reenvía la conversación con cada solicitud. Lee cada fila y luego suma las columnas para estimar el intercambio completo.
+
+| Turno | Qué se envía | Tokens de entrada | Tokens de salida |
+|---|---|---|---|
+| 1 | Instrucciones y primera pregunta | 1,200 | 300 |
+| 2 | Intercambio anterior, pregunta nueva e instrucciones | 2,600 | 300 |
+| 3 | Ambos intercambios, pregunta nueva e instrucciones | 4,100 | 300 |
+| **Total** | **Tres solicitudes** | **7,900** | **900** |
+
+Si solo cuentas la última solicitud, dejas fuera 3,800 tokens de entrada de las anteriores. Abre otro chat cuando cambies de tema. Para tareas relacionadas, conserva los datos necesarios. Revisa qué parte de la entrada repetida recibió un descuento por caché. Algunos servicios también cobran por razonamiento, imágenes, audio, llamadas a herramientas o creación de embeddings para búsquedas. Compara los cargos reales antes de decidir qué recortar.
+
+Las respuestas largas pueden tardar más en generarse. Varias solicitudes simultáneas pueden alcanzar el límite de solicitudes o tokens por minuto aunque cada una quepa en la ventana de contexto. Prueba el volumen previsto para la hora de mayor demanda y repite las mediciones al cambiar de modelo.
+
+**¿Qué proveedor obtuvo la calificación más baja en seguridad en sitio el trimestre pasado?** El video combina cuatro formas de encontrar evidencia.
+
+1. La búsqueda semántica localiza un fragmento relacionado en la página 4 de un memorando, aunque use otras palabras.
+2. Una búsqueda exacta por identificador ayuda a distinguir proveedores con nombres similares.
+3. Una consulta estructurada obtiene las calificaciones del trimestre. Antes de ordenar a los proveedores, revisa el periodo, los registros faltantes, la escala y los empates.
+4. La búsqueda multimodal encuentra una gráfica en una página escaneada. Revisa los ejes y las etiquetas en el original.
+
+La respuesta del ejemplo identifica al proveedor C con 2.1 de 5. Verifica la posición en la tabla de calificaciones y consulta el memorando para entender el contexto. Dos métodos completan los seis del video. Puedes incluir un informe breve autorizado completo o dejar que un agente elija búsquedas sucesivas entre archivos autorizados cuando un resultado determine dónde buscar después.
+
 ## Términos clave
 
 | Término | Qué significa |

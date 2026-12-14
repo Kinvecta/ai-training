@@ -74,6 +74,44 @@ The signature on `M` covers the list of images. It cannot tell you whether the c
 
 </details>
 
+## Read the Dockerfile from build to runtime
+
+Start with the [ticket-desk Dockerfile](lab/Dockerfile). Imagine someone gives you the finished image and asks whether it contains a key, which user starts the server and what the health check proves.
+
+1. **Identify the base.** The lab starts from `python:3.13-slim`. Resolve the digest and pin it before building. The slide’s abbreviated digest is a placeholder. A pin holds content steady until you review an update, so schedule those updates.
+2. **Follow the copies.** The build stage installs dependencies into `/opt/venv`. A fresh runtime stage copies that environment, `server.py` and `app.py`. The base still includes a shell and package manager. The video’s smaller runtime and hash-checked dependencies are further hardening steps.
+3. **Check startup.** `USER 65532:65532` selects a non-root user and group. The TCP health check confirms a listener on port 8000. An MCP client still needs to list the tools and exercise a lookup to check application behavior.
+
+**Rotate a key without rebuilding.** Keep it out of source, build arguments, image layers and CI logs. Let the workload authenticate to a secret manager with short-lived credentials. Supply the key at runtime, reload or restart the service as needed, verify the replacement works and revoke the old key. Use separate keys, spending limits and access logs per service.
+
+## Turn a scan report into a release decision
+
+| When | What to look for | Evidence to keep |
+|---|---|---|
+| Commit and review | Exposed credentials, unsafe code, vulnerable libraries and risky configuration | Secret scan, code analysis and dependency and configuration reports tied to the commit |
+| Image build | Components actually shipped and known vulnerabilities | An inventory from Syft or a similar tool, plus a dated scan from Grype or Trivy for that image |
+| Staging | Behavior of the running service, including what an unauthorized caller can access | Test results for the deployed digest and its configuration |
+
+**Reconstruct the video’s 40 findings.** The inventory lists 214 components. The team assigns each finding to one group. One known exploited vulnerability and three other high-probability findings stop the release. Six fixable high or critical issues enter the sprint. Nine have documented evidence of no impact, and 21 enter the backlog. That accounts for all 40. A vulnerability can meet several criteria, so assign one decision per finding.
+
+**Now change the policy.** The [six-row lab](lab/) blocks any KEV entry, EPSS of at least 0.10 or a fixable critical finding. A CVSS of 7.5 with EPSS 0.61 blocks under this rule. EPSS estimates exploitation in the wild over 30 days. It cannot predict your individual exposure. Support a VEX claim with evidence about this build. For an unresolved risk, document mitigation, owner, approval and expiry.
+
+## Follow a failed build through to production
+
+The [example workflow](lab/ci-pipeline.yml.example) has a different rule again. Its image scan includes **unfixed** high and critical vulnerabilities. Exit code 1 stops publication. Adding `|| true` would hide the failure. If a patched base fixes the issue, build a new candidate and repeat the checks.
+
+- **Protect the job.** Start with read access. Give publishing and signing permissions only to the release job. The [March 2026 Trivy advisory](https://github.com/aquasecurity/trivy/security/advisories/GHSA-69fq-xp46-6x23) describes moved action tags. Replace the workflow’s placeholders with reviewed full commit SHAs. Also check what an action downloads.
+- **Verify the handoff.** Push the scanned image, record its registry digest and pull by digest. The example compares the local image IDs for that platform. Cosign signs the registry digest. [Verify the expected identity and issuer](https://docs.sigstore.dev/cosign/verifying/verify/), then check the attached inventory and build provenance against the intended commit and workflow.
+- **Promote the tested digest.** Require release evidence at deployment, test in staging and promote unchanged. Record the model version, prompt revision and tool definitions alongside the digest. Rerun representative cases regularly and whenever any of these inputs changes. A valid response format can still conceal an unauthorized action.
+
+## Decide who keeps the service safe after launch
+
+On a self-managed host, assign operating system, engine and firewall updates. On managed infrastructure, confirm what the provider patches. Your team still owns the workload, its permissions, keys and image updates. Rescan deployed digests as new vulnerabilities emerge. For untrusted generated code, consider stronger isolation than a shared-kernel container.
+
+**Inbound.** Allow the intended entry point and rate-limit costly calls. For the local lab, publish to loopback. Docker can route published traffic before ufw sees it. Check actual reachability from an authorized test client.
+
+**Outbound.** Allow required DNS, approved APIs and backends. [Kubernetes NetworkPolicy](https://kubernetes.io/docs/concepts/services-networking/network-policies/) needs a compatible network plugin. For hostname rules, use a proxy or a network implementation that supports them. Investigate unexpected blocked connections. A configuration mistake and a compromised workload can produce the same alert.
+
 ## Key terms
 
 | Term | Meaning |

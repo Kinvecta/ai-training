@@ -39,7 +39,7 @@
 <nav class="eplist" aria-label="{{ menu.course }}">
 {% for label, group in groups %}
 <h2>{{ label }}</h2><ul>
-{% for item in group %}<li><a href="{{ item.url }}"{% if item == lesson %} aria-current="true"{% endif %}><span class="n">{{ item.key }}</span>{{ item.short }}</a></li>{% endfor %}
+{% for item in group %}<li><a href="{{ item.url }}" title="{{ item.title }}" data-lesson="{{ item.key }}"{% if item == lesson %} aria-current="true"{% endif %}><span class="n">{{ item.key }}</span>{{ item.nav }}<span class="completed" hidden aria-label="{{ t('Completed','Completada') }}">✓</span></a></li>{% endfor %}
 </ul>{% endfor %}
 </nav>
 {% endmacro %}

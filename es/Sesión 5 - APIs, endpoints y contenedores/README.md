@@ -41,6 +41,33 @@ Una educadora de un museo pide una cédula de 40 palabras para una obra. El serv
 
 **Corrige primero la exportación.** Arma un registro solo con los tres campos públicos. Agrega a las notas ficticias la marca `SAMPLE-18`. En el entorno de pruebas, revisa la solicitud antes de enviarla. Debe incluir los tres campos y excluir la marca. Si revisaras únicamente la cédula, podrías pasar por alto el envío de datos privados.
 
+## Sigue una solicitud desde el código hasta la revisión
+
+Una persona pega una llave en un programa y otra copia el programa para un segundo departamento. Ahora circula una credencial, hay dos versiones del prompt y nadie sabe cuál produjo el resumen del viernes. Las seis responsabilidades de la grabación te ayudan a reconstruir esa ejecución.
+
+| Responsabilidad | Evidencia que debes buscar |
+|---|---|
+| Instrucciones | El programa cargó la versión 3 del prompt de resumen revisado desde la biblioteca del equipo. |
+| Datos | La solicitud incluyó solo la parte autorizada del memorando. |
+| Registro | La ejecución `0412` vincula a quien hizo la solicitud con el prompt, el modelo y el consumo. |
+| Credenciales y red | El proceso obtuvo una llave durante la ejecución y usó la ruta autorizada. |
+| Revisión | Una persona identificada comparó el borrador con el memorando y registró su decisión. |
+| Costo | La aplicación comprobó el saldo disponible antes de permitir otra llamada. |
+
+El registro de ejemplo muestra unos 2,100 tokens de entrada y 400 de salida. Suman 2,500 tokens. Para estimar el costo, aplica la tarifa del servicio a cada cantidad por separado. Un límite de frecuencia restringe las llamadas por periodo. Un límite de gasto también debe considerar el tamaño y el precio de cada llamada.
+
+## ¿Cuándo basta con cambiar una línea?
+
+En la demostración de 2026 se cambia una opción para dirigir la solicitud al proveedor del modelo, a un servicio de nube o a la plataforma interna. Los identificadores de los modelos son ilustrativos. Compara las condiciones de uso de datos, las versiones disponibles, los precios y las autorizaciones de cada ruta.
+
+Conserva un solo formato interno de solicitud. Si un proveedor espera otros campos, adapta los datos al conectarte. Un solo cambio funciona cuando ya probaste la conexión nueva, las credenciales, las reglas de red y el manejo de la respuesta. Procesa el mismo memorando ficticio por ambas rutas y compara los hechos y los registros de consumo.
+
+## Prepara el entorno de práctica de la etapa 2
+
+Cada grupo empieza con una imagen de contenedor escaneada, dependencias revisadas, una biblioteca pequeña de prompts con pruebas y documentos ficticios. Restringe la red de capacitación y entrega por separado llaves con límites bajos. Verifica el acceso al servicio del modelo y el bloqueo de otros destinos y archivos ajenos a la práctica. Revoca las llaves de capacitación y restablece el entorno entre grupos.
+
+Una llamada autorizada corresponde a la etapa 2. Un programa que la repite en un horario fijo con validación y revisión te lleva a la etapa 3 sin delegar al modelo la decisión del siguiente paso.
+
 ## Términos clave
 
 | Término | Qué significa |

@@ -41,6 +41,33 @@ La supervisora prueba las cuatro combinaciones con las mismas órdenes. Una etiq
 
 **Siguiente prueba.** Conserva la instrucción precisa, repite la comparación con órdenes nuevas y registra por separado los códigos equivocados y las etiquetas rechazadas. Un código equivocado que sí se imprime podría desviar un envío.
 
+## ¿Podrías cambiar de modelo en 30 días?
+
+Imagina que el proveedor retirará tu modelo el próximo mes. Un equipo que usa un solo proveedor puede estar preparado para el cambio. Otro con acceso a diez modelos desde una misma plataforma podría quedar atado a una aplicación si es el único lugar donde guarda sus instrucciones, herramientas y pruebas.
+
+**Identifica qué va a cambiar.** Una **versión** nueva requiere comparar resultados en las mismas tareas. Cambiar de **proveedor** puede exigir adaptar las solicitudes y procesar respuestas distintas. Otro **endpoint** puede cambiar el destino de los datos y las credenciales de acceso. Con otro **arnés** puede variar el manejo de archivos, permisos y herramientas. Un mismo cambio puede afectar los cuatro aspectos.
+
+Para cada uno de los siete fundamentos del video, indica si lo controla tu equipo o un proveedor. Distingue lo que falta de lo que no aplica. Pide ver las pruebas.
+
+| Fundamento | Qué deberías poder mostrar |
+|---|---|
+| Herramientas autorizadas | Lista de conexiones, incluidas las herramientas MCP, sus permisos y una llamada de prueba. |
+| Contenedores | Imagen exacta y configuración de ejecución de las pruebas. Confirma la autorización para el nuevo uso. |
+| Análisis de componentes | Resultados de revisar los componentes modificados y quién atendió los hallazgos. |
+| Skills | Paquete revisado de instrucciones y archivos de apoyo con número de versión. |
+| Paquetes de código | Dependencias autorizadas con sus versiones para que otro equipo pueda reproducir el entorno. |
+| Capa de API | Campos de entrada y salida estables, más la configuración del endpoint, el modelo y la versión del prompt. |
+| Evaluaciones guardadas | Entradas de prueba, resultados esperados, criterios de calificación y resultados anteriores. |
+
+**Dos cambios del video.** Los modelos A y B aceptan la misma solicitud, devuelven los mismos campos y pasan las mismas pruebas. Esa preparación permite cambiar una sola línea de configuración. Una skill revisada del catálogo interno funciona en las aplicaciones A y B, pero falla en C porque cambia la ruta de un archivo. Corrige la referencia y repite las pruebas en las tres. Compartir el formato por sí solo no garantiza la compatibilidad.
+
+**Prepara la transición.**
+
+1. Confirma la fecha límite, quién decide y el plan de respaldo. Registra la versión actual y fíjala si es posible.
+2. Acuerden una calificación mínima y qué errores impedirían el cambio. Prueba los mismos casos en ambos sistemas y revisa cada falla.
+3. Si la alternativa falla, conserva la versión actual mientras esté disponible y autorizada. Prepara una opción manual antes del retiro. Si pasa las pruebas, solicita autorización y cambia la configuración.
+4. Repite las pruebas periódicamente y después de cada cambio. Si la calificación cae de golpe tras una actualización, revisa la versión. Si baja poco a poco en tareas recientes, examina los datos nuevos y las necesidades de los usuarios. La forma de la gráfica por sí sola no identifica la causa.
+
 ## Términos clave
 
 | Término | Qué significa |

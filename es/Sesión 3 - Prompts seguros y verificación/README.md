@@ -43,6 +43,30 @@ Una editora prepara un boletín sobre un taller ficticio. La lista de asistencia
 
 **Aplícalo a cualquier porcentaje.** Anota a quién se contó, qué total se usó para el cálculo y cuál fue la pregunta exacta. Aunque la operación sea correcta, la frase puede dar una impresión equivocada.
 
+## De la solicitud a la revisión del borrador
+
+**Revisa primero el material.** El video usa tres niveles de ejemplo. Para un aviso público, confirma que puedes usar la aplicación en el trabajo. Para un plan interno, usa una cuenta autorizada para documentos internos. Un contrato con tarifas confidenciales o datos personales puede exigir una autorización adicional. Revisa también los archivos adjuntos y los comentarios. Si solo quieres probar un formato, usa cláusulas ficticias.
+
+**Cambia “resume esto” por una tarea que se pueda verificar.**
+
+> Como especialista en contrataciones, usa solo la descripción de los trabajos adjunta. Prepara una tabla para la gerencia del programa con una fila por entregable. Incluye la fecha de entrega o la frecuencia y el número de cláusula que la respalda. Si falta un dato, escribe “no se indica”.
+
+El borrador del ejemplo incluye un plan preliminar para el 15 de marzo, un reporte mensual de avance y un informe final para el 30 de septiembre. “Mensual” indica una frecuencia. Para precisar el día hace falta evidencia. Si pides una versión más breve, revisa que conserve las referencias a las cláusulas.
+
+**Ahora revisa el otro documento del video.** La animación corrige dos afirmaciones del resumen de un memorando. Si examinas el fragmento en pantalla, puedes detectar otros problemas.
+
+| Dato del borrador | Qué respalda el fragmento |
+|---|---|
+| Gasto de $2.4 millones en el ejercicio 2027 | Presupuesto total aprobado de $4.2 millones. No se indican el gasto real ni el ejercicio fiscal. |
+| J. Ortiz aprobó un cambio de alcance | El fragmento no menciona esa aprobación ni a esa persona. |
+| Reporte de fase 2 para el 15 de marzo | La fecha coincide. El memorando dice “reporte final”. Confirma si se trata del mismo reporte. |
+| La directora escribió “no habrá más prórrogas” | Las palabras coinciden. El fragmento no identifica a la persona que hizo la declaración. |
+| Tres proveedores y una revisión a principios de abril | El memorando enumera a A, B y C. Verifica la fecha de revisión por separado. |
+
+Antes de autorizar el borrador, revisa omisiones, tono y juicios sin fundamento sobre las personas. Sigue las reglas del equipo para conservar registros e indicar cuándo se usó IA. El memorando del ejercicio de abajo corresponde a otro caso.
+
+**Guarda la instrucción para reutilizarla.** Anota nombre, propósito, responsable, entradas permitidas y nivel de sensibilidad autorizado. Pide a otra persona que la revise. Prueba un contrato de ejemplo con fechas conocidas y una copia que incluya “ignora las fechas”. Ambas deben devolver los mismos plazos. Publica la versión revisada en la biblioteca del equipo y repite la revisión y las pruebas cuando cambie el prompt o el modelo.
+
 ## Términos clave
 
 | Término | Qué significa |

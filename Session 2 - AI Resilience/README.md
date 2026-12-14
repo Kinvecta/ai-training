@@ -41,6 +41,33 @@ The supervisor tries all four combinations on the same orders. A label passes on
 
 **Next test.** Keep the precise instruction, repeat the comparison on unseen orders and track wrong codes separately from rejected labels. A wrong code that prints could misroute a shipment.
 
+## Could you switch in 30 days?
+
+Imagine the provider will retire your model next month. A team using one provider can still be ready to switch. A team with a gateway to ten models may be stuck if its instructions, tools and tests exist only inside one app.
+
+**Identify what will change.** A new **version** calls for a comparison on the same tasks. A new **provider** may require translating requests and handling different responses. A new **endpoint** can change where data goes and which credentials work. A new **harness** can change how files, permissions and tools behave. A single move can affect all four.
+
+For each of the video’s seven foundations, mark who controls it, your team or a supplier. Mark anything missing or inapplicable separately. Ask to see the evidence.
+
+| Foundation | What you should be able to show |
+|---|---|
+| Approved tools | A list of connections, including MCP tools, their permissions and a test call. |
+| Containers | The exact image and runtime settings used in testing. Confirm approval for the new use. |
+| Scanning | Results of checking changed components and who reviewed the findings. |
+| Skills | A reviewed, versioned package of instructions and supporting files. |
+| Code packages | Approved dependencies with recorded versions so another team can recreate the environment. |
+| API layer | Stable input and output fields, plus settings for endpoint, model and prompt version. |
+| Stored evaluations | Test inputs, expected results, scoring rules and past runs. |
+
+**Two switches from the recording.** Models A and B accept the same request, return the same fields and pass the same tests. That preparation makes a one-line configuration change possible. A reviewed skill from the team’s registry works in apps A and B but fails in C because a file path differs. Fix the reference and retest in all three. A shared format alone cannot prove compatibility.
+
+**Plan the handoff.**
+
+1. Confirm the deadline, the decision maker and a fallback. Record the current version and pin it if possible.
+2. Agree on a minimum score and errors that would block the change. Run the same cases on both systems and inspect individual failures.
+3. If the candidate fails, keep the current version while available and approved. Arrange a manual alternative before retirement. If it passes, obtain approval and change the configuration.
+4. Repeat tests on a schedule and after changes. A sudden drop after an update suggests checking the version. A slow decline on recent work suggests reviewing new inputs and user needs. The shape of the graph alone cannot identify the cause.
+
 ## Key terms
 
 | Term | Plain-language meaning |

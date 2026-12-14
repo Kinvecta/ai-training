@@ -41,6 +41,27 @@ An event coordinator asks a scheduling app to reserve a room for a workshop. The
 
 **Use this test elsewhere.** Circle the action verb in an AI response. For “sent,” “saved” or “canceled,” identify the independent record that would show it happened.
 
+## What happens between a question and an answer?
+
+**How a model learns.** During pretraining, a language model learns patterns by predicting tokens across large collections of text. Post-training can teach it to follow instructions, request tools or decline certain requests. Once deployed, it normally uses those learned weights to generate an answer. This step is called inference.
+
+In the video, “The report is due on” becomes “The report is due on Friday,” then “Friday morning.” Each choice shapes the next prediction. The illustration picks the highest score. Other selection methods can produce different answers to the same question. To establish the deadline, supply the current schedule or let an authorized tool retrieve it. A saved instruction can tell the app where to look without retraining the model.
+
+**One request, several models.** To compare scanned proposals with last quarter’s scores, an app might screen the request with a classifier and read the scans with a vision model. An embedding model helps find passages by meaning. A reranker sorts those matches by relevance. The LLM drafts the comparison and a second classifier screens it. A reviewer still needs to check each figure against the original. A misread decimal can survive every later step.
+
+| Six kinds of harness in the video | What to check |
+|---|---|
+| Chat assistant | Which searches and connectors are enabled? |
+| Assistant inside another app | Can it see one email or the whole mailbox? |
+| Organization platform or gateway | Who can use each model and what gets logged? |
+| Coding agent | Which edits and commands require approval? |
+| Self-hosted open-source agent | Who reviews dependencies and installs updates? |
+| Custom software | What does your code send and which actions can it trigger? |
+
+A custom app can call a provider directly, through a cloud service or through an approved gateway. Check the specific version, data handling and terms for each route. A connection standard such as MCP (Model Context Protocol) lets the app discover available tools. Check the permissions on each one.
+
+**How far should you automate?** In the video’s ten tasks, a person directs four chats (reply, explain a rule, brainstorm names, rewrite). Three workflows follow fixed steps (summarize weekly reports, extract invoices nightly, translate each form). Three agents choose leads to follow (find expiring contracts, investigate a failed report, research vendors). If you can specify the steps, a scripted workflow may be enough. Test changed inputs. Where an agent chooses its path, require review before a mistake triggers further action.
+
 ## Key terms
 
 | Term | Plain-language meaning |

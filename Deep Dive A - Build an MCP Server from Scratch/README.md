@@ -74,6 +74,42 @@ The booking service in this example supports HTTP conditional requests. MCP carr
 
 </details>
 
+## Follow one ticket from the host to the server
+
+Suppose you ask the host to triage a printer outage. It has a local ticket client and a separate client for a remote wiki. The host chooses which context to share. Connecting both servers gives neither one automatic access to the other’s data or to your entire conversation.
+
+1. **Choose the template.** You pick `triage_ticket`. It asks for a priority, an owner and a next step. Reading the template makes no change to the ticket.
+2. **Fetch context.** The host can attach the JSON resource `tickets://TCK-1002`. The model can also propose calling `get_ticket`. The host decides whether to send that call.
+3. **Read the exchange.** With [MCP revision 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports), the client can ask `server/discover` for versions and capabilities, inspect definitions with `tools/list` and invoke `get_ticket` through `tools/call`. Each JSON-RPC request carries the protocol version and client capabilities. Error `-32022` means the client needs to find a mutually supported version or stop.
+
+A ticket title might itself contain a request to close other tickets. Treat it as quoted customer text. The server still has to check who can access each record, even if the model follows that request.
+
+## Read the tool definition and trace a refusal
+
+Compare [Python’s `MCPServer`](lab/server.py) with [TypeScript’s `registerTool`](lab/ts/server.ts). The name and description guide tool selection. Python type annotations and TypeScript’s Zod schemas constrain the arguments. For a lookup, the output schema describes the ticket fields the host can use directly.
+
+| Input to the lab | Where the decision happens |
+|---|---|
+| `TCK-102` | The schema rejects it. The ID needs four digits after `TCK-`. |
+| `TCK-9999` | The format passes. The lookup reports a missing ticket. |
+| `TCK-1002` | The lookup returns the printer ticket. Reading it leaves its status unchanged. |
+
+**Why did the form keep coming back?** The model supplies a ticket ID and a resolution of 5–500 characters to `close_ticket`. The confirmation travels separately. On the first call the server returns `input_required`. The client retries with the answer and a new request ID.
+
+In TypeScript, `acceptedContent` alone cannot distinguish a missing answer from a refusal. Check `inputResponse` first. Decline and cancel end the call. An unchecked box also leaves the ticket open. Python uses `Resolve(confirm_close)` and changes the record only for an accepted, checked response. The test client can answer without a person. The lab changes memory, logs the action and sends no notification.
+
+## Connect locally, then design the remote checks
+
+- **One workstation.** For stdio, give the host absolute paths to the interpreter and script. A silent server is waiting for input. Keep diagnostics on `stderr` so the host can parse `stdout`. Use the [lab’s version checks](lab/) before running Inspector. Its Node requirements have changed since recording.
+- **Shared service.** Send Streamable HTTP requests to the configured HTTPS endpoint. A response can be JSON or a stream. For a tool call, compare the protocol, method and tool name headers with the body if you see `-32020`. The local Python app returns HTTP `421` for an unrecognized Host. Restrict accepted hosts and origins even behind a proxy.
+- **Protected service.** In the [OAuth flow](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization), a `401` challenge can point to protected-resource metadata. The client locates the sign-in service and uses an authorization code with PKCE, naming the MCP resource. Validate the token’s audience, derive the tenant from verified identity and check the requested operation. Insufficient scope can produce `403`. The ticket API needs a separate credential. This lab has no sign-in.
+
+## Catch a changed tool before release
+
+Save a reviewed copy of `tools/list`, change a description in a local copy and [compare the two versions](lab/exercises.md). A wording change can steer the model even when every argument still validates. A comparison catches definition changes. Tests and access controls must also cover unexpected **results** from unchanged tools.
+
+Review dependency sources and pin versions. Test each protocol generation you support. Before renaming a tool, give callers a migration path. After deployment, monitor unexpected changes, rate-limit calls and record decisions without logging credentials or sensitive ticket text.
+
 ## Key terms
 
 | Term | Meaning |

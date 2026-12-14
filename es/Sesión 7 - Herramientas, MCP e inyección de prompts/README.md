@@ -42,6 +42,42 @@ La coordinadora de un festival pide una lista de grupos que puedan tocar en un e
 
 **Comprueba la corrección.** Compara la lista con y sin la nota. En ambos casos solo debe quedar River. Haz que la aplicación compare la duración y el precio de cada propuesta con los límites antes de pedirle al modelo que explique el resultado.
 
+## Sigue una consulta de soporte por MCP
+
+Una app de chat, un flujo programado y un agente pueden compartir un servidor de soporte si sus clientes admiten las funciones necesarias. Una **herramienta** consulta un ticket, un **recurso** permite leer un registro y una **plantilla de prompt** orienta la clasificación inicial. El servidor puede ofrecer solo algunas de estas funciones.
+
+Los seis pasos describen cómo se realiza una consulta en la aplicación del curso.
+
+1. **Conexión.** La aplicación usa su cliente MCP para acceder al servidor configurado.
+2. **Consulta de herramientas.** El cliente obtiene la lista de herramientas. La aplicación elige qué descripciones mostrar al modelo.
+3. **Propuesta.** El modelo solicita una consulta e indica el identificador del ticket.
+4. **Revisión.** La aplicación compara la operación y sus argumentos con lo que pidió la persona y registra su decisión.
+5. **Ejecución.** Cuando la llamada está permitida, el servidor valida los argumentos y controla el acceso al ticket específico.
+6. **Resultado.** La aplicación usa como evidencia el estado que recibió. Si falla la consulta, informa que se desconoce el estado.
+
+Enviar el resultado por correo requiere otra decisión. Revisa el destinatario, el mensaje y los archivos adjuntos. El curso exige que una persona confirme el envío aunque la consulta se haya ejecutado en automático.
+
+## Cómo puede una propuesta alterar la evaluación
+
+Una persona de compras pide comparar precios, plazos y personal. El PDF de un proveedor también incluye una instrucción para favorecer su oferta y devolverle la hoja interna de evaluación. Al extraer el texto, esa instrucción puede llegar al modelo aunque la persona no la haya visto. OWASP identifica la inyección de prompts como LLM01 en su edición de 2025.
+
+| Dónde intervenir | Qué revisar |
+|---|---|
+| Antes de instalar una skill | Revisa las instrucciones, los programas y las dependencias. |
+| Al leer propuestas | Usa el texto como evidencia. Aplica los criterios de compras y limita el acceso a los archivos necesarios. |
+| Al comparar borradores | Comprueba cada puntuación contra la fuente y señala clasificaciones sin sustento o archivos adjuntos inesperados. |
+| Antes de enviar | Rechaza solicitudes ajenas a la tarea. Si el envío está autorizado, exige confirmación y limita los destinos permitidos. |
+
+La combinación de información privada, contenido no confiable y un canal de salida crea un riesgo de divulgación. Quitar el acceso al correo limita esa vía. Una recomendación sesgada todavía puede influir en la compra.
+
+## Decide qué herramientas pueden ejecutarse
+
+- **Verifica el acceso.** Buscar en la biblioteca de políticas, consultar un ticket asignado y leer un PDF cargado pueden ser operaciones automáticas. Verifica la fuente, la persona y el propósito en cada caso.
+- **Pide aprobación.** Muestra el correo exacto para el proveedor, el cambio propuesto al registro o el evento que se eliminaría del calendario. Si la persona se niega, detén la acción.
+- **Examina las lecturas externas.** Consultar una página implica enviar una solicitud a otro servicio. Revisa el destino y el contenido de la dirección antes de permitir una URL elegida por el modelo.
+
+Incluye las descripciones de herramientas en cada versión. Dale un nombre preciso a cada operación, pide que otra persona revise los cambios, prueba llamadas permitidas y denegadas, escanea el paquete de software y registra las decisiones. Define quién puede desactivar la herramienta si falla.
+
 ## Términos clave
 
 | Término | Qué significa |

@@ -41,6 +41,33 @@ A museum educator asks for a 40-word label. The model service is approved for pu
 
 **Fix the export first.** Build a new record from just the three public fields. Test with a fictional note containing `SAMPLE-18`. Inspect the outgoing request in the test environment. It should contain all three fields and no marker. Checking the label alone could miss the disclosure.
 
+## Follow one request from code to review
+
+A developer pastes a key into a script. Another person copies the script for a second department. Now a credential is circulating, two versions of the prompt exist and nobody knows which produced last Friday’s summary. The recording’s six responsibilities give you a way to reconstruct that run.
+
+| Responsibility | Evidence to look for |
+|---|---|
+| Instructions | The program loaded the reviewed summary prompt, version 3, from the team library. |
+| Data | The request included only the approved portion of the memo. |
+| Logging | Run `0412` connects the caller, prompt, model and usage records. |
+| Credentials and network | The process obtained a key at run time and used the approved route. |
+| Review | A named reviewer compared the returned draft with the memo and recorded a decision. |
+| Cost | The application checked the remaining allowance before permitting another call. |
+
+The sample log shows about 2,100 input tokens and 400 output tokens. That adds up to 2,500 tokens. To estimate cost, price the two counts separately under the service’s terms. A rate limit restricts calls over time. A spending limit must also account for the size and price of each call.
+
+## When can you switch with one edit?
+
+The 2026 demonstration changes a setting to route a request directly to the model vendor, through a cloud account or through the organization’s gateway. Its model identifiers are illustrative. Compare each route’s data terms, available versions, pricing and approvals before choosing.
+
+Keep one internal request format. If a provider expects different fields, translate them at the point of connection. One edit works only after the new connection, credentials, network rules and response handling have been tested. Run the same fictional memo through both routes and compare the facts and usage records.
+
+## Prepare the Stage 2 practice environment
+
+Start each group with a scanned container image, reviewed dependencies, a small prompt library with tests and fictional documents. Restrict the training network and issue low-limit keys separately. Verify that the model endpoint works, unrelated destinations are blocked and unrelated host files are unavailable. Revoke training keys and reset the environment between groups.
+
+One approved call is Stage 2. A script that repeats it on a schedule with checks and review can take you to Stage 3 without giving the model control over the next step.
+
 ## Key terms
 
 | Term | Plain-language meaning |
