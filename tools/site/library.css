@@ -465,3 +465,6 @@ input[data-complete] {
   .bench-plot { padding:10px; }
   .bench-legend { font-size:.8rem; }
 }
+.gallery-links { display:flex; flex-wrap:wrap; gap:.4rem 1rem; justify-content:space-between; align-items:center; margin-top:auto; font-size:1rem; }
+.gallery-links a { display:inline-flex; align-items:center; min-height:44px; }
+.chapters .read-clip { display:inline-block; text-indent:0; color:var(--mint); font-size:.9rem; margin-left:.45em; white-space:nowrap; }

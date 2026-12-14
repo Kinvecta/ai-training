@@ -43,11 +43,14 @@ python tools/build_site.py --base /ai-training/ --site-url https://kinvecta.gith
 npm install --no-save --no-package-lock playwright
 npx playwright install chromium
 node tools/test_playgrounds.cjs
+node tools/test_scenes.cjs
+node tools/test_missions.cjs
+node tools/test_library.cjs
 ~~~
 
 Set COURSE_URL to a URL ending in a slash to run the same tests against a deployed site.
 
-[The handout generator](handouts.py) produces two PDFs per session and a workbook per language. Print workbook pages 11–20 for participants. The answers start on page 21. The original slide decks, transcripts and guides remain available as companions to the recordings.
+[The handout generator](handouts.py) produces two PDFs per session and a workbook per language. Edit the bilingual practice problems, hints, rules and solutions in [handouts.json](site/handouts.json). Each workbook starts with a linked index. Summaries occupy pages 2–11, practice 12–51, and worked answers 52–71. The original slide decks, transcripts and guides remain available as companions to the recordings.
 
 The container CI check resolves the Python base digest for each run, builds the lab image, and checks its local listener and numeric user with a read-only filesystem and no external network. It never publishes or signs an image.
 
@@ -66,4 +69,7 @@ With the local preview and Playwright set up as above, run both checks. The libr
 ~~~sh
 node tools/test_library.cjs
 node tools/test_playgrounds.cjs
+node tools/test_scenes.cjs
+node tools/test_missions.cjs
+node tools/test_library.cjs
 ~~~

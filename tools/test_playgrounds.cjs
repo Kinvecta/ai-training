@@ -5,7 +5,7 @@ const base = process.env.COURSE_URL || "http://127.0.0.1:8000/";
 
 // Row order is 00, 01, 10, 11. Outcomes index the two prediction labels.
 const outcomes = {
-  1: "0011",
+  1: "0010",
   2: "1110",
   3: "0010",
   4: "1011",

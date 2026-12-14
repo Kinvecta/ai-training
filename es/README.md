@@ -30,7 +30,7 @@ El código del laboratorio (Inmersión técnica A) y la investigación de la Inm
 
 ## Simuladores y materiales para imprimir
 
-[**Descarga el cuaderno de prácticas**](https://kinvecta.github.io/ai-training/es/workbook.pdf). Las páginas 1 a 10 son resúmenes, de la 11 a la 20 encontrarás ejercicios y de la 21 a la 30, respuestas.
+[**Descarga el cuaderno de prácticas**](https://kinvecta.github.io/ai-training/es/workbook.pdf). El índice está en la página 1. Las páginas 2 a 11 contienen los resúmenes, de la 12 a la 51 encontrarás ejercicios y de la 52 a la 71, respuestas.
 
 [![Ocho fragmentos llenan una ventana de 4,000 tokens](../docs/assets/context-es.png)](https://kinvecta.github.io/ai-training/es/sessions/4/playground/)
 

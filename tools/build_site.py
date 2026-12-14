@@ -17,7 +17,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from markdown_it import MarkdownIt
 from PIL import Image
 from figures import figure
-from handouts import worked_pair, write_handouts, write_workbook
+from handouts import TEXT as GUIDES, worked_pair, write_handouts, write_workbook
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "_site"
@@ -208,6 +208,7 @@ def load_lessons(es, routes, base):
                     seconds=int(minute) * 60 + int(second),
                 ),
                 case=CASES[key][LANGS[es]],
+                guide=GUIDES[key][LANGS[es]],
                 example=re.search(r"(?m)^### (.+)$", notes)[1],
                 chapters=[(f"{m}:{s}", name) for m, s, name in chapters],
                 terms=[
@@ -390,6 +391,7 @@ def build_language(es, courses, routes, labs, base, site):
             },
         }
         play = page == "challenge"
+        missions = page in ("playground", "exercise")
         interactive = page in ("lesson", "playground")
         html = TEMPLATE.render(
             scene=scenes.get(lesson["key"]) if lesson else None,
@@ -399,10 +401,12 @@ def build_language(es, courses, routes, labs, base, site):
             + read(THEME / "library.js")
             + ("\n" + read(THEME / "workshop.js") if play else "")
             + ("\n" + read(THEME / "benchmark.js") if page == "home" else "")
-            + ("\n" + read(THEME / "scenes.js") if interactive else ""),
+            + ("\n" + read(THEME / "scenes.js") if interactive else "")
+            + ("\n" + read(THEME / "missions.js") if missions else ""),
             library_style=read(THEME / "library.css")
             + ("\n" + read(THEME / "workshop.css") if play else "")
-            + ("\n" + read(THEME / "scenes.css") if interactive else ""),
+            + ("\n" + read(THEME / "scenes.css") if interactive else "")
+            + ("\n" + read(THEME / "missions.css") if missions else ""),
             workshop=workshop,
             replay=read(THEME / "replay.js"),
             logo=image_data(THEME / "kinvecta.svg"),
@@ -490,8 +494,8 @@ def build_language(es, courses, routes, labs, base, site):
         "interactive",
         menu["interactive"],
         t(
-            "Change two settings at the ticket desk, predict the result and test all four combinations.",
-            "Cambia dos opciones en la mesa de ayuda, predice el resultado y prueba las cuatro combinaciones.",
+            "Follow a decision step by step, test four combinations at the support desk and try four new cases on your own.",
+            "Sigue una decisión paso a paso, prueba cuatro combinaciones en la mesa de ayuda y resuelve cuatro casos por tu cuenta.",
         ),
         THEME / "cases.json",
     )
@@ -514,6 +518,24 @@ def build_language(es, courses, routes, labs, base, site):
             if name == "Términos clave":
                 glossary += f"## {item['label']}\n\n[{item['title']}]({item['url']})\n\n{text}\n\n"
         notes_html = markdown(notes, source, routes, t, video)
+        # Keep the video timestamp and offer the exact illustrated passage alongside it.
+        chapter_links = iter(range(1, len(item["chapters"]) + 1))
+        def chapter_link(match):
+            number = next(chapter_links)
+            label = t("Read", "Leer")
+            return (
+                match[1]
+                + f' <a class="read-clip" href="{item["url"]}transcript/#clip-{number}">'
+                + f'{label}<span class="sr-only"> {number}</span> ↗</a></li>'
+            )
+
+        notes_html = re.sub(
+            r'(<li><a href="https://youtu.be/[^"]+\?t=\d+">[^<]+</a>.*?)</li>',
+            chapter_link,
+            notes_html,
+        )
+        if next(chapter_links, None) is not None:
+            raise ValueError(f"Chapter links missing in {source}")
         example_id = slug(item["example"])
         notes_html = notes_html.replace(
             f'<h3 id="{example_id}">',

@@ -10,13 +10,13 @@
     "en": {
       "title": "Who chooses the next step?",
       "plain": "Look at the decisions the software delegates. A model can write every word in a reply while a fixed workflow still controls delivery.",
-      "scenario": "TCK-1001 says the VPN drops every 30 minutes. The desk can follow a fixed checklist or let a model choose the next diagnostic step. A separate setting controls whether a person reviews the reply.",
+      "scenario": "On ticket TCK-1001, a checklist or a model can choose the next VPN check. Desk policy requires human review before sending any reply with a model-selected check. Review is optional for checklist steps.",
       "steps": [
         "Read the ticket",
         "Draft a reply",
         "Choose the next step"
       ],
-      "question": "Does this design delegate the next step to the model?",
+      "question": "Does this setup break the review rule?",
       "controls": [
         [
           "Decision maker",
@@ -36,19 +36,19 @@
       "results": [
         [
           0,
-          "The checklist controls the sequence. Automatic delivery raises the stakes of a bad draft."
+          "The checklist chose the check. This policy allows automatic delivery in that case."
         ],
         [
           0,
-          "A person reviews the reply. The checklist still determines the steps."
+          "Checklist steps can go straight out. Asking for a review is still allowed."
         ],
         [
           1,
-          "The model chooses the next step. Automatic delivery also removes the final review."
+          "The model chose the check. Sending it automatically skips the required review."
         ],
         [
-          1,
-          "The model chooses the next step even though a person controls delivery."
+          0,
+          "The model chose the check, but delivery waits for a reviewer. The rule is satisfied."
         ]
       ],
       "lesson": "Who chooses the steps and who approves the result are separate design decisions. Check both when comparing tools.",
@@ -59,13 +59,13 @@
     "es-MX": {
       "title": "¿Quién elige el siguiente paso?",
       "plain": "Revisa qué decisiones delegas. Un modelo puede redactar toda la respuesta mientras un flujo fijo controla el envío.",
-      "scenario": "El ticket TCK-1001 reporta que la VPN se desconecta cada 30 minutos. El equipo puede seguir una lista fija o dejar que el modelo elija el siguiente paso de diagnóstico. La revisión se configura por separado.",
+      "scenario": "En el ticket TCK-1001, una lista fija o un modelo elige la siguiente prueba de VPN. Si la elige el modelo, la mesa exige revisión humana antes del envío. Si la define la lista, la revisión es opcional.",
       "steps": [
         "Leer el ticket",
         "Redactar",
         "Elegir el paso"
       ],
-      "question": "¿El modelo elige el siguiente paso en este diseño?",
+      "question": "¿Esta configuración incumple la regla de revisión?",
       "controls": [
         [
           "Quién decide",
@@ -85,19 +85,19 @@
       "results": [
         [
           0,
-          "La lista define la secuencia. El envío automático aumenta el impacto de un error."
+          "La lista fija define la prueba. En ese caso la regla permite el envío automático."
         ],
         [
           0,
-          "Una persona revisa la respuesta. La lista sigue definiendo los pasos."
+          "La prueba viene de la lista. La revisión es opcional y se permite solicitarla."
         ],
         [
           1,
-          "El modelo elige el siguiente paso y el envío automático elimina la revisión final."
+          "El modelo eligió la prueba. El envío automático omite la revisión obligatoria."
         ],
         [
-          1,
-          "El modelo elige el siguiente paso aunque una persona controle el envío."
+          0,
+          "El modelo eligió la prueba, pero el envío espera la revisión. Se cumple la regla."
         ]
       ],
       "lesson": "Elegir los pasos y aprobar el resultado son decisiones distintas. Revisa ambas al comparar herramientas.",

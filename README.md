@@ -127,7 +127,7 @@ Each video is also a 90-minute classroom module. Every session page has key idea
 
 ## practice online
 
-[**Download the 30-page workbook**](https://kinvecta.github.io/ai-training/workbook.pdf) · [Cuaderno en español](https://kinvecta.github.io/ai-training/es/workbook.pdf). Pages 1–10 are summaries, 11–20 are worksheets and 21–30 are the answer keys.
+[**Download the 71-page workbook**](https://kinvecta.github.io/ai-training/workbook.pdf) · [Cuaderno en español](https://kinvecta.github.io/ai-training/es/workbook.pdf). Use the index on page 1. Pages 2–11 are summaries, 12–51 are worksheets and 52–71 contain the answer keys.
 
 [![Interactive comparison of five ways to fill a 4,000-token window](docs/assets/context.png)](https://kinvecta.github.io/ai-training/sessions/4/playground/)
 

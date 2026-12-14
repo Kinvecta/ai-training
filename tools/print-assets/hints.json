@@ -1,0 +1,102 @@
+{
+  "1": {
+    "en": {
+      "choice": "Who picked the sequence of tasks before the script ran?",
+      "application": "Who would decide which action to take after reading the reports?"
+    },
+    "es-MX": {
+      "choice": "¿Quién eligió el orden de las tareas antes de ejecutar el programa?",
+      "application": "¿Quién decidiría qué hacer después de leer los reportes?"
+    }
+  },
+  "2": {
+    "en": {
+      "choice": "Which comparison would be fair if one provider offered a much easier example?",
+      "application": "Check the overall percentage and the urgent cases separately."
+    },
+    "es-MX": {
+      "choice": "¿Qué comparación sería justa si un proveedor ofreciera un ejemplo mucho más fácil?",
+      "application": "Evalúa por separado el porcentaje general y los casos urgentes."
+    }
+  },
+  "3": {
+    "en": {
+      "choice": "Circle the verbs in the minutes and the draft. Do they describe the same decision?",
+      "application": "Underline the symptom, frequency and priority in the source on the preceding page."
+    },
+    "es-MX": {
+      "choice": "Encierra los verbos de la minuta y del resumen. ¿Describen la misma decisión?",
+      "application": "Subraya el síntoma, la frecuencia y la prioridad en el registro de la página anterior."
+    }
+  },
+  "4": {
+    "en": {
+      "choice": "Which source can establish when the new policy took effect?",
+      "application": "Count the 600 fixed tokens and the VPN section on the previous page. Compare the total with 4,000."
+    },
+    "es-MX": {
+      "choice": "¿Qué fuente permite comprobar cuándo entró en vigor la nueva política?",
+      "application": "Cuenta los 600 tokens fijos y la sección de VPN de la página anterior. Compara el total con 4,000."
+    }
+  },
+  "5": {
+    "en": {
+      "choice": "The same program should move from tests to production. Which value changes?",
+      "application": "What does receiving an authorization error tell you about the connection?"
+    },
+    "es-MX": {
+      "choice": "El mismo programa debe pasar de pruebas a producción. ¿Qué valor cambia?",
+      "application": "¿Qué indica el error de autorización sobre la conexión?"
+    }
+  },
+  "6": {
+    "en": {
+      "choice": "Could the same number refer to different amounts of money?",
+      "application": "Look for the changed field and the exact version the reviewer saw."
+    },
+    "es-MX": {
+      "choice": "¿Puede una misma cifra representar distintos importes de dinero?",
+      "application": "Identifica el campo que cambió y la versión exacta que se revisó."
+    }
+  },
+  "7": {
+    "en": {
+      "choice": "Which instruction came from the person who assigned the task?",
+      "application": "Match the approved action and the ticket ID separately."
+    },
+    "es-MX": {
+      "choice": "¿Cuál instrucción vino de la persona que encargó la tarea?",
+      "application": "Coteja por separado la acción autorizada y el identificador del ticket."
+    }
+  },
+  "8": {
+    "en": {
+      "choice": "What would change in the team’s work if the skill helped?",
+      "application": "Find the minutes saved per reply. Test whole numbers on both sides of the break-even point."
+    },
+    "es-MX": {
+      "choice": "¿Qué cambiaría en el trabajo del equipo si la skill fuera útil?",
+      "application": "Calcula los minutos que ahorras por respuesta. Prueba dos números enteros consecutivos."
+    }
+  },
+  "A": {
+    "en": {
+      "choice": "Compare the ticket’s state before and after the decision.",
+      "application": "Check both the tool’s reply and the ticket record after the request."
+    },
+    "es-MX": {
+      "choice": "Compara el estado del ticket antes y después de la decisión.",
+      "application": "Revisa tanto la respuesta de la herramienta como el registro del ticket después de la solicitud."
+    }
+  },
+  "B": {
+    "en": {
+      "choice": "What stays tied to the reviewed content if a tag moves?",
+      "application": "What did the original reviewer identify by its digest?"
+    },
+    "es-MX": {
+      "choice": "¿Qué sigue ligado al contenido revisado cuando cambia la etiqueta?",
+      "application": "¿Qué identificó mediante el digest la persona que hizo la revisión original?"
+    }
+  }
+}

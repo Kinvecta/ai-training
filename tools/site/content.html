@@ -67,7 +67,9 @@
 {% elif page == 'lesson' %}
 <h1>{{ title }}</h1>
 <p class="lesson-jumps"><a href="#diagram">{{ t('Interactive diagram','Diagrama interactivo') }}</a>
-<a href="#worked">{{ t('Worked example','Ejemplo resuelto') }} · {{ lesson.example }}</a>
+<a href="#{{ t('key-ideas','ideas-clave') }}">{{ t('Key ideas','Ideas clave') }}</a>
+<a href="#worked">{{ t('Worked example','Ejemplo resuelto') }}</a>
+<a href="#{{ t('chapters','capítulos') }}">{{ t('Chapters','Capítulos') }}</a>
 <a href="{{ lesson.url }}transcript/">{{ t('Illustrated transcript','Transcripción ilustrada') }}</a></p>
 <p class="linkrow"><a class="primary" href="{{ lesson.url }}playground/">{{ t('Open playground','Abrir simulador') }}</a>
 <a href="{{ lesson.url }}summary.pdf">{{ t('Summary','Resumen') }} (PDF)</a>
@@ -84,15 +86,21 @@
 {{ diagram(lesson) }}<p>{{ lesson.case.scenario }}</p>
 <p class="linkrow"><a class="primary" href="{{ lesson.url }}playground/">{{ t('Try it in the playground','Pruébalo en el simulador') }}</a><a href="{{ lesson.url }}summary/">{{ t('Review the worked example','Ver el ejemplo resuelto') }}</a></p></section>
 {{ body|safe }}
+<section class="sec"><h2>{{ t('What is easy to get wrong?', '¿En qué es fácil equivocarse?') }}</h2>
+<p>{{ lesson.guide.mistake }}</p>
+<p>{{ lesson.guide.practice[3][0] }}</p>
+<details><summary>{{ t('Compare your reasoning','Compara tu razonamiento') }}</summary><p>{{ lesson.guide.practice[3][2] }}</p></details>
+<a href="{{ lesson.url }}practice/#missions">{{ t('Practice with four cases','Practica con cuatro casos') }}</a></section>
 {% elif page == 'interactive' %}
 <h1>{{ title }}</h1><p>{{ description }}</p>
 <p>{{ t('These simulations use fictional data. No model, API key or installation is required.', 'Los simuladores usan datos ficticios. No necesitas un modelo, una clave de API ni instalar software.') }}</p>
-<p class="demo-hint">{{ t('Use Change to compare settings. Open a playground to make a prediction and check it.', 'Usa Cambiar para comparar opciones. Abre el simulador para hacer una predicción y comprobarla.') }}</p>
+<p class="demo-hint">{{ t('Select Change to preview another setup. Test it in the playground or start with the interactive diagram.', 'Usa Cambiar para comparar opciones. Abre el simulador para hacer una predicción y comprobarla.') }}</p>
 <ul class="gallery">{% for item in lessons %}<li>
 <div class="game-head"><span>{{ item.label }}</span><h2><a href="{{ item.url }}playground/">{{ item.case.title }}</a></h2></div>
 {{ diagram(item, 'gallery') }}
 <p>{{ item.case.question }}</p>
-<a class="enter" href="{{ item.url }}playground/">{{ t('Open playground','Abrir simulador') }} <span aria-hidden="true">→</span></a>
+<div class="gallery-links"><a class="enter" href="{{ item.url }}playground/">{{ t('Test these settings','Probar estas opciones') }} <span aria-hidden="true">→</span></a>
+<a href="{{ item.url }}playground/#diagram">{{ t('Explore diagram','Explorar diagrama') }}</a></div>
 </li>{% endfor %}</ul>
 {% elif page == 'playground' %}
 <p class="series">{{ t('Playground','Simulador') }} · {{ lesson.label }}</p>
@@ -100,18 +108,28 @@
 <p>{{ lesson.case.plain }}</p>
 <p class="linkrow"><a href="#diagram">{{ t('1 · Explore','1 · Explora') }}</a>
 <a href="#predict">{{ t('2 · Test a prediction','2 · Haz una predicción') }}</a>
-<a href="#apply">{{ t('3 · Apply it','3 · Aplica lo aprendido') }}</a>
+<a href="#missions">{{ t('3 · Four challenges','3 · Cuatro retos') }}</a>
 <a href="{{ lesson.url }}worksheet.pdf">{{ t('Practice on paper','Practica en papel') }} (PDF)</a></p>
 {% include 'scenes.html' %}
 {% if lesson.key in ['2','4','8'] %}<section class="sec" id="compare" data-replay="{{ lesson.key }}" hidden></section>{% endif %}
 <div id="predict">{{ experiment(lesson) }}</div>
 <section class="sec" id="apply"><h2>{{ t('Change the case','Cambia el caso') }}</h2>
 <p>{{ lesson.case.task }}</p><details><summary>{{ t('Check your reasoning','Revisa tu razonamiento') }}</summary><p>{{ lesson.case.answer }}</p></details>{{ reference(lesson) }}</section>
+{% include 'missions.html' %}
 {{ watch(lesson) }}
 <p class="linkrow"><a href="{{ lesson.url }}practice/">{{ t('Open worksheet','Abrir ejercicios') }}</a><a href="{{ home }}interactive/">{{ menu.interactive }}</a></p>
 {% elif page == 'summary' %}
 {% set c = lesson.case %}
-<h1>{{ c.title }}</h1><p>{{ c.plain }}</p>{{ diagram(lesson) }}
+<h1>{{ lesson.title }}</h1>
+<p class="linkrow"><a class="primary" href="{{ lesson.url }}summary.pdf">{{ t('One-page summary','Resumen de una página') }} (PDF)</a>
+<a href="{{ lesson.url }}worksheet.pdf">{{ t('Worksheet with answers','Ejercicios con respuestas') }} (PDF)</a></p>
+<blockquote class="plain"><strong>{{ t('The big idea','La idea central') }}</strong>{{ lesson.guide.idea }}</blockquote>
+<section class="sec"><h2>{{ t('How to apply it','Cómo aplicarlo') }}</h2>
+<ol>{% for step,detail in lesson.guide.steps %}<li><b>{{ step }}</b> · {{ detail }}</li>{% endfor %}</ol>
+{{ diagram(lesson) }}
+<ul>{% for rule in lesson.guide.rules %}<li>{{ rule }}</li>{% endfor %}</ul>
+</section>
+<blockquote class="alert alert-warning"><strong>{{ t('Common mistake','Error frecuente') }}</strong> {{ lesson.guide.mistake }}</blockquote>
 <section class="sec"><h2>{{ t('Worked example','Ejemplo resuelto') }}</h2>
 <p>{{ c.scenario }}</p>
 <p>{{ c.question }}</p>
@@ -128,13 +146,16 @@
 <section class="sec"><h2>{{ t('Run the workshop','Organiza el taller') }}</h2>
 <p>{{ t('Check a booking, compare two models and catch a last-minute room change. Make ten decisions and get a list of lessons to review.', 'Verifica una reserva, compara dos modelos y detecta un cambio de sala de último minuto. Toma diez decisiones y recibe una lista de lecciones para repasar.') }}</p>
 <p class="linkrow"><a class="primary" href="{{ home }}challenge/">{{ t('Start the challenge','Inicia el reto') }}</a></p></section>
-<p>{{ t('The workbook collects ten summaries, ten worksheets and ten answer keys. Print pages 11–20 for a class.', 'El cuaderno reúne diez resúmenes, diez hojas de trabajo y diez páginas de respuestas. Imprime las páginas 11 a 20 para tu grupo.') }}</p>
+<p>{{ t('Use the linked index on page 1 to find a lesson. Print pages 2–11 for summaries, 12–51 for practice and 52–71 for worked answers.', 'Busca una lección en el índice de la página 1. Imprime las páginas 2 a 11 para los resúmenes, 12 a 51 para los ejercicios y 52 a 71 para las respuestas razonadas.') }}</p>
 <p class="linkrow"><a class="primary" href="{{ home }}workbook.pdf">{{ t('Workbook','Cuaderno de prácticas') }} (PDF)</a><a href="{{ home }}interactive/">{{ menu.interactive }}</a><a href="{{ home }}sources/">{{ t('Sources','Fuentes') }}</a></p>
 <ul class="cards">{% for item in lessons %}<li><span class="ep">{{ item.label }}</span><strong><a href="{{ item.url }}practice/">{{ item.quiz[0][es] }}</a></strong>
 <p class="linkrow"><a href="{{ item.url }}summary.pdf">{{ t('Summary','Resumen') }} (PDF)</a><a href="{{ item.url }}worksheet.pdf">{{ t('Worksheet','Ejercicios') }} (PDF)</a></p>
 <div class="links"><a href="{{ item.url }}summary/">{{ t('Summary','Resumen') }}</a> · <a href="{{ item.url }}playground/">{{ t('Playground','Simulador') }}</a> · <a href="{{ item.url }}practice/#review">{{ t('Review questions','Preguntas de repaso') }}</a></div></li>{% endfor %}</ul>
 {% elif page == 'exercise' %}
-<h1>{{ title }}</h1>{{ activity(lesson) }}
+<h1>{{ title }}</h1>
+<p class="linkrow"><a class="primary" href="{{ lesson.url }}worksheet.pdf">{{ t('Print all seven problems and answers','Imprime los siete ejercicios y sus respuestas') }} (PDF)</a><a href="#missions">{{ t('Write your answers here','Escribe tus respuestas aquí') }}</a></p>
+{{ activity(lesson) }}
+{% include 'missions.html' %}
 <section class="sec"><h2>{{ t('Work it out','Resuelve el caso') }}</h2><p>{{ lesson.case.scenario }}</p><p><b>{{ lesson.case.task }}</b></p>
 <details><summary>{{ t('Compare your answer','Compara tu respuesta') }}</summary><p>{{ lesson.case.answer }}</p></details>
 <a href="{{ lesson.url }}playground/">{{ t('Test the settings','Prueba las opciones') }}</a></section>

@@ -179,7 +179,7 @@ for (const figure of document.querySelectorAll(".viz")) {
     const label = figure.querySelector("figcaption > span");
     label.textContent = images[index].alt;
     if (figure.dataset.mode === "gallery") {
-      for (const link of figure.closest("li").querySelectorAll("a")) {
+      for (const link of figure.closest("li").querySelectorAll(".enter")) {
         link.hash = "run-" + index;
       }
     }

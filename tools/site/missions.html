@@ -1,0 +1,22 @@
+<section class="sec missions" id="missions">
+<h2>{{ t('Four decisions to practice','Cuatro decisiones para practicar') }}</h2>
+<p>{{ t('Write your reasoning, then compare it with the example. Your notes stay on this page and disappear when you leave. Use fictional details.', 'Explica tu decisión y compárala con el ejemplo. Tus notas se quedan en esta página y se borran al salir. Usa datos ficticios.') }}</p>
+<div class="mission-tabs" hidden>
+{% for task in lesson.guide.practice %}<button type="button" aria-controls="task-{{ loop.index }}">{{ loop.index }}<span class="tick"></span></button>{% endfor %}
+<output aria-live="polite"></output>
+</div>
+{% for question,hint,answer in lesson.guide.practice %}
+<div class="mission" id="task-{{ loop.index }}">
+<h3>{{ t('Core','Fundamentos') if loop.index <= 2 else t('Challenge','Reto') }} · {{ loop.index }} / 4</h3>
+<label for="response-{{ loop.index }}">{{ question }}</label>
+<textarea id="response-{{ loop.index }}" rows="3" maxlength="2000" autocomplete="off" placeholder="{{ t('What would you do, and why?', '¿Qué harías y por qué?') }}"></textarea>
+<details><summary>{{ t('Hint','Pista') }}</summary><p>{{ hint }}</p></details>
+<details class="solution"><summary>{{ t('Compare with a worked answer','Comparar con una respuesta razonada') }}</summary>
+<p>{{ answer }}</p>
+<div class="reflection" hidden><button type="button">{{ t('Revise my answer','Revisar mi respuesta') }}</button>
+<button type="button">{{ t('Mark reviewed','Marcar como revisado') }} ✓</button></div>
+</details></div>
+{% endfor %}
+<div class="mission-end" hidden><b>{{ t('All four reviewed','Revisaste las cuatro decisiones') }}</b>
+<a href="{{ lesson.url }}summary/">{{ t('Review the lesson','Repasar la lección') }} →</a></div>
+</section>

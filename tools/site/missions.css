@@ -1,0 +1,25 @@
+.mission-tabs:not([hidden]), .reflection:not([hidden]), .mission-end:not([hidden]) {
+  display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin:1rem 0;
+}
+.missions button {
+  background:#142e4c; color:#edf4ff; font:650 .95rem var(--sans);
+  border-radius:10px; padding:10px; min-height:44px; min-width:44px;
+  border:1px solid #527395; cursor:pointer;
+}
+.missions button:hover { border-color:var(--gold); }
+.missions button[aria-pressed=true],.reflection button:last-child {
+  color:#08172a; background:var(--gold); border-color:var(--gold);
+}
+.missions output { margin-left:auto; color:var(--mint); font:700 .9rem var(--mono); }
+.missions .mission h3 { font-size:1rem; color:var(--gold); }
+.mission textarea {
+  display:block; width:100%; resize:vertical; margin:12px 0;
+  font:1rem/1.5 var(--sans); background:#061526; color:white;
+  border:1px solid #57708e; border-radius:10px; padding:12px;
+}
+.mission textarea::placeholder { color:#a4b8d2; }
+.mission-end { color:var(--mint); justify-content:space-between; }
+@media print {
+  .missions .mission[hidden] { display:block; }
+  .missions .mission-tabs:not([hidden]), .missions .reflection:not([hidden]) { display:none; }
+}
