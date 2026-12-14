@@ -1,0 +1,19 @@
+<section class="benchmark" aria-labelledby="benchmark-title">
+<div class="bench-head"><span>{{ t('Model comparison','Comparación de modelos') }}</span><span>{{ t('Simulated data','Datos ficticios') }}</span></div>
+<h2 id="benchmark-title">{{ t('Would you switch to the model with 90% accuracy?', '¿Cambiarías al modelo con 90 % de aciertos?') }}</h2>
+<p>{{ t('Both models classified the same ten tickets. Your team requires at least eight correct, including the urgent one.', 'Ambos modelos clasificaron los mismos diez tickets. Tu equipo exige ocho aciertos como mínimo, incluido el ticket urgente.') }}</p>
+<div class="bench-plot">
+<div class="bench-legend"><span>{{ t('Urgent ticket','Ticket urgente') }}</span><strong data-ticket>07</strong><span>✓ {{ t('Correct','Acierto') }}</span><span>× {{ t('Miss','Error') }}</span></div>
+<div class="bench-grid">
+<div class="bench-scale" aria-hidden="true">{% for n in range(1,11) %}<span>{{ n }}</span>{% endfor %}</div>
+{% for name,miss in [('A',[2,9]),('B',[7])] %}
+<div class="bench-model"><b>{{ t('Model','Modelo') }} {{ name }} <span>{{ 10-miss|length }}/10</span></b>
+<em {{ 'class=miss' if loop.last }}>{{ t('Hold','Pausar') if loop.last else t('Pass','Aprobado') }}</em></div>
+<div class="bench-strip">
+{% for n in range(1,11) %}<span data-right="{{ 0 if n in miss else 1 }}" aria-label="{{ t('Ticket','Ticket') }} {{ n }} · {{ t('miss','error') if n in miss else t('correct','acierto') }}" role="img">{{ '×' if n in miss else '✓' }}</span>{% endfor %}
+</div>{% endfor %}
+</div></div>
+<label hidden>{{ t('Move the urgent ticket','Cambia el ticket urgente') }} <input type="range" min="1" max="10" value="7"></label>
+<output aria-live="polite">{{ t('Model B missed only one ticket, but it was the urgent one. Model A meets both requirements.','El único error de B fue el ticket urgente. A cumple los dos requisitos.') }}</output>
+<a href="{{ lessons[1].url }}playground/#compare">{{ t('Run the full experiment','Haz el experimento completo') }} →</a>
+</section>

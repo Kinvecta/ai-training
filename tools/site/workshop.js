@@ -25,6 +25,9 @@
       } else {
         const round = rounds[index];
         round.querySelector(".kw-response").hidden = true;
+        round.classList.remove("kw-answered");
+        const correction = round.querySelector(".kw-draft ins");
+        if (correction) correction.hidden = true;
         round.querySelectorAll(".kw-choice").forEach((button) => {
           button.disabled = false;
           button.removeAttribute("data-state");
@@ -53,6 +56,7 @@
           const button = document.createElement("button");
           button.type = "button";
           button.className = choice.className;
+          const feedback = choice.dataset.feedback;
           button.append(...choice.childNodes);
           choice.replaceWith(button);
           button.addEventListener("click", () => {
@@ -64,10 +68,23 @@
             });
             buttons[correct].dataset.state = "correct";
             if (!right) button.dataset.state = "incorrect";
-            const answer = buttons[correct].lastChild.textContent.trim();
-            status.textContent = right
-              ? status.dataset.yes
-              : status.dataset.no + " · " + answer;
+            const answer = buttons[correct].textContent.trim();
+            const heading = right ? status.dataset.yes : status.dataset.no;
+            const correction = round.querySelector(".kw-draft ins");
+            if (correction) {
+              correction.hidden = false;
+              status.textContent = feedback || heading;
+              const revised = document.createElement("span");
+              revised.className = "sr-only";
+              revised.textContent = " " + answer;
+              status.append(revised);
+            } else {
+              status.textContent = right ? heading : heading + " · " + answer;
+            }
+            round.classList.add("kw-answered");
+            round.querySelectorAll(".kw-meter i")[index].className = right
+              ? "kw-hit"
+              : "kw-miss";
             response.hidden = false;
             response.querySelector("p").focus();
           });

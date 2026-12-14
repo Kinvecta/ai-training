@@ -18,6 +18,17 @@ const base = process.env.COURSE_URL || "http://127.0.0.1:8000/";
       await page.locator("h1").waitFor();
     };
     for (const language of ["", "es/"]) {
+      await visit(language);
+      const slider = page.locator(".benchmark input");
+      for(let n=1;n<=10;n++){
+        await slider.fill(String(n));
+        assert.equal(await page.locator(".bench-strip .urgent").count(),2);
+        const failed = n===7 ? 1 : [2,9].includes(n) ? 0 : -1;
+        assert.equal(await page.locator(".bench-model .miss").count(), Number(failed!==-1));
+        if(failed!==-1) assert.equal(await page.locator(".bench-model").nth(failed).locator(".miss").count(),1);
+      }
+      await page.locator(".benchmark a").click();
+      assert.ok(await page.locator("#compare:target").isVisible());
       await visit(language + "challenge/");
       for (const success of [false, true]) {
         for (const right of [1, 2, 0, 2, 1, 0, 2, 1, 0, 1]) {

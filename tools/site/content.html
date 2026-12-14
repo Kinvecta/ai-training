@@ -30,10 +30,10 @@
 <p>{{ t('Learn to check an AI draft against its source, compare models on the same task and decide when an assistant needs permission to act.', 'Aprende a verificar un borrador con su fuente, comparar modelos con la misma tarea y decidir cuándo un asistente necesita permiso para actuar.') }}</p>
 <p class="linkrow"><a class="primary" href="{{ lessons[0].url }}">▶ {{ t('Start Session 1','Empieza la sesión 1') }} <small>{{ lessons[0].duration }}</small></a>
 <a href="{{ home }}start/">{{ t('Choose your path','Elige tu ruta') }}</a></p>
-<p class="try-case">{{ t('In the workshop challenge, check the draft against a fictional booking.','En el reto del taller, compara el borrador con una reserva ficticia.') }}</p>
-<a class="jump" href="#browse">{{ t('Browse the library','Explora la biblioteca') }} ↓</a>
+<p class="try-case">{{ t('Try a live comparison, follow a lesson or run a ten-decision workshop with your team.','Compara resultados, estudia una lección u organiza un taller de diez decisiones con tu equipo.') }}</p>
+<a class="jump" href="#browse">{{ t('Browse the library','Explora la biblioteca') }} ↓</a> · <a href="{{ home }}challenge/">{{ t('Run the workshop','Organiza el taller') }}</a>
 </div>
-{{ game() }}</section>
+{% include 'benchmark.html' %}</section>
 <div id="course">
 <h2 class="index-title">{{ t('Course library','Biblioteca del curso') }}</h2>
 {{ catalog() }}
@@ -103,7 +103,7 @@
 <a href="#apply">{{ t('3 · Apply it','3 · Aplica lo aprendido') }}</a>
 <a href="{{ lesson.url }}worksheet.pdf">{{ t('Practice on paper','Practica en papel') }} (PDF)</a></p>
 {% include 'scenes.html' %}
-{% if lesson.key in ['2','4','8'] %}<section class="sec" data-replay="{{ lesson.key }}" hidden></section>{% endif %}
+{% if lesson.key in ['2','4','8'] %}<section class="sec" id="compare" data-replay="{{ lesson.key }}" hidden></section>{% endif %}
 <div id="predict">{{ experiment(lesson) }}</div>
 <section class="sec" id="apply"><h2>{{ t('Change the case','Cambia el caso') }}</h2>
 <p>{{ lesson.case.task }}</p><details><summary>{{ t('Check your reasoning','Revisa tu razonamiento') }}</summary><p>{{ lesson.case.answer }}</p></details>{{ reference(lesson) }}</section>

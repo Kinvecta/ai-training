@@ -389,7 +389,7 @@ def build_language(es, courses, routes, labs, base, site):
                 "url": "https://kinvecta.ai",
             },
         }
-        play = page in ("home", "challenge")
+        play = page == "challenge"
         interactive = page in ("lesson", "playground")
         html = TEMPLATE.render(
             scene=scenes.get(lesson["key"]) if lesson else None,
@@ -398,6 +398,7 @@ def build_language(es, courses, routes, labs, base, site):
             + "\n"
             + read(THEME / "library.js")
             + ("\n" + read(THEME / "workshop.js") if play else "")
+            + ("\n" + read(THEME / "benchmark.js") if page == "home" else "")
             + ("\n" + read(THEME / "scenes.js") if interactive else ""),
             library_style=read(THEME / "library.css")
             + ("\n" + read(THEME / "workshop.css") if play else "")
