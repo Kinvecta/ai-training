@@ -17,7 +17,7 @@
 
     // The browser history entry is scoped to this visit. No URL parameters,
     // local storage or server-side record are needed to survive Back or reload.
-    const version = document.documentElement.lang + ":" + correct.join("");
+    const version = "fieldwork-2:" + document.documentElement.lang + ":" + correct.join("");
     function remember(review) {
       try {
         history.replaceState({ ...history.state, workshop: review }, "");

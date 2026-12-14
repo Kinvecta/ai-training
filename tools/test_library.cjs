@@ -20,6 +20,12 @@ const base = process.env.COURSE_URL || "http://127.0.0.1:8000/";
     for (const language of ["", "es/"]) {
       await visit(language);
       const slider = page.locator(".benchmark input");
+      const cost = page.locator(".benchmark select");
+      const effect = page.locator(".benchmark output");
+      assert.match(await effect.innerText(),/A 20 min . B 60 min/);
+      await cost.selectOption("10");
+      assert.match(await effect.innerText(),/A 20 min . B 10 min/);
+      assert.equal(await page.locator(".bench-model .miss").count(),1);
       for(let n=1;n<=10;n++){
         await slider.fill(String(n));
         assert.equal(await page.locator(".bench-strip .urgent").count(),2);

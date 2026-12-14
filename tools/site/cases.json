@@ -52,8 +52,8 @@
         ]
       ],
       "lesson": "Who chooses the steps and who approves the result are separate design decisions. Check both when comparing tools.",
-      "task": "A timer starts a report. A model writes the summary and a manager approves it. What would turn this fixed process into an agentic one?",
-      "answer": "Let the model choose which investigation to run next based on its findings. Removing the manager alone only changes approval.",
+      "task": "A newsroom script summarizes every city report. An editor approves each draft. Which change delegates a decision to the model, auto-publishing or letting it pick records to investigate?",
+      "answer": "Letting the model choose its next source delegates an investigation step. Auto-publishing changes who controls release, even if the reading list stays fixed.",
       "watch": "Watch the three lanes appear. Identify who chooses the second step in each lane."
     },
     "es-MX": {
@@ -101,8 +101,8 @@
         ]
       ],
       "lesson": "Elegir los pasos y aprobar el resultado son decisiones distintas. Revisa ambas al comparar herramientas.",
-      "task": "Un temporizador inicia un reporte. Un modelo lo resume y una gerente lo aprueba. ¿Qué cambio convertiría este flujo fijo en uno con un agente?",
-      "answer": "Dejar que el modelo elija qué investigar según sus hallazgos. Quitar la revisión solo cambia la aprobación.",
+      "task": "Un programa resume informes municipales y un editor los aprueba. ¿Qué delega una decisión al modelo, publicar automáticamente o dejarle elegir qué registros investigar?",
+      "answer": "Elegir la siguiente fuente delega un paso de la investigación. Publicar automáticamente cambia el control de la entrega aunque la lista de fuentes siga fija.",
       "watch": "Sigue las tres columnas. Identifica quién elige el segundo paso en cada una."
     },
     "chapter": 13
@@ -160,8 +160,8 @@
         ]
       ],
       "lesson": "This small example illustrates a decision rule. Test a representative sample repeatedly before drawing conclusions about a real model.",
-      "task": "Model C gets 17 of 20 right and misses one urgent ticket. Apply an 80% minimum and require all urgent cases. Show the calculation.",
-      "answer": "17 ÷ 20 = 85%. The overall score passes, but the missed urgent case blocks release under this policy.",
+      "task": "An airline requires 90% accuracy and zero missed flight cancellations. A scores 46/50 but misses one cancellation. B scores 45/50 and catches all four. Which advances?",
+      "answer": "B reaches 90% and catches all four. A reaches 92% but fails the cancellation rule. Test more cancellations before relying on these four examples.",
       "watch": "Follow the score line through a model change. What else could cause a drop if the model stayed the same?"
     },
     "es-MX": {
@@ -209,8 +209,8 @@
         ]
       ],
       "lesson": "Este ejemplo ilustra una regla de decisión. Repite las pruebas con una muestra representativa antes de evaluar un modelo real.",
-      "task": "C acierta en 17 de 20 casos y falla en uno urgente. Exige 80% de aciertos y todos los urgentes correctos. Muestra el cálculo.",
-      "answer": "17 ÷ 20 = 85%. Supera el mínimo, pero el error en el caso urgente impide aprobar el cambio con esta regla.",
+      "task": "Una aerolínea exige 90 % de aciertos y detectar toda cancelación. A acierta 46 de 50 y omite una cancelación. B acierta 45 y detecta las cuatro. ¿Cuál avanza?",
+      "answer": "B logra 90 % y detecta las cuatro. A logra 92 % pero omite una cancelación. Prueba más cancelaciones antes de confiar en estos cuatro casos.",
       "watch": "Sigue la línea de resultados al cambiar de modelo. ¿Qué podría causar una caída sin cambiar el modelo?"
     },
     "chapter": 10
@@ -268,8 +268,8 @@
         ]
       ],
       "lesson": "A source can support a symptom without establishing a cause. If a cause matters, ask for the diagnostic evidence.",
-      "task": "Write one sentence that includes the reported symptom and priority without inventing a cause or promising a fix.",
-      "answer": "“The high-priority ticket reports that the VPN disconnects every 30 minutes.” The sentence attributes the report and leaves the cause open.",
+      "task": "An executive asks when the high-priority VPN problem will be fixed. The draft says “Our network team will restore service today.” Rewrite it using only the ticket record.",
+      "answer": "“The high-priority ticket is open. The user reports a disconnect every 30 minutes. The record gives no repair time.” Neither an assignment nor a deadline appears in the ticket.",
       "watch": "Pause on the draft and mark each number before the checks appear. What would you compare it with?"
     },
     "es-MX": {
@@ -317,8 +317,8 @@
         ]
       ],
       "lesson": "Una fuente puede respaldar un síntoma sin establecer la causa. Si necesitas la causa, pide evidencia del diagnóstico.",
-      "task": "Escribe una oración con el síntoma reportado y la prioridad. Evita inventar una causa o prometer una solución.",
-      "answer": "“El ticket de prioridad alta reporta que la VPN se desconecta cada 30 minutos”. La oración indica la fuente y deja abierta la causa.",
+      "task": "Te preguntan cuándo se arreglará la VPN. El borrador dice “El equipo de redes restablecerá el servicio hoy”. Responde solo con la información del ticket.",
+      "answer": "“El ticket de prioridad alta sigue abierto. El usuario reporta cortes cada 30 minutos. El registro no indica el plazo de solución”. Tampoco identifica al equipo responsable.",
       "watch": "Pausa en el borrador y marca cada cifra antes de que aparezcan las verificaciones. ¿Con qué la compararías?"
     },
     "chapter": 8
@@ -376,8 +376,8 @@
         ]
       ],
       "lesson": "These numbers are illustrative. Tokenization and overhead vary by model. Check the provider’s limits and any reasoning allowance.",
-      "task": "A second excerpt adds 1,900 tokens to the VPN section. Keep the 1,000-token reply. How much must you cut?",
-      "answer": "600 + 700 + 1,900 + 1,000 = 4,200. Keep the 1,000-token reply and remove at least 200 input tokens.",
+      "task": "A 1,900-token incident log includes 300 tokens of duplicate entries. Keep the VPN excerpt and a 1,000-token reply. Will removing only the duplicates make the request fit?",
+      "answer": "Yes. The original total is 4,200. After deduplication, 600 + 700 + 1,600 + 1,000 = 3,900. That leaves 100 tokens without losing any unique entry.",
       "watch": "Watch the context window fill from the bottom. Which layers grow when you add a document? Where does the reply fit?"
     },
     "es-MX": {
@@ -425,8 +425,8 @@
         ]
       ],
       "lesson": "Las cifras son ilustrativas. La división del texto y los costos adicionales en tokens dependen del modelo. Revisa sus límites y la reserva para razonamiento.",
-      "task": "Agrega otro fragmento de 1,900 tokens a la sección de VPN. Conserva 1,000 para la respuesta. ¿Cuánto debes recortar?",
-      "answer": "600 + 700 + 1,900 + 1,000 = 4,200. Conserva los 1,000 tokens para la respuesta y quita al menos 200 de la entrada.",
+      "task": "Una bitácora de 1,900 tokens tiene 300 duplicados. Conserva el fragmento de VPN y una respuesta de 1,000 tokens. ¿Basta con quitar los duplicados?",
+      "answer": "Sí. El total original es 4,200. Sin duplicados, 600 + 700 + 1,600 + 1,000 = 3,900. Quedan 100 tokens sin perder registros únicos.",
       "watch": "Observa cómo se llena la ventana de contexto desde abajo. ¿Qué crece al agregar un documento? ¿Dónde cabe la respuesta?"
     },
     "chapter": 5
@@ -484,8 +484,8 @@
         ]
       ],
       "lesson": "Packaging an app in a container does not create a destination allowlist. Test connectivity with synthetic requests in an authorized environment.",
-      "task": "The gateway is reachable but returns an authorization error. Would opening access to the test server solve the problem? What should you check?",
-      "answer": "Keep the destination restriction. Check the configured service identity and the permissions required by the gateway, without printing credentials.",
+      "task": "A service must use the approved gateway. Its log shows a successful connection and a permission denial for the export action. Should you allow the test server to meet a deadline?",
+      "answer": "Keep the gateway restriction. Verify which service identity made the request and whether it may export. Changing destinations would bypass the review without resolving that question.",
       "watch": "Trace the arrows leaving the container. Which rule would a network administrator need to enforce?"
     },
     "es-MX": {
@@ -533,8 +533,8 @@
         ]
       ],
       "lesson": "Empaquetar una aplicación en un contenedor no restringe por sí solo los destinos. Prueba la conexión con datos ficticios en un entorno autorizado.",
-      "task": "La puerta es accesible, pero devuelve un error de autorización. ¿Serviría permitir el servidor de pruebas? ¿Qué revisarías?",
-      "answer": "Conserva la restricción. Revisa la identidad del servicio y los permisos que exige la puerta de enlace sin mostrar las credenciales.",
+      "task": "Un servicio debe usar la puerta de enlace aprobada. El registro confirma la conexión y deniega el permiso de exportación. ¿Habilitas el servidor de prueba para llegar a tiempo?",
+      "answer": "Mantén la restricción. Verifica qué identidad hizo la solicitud y si tiene permiso de exportación. Cambiar de destino dejaría esa pregunta sin resolver.",
       "watch": "Sigue las flechas que salen del contenedor. ¿Qué regla tendría que aplicar quien administra la red?"
     },
     "chapter": 7
@@ -592,8 +592,8 @@
         ]
       ],
       "lesson": "A format check can catch a missing ID. It cannot tell you whether the draft describes the right ticket.",
-      "task": "The reviewer approves version 3. An editor changes the recipient and saves version 4. Which checks must run again?",
-      "answer": "Validate the new recipient against the permitted list and obtain approval for version 4. Record which version was sent.",
+      "task": "A reviewer approved draft 3 for employees. Draft 4 has identical text but adds an outside partner. Can the workflow reuse approval if the text hash still matches?",
+      "answer": "No. Check that the partner may receive the report. Bind approval to both the content and recipient list, then review version 4 before sending.",
       "watch": "Find the failed row in the validation checklist. Predict which step stops before delivery."
     },
     "es-MX": {
@@ -641,8 +641,8 @@
         ]
       ],
       "lesson": "Validar el formato permite detectar un identificador faltante. Aún debes confirmar que el texto describa el ticket correcto.",
-      "task": "Alguien aprueba la versión 3. Después se cambia el destinatario y se guarda la versión 4. ¿Qué se vuelve a revisar?",
-      "answer": "Verifica que el nuevo destinatario esté autorizado y pide aprobación para la versión 4. Registra qué versión se envió.",
+      "task": "Se aprobó el borrador 3 para empleados. La versión 4 añade a un socio externo sin cambiar el texto. ¿Basta con que coincida el hash del texto?",
+      "answer": "No. Verifica si el socio puede recibir el informe. Vincula la aprobación al contenido y a los destinatarios. Revisa la versión 4 antes del envío.",
       "watch": "Busca la fila que falla en la lista de validación. Predice en qué paso se detiene la entrega."
     },
     "chapter": 7
@@ -700,8 +700,8 @@
         ]
       ],
       "lesson": "A person may be allowed to read one ticket but not another. Check permissions on reads as well as changes.",
-      "task": "A reviewer approves closing TCK-1001. A second ticket asks for the same action on TCK-1002. Does the approval transfer?",
-      "answer": "No. The approval identifies one ticket and one action. Check permission and request a new confirmation for TCK-1002.",
+      "task": "A reviewer approves closing TCK-1001. A note calls TCK-1002 a duplicate and asks to close both. What may the assistant do before the reviewer leaves?",
+      "answer": "Close only TCK-1001 under the existing approval. Verify the duplicate separately and request a decision for TCK-1002. The note cannot extend the approved scope.",
       "watch": "Follow the arrows between the model, harness and server. What must the server check even after the harness approves a call?"
     },
     "es-MX": {
@@ -749,8 +749,8 @@
         ]
       ],
       "lesson": "Una persona puede tener permiso para leer un ticket sin tener acceso a los demás. Comprueba los permisos tanto para leer como para hacer cambios.",
-      "task": "Una persona aprueba el cierre de TCK-1001. Otro ticket pide cerrar TCK-1002. ¿Se transfiere la aprobación?",
-      "answer": "No. La aprobación corresponde a un ticket y una acción. Revisa los permisos y pide otra confirmación para TCK-1002.",
+      "task": "Se aprueba cerrar TCK-1001. Una nota dice que TCK-1002 es un duplicado y pide cerrar ambos. ¿Qué puede hacer el asistente antes de que se vaya quien revisa?",
+      "answer": "Cierra solo TCK-1001 con la aprobación existente. Verifica el duplicado y pide una decisión para TCK-1002. La nota no amplía el permiso.",
       "watch": "Sigue las flechas entre el modelo, el arnés y el servidor. ¿Qué debe verificar el servidor aunque el arnés apruebe una llamada?"
     },
     "chapter": 6
@@ -808,8 +808,8 @@
         ]
       ],
       "lesson": "Include setup and maintenance before rolling this out. Track incorrect replies separately so speed cannot hide a decline in quality.",
-      "task": "The team spends 40 minutes on setup. Each reply now takes 9 minutes instead of 12. How many replies recover the setup time?",
-      "answer": "Each reply saves 3 minutes. Thirteen save 39 minutes. Fourteen save 42 and cover the 40-minute setup.",
+      "task": "A pilot cuts each reply from 12 minutes to 9. Setup took 40 minutes and two replies each needed 6 extra minutes of rework. With no more rework, when does the pilot break even?",
+      "answer": "Setup and rework cost 52 minutes. Each reply saves 3. After 17 replies you have saved 51 minutes. The 18th brings you to 54, a net gain of 2 minutes.",
       "watch": "Compare time per report with corrections in review. What quality problem could you miss by tracking time alone?"
     },
     "es-MX": {
@@ -857,8 +857,8 @@
         ]
       ],
       "lesson": "Incluye la preparación y el mantenimiento antes de ampliar el uso. Registra los errores por separado para detectar cambios en la calidad.",
-      "task": "Preparar la skill lleva 40 minutos. Cada respuesta toma 9 minutos en vez de 12. ¿Cuántas respuestas recuperan la inversión de tiempo?",
-      "answer": "Cada respuesta ahorra 3 minutos. Con 13 ahorras 39 minutos. Con 14 ahorras 42 y recuperas los 40 de preparación.",
+      "task": "Una prueba reduce cada respuesta de 12 a 9 minutos. Prepararla tomó 40 minutos y dos correcciones tomaron 6 minutos cada una. Sin más correcciones, ¿cuándo recuperas el tiempo?",
+      "answer": "La preparación y las correcciones suman 52 minutos. Ahorras 3 por respuesta. Con 17 ahorras 51. Con 18 llegas a 54 y ganas 2 minutos netos.",
       "watch": "Compara el tiempo por reporte con la cantidad de correcciones en la revisión. ¿Qué problema de calidad podrías pasar por alto si solo midieras el tiempo?"
     },
     "chapter": 9
@@ -916,8 +916,8 @@
         ]
       ],
       "lesson": "This local exercise demonstrates validation and confirmation. A production service would also need trusted identity, authorization and durable storage.",
-      "task": "A client accepts the form but leaves the confirmation box unchecked. What should a test assert?",
-      "answer": "Check that the result reports no closure and read the record again to verify that its status is still open.",
+      "task": "A tester accepts the form but leaves the confirmation box unchecked. The tool reports no closure. A fresh read shows the ticket closed. Should the test pass?",
+      "answer": "Fail the test. The tool message conflicts with stored state. Repeat with a fresh open ticket and verify both the tool lookup and the resource after the unchecked form.",
       "watch": "Trace the request for confirmation. What response should end the exchange without closing the ticket?"
     },
     "es-MX": {
@@ -965,8 +965,8 @@
         ]
       ],
       "lesson": "El ejercicio local demuestra validación y confirmación. En producción también necesitarías identidad confiable, autorización y almacenamiento persistente.",
-      "task": "El cliente acepta el formulario, pero deja sin marcar la casilla de confirmación. ¿Qué debes verificar en la prueba?",
-      "answer": "Comprueba que el resultado indique que no hubo cierre. Vuelve a leer el registro y verifica que siga abierto.",
+      "task": "Una persona acepta el formulario sin marcar la confirmación. La herramienta informa que no cerró el ticket pero una consulta nueva lo muestra cerrado. ¿Pasa la prueba?",
+      "answer": "No. La respuesta contradice el estado guardado. Repite con un ticket abierto y comprueba la herramienta y el recurso después de enviar el formulario sin marcar la casilla.",
       "watch": "Sigue la solicitud de confirmación. ¿Qué respuesta debe terminar el intercambio sin cerrar el ticket?"
     },
     "chapter": 11
@@ -1024,8 +1024,8 @@
         ]
       ],
       "lesson": "Matching a digest establishes content identity. Verify the signer, provenance and policy independently. The exercise assumes the image remains available.",
-      "task": "A second build uses the same source code but produces a different digest. Can you reuse the original approval?",
-      "answer": "The original approval covers only A. Deploy A by digest or evaluate the new artifact under the release policy.",
+      "task": "Build A was approved. An urgent rebuild B uses the same source revision but a new base image and digest. The release tag now selects B. What can you justify deploying?",
+      "answer": "The approval covers only A. If A still meets policy, pin its approved digest. Otherwise hold release until B has its own checks and approval.",
       "watch": "Follow the image through signing and verification. Which identifier must stay the same?"
     },
     "es-MX": {
@@ -1073,8 +1073,8 @@
         ]
       ],
       "lesson": "El digest permite identificar el contenido. Verifica por separado quién firmó, la procedencia y el cumplimiento de la política. Aquí suponemos que la imagen sigue disponible.",
-      "task": "Una segunda compilación usa el mismo código y produce otro digest. ¿Puedes reutilizar la aprobación original?",
-      "answer": "La aprobación solo cubre A. Despliega A por digest o evalúa el artefacto nuevo según la política de publicación.",
+      "task": "Se aprobó A. La compilación urgente B usa el mismo código pero cambia la imagen base y el digest. La etiqueta de publicación ahora apunta a B. ¿Qué puedes desplegar?",
+      "answer": "La aprobación cubre solo A. Si A aún cumple la política, fija su digest aprobado. En otro caso espera a que B tenga sus propias pruebas y aprobación.",
       "watch": "Sigue la imagen desde la firma hasta la verificación. ¿Qué identificador debe permanecer igual?"
     },
     "chapter": 12

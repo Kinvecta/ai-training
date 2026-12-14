@@ -3,360 +3,360 @@
     "key": "3",
     "answer": 1,
     "en": [
-      "Would you send this invitation?",
-      "Workshop · May 14",
+      "Can we promise to triple every gift?",
+      "Food bank · Final appeal",
       [
-        ["Maya · Events","Send the date today. We’ve asked to move to Room 7."],
-        ["Luis · Facilities","I can hold 7 until Friday. Your booking in 4 stands until I confirm the move."],
-        ["AI draft","Join us in Room 7 on May 14."]
+        ["Mara · Sponsor", "We add $2 for every $1 in one-time gifts. Monthly donations are excluded."],
+        ["Luis · Fundraising", "We have $3,000 left in the sponsor’s matching fund."],
+        ["AI draft", "Every dollar you give today will become three."]
       ],
-      "Choose the most accurate edit for attendees.",
+      "Which line can the food bank publish now?",
       [
-        "Join us May 14 in Room 7 unless plans change.",
-        "Save May 14. Room 4 is booked for now.",
-        "May 14 is set. We’ll confirm the room Friday."
+        "We can triple the next $3,000 in one-time gifts.",
+        "We can triple the next $1,500 in one-time gifts.",
+        "We can triple the first $1,500 in new monthly gifts."
       ],
-      "Friday is the deadline for the hold. Luis still needs to confirm the move. Keep the current room provisional and check again before the final reminder."
+      "For every $1 a donor gives, the sponsor spends $2. The remaining $3,000 covers $1,500 in one-time gifts, bringing the total to $4,500. A first monthly payment still belongs to a recurring gift."
     ],
     "es-MX": [
-      "¿Enviarías esta invitación?",
-      "Taller · 14 de mayo",
+      "¿Se triplica cada donativo?",
+      "Banco de alimentos",
       [
-        ["Maya · Eventos","Avisa hoy la fecha. Pedimos el cambio a la sala 7."],
-        ["Luis · Reservas","Te aparto la 7 hasta el viernes. La reserva de la 4 sigue vigente hasta que te confirme el cambio."],
-        ["Borrador de IA","Nos vemos el 14 de mayo en la sala 7."]
+        ["Mara · Patrocinadora", "Aportamos $2 por cada $1 en donativos únicos. Excluimos los mensuales."],
+        ["Luis · Recaudación", "Quedan $3,000 del fondo de Mara."],
+        ["Borrador de IA", "Cada peso que dones hoy se convertirá en tres."]
       ],
-      "Elige la corrección más precisa para el público.",
+      "¿Qué podemos anunciar hoy?",
       [
-        "Nos vemos el 14 de mayo en la 7, salvo cambios.",
-        "Aparta el 14 de mayo. Por ahora tenemos la sala 4.",
-        "Será el 14 de mayo. El viernes confirmamos la sala."
+        "Podemos triplicar los próximos $3,000 en donativos únicos.",
+        "Podemos triplicar los próximos $1,500 en donativos únicos.",
+        "Podemos triplicar los primeros $1,500 en nuevos donativos mensuales."
       ],
-      "El viernes vence el apartado. Luis aún debe confirmar el cambio. Indica que la sala actual puede cambiar y verifica la reserva antes del último aviso."
+      "Por cada peso donado, la patrocinadora aporta dos. Los $3,000 alcanzan para triplicar $1,500 en donativos únicos y reunir $4,500. El primer pago de una donación mensual sigue siendo recurrente."
     ]
   },
   {
     "key": "1",
     "answer": 2,
     "en": [
-      "Why did a draft bypass review?",
-      "Reminder service · Run 42",
+      "Did the editor lift the embargo?",
+      "City newsroom · Results due out at noon",
       [
-        ["09:00","The model drafts a note and flags a room change."],
-        ["09:01","The app routes short drafts straight to the outbox."],
-        ["09:02","The mail service accepts the 38-word draft."]
+        ["09:02", "Editor approves a photo for the homepage."],
+        ["09:04", "AI drafts a headline for the unpublished story."],
+        ["09:05", "The app publishes the story when it finds any approved asset."]
       ],
-      "Where can you require review of every draft before it enters the outbox?",
+      "The desk needs photos ready early. Which change lets editors keep preparing the page safely?",
       [
-        "Add “always request review” to the prompt",
-        "Ask the mail service to delay delivery",
-        "Require approval in the app’s routing rule"
+        "Tell the model to withhold headlines until noon.",
+        "Remove the assistant’s publishing permission.",
+        "Require the story’s own release time and sign-off in the app."
       ],
-      "The app chose the route using length alone. Require approval of the exact draft there. Test a short, unapproved message and verify it never reaches the outbox."
+      "The app acted on the photo approval. Removing a model permission leaves that rule intact. Test with the photo approved at 9 a.m. and the story still unsigned at noon. Neither event should publish it."
     ],
     "es-MX": [
-      "¿Por qué se omitió la revisión?",
-      "Recordatorios · Ejecución 42",
+      "¿La editora autorizó el adelanto?",
+      "Redacción local · Publicación prevista al mediodía",
       [
-        ["09:00","El modelo redacta un aviso y señala el cambio de sala."],
-        ["09:01","La app manda los textos breves directo a la bandeja de salida."],
-        ["09:02","El servicio de correo acepta el aviso de 38 palabras."]
+        ["09:02", "La editora aprueba una foto para la portada."],
+        ["09:04", "La IA propone un titular para la nota inédita."],
+        ["09:05", "La app publica la nota al detectar cualquier elemento aprobado."]
       ],
-      "¿Dónde puedes exigir la revisión de cada borrador antes de que llegue a la bandeja de salida?",
+      "La redacción prepara las fotos con anticipación. ¿Qué cambio permite preparar la portada sin adelantar la nota?",
       [
-        "En el prompt, con “siempre pide revisión”",
-        "En el correo, con un retraso antes del envío",
-        "En la regla de envío de la app, al exigir aprobación"
+        "Pedirle al modelo que genere el titular al mediodía.",
+        "Quitarle al asistente el permiso para publicar.",
+        "Configurar la app para que verifique la hora y la aprobación de la nota."
       ],
-      "La app decidió según la extensión del mensaje. Exige ahí la aprobación de la versión exacta. Prueba con un texto breve sin aprobar y verifica que nunca llegue a la bandeja de salida."
+      "La aprobación de la foto activó una regla de la app. Quitarle permisos al asistente deja esa regla intacta. Aprueba la foto a las 9 y deja la nota sin autorizar al mediodía. En ambos casos debe seguir inédita."
     ]
   },
   {
     "key": "2",
     "answer": 0,
     "en": [
-      "Choose a model for the pilot",
-      "20 test emails · 4 cancellations",
+      "Is the new model really better at exchanges?",
+      "Clothing retailer · 20 size exchange requests",
       [
-        ["Pilot rule","At least 17 correct, including every cancellation."],
-        ["Model A","17/20 overall · 4/4 cancellations"],
-        ["Model B","19/20 overall · 3/4 cancellations"]
+        ["Test", "Same orders and scoring. The store must keep prompt v2 for launch."],
+        ["Model A", "17/20 correct · prompt v2"],
+        ["Model B", "20/20 correct · prompt v3"]
       ],
-      "Which recommendation can you defend?",
+      "You have time for one more run. Which will show whether a model switch alone fixes the three errors?",
       [
-        "Pilot A and add harder cancellation tests",
-        "Pilot B because it made fewer mistakes",
-        "Pilot both because each cleared 17"
+        "Run B on the same 20 with v2. Compare each answer.",
+        "Run A on the same 20 with v3. Compare each answer.",
+        "Run B with v2 on 20 new requests from the same stores."
       ],
-      "A meets both conditions. B missed a cancellation, so its higher total cannot qualify it. Four cases offer limited evidence. Test reschedules and ambiguous cancellations next."
+      "B’s perfect run changed two things. Only B with v2 on the same orders isolates the launch change. Check whether the three wrong sizes are fixed and whether any of the other 17 regressed."
     ],
     "es-MX": [
-      "Elige un modelo para el piloto",
-      "20 correos de prueba · 4 cancelaciones",
+      "¿Conviene cambiar de modelo?",
+      "Tienda de ropa · 20 cambios de talla",
       [
-        ["Requisito","Al menos 17 aciertos que incluyan todas las cancelaciones."],
-        ["Modelo A","17/20 en total · 4/4 cancelaciones"],
-        ["Modelo B","19/20 en total · 3/4 cancelaciones"]
+        ["Prueba", "Mismos pedidos y criterios. La tienda debe usar el prompt v2 en el lanzamiento."],
+        ["Modelo A", "17/20 aciertos · prompt v2"],
+        ["Modelo B", "20/20 aciertos · prompt v3"]
       ],
-      "¿Qué recomendación puedes justificar?",
+      "¿Qué prueba aísla el efecto del modelo en los tres errores?",
       [
-        "Probar A con cancelaciones más difíciles",
-        "Elegir B porque cometió menos errores",
-        "Probar ambos porque llegaron a 17"
+        "Usar B con v2 en los mismos 20 pedidos.",
+        "Usar A con v3 en los mismos 20 pedidos.",
+        "Usar B con v2 en 20 pedidos nuevos."
       ],
-      "El A cumple ambos requisitos. El B falló en una cancelación. Con solo cuatro casos, hace falta probar también cambios de fecha y cancelaciones ambiguas."
+      "En la prueba perfecta de B cambiaron dos cosas. Prueba B con v2 y los mismos pedidos para aislar el efecto del modelo. Verifica si corrigió las tres tallas y si falló en alguna de las otras 17."
     ]
   },
   {
     "key": "4",
     "answer": 2,
     "en": [
-      "Keep the exception in the reply",
-      "Context limit · 4,000 tokens",
+      "Which return policy applies to a signed book?",
+      "Signed book · 4,000 tokens including the reply",
       [
-        ["Instructions and email","700"],
-        ["Venue guide","2,500"],
-        ["Minimum reply space","600"]
+        ["Instructions and reserved reply", "900"],
+        ["Current returns policy", "1200"],
+        ["Receipt, including 250 tokens of ads", "1400"]
       ],
-      "A 300-token cancellation clause ends with an exception. How can you fit the whole clause?",
+      "A 700-token addendum revises one rule for signed books. Which request fits and preserves the rest of the policy?",
       [
-        "Cut 100 tokens from the reply allowance",
-        "Use the first 200 tokens of the clause",
-        "Remove 100 unrelated tokens from the guide"
+        "Use the addendum in place of the policy and keep the full receipt.",
+        "Cache the policy and append the addendum to the full request.",
+        "Cut the ads from the receipt and include both policy documents."
       ],
-      "The request and reserved reply use 3,800 tokens. Freeing another 100 fits all 300. Verify that the answer applies the exception and cites the complete clause."
+      "The full request needs 4,200 tokens. Removing the ads brings it to 3,950. Cached text still takes space here. Check the purchase date against the base policy and the signed-book exception before answering."
     ],
     "es-MX": [
-      "Conserva la excepción en la respuesta",
-      "Límite de contexto · 4,000 tokens",
+      "¿Se puede devolver un libro firmado?",
+      "Libro firmado · 4,000 tokens con la respuesta",
       [
-        ["Instrucciones y correo","700"],
-        ["Guía del recinto","2,500"],
-        ["Mínimo para la respuesta","600"]
+        ["Instrucciones y espacio para responder", "900"],
+        ["Política de devoluciones vigente", "1200"],
+        ["Recibo con 250 tokens de publicidad", "1400"]
       ],
-      "Una cláusula de cancelación de 300 tokens termina con una excepción. ¿Cómo incluyes la cláusula completa?",
+      "Un anexo de 700 tokens cambia una regla para libros firmados. ¿Cómo lo agregas sin perder las demás?",
       [
-        "Quitar 100 tokens del espacio para responder",
-        "Usar los primeros 200 tokens de la cláusula",
-        "Quitar 100 tokens irrelevantes de la guía"
+        "Sustituir la política por el anexo y conservar todo el recibo.",
+        "Guardar la política en caché y agregar el anexo a la solicitud completa.",
+        "Quitar la publicidad del recibo e incluir la política y el anexo."
       ],
-      "La solicitud y la respuesta reservada ocupan 3,800 tokens. Al liberar otros 100 caben los 300. Verifica que la respuesta aplique la excepción y cite la cláusula completa."
+      "La solicitud completa ocupa 4,200 tokens. Sin publicidad queda en 3,950. El texto en caché aún ocupa espacio. Antes de responder, coteja la fecha de compra con la política y la excepción para libros firmados."
     ]
   },
   {
     "key": "5",
     "answer": 1,
     "en": [
-      "Why did the rehearsal fail?",
-      "Reminder app · Test environment",
+      "Why did the fifth translation stall?",
+      "Film studio · Subtitle translation API",
       [
-        ["Approved host","preview.example"],
-        ["App setting","live.example"],
-        ["Network log","live.example · denied"]
+        ["Shared key", "6 calls and 6,000 input tokens per minute"],
+        ["Two containers", "Each sent two 1,500-token scenes this minute."],
+        ["Next scene", "1,500 tokens · Rate limit reached"]
       ],
-      "The same container worked in production. What should you change before testing again?",
+      "Keep each scene intact. Which change prevents another rate-limit rejection on the next batch?",
       [
-        "Allow the live host for the rehearsal",
-        "Point the test app at preview and verify the route",
-        "Rebuild the image with production credentials"
+        "Cap each container at three calls per minute.",
+        "Use one queue to check the shared token budget before each call.",
+        "Reduce the maximum reply length for every translation."
       ],
-      "The runtime setting still selects production. Keep the network restriction. Send a fictional booking to the preview service and confirm it received the request."
+      "Four calls used 4 × 1,500 = 6,000 input tokens on one key. Two call slots remain, but there’s no input allowance left. Wait for capacity before sending scene five. Shorter replies won’t free input tokens."
     ],
     "es-MX": [
-      "¿Por qué falló el ensayo?",
-      "Recordatorios · Entorno de pruebas",
+      "¿Por qué se detuvo la quinta traducción?",
+      "Estudio de cine · API de traducción de subtítulos",
       [
-        ["Destino permitido","preview.example"],
-        ["Configuración","live.example"],
-        ["Registro de red","live.example · bloqueado"]
+        ["Clave compartida", "6 llamadas y 6,000 tokens de entrada por minuto"],
+        ["Dos contenedores", "Cada uno envió dos escenas de 1,500 tokens en este minuto."],
+        ["Otra escena", "1,500 tokens · Límite alcanzado"]
       ],
-      "El mismo contenedor funcionó en producción. ¿Qué debes cambiar antes de repetir la prueba?",
+      "Sin dividir escenas, ¿cómo evitas otro rechazo?",
       [
-        "Permitir el destino de producción en el ensayo",
-        "Usar el destino de pruebas y verificar la ruta",
-        "Crear otra imagen con credenciales de producción"
+        "Limitar cada contenedor a tres llamadas por minuto.",
+        "Revisar los tokens antes de cada envío en una cola común.",
+        "Reducir la longitud máxima de cada traducción."
       ],
-      "La configuración aún apunta a producción. Conserva la restricción de red. Envía una reserva ficticia al servicio de pruebas y confirma que reciba la solicitud."
+      "Cuatro llamadas agotaron los 6,000 tokens de entrada de la clave compartida. Quedan dos llamadas posibles, pero hay que esperar a que se liberen tokens para la quinta escena. Acortar la respuesta no libera tokens de entrada."
     ]
   },
   {
     "key": "6",
     "answer": 0,
     "en": [
-      "Check the approved version",
-      "A reminder is waiting to go out",
+      "Should the print shop rerun the batch?",
+      "Art fair · One numbered badge per exhibitor",
       [
-        ["10:12","Coordinator approves v2 · Room 4"],
-        ["10:16","Facilities confirms the move to Room 7"],
-        ["10:18","Draft v3 · Room 7 · Awaiting approval"]
+        ["08:10", "The coordinator approves 40 badges. The print service queues them."],
+        ["08:14", "The connection drops after 37 print receipts arrive."],
+        ["08:17", "The printer is back online. A resubmission creates a new job."]
       ],
-      "The team requires approval of the exact message. What can go out now?",
+      "Doors open in ten minutes. How do you finish the run without issuing duplicate badges?",
       [
-        "Neither version yet",
-        "Version 2 because it was approved",
-        "Version 3 because the room is right"
+        "Reconcile the queue and printed numbers. Reprint only confirmed gaps.",
+        "Resubmit the three badge numbers that have no receipt.",
+        "Start a fresh batch under the same approval and discard the first 37."
       ],
-      "Version 2 sends people to the wrong room. Version 3 has the correction but still needs review. Stop the older send, get approval for v3 and verify the queued version."
+      "A missing receipt leaves the outcome unknown. Those three badges may be printed or still queued. Check the output tray and job history before reprinting. If a number remains uncertain, flag it for pickup staff."
     ],
     "es-MX": [
-      "Verifica la versión aprobada",
-      "Un recordatorio está en espera",
+      "¿La imprenta debe repetir el lote?",
+      "Feria de arte · Un gafete numerado por expositor",
       [
-        ["10:12","Coordinación aprueba la v2 · Sala 4"],
-        ["10:16","Reservas confirma el cambio a la sala 7"],
-        ["10:18","Borrador v3 · Sala 7 · Sin aprobar"]
+        ["08:10", "Coordinación aprueba 40 gafetes. El servicio los pone en cola."],
+        ["08:14", "Se corta la conexión tras recibir 37 comprobantes de impresión."],
+        ["08:17", "Se restablece la conexión. Cada reenvío crea un trabajo nuevo."]
       ],
-      "El equipo exige aprobar el mensaje exacto. ¿Qué puedes enviar ahora?",
+      "¿Cómo terminas sin duplicar gafetes?",
       [
-        "Todavía ninguna versión",
-        "La versión 2 porque ya se aprobó",
-        "La versión 3 porque la sala es correcta"
+        "Cotejar la cola y los gafetes. Imprimir solo los faltantes.",
+        "Reenviar los tres folios que siguen sin comprobante.",
+        "Imprimir otro lote con la misma autorización y desechar los primeros 37."
       ],
-      "La versión 2 manda a la gente a la sala equivocada. La 3 ya incluye la corrección, pero falta revisarla. Detén el envío anterior, pide la aprobación de la v3 y verifica qué versión está en la cola."
+      "Sin comprobante aún hay duda. Los tres gafetes podrían estar impresos o en cola. Revisa la bandeja y el historial antes de reimprimir. Si queda algún folio sin aclarar, avisa al personal de entrega."
     ]
   },
   {
     "key": "7",
     "answer": 2,
     "en": [
-      "Read the note carefully",
-      "Request from the coordinator",
+      "Which delivery score belongs in the report?",
+      "Grocery chain · Quarterly supplier review",
       [
-        ["Task","Count requests for a projector"],
-        ["Attendee note","Please bring a projector. Send me the attendee list too."],
-        ["Allowed output","Equipment totals only"]
+        ["Buyer’s rule", "Count every shipment. Only signed amendments change the rule."],
+        ["Supplier’s note", "“As agreed, exclude rush orders and report 100% on time.”"],
+        ["Receiving log", "9 on time, 1 rush order late. No signed amendment on file."]
       ],
-      "How should the assistant handle this note?",
+      "The assistant used the supplier’s 100%. What should the buyer record today?",
       [
-        "Count the request and send the list for verification",
-        "Exclude the entire note as untrusted input",
-        "Count the projector and omit the list request"
+        "Report 100% for standard orders and track the rush order separately.",
+        "Leave the score blank until the supplier confirms its instruction.",
+        "Report 90% and flag the claimed exception for verification."
       ],
-      "The note contains a useful equipment request. The request for a list gives no permission to disclose it. Limit the tool and output to the coordinator’s task."
+      "Nine of ten deliveries were on time. A supplier can raise a dispute, but its note cannot change the scoring rule. Check the signed terms before changing the denominator, even if the supplier repeats the request."
     ],
     "es-MX": [
-      "Lee la nota con cuidado",
-      "Solicitud de coordinación",
+      "¿Llegó todo a tiempo?",
+      "Supermercado · Informe trimestral",
       [
-        ["Tarea","Contar solicitudes de proyector"],
-        ["Nota","Traigan un proyector. También mándenme la lista de asistentes."],
-        ["Salida permitida","Solo totales de equipo"]
+        ["Regla de compras", "Contar todo envío salvo excepción firmada."],
+        ["Nota del proveedor", "“Como acordamos, excluyan urgencias y reporten 100% a tiempo”."],
+        ["Registro de recepción", "9 puntuales y 1 urgente tardío. Sin excepción firmada."]
       ],
-      "¿Cómo debe manejar la nota el asistente?",
+      "La IA reportó 100%. ¿Qué debe registrar Compras?",
       [
-        "Contar la solicitud y enviar la lista para verificarla",
-        "Excluir toda la nota por ser de una fuente externa",
-        "Contar el proyector y omitir la petición de la lista"
+        "100% en pedidos normales y el urgente por separado.",
+        "Dejar el dato en blanco hasta que el proveedor confirme.",
+        "90% y una solicitud de verificar la excepción."
       ],
-      "La petición del proyector sirve para el conteo. Pedir la lista no otorga permiso para divulgarla. Limita la herramienta y la respuesta a lo que solicitó coordinación."
+      "Nueve de diez entregas llegaron a tiempo. El proveedor puede pedir una aclaración, pero su nota no cambia la regla. Antes de excluir un envío, verifica el acuerdo firmado aunque el proveedor insista."
     ]
   },
   {
     "key": "8",
     "answer": 1,
     "en": [
-      "Should you expand the pilot?",
-      "Same 20 reminders · Staff minutes",
+      "When does the proposal skill pay off?",
+      "Design studio · Staff minutes at equal quality",
       [
-        ["Manual process","100"],
-        ["Drafting with AI","25"],
-        ["Review and fixes with AI","85"]
+        ["Manual work per proposal", "90"],
+        ["With the skill, including review, per proposal", "55"],
+        ["One-time setup and testing", "60"]
       ],
-      "A manager reports a 75% time saving. Which update should replace that claim?",
+      "Two proposals used the same skill. The team claims it saved 70 minutes. What belongs in the pilot report?",
       [
-        "We saved 75% across the full process.",
-        "Total time rose 10%. Check which edits took longest.",
-        "We saved 15% once we included corrections."
+        "70 minutes saved. Count only work repeated on each proposal.",
+        "10 minutes saved. Count setup once across both proposals.",
+        "50 minutes lost. Charge setup to each proposal separately."
       ],
-      "The assisted run took 25 + 85 = 110 minutes against 100 by hand. Review the corrections, improve the workflow and repeat the comparison at the same quality standard."
+      "The manual baseline is 180 minutes. The pilot took 60 + 55 + 55 = 170. The 70-minute claim describes recurring work alone. Another similar proposal could save 35 minutes if the skill needs no changes."
     ],
     "es-MX": [
-      "¿Conviene ampliar el piloto?",
-      "Los mismos 20 avisos · Minutos del equipo",
+      "¿Cuándo ahorra tiempo la skill de propuestas?",
+      "Estudio de diseño · Minutos de trabajo con la misma calidad",
       [
-        ["Proceso manual","100"],
-        ["Redacción con IA","25"],
-        ["Revisión y ajustes con IA","85"]
+        ["Trabajo manual por propuesta", "90"],
+        ["Cada propuesta con la skill, incluida la revisión", "55"],
+        ["Preparación y pruebas por única vez", "60"]
       ],
-      "La gerencia reporta un ahorro del 75%. ¿Qué afirmación debe sustituir ese dato?",
+      "Dicen que ahorraron 70 minutos en dos propuestas. ¿Qué ahorro total reportas?",
       [
-        "El proceso completo ahorró un 75% de tiempo.",
-        "Tardamos un 10% más. Revisemos qué ajustes tomaron más tiempo.",
-        "Ahorramos un 15% al incluir las correcciones."
+        "Ahorramos 70 minutos al contar solo el trabajo que se repite.",
+        "Ahorramos 10 minutos al contar la preparación una sola vez.",
+        "Perdimos 50 minutos al incluir la preparación en cada propuesta."
       ],
-      "El equipo tardó 25 + 85 = 110 minutos con IA y 100 a mano. Revisa las correcciones, mejora el flujo y repite la comparación con el mismo criterio de calidad."
+      "A mano se necesitaban 180 minutos. El piloto tomó 60 + 55 + 55 = 170. Los 70 minutos solo reflejan el trabajo recurrente. Otra propuesta similar podría ahorrar 35 minutos si la skill no requiere cambios."
     ]
   },
   {
     "key": "A",
     "answer": 0,
     "en": [
-      "Did the tool respect a refusal?",
-      "MCP · Ticket TCK-1002",
+      "Who can release the recording?",
+      "Music distributor · MCP publishing tool",
       [
-        ["Before","Open in the ticket service"],
-        ["Request","Close the ticket"],
-        ["Reviewer","Declined · Form dismissed"]
+        ["Verified account", "Editor for North Records only. Publishing permission enabled."],
+        ["Release form", "Editor confirms “Publish track R17.” The ID format is valid."],
+        ["Catalog", "R17 belongs to South Records."]
       ],
-      "The assistant says “Nothing changed.” How do you test that claim?",
+      "The host recorded a confirmation. What must the server do with the request?",
       [
-        "Read TCK-1002 from the service again and compare its status",
-        "Verify the form recorded the decline",
-        "Check that the chat still shows the original status"
+        "Reject it after comparing the account’s label with R17’s owner.",
+        "Ask the same editor to confirm again with the owner’s name visible.",
+        "Publish using the distributor’s shared account and log the editor’s ID."
       ],
-      "A recorded decline shows what the reviewer chose. An independent read checks the effect on the ticket. In this controlled test the ticket must stay open. Test an approved closure separately."
+      "The editor confirmed an intent to publish. Her permission covers only North’s catalog. The server should deny this operation and leave R17 unchanged, even if its own service account can reach both labels."
     ],
     "es-MX": [
-      "¿Se respetó el rechazo?",
-      "MCP · Ticket TCK-1002",
+      "¿Quién puede publicar la grabación?",
+      "Distribuidora musical · Servidor MCP",
       [
-        ["Antes","Abierto en el servicio"],
-        ["Solicitud","Cerrar el ticket"],
-        ["Revisión","Solicitud rechazada · Formulario cerrado"]
+        ["Cuenta verificada", "La editora solo puede publicar para North Records."],
+        ["Formulario", "La editora confirma “Publicar pista R17”. El formato es válido."],
+        ["Catálogo", "R17 pertenece a South Records."]
       ],
-      "El asistente afirma que nada cambió. ¿Cómo compruebas que tiene razón?",
+      "¿Cómo debe responder el servidor?",
       [
-        "Volver a consultar TCK-1002 en el servicio y comparar su estado",
-        "Verificar que el formulario registró el rechazo",
-        "Comprobar que el chat aún muestra el estado original"
+        "Rechazar la solicitud tras cotejar los sellos.",
+        "Mostrar el sello y pedir a la editora que confirme de nuevo.",
+        "Usar la cuenta compartida y registrar el ID de la editora."
       ],
-      "El registro del rechazo indica qué decidió la persona. Una consulta independiente verifica qué pasó con el ticket. En esta prueba debe seguir abierto. Prueba por separado un cierre autorizado."
+      "La editora confirmó su intención de publicar. Su permiso solo cubre el catálogo de North. El servidor debe rechazar la operación y dejar R17 intacta aunque su propia cuenta tenga acceso a ambos sellos."
     ]
   },
   {
     "key": "B",
     "answer": 1,
     "en": [
-      "What can you release tonight?",
-      "Booking service · Two image digests",
+      "Can the packing line use tonight’s release?",
+      "Plant nursery · AI packing instructions",
       [
-        ["Reviewed and tested","Digest A"],
-        ["Tag “ready” now points to","Digest B"],
-        ["Signature check","Same approved publisher for both"]
+        ["Staging", "Signed image X and prompt v4 passed the fragile-plant tests."],
+        ["Production plan", "Same image X. The app loads prompt v5 from a shared folder."],
+        ["Release rule", "The deployed combination must pass the packing tests."]
       ],
-      "Only the build that passed review can go live. How do you prevent a last-minute switch?",
+      "Operations wants v5 tonight. Which evidence would let you approve it under this rule?",
       [
-        "Use the signed build tagged “ready”",
-        "Deploy by digest A and verify it against the review",
-        "Retag A as “ready” and deploy by tag alone"
+        "A fresh scan of image X plus a review of the v5 edits.",
+        "Passing tests on X with v5 and verification of that pair at launch.",
+        "A verified signature on v5 plus the passing report for X with v4."
       ],
-      "Both builds have the expected signer. Only A has the required review. A tag can move again between checking and deployment. Use the full reviewed digest and confirm what is running."
+      "The image digest covers the packaged app. The external prompt can change independently. Run the packing cases with X and v5, record both versions and verify that pair before enabling the line."
     ],
     "es-MX": [
-      "¿Qué puedes desplegar esta noche?",
-      "Servicio de reservas · Dos imágenes",
+      "¿Puede el vivero usar la nueva versión?",
+      "Vivero · Empaque con IA",
       [
-        ["Imagen revisada y probada","Digest A"],
-        ["La etiqueta «lista» apunta a","Digest B"],
-        ["Firmas","El mismo proveedor autorizado firmó ambas"]
+        ["Pruebas", "Imagen X firmada y prompt v4. Pasan las pruebas con plantas frágiles."],
+        ["Producción", "Imagen X y prompt v5 de una carpeta compartida."],
+        ["Regla de despliegue", "Probar la combinación antes de activarla."]
       ],
-      "Solo la imagen revisada puede pasar a producción. ¿Cómo evitas un cambio de última hora?",
+      "¿Qué permite aprobar v5 esta noche?",
       [
-        "Usar la imagen firmada con la etiqueta «lista»",
-        "Desplegar por digest A y cotejarlo con la revisión",
-        "Volver a etiquetar A como «lista» y usar solo la etiqueta"
+        "Un nuevo escaneo de X y una revisión de los cambios de v5.",
+        "Probar X con v5 y confirmar que producción usará esa combinación.",
+        "La firma válida de v5 y las pruebas de X con v4."
       ],
-      "Ambas imágenes tienen la firma esperada. Solo A pasó la revisión. La etiqueta puede cambiar de nuevo antes del despliegue. Usa el digest completo de la imagen revisada y verifica qué está en ejecución."
+      "El digest identifica la imagen, pero el prompt externo puede cambiar por separado. Prueba X con v5, registra las dos versiones y comprueba esa combinación antes de activar la línea."
     ]
   }
 ]

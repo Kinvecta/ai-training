@@ -482,10 +482,10 @@ def build_language(es, courses, routes, labs, base, site):
     render(
         "challenge/",
         "challenge",
-        t("Run the workshop", "Organiza el taller"),
+        t("Ten workplace decisions", "Diez decisiones en el trabajo"),
         t(
-            "Your team is running a workshop. Check the evidence and make ten decisions, from the first invitation to the software release.",
-            "Tu equipo organiza un taller. Revisa los datos y toma diez decisiones, desde la primera invitación hasta la publicación del software.",
+            "A sponsor promises $2 for every dollar donated. Can the food bank tell everyone their gift will triple? Check the records and make ten workplace decisions.",
+            "Una patrocinadora ofrece dos pesos por cada peso donado. ¿Puede el banco de alimentos prometer que triplicará cada donativo? Revisa la evidencia y toma diez decisiones.",
         ),
         THEME / "workshop.json",
     )

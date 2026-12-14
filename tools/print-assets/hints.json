@@ -12,11 +12,11 @@
   "2": {
     "en": {
       "choice": "Which comparison would be fair if one provider offered a much easier example?",
-      "application": "Check the overall percentage and the urgent cases separately."
+      "application": "Check accuracy and missed cancellations separately."
     },
     "es-MX": {
       "choice": "¿Qué comparación sería justa si un proveedor ofreciera un ejemplo mucho más fácil?",
-      "application": "Evalúa por separado el porcentaje general y los casos urgentes."
+      "application": "Evalúa por separado los aciertos y las cancelaciones omitidas."
     }
   },
   "3": {
@@ -72,11 +72,11 @@
   "8": {
     "en": {
       "choice": "What would change in the team’s work if the skill helped?",
-      "application": "Find the minutes saved per reply. Test whole numbers on both sides of the break-even point."
+      "application": "Add both corrections to setup time before finding the break-even point."
     },
     "es-MX": {
       "choice": "¿Qué cambiaría en el trabajo del equipo si la skill fuera útil?",
-      "application": "Calcula los minutos que ahorras por respuesta. Prueba dos números enteros consecutivos."
+      "application": "Suma las dos correcciones al tiempo de preparación antes de calcular el punto de equilibrio."
     }
   },
   "A": {

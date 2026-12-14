@@ -66,6 +66,10 @@ async function verify(page, key, lang) {
   await click("reset");
   assert.equal(await box.locator("select").inputValue(), "1");
   await click("step");
+  if (lang && key === "2") {
+    assert.equal(await box.locator(".tracks > div:last-child b").innerText(), "1 acierto");
+    assert.match(await box.locator(".equation").innerText(), /1 acierto ·/);
+  }
   assert.equal(await box.locator(".timeline input").inputValue(), "1");
   await click("play");
   await page.waitForFunction(

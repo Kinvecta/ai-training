@@ -27,11 +27,11 @@
 <div class="introduction">
 <p class="series">{{ t('8 sessions · 2 technical deep dives','8 sesiones · 2 inmersiones técnicas') }}</p>
 <h1>{{ t('AI at work','IA en el trabajo') }}</h1>
-<p>{{ t('Learn to check an AI draft against its source, compare models on the same task and decide when an assistant needs permission to act.', 'Aprende a verificar un borrador con su fuente, comparar modelos con la misma tarea y decidir cuándo un asistente necesita permiso para actuar.') }}</p>
+<p>{{ t('Decide whether to publish a fundraising appeal, switch models before payroll or stop a duplicate print run. Each lesson gives you a record to inspect and a decision to defend.', 'Decide si publicas una campaña de donativos, cambias de modelo antes de la nómina o detienes una impresión duplicada. Revisa la evidencia y justifica tu decisión en cada caso.') }}</p>
 <p class="linkrow"><a class="primary" href="{{ lessons[0].url }}">▶ {{ t('Start Session 1','Empieza la sesión 1') }} <small>{{ lessons[0].duration }}</small></a>
 <a href="{{ home }}start/">{{ t('Choose your path','Elige tu ruta') }}</a></p>
 <div class="returning" hidden><a class="continue-link"></a><span></span></div>
-<a class="jump" href="#browse">{{ t('Browse the library','Explora la biblioteca') }} ↓</a> · <a href="{{ home }}challenge/">{{ t('Run the workshop','Organiza el taller') }}</a>
+<a class="jump" href="#browse">{{ t('Browse the library','Explora la biblioteca') }} ↓</a> · <a href="{{ home }}challenge/">{{ t('Try ten decisions','Toma diez decisiones') }}</a>
 </div>
 {% include 'benchmark.html' %}</section>
 <div id="course">
@@ -149,8 +149,8 @@
 {{ reference(lesson) }}<p class="linkrow"><a href="{{ lesson.url }}playground/">{{ t('Test another combination','Prueba otra combinación') }}</a></p>
 {% elif page == 'practice' %}
 <h1>{{ title }}</h1><p>{{ description }}</p>
-<section class="sec"><h2>{{ t('Run the workshop','Organiza el taller') }}</h2>
-<p>{{ t('Check a booking, compare two models and catch a last-minute room change. Make ten decisions and get a list of lessons to review.', 'Verifica una reserva, compara dos modelos y detecta un cambio de sala de último minuto. Toma diez decisiones y recibe una lista de lecciones para repasar.') }}</p>
+<section class="sec"><h2>{{ t('Try ten decisions','Toma diez decisiones') }}</h2>
+<p>{{ t('Check a fundraising promise, interpret a returns policy and decide whether a release can ship. Revisit any decisions you missed.', 'Verifica una promesa de recaudación, interpreta una política de devoluciones y decide si autorizas una publicación. Repasa los casos en los que fallaste.') }}</p>
 <p class="linkrow"><a class="primary" href="{{ home }}challenge/">{{ t('Start the challenge','Inicia el reto') }}</a></p></section>
 <p>{{ t('Use the linked index on page 1 to find a lesson. Print pages 2–11 for summaries, 12–51 for practice and 52–71 for worked answers.', 'Busca una lección en el índice de la página 1. Imprime las páginas 2 a 11 para los resúmenes, 12 a 51 para los ejercicios y 52 a 71 para las respuestas razonadas.') }}</p>
 <p class="linkrow"><a class="primary" href="{{ home }}workbook.pdf">{{ t('Workbook','Cuaderno de prácticas') }} (PDF)</a><a href="{{ home }}interactive/">{{ menu.interactive }}</a><a href="{{ home }}sources/">{{ t('Sources','Fuentes') }}</a></p>

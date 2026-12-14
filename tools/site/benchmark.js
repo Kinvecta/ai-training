@@ -3,7 +3,8 @@
   const input = box.querySelector("input");
   const result = box.querySelector("output");
   const t = (en, es) => document.documentElement.lang.startsWith("es") ? es : en;
-  const initial = result.textContent;
+  const cost = box.querySelector("select");
+  box.querySelector(".bench-cost").hidden = false;
   function compare() {
     const ticket = +input.value;
     const experiment = box.querySelector("a");
@@ -23,12 +24,18 @@
       status.textContent = pass ? t("Pass", "Aprobado") : t("Hold", "Pausar");
       return pass;
     });
-    result.textContent = !passed[1] ? initial : !passed[0]
-      ? t("A meets the score threshold but missed the urgent ticket. Only B passes.",
-          "A alcanza el mínimo, pero falló en el ticket urgente. Solo B cumple los requisitos.")
-      : t("Both pass. B got one more right in this small sample. Check more urgent cases before switching.",
-          "Ambos cumplen. B tuvo un acierto más en esta muestra pequeña. Prueba más casos urgentes antes de cambiar.");
+    const minutes = passed.map((pass,i) => (2-i)*10 + (pass ? 0 : Number(cost.value)-10));
+    const [a,b] = minutes;
+    const outcome = !passed[1]
+      ? t("Only A passes. B misrouted payroll.", "Solo A cumple. B envió el caso de nómina al equipo equivocado.")
+      : !passed[0]
+        ? t("Only B passes. A misrouted payroll.", "Solo B cumple. A envió el caso de nómina al equipo equivocado.")
+        : t("Both pass. Try making ticket 7 urgent.", "Ambos cumplen. Prueba con el ticket 7 como urgente.");
+    const insight = !passed[1] && b<=a ? t("The payroll rule still applies even when B needs no more repair time than A.",
+      "La regla de nómina sigue vigente aunque B no requiera más tiempo de corrección que A.") : "";
+    result.textContent = t(`Rework · A ${a} min / B ${b} min. `, `Correcciones · A ${a} min / B ${b} min. `) + outcome + " " + insight;
   }
+  cost.onchange = compare;
   input.oninput = compare;
   input.parentElement.hidden = false;
   compare();

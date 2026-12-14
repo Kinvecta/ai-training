@@ -604,3 +604,8 @@ input[data-complete] {
   .watch-controls select { flex-basis:100%; }
 }
 @media print { .watch-controls,.inline-video { display:none; } }
+.bench-cost {font-size:.9rem;color:var(--muted)}
+.benchmark .bench-cost label {margin:0;color:var(--head)}
+.bench-cost select {background:#102d4b;border:1px solid #6584a3;border-radius:8px;color:var(--head);font:600 1rem var(--sans);padding:6px;min-height:42px}
+.benchmark label:has(input) {margin:6px 0}
+.benchmark output {min-height:3.2em}

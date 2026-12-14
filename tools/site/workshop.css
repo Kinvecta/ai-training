@@ -404,6 +404,7 @@
   border-bottom-right-radius: 0;
 }
 .kw-game .kw-type-3 .kw-question {
+  max-width: none;
   padding: 11px 14px 7px;
   margin: 0;
   font-size: 0.9rem;

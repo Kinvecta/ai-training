@@ -53,8 +53,8 @@
     <div class="kw-choices" role="group" aria-label="{{ item.question }}">
       {% for choice in item.choices %}
       <div class="kw-choice"
-        {% if key == '3' and loop.first %}data-feedback="{{ t('Room 7 is still a request.','El cambio a la sala 7 sigue pendiente.') }}"{% endif %}
-        {% if key == '3' and loop.last %}data-feedback="{{ t('Nobody promised a Friday update.','Nadie prometió avisar el viernes.') }}"{% endif %}>
+        {% if key == '3' and loop.first %}data-feedback="{{ t('$3,000 is the sponsor’s remaining contribution.','Los $3,000 son lo que aún puede aportar la patrocinadora.') }}"{% endif %}
+        {% if key == '3' and loop.last %}data-feedback="{{ t('Monthly gifts are excluded.','Los donativos mensuales quedan fuera.') }}"{% endif %}>
         <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         {% if key == '3' %}<path d="M4 12h16m-8-8v16"/>{% else %}<path d="M4 12h15m-6-6 6 6-6 6"/>{% endif %}
       </svg>{{ choice }}</div>
@@ -66,7 +66,7 @@
       <a href="{{ item.lesson.url }}">{{ item.lesson.label }} · {{ item.title }}</a>
     </details>
     <div class="kw-response" hidden>
-      <p tabindex="-1"><strong data-yes="{{ t('Correct. You kept the room provisional.','Acertaste. Dejaste claro que la sala puede cambiar.') if key == '3' else t('Correct','Acertaste') }}" data-no="{{ t('Check the revised draft','Revisa el borrador corregido') if key == '3' else t('Better choice','Mejor opción') }}"></strong><span class="kw-why">{{ item.explanation }}</span></p>
+      <p tabindex="-1"><strong data-yes="{{ t('Correct. You separated gifts from the match.','Acertaste. Distinguiste los donativos de la aportación de la patrocinadora.') if key == '3' else t('Correct','Acertaste') }}" data-no="{{ t('Check the revised draft','Revisa el borrador corregido') if key == '3' else t('Better choice','Mejor opción') }}"></strong><span class="kw-why">{{ item.explanation }}</span></p>
       <button type="button" class="kw-go"><span data-next-label>{{ t('Next decision','Siguiente decisión') }}</span> <span aria-hidden="true">→</span></button>
     </div>
   </div>

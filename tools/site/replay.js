@@ -54,6 +54,7 @@ for (const host of document.querySelectorAll("[data-replay]")) {
           "En este equipo ficticio, cada respuesta tomaba 12 minutos. Suma el tiempo de revisión a 3 minutos de redacción. Compara diez respuestas de igual calidad sin incluir la preparación.",
         );
   const unit = tokens ? "tokens" : scores ? t("correct", "aciertos") : "min";
+  const measure = v => fmt(v) + " " + (scores && v === 1 ? t("correct","acierto") : unit);
   function takeaway() {
     if (tokens) {
       const delta = Number(slider.value) - 300;
@@ -295,7 +296,7 @@ for (const host of document.querySelectorAll("[data-replay]")) {
     plot.classList.toggle("ready", n === 0);
     rows.forEach((row, i) => {
       const v = val(i, n);
-      row.querySelector("b").textContent = fmt(v) + " " + unit;
+      row.querySelector("b").textContent = measure(v);
       const status = row.querySelector("span");
       status.textContent = label(i, n);
       status.classList.toggle(
@@ -343,7 +344,7 @@ for (const host of document.querySelectorAll("[data-replay]")) {
                 "The dashed line follows the old 12-minute pace.",
                 "La línea punteada sigue el ritmo anterior de 12 minutos.",
               )
-        : `${expression} = ${fmt(v)} ${unit} · ${label(4, n)}.`;
+        : `${expression} = ${measure(v)} · ${label(4, n)}.`;
     find(".equation").textContent = message;
     find(".takeaway").hidden = n !== count;
     if (n === count) find(".takeaway p").textContent = takeaway();
