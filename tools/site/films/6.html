@@ -1,0 +1,145 @@
+{% from 'studio.html' import film with context %}
+{% call film('diagram', t('Did the school send two snow alerts?', '¿La escuela envió dos avisos por la nevada?'),
+  t('An assistant drafts a school closure email. The principal approves it. At 8 a.m. the office uses Resend to email the families. The screen still says “Waiting.”',
+    'Un asistente redacta un aviso de suspensión de clases. La directora lo aprueba. A las ocho, la oficina usa Resend para enviarlo a las familias. La pantalla sigue diciendo «En espera».'),
+  t('Two minutes later, how should the office retry the exact same email?', 'Dos minutos después, ¿cómo debe reintentar la oficina el mismo envío?'),
+  [t('Generate a new key S-9','Usar otra clave S-9'), t('Reuse the key S-8','Reutilizar la clave S-8')], [
+  [t('The first attempt','Primer intento'),t('The workflow saves the approved email, its recipients and a unique key, S-8. This key identifies a single intended send.',
+    'El flujo guarda el correo aprobado, los destinatarios y una clave única, S-8. La clave identifica un solo envío previsto.')],
+  [t('Accepted','Aceptado'),t('The mail service accepts the request and assigns message ID M-41. Only the service knows this so far.',
+    'El servicio de correo acepta la solicitud y le asigna el identificador M-41. Por el momento, solo el servicio lo sabe.')],
+  [t('Lost response','Respuesta perdida'),t('The reply gets lost. The school sees a timeout. It cannot tell whether the service ever accepted the request.',
+    'La respuesta se pierde. Se agota el tiempo de espera. La escuela desconoce si el servicio aceptó la solicitud.')],
+  [t('Retry','Reintento'),t('A new key travels with the same email. The service checks S-9 against its recent requests and finds no match.',
+    'El mismo correo lleva otra clave. El servicio busca S-9 entre las solicitudes recientes y no la encuentra.'),
+    t('The workflow resubmits the saved email with S-8. The service finds that key on the original request.',
+    'El flujo vuelve a mandar el correo guardado con S-8. El servicio encuentra la clave en la solicitud original.')],
+  [t('The receipt','El acuse'), t('The service accepts a second copy and returns M-42. Two different IDs now refer to the same alert.',
+    'El servicio acepta otro envío y devuelve M-42. Dos identificadores distintos corresponden a copias del mismo aviso.'),
+    t('The service returns the original ID, M-41. This is idempotency. Two attempts put only one message in the queue.',
+    'El servicio devuelve el identificador original, M-41. Eso es idempotencia. Dos intentos producen un solo envío.')],
+  [t('Count the IDs','Cuenta los ID'),t('Families could get two copies. The IDs confirm acceptance only. Try the original key and count distinct IDs again.',
+    'Las familias podrían recibir dos correos. Los ID solo confirman la aceptación. Prueba la clave original y cuenta los ID distintos.'),
+    t('Resend keeps these keys for 24 hours. Check your provider’s window and save the original request before the first attempt.',
+    'Resend conserva las claves 24 horas. Revisa el plazo de tu proveedor y guarda la solicitud original antes del primer intento.')]
+], 2, [('https://resend.com/docs/dashboard/emails/idempotency-keys', t('Resend · Idempotency keys','Resend · Claves de idempotencia'))]) %}
+<svg viewBox="0 0 600 374" font-size="23" text-anchor="middle" aria-hidden="true">
+  <defs>
+    <linearGradient id="snow-sky" x2="0" y2="1"><stop stop-color="#0c1a36"/><stop offset=".6" stop-color="#235385"/><stop offset="1" stop-color="#6995c4"/></linearGradient>
+    <linearGradient id="snow-mountains" x2="0" y2="1"><stop stop-color="#4b739c"/><stop offset="1" stop-color="#214874"/></linearGradient>
+    <pattern id="snow-flurries" width="151" height="84" patternUnits="userSpaceOnUse" fill="#cde6ff">
+      {% for x,y,r in [(1,8,1.2),(33,24,2),(77,11,1.2),(47,43,1),(23,55,1.2),(111,8,1.5),(130,64,1),(96,35,1.3),(68,76,1.5),(105,72,1),(140,44,1.4)] %}
+        <circle cx="{{ x }}" cy="{{ y }}" r="{{ r }}"/>
+      {% endfor %}
+    </pattern>
+    <g id="snow-tree">
+      <path fill="#0d2c4b" d="M0-62L-12-29H-7L-18-11H-12L-21 0H21L12-11H18L7-29H12Z"/>
+      <path fill="#bddcf9" d="M0-62L-10-43L0-46L9-43ZM-6-39L-15-27L-3-31L12-28L6-38L0-39Z"/>
+    </g>
+  </defs>
+  <rect width="600" height="206" fill="url(#snow-sky)"/>
+  <path fill="url(#snow-mountains)" d="M0 112L50 72L159 140L208 95L227 109L278 65L320 107L365 80L423 126L493 87L526 99L600 58V205H0Z"/>
+  <path fill="#9fcaed" opacity=".55" d="M181 120L208 95L227 109L278 65L320 107L365 80L409 115L366 95L360 101L350 96L315 124L282 91L273 103L263 99L234 124L205 106Z"/>
+  <path fill="#0c2e50" d="M0 134Q119 116 257 149T600 103V206H0Z"/>
+  <g opacity=".78" data-k="0 -10 -160;5 -61 -3">
+    <rect width="680" height="375" fill="url(#snow-flurries)"/>
+  </g>
+  <path fill="#beddf5" d="M0 175Q84 162 235 180T600 152V205H0Z"/>
+  {% for x,y,s in [(19,180,1),(41,183,0.7),(174,181,1.15),(197,186,0.86),(222,190,0.65),(412,177,1.25),(391,182,0.78),(578,169,1.38)] %}
+    <use href="#snow-tree" transform="translate({{x}} {{y}}) scale({{s}})"/>
+  {% endfor %}
+  <!-- Schoolhouse, lit windows and the clock at eight. -->
+  <g transform="translate(98 183)">
+    <path d="M-58 0V-49H58V0" fill="#ad5648"/>
+    <path d="M-67-48L-44-72H44L67-48Z" fill="#325578"/>
+    <path d="M-67-48L-44-72H44L67-48" stroke="#eff9ff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+    {% for x in [-49,-32,20,37] %}
+      <rect x="{{x}}" y="-35" width="12" height="21" rx="2" stroke="#683348" stroke-width="3" fill="#ffd589"/>
+      <path d="M{{x}}-26h12" stroke="#8a4051" stroke-width="2"/>
+    {% endfor %}
+    <path d="M-17 0V-82H17V0Z" fill="#ed8d62"/>
+    <path d="M-21-80L0-105L21-80Z" fill="#f4fbff"/>
+    <path d="M-9 0V-20a9 9 0 0 1 18 0V0" fill="#532d40"/>
+    <circle cy="-61" r="12" fill="#fff5d7" stroke="#6a3a4f" stroke-width="3"/>
+    <path d="M-6-57L0-61V-69" stroke="#1d3450" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- Remote mail processor. Its three slots light up only after acceptance. -->
+  <g transform="translate(500 181)">
+    <path d="M-54-84H46L58-73V0H-54Z" fill="#102e53" stroke="#7fbee8" stroke-width="2"/>
+    <path d="M-56-84H48L58-73" stroke="#eef9fc" stroke-width="7" stroke-linecap="round"/>
+    {% for y in [-69,-45,-21] %}
+      <rect x="-44" y="{{ y }}" width="92" height="19" rx="4" fill="#2b5475"/>
+      <path d="M-37 {{y+10}}H11" stroke="#0c223f" stroke-width="8" stroke-dasharray="3 3"/>
+      <circle cx="33" cy="{{y+10}}" r="5" fill="#4f85a6"/>
+      <circle cx="33" cy="{{y+10}}" r="5" fill="#72ffd3" data-fade="{{ 0.7+loop.index*0.05 }} {{0.8+loop.index*0.05}}"/>
+    {% endfor %}
+  </g>
+  <path d="M0 180Q155 190 255 187Q308 184 416 177Q478 172 600 186V206H0Z" fill="#ecf7ff"/>
+  <text x="94" y="32">{{ t('School','Escuela') }}</text>
+  <text x="503" y="32">{{ t('Mail API','API de correo') }}</text>
+  <path d="M112 63Q300 -17 485 63" stroke="#98c4ee" stroke-width="2" stroke-dasharray="6 7" fill="none"/>
+  <!-- Same message, one identifier for the intended send. -->
+  {% for key,route,t0 in [('S-8',none,0),('S-9',0,2),('S-8',1,2)] %}
+    <g {% if route != none %}data-route="{{ route }}" data-fade="2.02 2.13"{% endif %}>
+      <g data-k="{{ t0+0.11 }} 98 63;{{ t0+0.49 }} 296 35 1.1;{{ t0+0.83 }} 501 64;{{ t0+0.99 }} 501 111 .3 0">
+        <rect x="-43" y="-22" width="86" height="44" rx="5" fill="#ffcf41" stroke="#061f3c" stroke-width="2"/>
+        <path d="M-42-19L-6 6Q0 11 6 6L42-19M-42 19L-18-1M42 19L18-1" fill="none" stroke="#be7027" stroke-width="2"/>
+        <rect x="-24" y="-14" width="48" height="28" rx="6" fill="#ffdc79"/>
+        <text class="digits" y="8" fill="#162539">{{key}}</text>
+      </g>
+    </g>
+  {% endfor %}
+  <g data-fade="1 1.22 2 2.2">
+    <path d="M466 104Q308 188 134 103" fill="none" stroke="#cbebff" stroke-dasharray="6 7" stroke-width="2"/>
+    <g data-k="1 466 104 .75 0;1.15 440 116;1.59 302 144;1.77 296 150 .65 0">
+      <rect x="-40" y="-19" width="80" height="38" rx="8" fill="#9bf7df"/>
+      <text y="8" class="digits" fill="#142949">M-41</text>
+    </g>
+    <g data-k="1.62 300 145 .35 0;1.81 300 145">
+      <circle r="22" fill="#ff927c" stroke="#172439" stroke-width="3"/>
+      <path d="M-8-8L8 8M8-8L-8 8" stroke="#172439" stroke-width="5" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- Observations from both ends. Each row is an attempt, not an additional delivery. -->
+  <rect x="0" y="205" width="600" height="169" fill="#0e2035"/>
+  <path d="M14 242H586M14 284H586M14 326H586" stroke="#3c5776" stroke-width="1.5"/>
+  {% for label,x in [(t('Time','Hora'),72),(t('Key','Clave'),205),(t('Mail ID','ID correo'),333),(t('At school','En la escuela'),493)] %}
+    <text x="{{x}}" y="231" fill="#adcde5">{{ label }}</text>
+  {% endfor %}
+  <g class="digits">
+    <text x="72" y="272">08:00</text>
+    <text x="205" y="272" fill="#ffcf41">S-8</text>
+    <text x="333" y="272" fill="#72ffd3" data-fade=".8 1">M-41</text>
+    <text x="72" y="314" data-fade="2.05 2.28">08:02</text>
+  </g>
+  <text x="493" y="272" data-fade="-1 0 1.51 1.68">{{ t('Waiting','En espera') }}</text>
+  <text x="493" y="272" fill="#ff9d8c" data-fade="1.68 1.95">{{ t('Timeout','Sin acuse') }}</text>
+  {% for key,id,color,result in [('S-9','M-42','#ffa18f',t('2 IDs · 2 messages','2 ID · 2 mensajes')),('S-8','M-41','#72ffd3',t('1 ID · 1 message','1 ID · 1 mensaje'))] %}
+    <g data-route="{{loop.index0}}">
+      <text x="205" y="314" class="digits" fill="#ffcf41" data-fade="2.06 2.28">{{key}}</text>
+      <g data-fade="2.49 2.93 3.41 3.72">
+        <rect x="167" y="245" width="76" height="78" rx="9" stroke="{{color}}" stroke-width="3" fill="none"/>
+        <circle cx="243" cy="284" r="13" fill="{{color}}"/>
+        {% if loop.first %}
+          <path d="M236 281h14m-14 6h14m-11 5l8-16" stroke="#071626" stroke-width="2.3"/>
+        {% else %}
+          <path d="M236 281h14m-14 6h14" stroke="#071626" stroke-width="2.5"/>
+        {% endif %}
+      </g>
+      <text x="333" y="314" class="digits" fill="{{color}}" data-fade="3.4 3.86">{{id}}</text>
+      <g data-fade="4.03 4.42">
+        <rect x="286" y="245" width="94" height="78" rx="9" stroke="{{color}}" stroke-width="3" fill="none"/>
+        <text x="300" y="359" fill="{{color}}" font-size="26">{{result}}</text>
+      </g>
+      <path d="M466 104Q308 188 134 103" fill="none" stroke="#cbebff" stroke-dasharray="6 7" stroke-width="2" data-fade="3.9 4.2 4.84 5"/>
+      <g data-k="3.9 466 104 .75 0;4.12 440 116;4.44 300 144;4.83 114 103;5 100 118 .4 0">
+        <rect x="-40" y="-19" width="80" height="38" rx="8" fill="#9bf7df" stroke="#112c4c" stroke-width="2"/>
+        <text y="8" class="digits" fill="#142949">{{id}}</text>
+      </g>
+      <text x="493" y="314" class="digits" data-fade="4.78 5">{{id}}</text>
+    </g>
+  {% endfor %}
+  <text x="300" y="359" fill="#b6d5f2" data-fade="-1 0 4 4.12">{{ t('1 mailing list · 1 approved alert','1 lista de correo · 1 aviso aprobado') }}</text>
+</svg>
+{% endcall %}

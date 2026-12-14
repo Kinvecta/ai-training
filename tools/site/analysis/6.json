@@ -1,0 +1,29 @@
+{
+  "en": {
+    "topic": "Expected duplicates after a timeout",
+    "question": "After 100 timeouts, 80 emails are retried immediately and 20 after 25 hours. Each identical retry succeeds with its original key. Keys expire after 24 hours and then count as new. In either group, initial acceptance has probability 70%. How many duplicate sends do you expect?",
+    "options": ["14 duplicate sends", "20 duplicate sends", "70 duplicate sends"],
+    "feedback": [
+      "Only the 20 late retries can duplicate a send. Each has a 70% chance of repeating an accepted original, giving 14 expected duplicates.",
+      "Twenty retries arrive after expiration. Some replace requests that were never accepted. Those retries produce a first send.",
+      "Seventy is the expected number of accepted originals across both groups. Reusing a valid key suppresses duplicates in the immediate group."
+    ],
+    "method": "E[D] = 80 × 0 + 20 × 0.70",
+    "interpretation": "D counts extra sends. A duplicate requires both a previously accepted request and an expired key. Add the probability of a duplicate for each retry to obtain the expected count.",
+    "limit": "The 24-hour window follows Resend. The acceptance probability is hypothetical. If late retries tend to follow outages, estimate acceptance separately for that group."
+  },
+  "es": {
+    "topic": "Duplicados esperados tras agotar la espera",
+    "question": "Tras 100 solicitudes sin respuesta, se reintentan 80 envíos enseguida y 20 tras 25 horas. Cada reintento idéntico tiene éxito con su clave original. Las claves vencen a las 24 horas y después cuentan como nuevas. La probabilidad de aceptación inicial es 70 % en ambos grupos. ¿Cuántos duplicados esperas?",
+    "options": ["14 envíos duplicados", "20 envíos duplicados", "70 envíos duplicados"],
+    "feedback": [
+      "Solo los 20 reintentos tardíos pueden duplicar envíos. Cada uno tiene 70 % de probabilidad de repetir un envío aceptado. Se esperan 14 duplicados.",
+      "Veinte reintentos llegan con la clave vencida. Algunos sustituyen solicitudes que nunca se aceptaron. En esos casos el reintento genera el primer envío.",
+      "Se esperan 70 solicitudes originales aceptadas entre ambos grupos. Reutilizar una clave vigente evita duplicados en el grupo que reintentó enseguida."
+    ],
+    "method": "E[D] = 80 × 0 + 20 × 0.70",
+    "interpretation": "D cuenta los envíos adicionales. Para que haya un duplicado, el servicio debe haber aceptado la solicitud original y la clave debe haber vencido. Suma las probabilidades de duplicación de cada reintento.",
+    "limit": "El plazo de 24 horas corresponde a Resend. La probabilidad es hipotética. Si los reintentos tardíos suelen seguir a interrupciones, estima su aceptación inicial por separado."
+  },
+  "answer": 0
+}
