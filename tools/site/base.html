@@ -59,10 +59,24 @@
 {% for url, label in tabs.items() %}<li><a href="{{ url }}"{% if url == home + path %} aria-current="page"{% endif %}>{{ label }}</a></li>{% endfor %}
 </ul></nav>
 {% endif %}
+{% if lesson or page in ('course','home') %}
+<aside class="saved-path" hidden aria-label="{{ t('Your saved path','Tu ruta guardada') }}">
+<div>
+{% for name,goal,order in paths %}
+<a hidden href="{{ home }}start/#route-{{ loop.index }}" data-order="{% for i in order %}{{ lessons[i].key }}{% endfor %}">{{ name }}</a>
+{% endfor %}
+<span></span></div>
+<a class="path-continue" href="{{ home }}practice/">{{ t('Review','Repasar') }} →</a>
+</aside>
+{% endif %}
 <article class="content">
 {% block content %}{% endblock %}
 </article>
 {% if lesson %}
+<div class="end-lesson">
+<a href="#main">↑ {{ t('Back to top','Volver arriba') }}</a>
+<button type="button" hidden data-finish></button>
+<a class="next-in-path" hidden></a></div>
 <div class="handouts"><span class="lbl">{{ t('Print','Imprimir') }}</span>
 <a href="{{ lesson.url }}summary.pdf">{{ t('One-page summary','Resumen de una página') }} (PDF)</a>
 <a href="{{ lesson.url }}worksheet.pdf">{{ t('Worksheet and key','Ejercicios y respuestas') }} (PDF)</a>

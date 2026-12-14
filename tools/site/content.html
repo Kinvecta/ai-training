@@ -178,9 +178,8 @@
 {% endfor %}
 {% elif page == 'start' %}
 <h1>{{ title }}</h1><p>{{ description }}</p>
-{% for name, goal, sequence in paths %}
-<section class="sec"><h2>{{ name }}</h2><p>{{ goal }}</p>
-<p class="linkrow">{% for i in sequence %}<a href="{{ lessons[i].url }}">{{ lessons[i].label }}</a>{% endfor %}</p></section>{% endfor %}
+{% include 'paths.html' %}
+<h2>{{ t('Teaching materials','Materiales para impartir el curso') }}</h2>
 <p class="linkrow"><a href="https://www.youtube.com/playlist?list={{ t('PLQqgikRVyDAM','PLPYZqM8a_06M') }}">{{ t('YouTube playlist','Lista de YouTube') }}</a><a href="{{ home }}workbook.pdf">{{ t('Workbook','Cuaderno de prácticas') }} (PDF)</a><a href="{{ home }}master-guide.pdf">{{ t('Original guide','Guía original') }} (PDF)</a><a href="{{ home }}quick-reference.pdf">{{ t('Quick reference','Guía rápida') }} (PDF)</a></p>
 {% elif page == 'notfound' %}
 <h1>Page not found · Página no encontrada</h1><p><a href="{{ base }}">AI Training</a> · <a href="{{ base }}es/">Capacitación en IA</a></p>
@@ -188,7 +187,13 @@
 <h1>{{ title }}</h1>
 {% if page == 'glossary' %}{{ finder(t('Search terms and definitions','Busca términos y definiciones')) }}{% endif %}
 {% if page == 'sources' %}{{ finder(t('Find a reference','Busca una referencia')) }}{% endif %}
-{% if page == 'transcript' %}{{ finder(t('Find a moment in the video','Busca un momento del video')) }}<p>{{ t('This transcript follows the 2026 recording. For corrections and updated exercises, see the','Esta transcripción corresponde a la grabación de 2026. Consulta las correcciones y los ejercicios actualizados en la') }} <a href="{{ lesson.url }}">{{ t('lesson notes','lección') }}</a>.</p>{% endif %}
+{% if page == 'transcript' %}
+<div class="chapter-select" hidden>
+<label for="chapter-id">{{ t('Jump to a chapter','Ir a un capítulo') }}</label>
+<select id="chapter-id">{% for stamp,topic in lesson.chapters %}<option value="clip-{{ loop.index }}">{{ stamp }} · {{ topic }}</option>{% endfor %}</select>
+<button type="button">{{ t('Go','Ir') }} ↓</button>
+</div>
+{{ finder(t('Find a moment in the video','Busca un momento del video')) }}<p>{{ t('This transcript follows the 2026 recording. For corrections and updated exercises, see the','Esta transcripción corresponde a la grabación de 2026. Consulta las correcciones y los ejercicios actualizados en la') }} <a href="{{ lesson.url }}">{{ t('lesson notes','lección') }}</a>.</p>{% endif %}
 {% if page == 'lab' %}<p class="linkrow"><a href="{{ source }}">{{ t('Open on GitHub','Ver en GitHub') }}</a><a href="{{ home }}labs/">All labs</a></p><blockquote class="alert alert-warning">{{ warning|safe }}</blockquote>{% endif %}
 {{ body|safe }}
 {% endif %}

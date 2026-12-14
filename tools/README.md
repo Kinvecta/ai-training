@@ -46,6 +46,7 @@ node tools/test_playgrounds.cjs
 node tools/test_scenes.cjs
 node tools/test_missions.cjs
 node tools/test_library.cjs
+node tools/test_paths.cjs
 ~~~
 
 Set COURSE_URL to a URL ending in a slash to run the same tests against a deployed site.
@@ -60,16 +61,16 @@ The Pages workflow compares every public page and asset against the SHA-256 hash
 
 ## Check the library and workshop
 
-The [library](site/library.html) looks up lesson names, worked examples, key terms and chapters. Each lesson needs one worked example under a level-three heading. Completed sessions and the most recent session use one browser-local record shared by the English and Mexican Spanish pages. Clearing progress removes only that record.
+The [library](site/library.html) searches lesson names, worked examples, key terms and chapter transcripts in the browser. Path totals round the combined video duration up to the nearest minute. The saved path, last resource, chapter link and manually marked completions share a browser-local record across languages. Practice responses stay in memory until downloaded or discarded. Each lesson needs one worked example under a level-three heading. Completed sessions and the most recent session use one browser-local record shared by the English and Mexican Spanish pages. Clearing progress removes only that record.
 
 The [workshop](site/workshop.json) has one decision per lesson. Each language contains a heading, source label, evidence rows, question, three options and a rationale. The zero-based answer index is shared between languages. Scores last only for the current page. The [illustrations](figures.py) use the same four input combinations as the playgrounds. Keep the labels and numerical examples in sync with [cases.json](site/cases.json).
 
-With the local preview and Playwright set up as above, run both checks. The library check exercises search, navigation, progress, language switching, scoring and replay. The playground check covers all four visual states, the predictions, the step controls and the final values.
+With the local preview and Playwright set up as above, run the browser checks. The library check exercises search, navigation, progress, language switching, scoring and replay. The playground check covers all four visual states, the predictions, the step controls and the final values.
 
 ~~~sh
-node tools/test_library.cjs
 node tools/test_playgrounds.cjs
 node tools/test_scenes.cjs
 node tools/test_missions.cjs
 node tools/test_library.cjs
+node tools/test_paths.cjs
 ~~~

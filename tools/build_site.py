@@ -175,6 +175,12 @@ def load_lessons(es, routes, base):
         chapters = re.findall(
             r"(?m)^- (\d+):(\d\d) (.+)", sections[["Chapters", "Capítulos"][es]]
         )
+        narration = [
+            " ".join(unit.split())
+            for unit in re.split(r"(?m)^\[\d+:\d{2}\][^\n]*", read(transcript))[1:]
+        ]
+        if len(narration) != len(chapters):
+            raise ValueError(f"Transcript search index mismatch in {directory}")
         # Each source slide is one full-page JPEG. Keep the original bytes.
         frames = OUT / dest / "frames"
         frames.mkdir()
@@ -210,6 +216,7 @@ def load_lessons(es, routes, base):
                 case=CASES[key][LANGS[es]],
                 guide=GUIDES[key][LANGS[es]],
                 example=re.search(r"(?m)^### (.+)$", notes)[1],
+                narration=narration,
                 chapters=[(f"{m}:{s}", name) for m, s, name in chapters],
                 terms=[
                     line.split("|")[1].strip("* ")
@@ -319,6 +326,15 @@ def build_language(es, courses, routes, labs, base, site):
         (t("Automation", "Automatización"), lessons[4:8]),
         (t("Technical deep dives", "Inmersiones técnicas"), lessons[8:]),
     ]
+    tracks = paths(t)
+    path_times = []
+    for _, _, sequence in tracks:
+        seconds = 0
+        for i in sequence:
+            minutes, remainder = map(int, lessons[i]["duration"].split(":"))
+            seconds += 60 * minutes + remainder
+        hours, minutes = divmod((seconds + 59) // 60, 60)
+        path_times.append((f"{hours} h " if hours else "") + f"{minutes} min")
     by_key = {item["key"]: item for item in lessons}
     scenes = {
         row["key"]: row["es" if es else "en"]
@@ -404,6 +420,7 @@ def build_language(es, courses, routes, labs, base, site):
             + ("\n" + read(THEME / "scenes.js") if interactive else "")
             + ("\n" + read(THEME / "missions.js") if missions else ""),
             library_style=read(THEME / "library.css")
+            + ("\n" + read(THEME / "paths.css") if page == "start" else "")
             + ("\n" + read(THEME / "workshop.css") if play else "")
             + ("\n" + read(THEME / "scenes.css") if interactive else "")
             + ("\n" + read(THEME / "missions.css") if missions else ""),
@@ -433,7 +450,8 @@ def build_language(es, courses, routes, labs, base, site):
             lessons=lessons,
             tabs=tabs,
             warning=warning,
-            paths=paths(t),
+            paths=tracks,
+            path_times=path_times,
             groups=groups,
             previous=lessons[index - 1] if lesson and index else None,
             following=lessons[index + 1]
@@ -467,8 +485,8 @@ def build_language(es, courses, routes, labs, base, site):
         "start",
         t("Choose a learning path", "Elige una ruta de aprendizaje"),
         t(
-            "Pick a goal and follow the sessions in order.",
-            "Elige tu objetivo y sigue las sesiones en orden.",
+            "Choose a goal to see the lessons, total video time and a practical assignment.",
+            "Elige una meta para ver las lecciones, la duración de los videos y una actividad práctica.",
         ),
     )
     render(

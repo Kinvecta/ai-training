@@ -45,6 +45,7 @@
           ...new Set(Array.isArray(item?.done) ? item.done.filter(valid) : []),
         ],
         last: valid(item?.last) ? item.last : "",
+        route: Number.isInteger(item?.route) && item.route >= 1 && item.route <= 5 ? item.route : 0,
         view: Object.hasOwn(resources, item?.view) ? item.view : "lesson",
         clip: Number.isInteger(item?.clip) && item.clip > 0 ? item.clip : 0,
       };
@@ -56,12 +57,12 @@
   function save(state) {
     memory = state;
     try {
-      if (state.done.length || state.last)
+      if (state.done.length || state.last || state.route)
         localStorage.setItem(storageKey, JSON.stringify(state));
       else localStorage.removeItem(storageKey);
     } catch {
       persistent = false;
-      document.querySelectorAll(".local-note, .track-lesson").forEach((box) => {
+      document.querySelectorAll(".local-note, .track-lesson, .path-picker + p").forEach((box) => {
         if (!box.querySelector(".storage-error")) {
           const note = document.createElement("small");
           note.className = "storage-error";
@@ -76,6 +77,8 @@
   }
   const track = document.querySelector(".track-lesson");
   const shelf = document.querySelector(".shelf");
+  const finish = document.querySelector("[data-finish]");
+  if (finish) finish.onclick = () => track.querySelector("input").click();
   const checks = document.querySelectorAll("[data-complete]");
   if (track) {
     track.hidden = false;
@@ -93,7 +96,107 @@
   if (current && sidebar.clientHeight) {
     sidebar.scrollTop = Math.max(0, current.offsetTop - sidebar.clientHeight / 2);
   }
+  // Use the same session keys for paths and progress in either language.
+  const picker = document.querySelector(".path-picker");
+  const routes = [...document.querySelectorAll(".route")];
+  const options = [...document.querySelectorAll(".path-options a")];
+  const pinned = document.querySelector(".saved-path");
+  if (picker) {
+    picker.classList.add("enhanced");
+    const choose = () => {
+      const i = options.findIndex(option => option.hash === location.hash);
+      const selected = i >= 0 ? i : (load().route || 1) - 1;
+      routes.forEach((route, j) => {
+        route.hidden = j !== selected;
+        if (j === selected) options[j].setAttribute("aria-current","true");
+        else options[j].removeAttribute("aria-current");
+      });
+    };
+    options.forEach((link,i) => {
+      link.addEventListener("click", e => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        history.replaceState(null, "", link.hash);
+        languageLinks();
+        choose();
+        if (matchMedia("(max-width:720px)").matches) {
+          routes[i].scrollIntoView({block:"start"});
+        }
+      });
+      const controls = routes[i].querySelector(".route-actions");
+      controls.hidden = false;
+      controls.querySelector("button").onclick = () => {
+        const current = load();
+        save({...current,route:current.route === i + 1 ? 0 : i + 1});
+        refresh(memory);
+      };
+    });
+    choose();
+    window.addEventListener("hashchange", choose);
+  }
+  function pathStatus(state) {
+    routes.forEach((route,i) => {
+      const tasks = [...route.querySelectorAll("[data-id]")];
+      const pending = tasks.filter(task => !state.done.includes(task.dataset.id));
+      const selected = state.route === i + 1;
+      options[i].classList.toggle("pinned",selected);
+      const button = route.querySelector("button");
+      button.setAttribute("aria-pressed",String(selected));
+      button.textContent = selected ? t("Unsave path","Quitar ruta") : t("Save path","Guardar ruta");
+      tasks.forEach(task => {
+        const done = state.done.includes(task.dataset.id);
+        task.classList.toggle("done",done);
+        task.querySelector(".route-num").textContent = done ? "✓" : task.dataset.id;
+      });
+      route.querySelector("[role=status]").textContent =
+        (tasks.length - pending.length) + " / " + tasks.length + t(" complete"," completadas");
+      const start = route.querySelector(".route-start");
+      if (pending.length) {
+        start.href = pending[0].querySelector("a").href;
+        start.textContent = (pending.length === tasks.length ? t("Begin","Empezar") : t("Continue","Continuar")) + " →";
+      } else {
+        const assignment = route.querySelector(".route-task a");
+        start.href = assignment.href;
+        start.textContent = t("Final activity","Actividad final") + " →";
+      }
+    });
+    if (!pinned) return;
+    const pathNext = document.querySelector(".next-in-path");
+    if (pathNext) pathNext.hidden = true;
+    const paths = [...pinned.querySelectorAll("[data-order]")];
+    const path = paths[state.route-1];
+    pinned.hidden = !path;
+    if (!path) return;
+    paths.forEach(link => link.hidden = link !== path);
+    const order = [...path.dataset.order];
+    const pending = order.filter(id => !state.done.includes(id));
+    const next = pending[0];
+    const forward = pinned.querySelector(".path-continue");
+    pinned.querySelector("span").textContent = (order.length - pending.length) + " / " + order.length + t(" complete"," completadas");
+    if (next) {
+      const dest = document.querySelector('a[data-lesson="' + next + '"], [data-key="' + next + '"] .lesson-link');
+      forward.href = dest.href;
+      forward.textContent = (next === track?.dataset.last ? t("Your path","Tu ruta") : t("Next up","Siguiente") + " · " + (dest.title || dest.textContent)) + " →";
+      if (next === track?.dataset.last) forward.href = path.href;
+    } else {
+      forward.href = path.href;
+      forward.textContent = t("Final activity","Actividad final") + " →";
+    }
+    if (pathNext && state.done.includes(track.dataset.last)) {
+      pathNext.hidden = false;
+      pathNext.href = forward.href;
+      pathNext.textContent = forward.textContent;
+    }
+  }
   function refresh(state) {
+    pathStatus(state);
+    if (finish) {
+      finish.hidden = false;
+      const done = state.done.includes(track.dataset.last);
+      finish.setAttribute("aria-pressed",String(done));
+      finish.textContent = done ? t("✓ Completed · Undo","✓ Completada · Deshacer")
+        : t("Mark session complete","Marcar sesión como completada");
+    }
     document.querySelectorAll(".eplist [data-lesson]").forEach((link) => {
       link.querySelector(".completed").hidden = !state.done.includes(link.dataset.lesson);
     });
@@ -127,7 +230,7 @@
       if (welcome) welcome.querySelector("span").textContent = last.textContent;
     }
     shelf.querySelector(".local-note button").hidden =
-      !last && !state.done.length;
+      !last && !state.done.length && !state.route;
     filter();
   }
   for (const box of checks) {
@@ -140,6 +243,29 @@
       save(state);
       refresh(state);
     });
+  }
+  // Search the local transcript as well as the chapter heading. Preserve
+  // original spelling in the excerpt even when the search is accent-free.
+  const index = new Map();
+  if (shelf) {
+    for (const link of shelf.querySelectorAll(".chapter-hits a")) {
+      index.set(link, {title:norm(link.textContent), speech:norm(link.dataset.speech)});
+    }
+  }
+  function excerpt(link, query, speech) {
+    const text = link.dataset.speech;
+    const exact = speech.indexOf(query);
+    const term = exact >= 0 ? query : query.split(/\s+/).filter(w => speech.includes(w)).sort((a,b) => b.length - a.length)[0];
+    if (!term) return;
+    const at = speech.indexOf(term);
+    const start = Math.max(0, text.lastIndexOf(" ",Math.max(0,at-38)) + 1);
+    const end = text.indexOf(" ", at + term.length + 63);
+    const line = document.createElement("small");
+    const mark = document.createElement("mark");
+    mark.textContent = text.slice(at, at + term.length);
+    line.append((start ? "…" : "") + text.slice(start,at),mark,
+      text.slice(at + term.length, end < 0 ? text.length : end) + (end < 0 ? "" : "…"));
+    link.append(line);
   }
   function filter() {
     const query = norm(shelf.querySelector("input[type=search]").value);
@@ -154,12 +280,27 @@
           (mode === "short" && Number(entry.dataset.min) < 10) ||
           (mode === "todo" && !entry.querySelector("input").checked);
         const hits = entry.querySelector(".chapter-hits");
-        let found = false;
+        const matching = [];
         for (const link of hits.children) {
-          link.hidden = !query || !matches(link.textContent, query);
-          if (!link.hidden) found = true;
+          link.querySelector("small")?.remove();
+          const {title, speech} = index.get(link);
+          link.hidden = true;
+          if (!allowed || !query || !matches(title + " " + speech, query)) continue;
+          if (!matches(title,query)) excerpt(link,query,speech);
+          matching.push(link);
         }
+        const found = matching.length > 0;
         hits.hidden = !found;
+        const more = entry.querySelector(".more-hits");
+        more.hidden = matching.length <= 3;
+        const show = expanded => {
+          matching.forEach((link,i) => link.hidden = !expanded && i >= 3);
+          more.setAttribute("aria-expanded",String(expanded));
+          more.textContent = expanded ? t("Show fewer", "Ver menos")
+            : t("Show all matches", "Ver todas las coincidencias") + " (" + matching.length + ")";
+        };
+        show(false);
+        more.onclick = () => show(more.getAttribute("aria-expanded") !== "true");
         const body = [
           entry.dataset.terms,
           entry.dataset.key,
@@ -205,7 +346,7 @@
       refresh(memory);
     };
   }
-  if (track || shelf) {
+  if (track || shelf || picker) {
     refresh(load());
     window.addEventListener("pageshow", () => refresh(load()));
     window.addEventListener("storage", (e) => {
@@ -213,6 +354,15 @@
     });
   }
 
+  // These anchors refer to the same content in both editions.
+  function languageLinks() {
+    const hash = location.hash;
+    const shared = /^#(clip-\d+|route-[1-5]|diagram|decisions|missions|worked|compare|predict|browse|run-[0-3])$/.test(hash);
+    for (const link of document.querySelectorAll(".topbar a[hreflang]"))
+      link.hash = shared && document.getElementById(hash.slice(1)) ? hash : "";
+  }
+  languageLinks();
+  window.addEventListener("hashchange", languageLinks);
   const finder = document.querySelector(".finder");
   if (!finder) return;
   finder.hidden = false;
@@ -244,6 +394,26 @@
           )
       : "";
   };
+  const jump = document.querySelector(".chapter-select");
+  if (jump) {
+    const select = jump.querySelector("select");
+    const align = () => {
+      if (/^#clip-\d+$/.test(location.hash)) select.value = location.hash.slice(1);
+    };
+    align();
+    window.addEventListener("hashchange", align);
+    jump.hidden = false;
+    jump.querySelector("button").onclick = () => {
+      const section = document.getElementById(select.value);
+      if (!section) return;
+      input.value = "";
+      search();
+      location.hash = section.id;
+      section.tabIndex = -1;
+      section.focus({preventScroll:true});
+      section.scrollIntoView();
+    };
+  }
   input.addEventListener("input", search);
   window.addEventListener("pageshow", search);
 })();

@@ -1,0 +1,46 @@
+{# A path is only an ordered view of the same lessons. Completion stays shared. #}
+<div class="path-picker">
+<nav class="path-options" aria-label="{{ t('Learning paths','Rutas de aprendizaje') }}">
+{% for name,goal,order in paths %}
+<a href="#route-{{ loop.index }}"><b>{{ name }}</b><span>{{ order|length }} {{ t('videos','videos') }} · {{ path_times[loop.index0] }}</span></a>
+{% endfor %}
+</nav>
+<div class="path-itineraries">
+{% for name,goal,order in paths %}
+<section id="route-{{ loop.index }}" class="route">
+<h2>{{ name }}</h2>
+<p>{{ goal }}</p>
+<div class="route-meta"><span>{{ t('Video time','Duración de los videos') }} · {{ path_times[loop.index0] }}</span><span role="status"></span></div>
+<ol>
+{% for i in order %}{% set item = lessons[i] %}
+<li data-id="{{ item.key }}"><a href="{{ item.url }}">
+<span class="route-num">{{ item.key }}</span>
+<span><b>{{ item.nav }}</b><small>{{ item.example }}</small></span>
+<span class="route-length">{{ item.duration }}</span></a></li>
+{% endfor %}
+</ol>
+<div class="route-actions" hidden>
+<button type="button" aria-pressed="false">{{ t('Save path','Guardar ruta') }}</button>
+<a class="route-start" href="{{ lessons[order[0]].url }}">{{ t('Begin','Empezar') }} →</a></div>
+<p class="route-task"><b>{{ t('Put it to work','Ponlo en práctica') }}</b>
+{% if loop.index == 1 %}
+{{ t('Find the words in a draft that go beyond the evidence. Rewrite the message so the recipient can act on it.', 'Identifica las palabras que van más allá de la evidencia y corrige el mensaje para que el destinatario pueda actuar.') }}
+<a href="{{ home }}challenge/">{{ t('Edit the invitation','Corrige la invitación') }} →</a>
+{% elif loop.index == 2 %}
+{{ t('Change one approval after the draft changes. Predict whether the weekly digest will go out.', 'Cambia la autorización después de editar el borrador. Predice si saldrá el resumen semanal.') }}
+<a href="{{ lessons[5].url }}playground/#predict">{{ t('Test the workflow','Prueba el flujo') }} →</a>
+{% elif loop.index == 3 %}
+{{ t('Build the ticket service, test a rejected request and inspect the container that will run it.', 'Construye el servicio de tickets, prueba una solicitud rechazada y examina el contenedor donde se ejecutará.') }}
+<a href="{{ home }}labs/">{{ t('Open the labs','Abrir los laboratorios') }} →</a>
+{% elif loop.index == 4 %}
+{{ t('Find the break-even point for review time. What would make you stop the pilot even if the team saved time?', 'Calcula cuánto puede durar la revisión sin perder el ahorro de tiempo. ¿Qué justificaría detener el piloto aunque el equipo ahorrara tiempo?') }}
+<a href="{{ lessons[7].url }}playground/#compare">{{ t('Model the workload','Calcula la carga de trabajo') }} →</a>
+{% else %}
+{{ t('Give each group a different decision. Before sharing the answer key, ask what evidence would change their minds.', 'Asigna una decisión distinta a cada grupo. Antes de compartir las respuestas, pregunta qué evidencia les haría cambiar de opinión.') }}
+<a href="{{ home }}workbook.pdf#page=12">{{ t('Get the practice pages','Abre los ejercicios') }} (PDF) →</a>
+{% endif %}
+</p>
+</section>
+{% endfor %}
+</div></div>
+<p class="muted">{{ t('Video time excludes practice. This browser keeps your saved path and completed sessions across both languages.', 'La duración de los videos no incluye la práctica. Este navegador recuerda tu ruta y las sesiones completadas en ambos idiomas.') }}</p>
