@@ -1,0 +1,156 @@
+{% from 'studio.html' import film with context %}
+{% call film('diagram',
+  t('Does $0 mean no tip?', '¿$0 significa que no hubo propina?'),
+  t('An analyst asks AI to summarize six New York yellow cab trips. The draft claims nobody who paid in cash tipped. The trips are fictional. The field definitions come from the city.',
+    'Una analista le pide a la IA un resumen de seis viajes en taxi amarillo en Nueva York. El borrador dice que nadie que pagó en efectivo dejó propina. Los viajes son ficticios y el diccionario de datos de la ciudad es real.'),
+  t('You have space for one more excerpt in the prompt. Which would you add?', 'Queda espacio para un fragmento más en tu instrucción. ¿Cuál agregarías?'),
+  [t('Three earlier trips','Tres viajes anteriores'),t('The tip_amount definition','La definición de tip_amount')], [
+  [t('The claim','La afirmación'), t('Before sending the draft to drivers, check what the dataset can say about tips. Start with the six trip records.',
+    'Antes de enviar el borrador a los taxistas, comprueba qué dicen los datos sobre las propinas. Empieza con los registros de los seis viajes.')],
+  [t('Card payments','Pagos con tarjeta'), t('The first three trips show $2, $4 and $3 in the tip_amount field. That adds up to $9 in recorded tips.',
+    'El campo tip_amount de los primeros tres viajes muestra $2, $4 y $3. En total se registraron $9 de propina.')],
+  [t('Cash payments','Pagos en efectivo'), t('The next three rows each show $0. Do those zeros describe what the passengers did, or what the system captured?',
+    'Las otras tres filas muestran $0 cada una. ¿Esos ceros describen lo que hicieron los pasajeros o lo que registró el sistema?')],
+  [t('Added context','Contexto adicional'),
+    t('Three earlier cash trips show the same zeros. A longer list still leaves the assistant guessing what that field measures.',
+      'Otros tres viajes anteriores pagados en efectivo muestran los mismos ceros. Aunque la lista sea más larga, sigue faltando la definición del campo.'),
+    t('The city explains that tip_amount captures credit card tips and excludes cash tips. That sentence changes how to read every zero.',
+      'La ciudad explica que tip_amount registra las propinas con tarjeta de crédito y excluye las de efectivo. Esa frase cambia la interpretación de cada cero.')],
+  [t('The revision','La corrección'),
+    t('Hold the claim. The city’s dictionary says cash tips are excluded. Ask for the field definition whenever several readings of a value are possible.',
+      'Detén el envío. El diccionario de la ciudad aclara que se excluyen las propinas en efectivo. Pide la definición del campo cuando un valor admita varias interpretaciones.'),
+    t('Report $9 in recorded card tips across the six trips. Cash tips are unknown. Ask the assistant to cite the definition beside that caveat.',
+      'Informa que se registraron $9 de propina con tarjeta en los seis viajes. Se desconoce la cantidad en efectivo. Pide que la IA cite la definición junto a esa aclaración.')]
+], 2, [('https://www.nyc.gov/assets/tlc/downloads/pdf/data_dictionary_trip_records_yellow.pdf',t('NYC Taxi and Limousine Commission · Yellow taxi data dictionary','Comisión de Taxis y Limusinas de Nueva York · Diccionario de datos de taxis amarillos'))]) %}
+<svg viewBox="0 0 600 374" aria-hidden="true">
+  <defs>
+    <linearGradient id="cab-sky" x2="0" y2="1"><stop stop-color="#08223e"/><stop offset=".64" stop-color="#30506a"/><stop offset="1" stop-color="#ec8855"/></linearGradient>
+    <linearGradient id="cab-paint" x2="0" y2="1"><stop stop-color="#fff482"/><stop offset=".1" stop-color="#ffce29"/><stop offset=".63" stop-color="#ffb900"/><stop offset="1" stop-color="#d97400"/></linearGradient>
+    <linearGradient id="cab-glass" x2=".25" y2="1"><stop stop-color="#5486ab"/><stop offset="1" stop-color="#142f4a"/></linearGradient>
+    <linearGradient id="cab-bill" x2="0" y2="1"><stop stop-color="#baa998"/><stop offset=".06" stop-color="#fff4db"/><stop offset=".96" stop-color="#f9f3e4"/><stop offset="1" stop-color="#dcceaf"/></linearGradient>
+    <pattern id="cab-windows" patternUnits="userSpaceOnUse" width="27" height="35">
+      <path d="M4 3V9M13 16v6M22 27v6" stroke="#fdd792" stroke-width="4"/>
+      <path d="M13 3V9M13 27v6M4 16v6M22 3V9" stroke="#87c8fa" stroke-width="4" opacity=".5"/>
+    </pattern>
+    <pattern id="cab-check" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 0H7V7H0ZM7 7H14V14H7Z" fill="#102030"/></pattern>
+    <g id="cab-wheel">
+      <circle r="25" fill="#070f1c"/><circle r="17" stroke="#7695ae" stroke-width="2" fill="#2b4050"/>
+      {% for i in range(6) %}<path d="M-3 -6L-4 -13H4L3 -6Z" transform="rotate({{60*i}})" fill="#d7e5ec"/>{% endfor %}
+      <circle r="5" fill="#d7e5ec"/>
+    </g>
+    <clipPath id="cab-print"><path d="M27 -280H275V347{% for i in range(20) %}l-6.2 6l-6.2 -6{% endfor %}Z"/></clipPath>
+    <clipPath id="cab-feed"><path d="M18 38H287V366H18Z"/></clipPath>
+  </defs>
+  <rect width="600" height="374" fill="url(#cab-sky)"/>
+  <g data-k="0; .94 -115 0">
+    <circle cx="455" cy="107" r="79" fill="#ffcf8e" opacity=".08"/>
+    <circle cx="455" cy="107" r="56" fill="#ffdc9b" opacity=".13"/>
+    <circle cx="455" cy="107" r="35" fill="#ffdd96"/>
+    <path d="M0 230H42V124H90V149H113V96H129V84H151V96H177V196H206V124H267V164H348V110H386V200H464V186H482V138H535V187H576V104H606V87H622V104H653V171H696V101H736V345H0Z" fill="#1d3a52"/>
+    <path d="M328 245V113H341V86H349V63H354V43H359V63H364V86H372V113H385V245" fill="#193248"/>
+    <path d="M356 21V53" stroke="#c3ddee" stroke-width="2"/><circle cx="356" cy="21" r="3" fill="#ff856d"/>
+    <path d="M349 92H364M344 102H369M356 57V81" stroke="#ffd291" stroke-width="3"/>
+    <path d="M332 118H380V214H332ZM118 99H172V194H118ZM490 141H531V196H490Z" fill="url(#cab-windows)" opacity=".6"/>
+  </g>
+  <g data-k="0; .94 -258 0">
+    {% for x,y,w in [(0,170,80),(80,224,72),(152,140,38),(190,194,98),(288,230,74),(362,213,93),(455,153,53),(508,204,58),(566,180,124),(690,234,92),(782,129,86)] %}
+      <path d="M{{x}} 350V{{y}}h{{w}}V350Z" fill="#0c2337"/>
+      <path d="M{{x+5}} 335V{{y+8}}h{{w-10}}V335Z" fill="url(#cab-windows)" opacity=".53"/>
+    {% endfor %}
+    <path d="M625 180V155M648 180V155M625 177L648 158M625 158L648 177" stroke="#0d2137" stroke-width="4"/>
+    <path d="M616 123L636 110L657 123V156H616Z" fill="#0f2338"/>
+    <path d="M616 135H657M616 148H657" stroke="#325069" stroke-width="2"/>
+  </g>
+  <path d="M0 336H600V374H0Z" fill="#081829"/>
+  <path d="M0 337H600" stroke="#64869e" stroke-width="3"/>
+  <path d="M0 362H1200" stroke="#d8e3e6" stroke-width="4" stroke-dasharray="77 92" opacity=".66" data-k="0; .94 -400 0"/>
+  <g data-fade="-1 0 .08 .34" transform="translate(27 27)">
+    <rect width="265" height="87" fill="#134943" rx="8" stroke="#edf8f2" stroke-width="3"/>
+    <text x="16" y="38" font-size="30">{{t('New York City','Nueva York')}}</text>
+    <text x="16" y="72" font-size="26" fill="#baf9df">{{t('6 taxi trips','6 viajes en taxi')}}</text>
+    <path d="M216 60L245 31M218 31H245V58" stroke="white" stroke-width="5" fill="none"/>
+  </g>
+  {# Feed the three card records, then unroll three more rows without moving the paper header. #}
+  <g data-k=".12 -295 0; .46">
+    <rect x="13" y="15" width="276" height="43" rx="11" fill="#243c51" stroke="#658296" stroke-width="2"/>
+    <rect x="21" y="30" width="260" height="15" rx="6" fill="#021019"/>
+    <g clip-path="url(#cab-feed)">
+      <g data-k=".47 0 -316; .95 0 -132; 1.12 0 -132; 1.85" clip-path="url(#cab-print)">
+        <rect x="27" y="-280" width="248" height="640" fill="#f9f2df"/>
+        <g data-k=".47 0 316; .95 0 132; 1.12 0 132; 1.85">
+          <rect x="27" y="38" width="248" height="164" fill="url(#cab-bill)"/>
+          <text x="43" y="73" font-size="23" fill="#172f44">{{t('Payment','Pago')}}</text>
+          <text x="259" y="73" font-size="23" text-anchor="end" fill="#172f44">{{t('Tip','Propina')}}</text>
+          <path d="M43 84H258" stroke="#254661" stroke-width="2"/>
+          {% for i,tip in [(0,2),(1,4),(2,3),(3,0),(4,0),(5,0)] %}
+            {% set y=114+35*i %}
+            <g data-fade="{{0.66+0.105*i if i<3 else 1.18+0.19*(i-3)}} {{0.75+0.105*i if i<3 else 1.3+0.19*(i-3)}}">
+              {% if i>2 %}<path d="M42 {{y-9}}H259" stroke="#ffcf41" stroke-width="29" stroke-opacity=".56"/>{% endif %}
+              <text x="44" y="{{y}}" font-size="24" fill="#17364b">{{t('Credit card','Tarjeta') if i<3 else t('Cash','Efectivo')}}</text>
+              <text x="257" y="{{y}}" font-size="26" class="digits" text-anchor="end" fill="#142c45">${{tip}}</text>
+            </g>
+          {% endfor %}
+          <g data-fade="1.7 1.88">
+            <path d="M43 302H258" stroke="#254661" stroke-width="2" stroke-dasharray="6 5"/>
+            <text x="44" y="333" font-size="23" fill="#17364b">{{t('Recorded','Registrado')}}</text>
+            <text x="257" y="333" class="digits" font-size="26" text-anchor="end" fill="#162c45">$9</text>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+  <g data-k=".28 308 -145; .67 308 17">
+    <rect width="273" height="108" rx="14" fill="#283c51" stroke="#7194af" stroke-width="2"/>
+    <rect x="8" y="8" width="257" height="92" rx="9" fill="#07131e"/>
+    <g text-anchor="middle">
+      <g data-fade="-1 0 3.07 3.28">
+        <text x="136" y="38" font-size="22" fill="#bfd1e9">{{t('Recorded tips','Propinas registradas')}}</text>
+        {% for amount,times in [(0,'-1 0 .71 .73'),(2,'.73 .75 .81 .83'),(6,'.83 .85 .92 .94'),(9,'.94 .96')] %}
+        <text x="136" y="87" font-size="51" class="digits" fill="#55f5b4" data-fade="{{times}}">${{amount}}.00</text>
+        {% endfor %}
+      </g>
+      <g data-k="3.24 0 12 1 0; 3.56">
+        <text x="136" y="38" font-size="22" fill="#bfd1e9">{{t('Cash tips','Propina en efectivo')}}</text>
+        <text x="136" y="82" font-size="31" fill="#ffcf41">{{t('Unknown','Se desconoce')}}</text>
+      </g>
+    </g>
+  </g>
+  <g data-k="2.06 680 133 1 1 5; 2.67 309 133">
+    <g data-route="0" text-anchor="middle">
+      <rect width="270" height="79" rx="4" fill="#fff5d9"/>
+      <text x="135" y="28" fill="#173047" font-size="23">{{t('3 earlier cash trips','3 viajes previos')}}</text>
+      {% for i in range(3) %}
+        <text x="{{50+85*i}}" y="68" class="digits" font-size="32" fill="#91411f" data-fade="{{2.57+i*0.1}} {{2.71+i*0.1}}">$0</text>
+      {% endfor %}
+      <path d="M20 37H250" stroke="#a6784b" stroke-width="2" stroke-dasharray="5 3"/>
+    </g>
+    <g data-route="0" text-anchor="middle" data-k="3.24 0 94 1 0;3.74 0 0">
+      <rect width="270" height="79" rx="5" fill="#ffe3a1"/>
+      <text x="135" y="29" font-size="22" fill="#473320">{{t('Missing definition','Faltaba la definición')}}</text>
+      <text x="135" y="62" font-size="23" fill="#142738">{{t('Credit card tips only','Solo crédito')}}</text>
+    </g>
+    <g data-route="1" text-anchor="middle">
+      <rect width="270" height="79" rx="4" fill="#d1f8ef"/>
+      <text x="135" y="28" class="digits" fill="#1a425d" font-size="23">TLC · tip_amount</text>
+      <path d="M18 57H252" stroke="#7ce5bf" stroke-width="29" data-trace="2.63 2.98"/>
+      <text x="135" y="65" font-size="23" fill="#0d374c">{{t('Credit card tips only','Solo crédito')}}</text>
+    </g>
+  </g>
+  <g data-k="0 24 153 1.6; .94 309 236 .96">
+    <ellipse cx="139" cy="117" rx="146" ry="8" fill="#020811" opacity=".8"/>
+    <path d="M9 90L11 52L50 40L68 12Q76 5 84 6L169 7Q177 7 182 12L216 46L266 56Q280 60 280 76L277 97H10Z" fill="url(#cab-paint)" stroke="#754a20" stroke-width="2"/>
+    <path d="M66 43L80 16Q84 13 91 13H116V44ZM125 13H166Q172 13 176 18L202 46L125 44Z" fill="url(#cab-glass)" stroke="#121c2f" stroke-width="3"/>
+    <path d="M91 15L78 42H88L101 15ZM150 15L136 43H149L163 15Z" fill="#b8d9f7" opacity=".22"/>
+    <path d="M11 59H270M9 86H278" stroke="#90551a" stroke-opacity=".62"/>
+    <path d="M91 64H191V78H91Z" fill="url(#cab-check)"/>
+    <path d="M16 51L52 43L71 12M216 48L267 58" stroke="#fff4bb" stroke-width="3" fill="none"/>
+    <path d="M121 48V91M203 48V68M64 48V64" stroke="#744d23" stroke-opacity=".62" fill="none"/>
+    <path d="M135 53H146M82 53H93" stroke="#2c2a28" stroke-width="4" stroke-linecap="round"/>
+    <path d="M10 60H24V73H10Z" fill="#ed4929"/><path d="M262 62H278V73H268Z" fill="#fff8bb"/>
+    <path d="M7 86H31M255 86H280" stroke="#173149" stroke-width="10" stroke-linecap="round"/>
+    <path d="M90 6L96 -17H153L160 6Z" fill="#ffe798" stroke="#1b2d42" stroke-width="2"/>
+    <text x="125" y="1" text-anchor="middle" font-size="18" fill="#192233">TAXI</text>
+    {% for x in [58,223] %}<g transform="translate({{x}} 94)"><g data-k="0; .94 0 0 1 1 1066"><use href="#cab-wheel"/></g></g>{% endfor %}
+  </g>
+</svg>
+{% endcall %}

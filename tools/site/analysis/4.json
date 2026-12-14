@@ -1,0 +1,29 @@
+{
+  "en": {
+    "topic": "Partial identification of a mean",
+    "question": "Three card trips have fully observed tips of $2, $4 and $3. The database shows zeros for three cash trips because it omits cash tips. Assume each missing tip is between $0 and $5. What is the tightest possible range for the mean tip across all six trips?",
+    "options": ["Exactly $1.50", "Exactly $3.00", "$1.50 to $4.00"],
+    "feedback": [
+      "Dividing the recorded $9 by six gives the lower bound. It requires every cash passenger to have left nothing.",
+      "That is the card group’s mean. Extending it to all six trips assumes the cash group has exactly the same average.",
+      "The missing tips can add anywhere from $0 to $15. Both endpoints are attainable, so no narrower interval covers every possibility."
+    ],
+    "method": "(9 + 3 × 0) / 6 ≤ μ ≤ (9 + 3 × 5) / 6",
+    "interpretation": "μ is the mean tip for these six trips. Hold the observed total fixed, then assign the minimum and maximum possible tips to all three missing records.",
+    "limit": "The $5 ceiling is a hypothetical assumption. Without a finite ceiling, these records alone give no finite upper bound."
+  },
+  "es": {
+    "topic": "Identificación parcial de una media",
+    "question": "Tres viajes con tarjeta registran propinas completas de $2, $4 y $3. Otros tres muestran ceros porque la base omite las propinas en efectivo. Supón que cada propina omitida va de $0 a $5. ¿Cuál es el intervalo más estrecho para la media de los seis viajes?",
+    "options": ["Exactamente $1.50", "Exactamente $3.00", "De $1.50 a $4.00"],
+    "feedback": [
+      "Dividir los $9 registrados entre seis da el límite inferior. Solo se alcanza si los tres pasajeros que pagaron en efectivo dejaron cero propina.",
+      "Es la media de quienes pagaron con tarjeta. Extenderla a los seis viajes supone que el grupo que pagó en efectivo tuvo el mismo promedio.",
+      "Las propinas faltantes pueden sumar de $0 a $15. Ambos extremos son posibles. Un intervalo más estrecho excluiría algún resultado válido."
+    ],
+    "method": "(9 + 3 × 0) / 6 ≤ μ ≤ (9 + 3 × 5) / 6",
+    "interpretation": "μ es la propina media de estos seis viajes. Mantén fijo el total observado y asigna a los tres registros faltantes primero el mínimo y luego el máximo posible.",
+    "limit": "El tope de $5 es un supuesto del ejercicio. Sin un tope finito, estos datos por sí solos no permiten fijar un límite superior finito."
+  },
+  "answer": 2
+}
