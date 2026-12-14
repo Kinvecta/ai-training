@@ -420,6 +420,7 @@ def build_language(es, courses, routes, labs, base, site):
             + ("\n" + read(THEME / "scenes.js") if interactive else "")
             + ("\n" + read(THEME / "missions.js") if missions else ""),
             library_style=read(THEME / "library.css")
+            + ("\n" + read(THEME / "replay.css") if page in ("home", "playground") else "")
             + ("\n" + read(THEME / "paths.css") if page == "start" else "")
             + ("\n" + read(THEME / "workshop.css") if play else "")
             + ("\n" + read(THEME / "scenes.css") if interactive else "")

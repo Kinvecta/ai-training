@@ -40,7 +40,7 @@
 </div>
 <h2>{{ t('Experiment with the numbers','Experimenta con los números') }}</h2>
 <section class="sec" data-replay="4" hidden></section>
-<p class="linkrow" align="center"><a href="{{ lessons[3].url }}playground/">{{ t('Try the context budget','Prueba la ventana de contexto') }}</a><a href="{{ lessons[1].url }}playground/">{{ t('Compare models','Compara modelos') }}</a><a href="{{ lessons[7].url }}playground/">{{ t('Measure review time','Mide el tiempo de revisión') }}</a></p>
+<p class="linkrow" align="center"><a href="{{ lessons[3].url }}playground/#compare">{{ t('Try the context budget','Prueba la ventana de contexto') }}</a><a href="{{ lessons[1].url }}playground/#compare">{{ t('Compare models','Compara modelos') }}</a><a href="{{ lessons[7].url }}playground/#compare">{{ t('Measure review time','Mide el tiempo de revisión') }}</a></p>
 <section class="sec feature">
 <h2>{{ t('One support desk, ten decisions','Una mesa de ayuda, diez decisiones') }}</h2>
 <p>{{ t('A customer reports that the VPN disconnects every 30 minutes. Can you spot the unsupported claim in the reply? Follow this fictional support desk from the first draft through software release.', 'Un cliente reporta que la VPN se desconecta cada 30 minutos. ¿Detectas el error en la respuesta? Sigue el trabajo de esta mesa de ayuda ficticia desde el primer borrador hasta la publicación del software.') }}</p>
@@ -108,9 +108,10 @@
 <p class="series">{{ t('Playground','Simulador') }} · {{ lesson.label }}</p>
 <h1>{{ lesson.case.title }}</h1>
 <p>{{ lesson.case.plain }}</p>
-<p class="linkrow"><a href="#diagram">{{ t('1 · Explore','1 · Explora') }}</a>
-<a href="#predict">{{ t('2 · Test a prediction','2 · Haz una predicción') }}</a>
-<a href="#missions">{{ t('3 · Four challenges','3 · Cuatro retos') }}</a>
+<p class="linkrow"><a href="#diagram">{{ t('Explore the diagram','Explora el diagrama') }}</a>
+{% if lesson.key in ['2','4','8'] %}<a href="#compare">{{ t('Compare scores','Compara resultados') if lesson.key == '2' else t('Test the token limit','Prueba el límite de tokens') if lesson.key == '4' else t('Compare review times','Compara tiempos de revisión') }}</a>{% endif %}
+<a href="#predict">{{ t('Test a prediction','Haz una predicción') }}</a>
+<a href="#missions">{{ t('Four challenges','Cuatro retos') }}</a>
 <a href="{{ lesson.url }}worksheet.pdf">{{ t('Practice on paper','Practica en papel') }} (PDF)</a></p>
 {% include 'scenes.html' %}
 {% if lesson.key in ['2','4','8'] %}<section class="sec" id="compare" data-replay="{{ lesson.key }}" hidden></section>{% endif %}

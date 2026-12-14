@@ -56,7 +56,15 @@ async function verify(page, key, lang) {
   const box = page.locator("[data-replay]");
   const click = (action) =>
     box.locator('[data-action="' + action + '"]').click();
+  const position = () => box.locator(".timeline input").inputValue();
+  assert.equal(await position(), "0");
+  await box.locator("select").selectOption("2");
+  await click("play");
+  assert.equal(await position(), "1");
+  await click("back");
+  assert.equal(await position(), "0");
   await click("reset");
+  assert.equal(await box.locator("select").inputValue(), "1");
   await click("step");
   assert.equal(await box.locator(".timeline input").inputValue(), "1");
   await click("play");
@@ -89,6 +97,15 @@ async function verify(page, key, lang) {
     await box.locator(".dials input").press("ArrowRight");
     assert.equal(await total(), key === "4" ? "4,080 tokens" : "100 min");
   }
+  await click("reset");
+  await click("end");
+  await click("challenge");
+  assert.equal(await total(), key === "4" ? "4,080 tokens" : key === "8" ? "120 min" : lang ? "9 aciertos" : "9 correct");
+  await click("play");
+  assert.equal(await position(), "1");
+  await box.locator(".timeline input").press("ArrowRight");
+  assert.equal(await position(), "2");
+  assert.equal(await box.locator(".play").innerText(), lang ? "▶ Iniciar" : "▶ Play");
 }
 (async () => {
   const browser = await chromium.launch();

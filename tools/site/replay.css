@@ -1,0 +1,93 @@
+/* Label every lane directly so the comparison has one shared scale. */
+.scope {
+  container-type:inline-size;
+  padding:18px;
+  background:linear-gradient(155deg,#0b2139,#061222 72%);
+  border:1px solid #304865;
+  border-radius:var(--r);
+  color:#e8f1ff;
+  font-size:.91rem;
+  font-variant-numeric:tabular-nums;
+  line-height:1.45;
+}
+.scope input {accent-color:var(--gold);cursor:pointer}
+.scope input[type=range] {display:block;width:100%;height:32px;margin:0;min-width:0}
+.scope .dials label,.scope legend {font-weight:650}
+.scope .dials b {color:var(--gold);font:700 1rem var(--mono);margin-left:6px}
+.scope fieldset {display:flex;flex-wrap:wrap;gap:4px;min-width:0;padding:0;border:none;margin:0 0 6px}
+.scope legend {margin-bottom:6px}
+.scope fieldset label {flex:auto;display:flex;align-items:center;justify-content:center;gap:4px;min-height:38px;min-width:40px;cursor:pointer;background:#132d4a;border-radius:8px}
+.scope fieldset label:has(:checked) {background:#502835;color:#ffcebf}
+.scope fieldset input {margin:0;width:15px;height:15px}
+.budget-key {display:flex;gap:2px 15px;flex-wrap:wrap;color:#c6d6ea;font-size:.84rem;margin:6px 0 10px}
+[data-replay]:not([data-replay="2"]) .budget-key span:before {display:inline-block;content:"";width:11px;height:10px;border-radius:2px;background:#7095c8;margin-right:5px}
+[data-replay="4"] .budget-key span:nth-child(2):before {background:#dbeaff}
+[data-replay="4"] .budget-key span:nth-child(4):before {background:#ff8277}
+[data-replay="4"] .budget-key span:nth-child(3):before,[data-replay="8"] .budget-key span:nth-child(2):before {background:linear-gradient(90deg,#47dfbc,#ffcf35)}
+[data-replay="8"] .budget-key span:nth-child(3):before {height:0;border-top:2px dashed #dbeaff;vertical-align:middle}
+.plot svg {display:block;font:600 13px var(--mono)}
+.tracks>div {position:relative;padding:5px 0 8px}
+.tracks>div:last-child {background:#ffcc2510;border-radius:6px;box-shadow:0 0 0 6px #ffcc2510;margin-top:6px}
+.reading {display:flex;align-items:baseline;gap:10px;line-height:1.4;margin-bottom:4px}
+.reading strong {color:var(--track);margin-right:auto;font-family:var(--mono)}
+.reading span {color:#7ae5c8;text-align:right;min-width:7em}
+.reading .failed {color:#ffad9f}
+.lane {position:relative;background:#172f4a;border-radius:4px;height:17px}
+.fill,.segments,.lane:after,.fill:after,.needle {position:absolute;inset:0;border-radius:inherit}
+.segments {display:flex;overflow:hidden}
+.segments i {box-shadow:inset -1px 0 #0a192c}
+.fill {clip-path:inset(0 calc(100% - var(--pos)) 0 0 round 3px)}
+.needle {left:var(--pos);width:2px;background:white;box-shadow:0 0 9px var(--track)}
+.lane:after {content:"";left:var(--boundary);border-left:2px dashed #ebf3ff;border-radius:0;top:-3px;bottom:-3px}
+[data-replay="4"] .lane:after {border-color:#ff9689;background:#c135361f}
+[data-replay="4"] .fill:after {content:"";left:var(--boundary);background:repeating-linear-gradient(120deg,#f47866 0 5px,#fe9a89 5px 8px);border-radius:0}
+[data-replay="2"] .lane {display:flex;gap:3px;height:24px;background:none}
+[data-replay="2"] .lane:after {display:none}
+.lane i[data-state] {flex:1;border-radius:4px;background:#183451;display:grid;place-items:center;font:800 1rem var(--sans)}
+.lane i[data-state=hit] {background:#14424b;color:#78ffcf}
+.lane i[data-state=miss] {background:#652f37;color:#ffc2ad}
+.lane .urgent {outline:1px solid var(--gold)}
+@media(prefers-reduced-motion:no-preference) {
+  .fill {transition:clip-path .52s cubic-bezier(.25,.75,.35,1)}
+  .needle,.lane:after {transition:left .52s cubic-bezier(.25,.75,.35,1)}
+  .lane i[data-state] {transition:background .4s}
+}
+.transport {display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:22px 0 12px;border-top:1px solid #2a405b;padding-top:12px}
+.timeline {display:flex;align-items:center;gap:14px;flex:1 1 280px;min-width:0}
+.timeline b {white-space:nowrap;font:650 .83rem var(--mono)}
+.replay-buttons {display:flex;gap:5px;align-items:stretch;flex:auto}
+.scope button,.scope select {cursor:pointer;flex:auto;min-height:44px;padding:4px 8px;background:#142e4d;color:white;border:1px solid #3a5372;border-radius:10px;font:650 .9rem var(--sans)}
+.scope .play {color:#061325;min-width:102px;background:var(--gold);border-color:var(--gold)}
+.scope [data-action=reset] {font-size:1.25rem}
+.scope button:disabled {opacity:.55;cursor:default}
+.scope button:hover:enabled,.scope select:hover {border-color:#c4e4ff;filter:brightness(1.12)}
+.scope .equation {color:#ffdc6a;font:600 .91rem/1.55 var(--mono);margin:0}
+.scope .takeaway {margin-top:10px;padding:13px;border-radius:9px;background:#153344}
+.scope .takeaway p {margin:0}
+.takeaway button {margin-top:8px}
+.scope details {margin:12px 0 0;font-size:.9rem}
+@container (max-width:540px) {
+  .transport {gap:4px;margin-top:14px;padding-top:6px}
+  .replay-buttons {gap:3px}
+  .scope button,.scope select {font-size:.81rem;padding:2px 4px}
+  .scope .play {min-width:78px}
+  .reading {gap:5px;font-size:.82rem}
+  .reading span {min-width:0}
+  .tracks>div {padding:4px 0}
+  .lane {height:13px}
+  .budget-key {column-gap:9px;font-size:.78rem}
+  .scope fieldset label {flex:1 1 17%}
+  .scope .equation {font-size:.83rem}
+}
+@media(max-width:650px) {
+  .sec:has(.scope) {padding:10px}
+  .scope {padding:10px}
+}
+@media print {[data-replay]{display:none}}
+.plot.rewind *,.plot.rewind *:after {transition:none}
+.plot.ready .lane {background:linear-gradient(to right,color-mix(in srgb,var(--track) 21%,#142942) var(--forecast),#172f4a var(--forecast))}
+@container (max-width:300px) {
+  .scope fieldset label {font-size:.78rem;gap:2px;white-space:nowrap}
+  .scope select {padding:0;font-size:.75rem}
+  .scope button {min-width:27px}
+}
