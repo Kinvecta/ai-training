@@ -25,6 +25,14 @@ Open [the local site](http://127.0.0.1:8000/). Each build replaces the generated
 - Edit [content.html](site/content.html) for page layouts and [base.html](site/base.html) for shared navigation. The Spanish glossary uses the key terms from each Spanish session. Lab instructions and the research brief are available in English.
 - Before merging, check the English and Spanish home pages, session navigation, video fallback links, practice feedback, file downloads and narrow screens.
 
+### Session 1 reading
+
+The English and Spanish session READMEs supply the teaching text. Keep each `<!-- chapter 4 generation -->` marker immediately after the relevant heading. The number selects a chapter from the local recording. The name gives that topic a shared link in both languages. Chapters 1–3 introduce the lesson and its objectives. Chapters 4–18 have individual links beside their headings.
+
+A `<!-- figure tokens -->` marker followed by a Markdown link gives GitHub readers a route to the figure. [The reading builder](reading.py) replaces the link on the website with [the interactive figure](site/lesson1/tokens.html). The two probability distributions come from figure 1 of the recording. The scores in the proposal exercise are illustrative. The two dispatch simulations use the same artwork as the playground, with the statistical exercises available there.
+
+Run `node tools/test_reading.cjs` against the preview to check both languages, with and without JavaScript. Set `BROWSER=webkit` to repeat the check in WebKit. The test intercepts the external video request and verifies its start time and return control.
+
 ## Deployment
 
 [Pages](../.github/workflows/pages.yml) builds and checks pull requests. A push to main publishes the generated site using GitHub Actions as the Pages source. The workflow uses the repository name for the path prefix. To reproduce that build locally, run the following command.

@@ -1,0 +1,43 @@
+<figure class="s1-proposals">
+  <figcaption>
+    <strong>{{ t('Did the vendor’s score improve?', '¿Mejoró el puntaje del proveedor?') }}</strong>
+    <span>{{ t('Scanned score', 'Original') }} <b>8.6</b> / 10</span>
+  </figcaption>
+  <ol role="list">
+    <li>
+      <b>{{ t('Input classifier', 'Clasificador de entrada') }}</b>
+      <span>{{ t('Request allowed.', 'Solicitud permitida.') }}</span>
+    </li>
+    <li>
+      <b>{{ t('Vision model', 'Modelo de visión') }}</b>
+      <span>{{ t('Current score', 'Puntaje actual') }}
+        <span data-reading>6.8</span>
+      </span>
+    </li>
+    <li>
+      <b>{{ t('Embeddings + reranker', 'Embeddings + reordenamiento') }}</b>
+      <span>{{ t('Last quarter’s score', 'Trimestre anterior') }} <b data-prior>7.4</b></span>
+    </li>
+    <li>
+      <b>{{ t('LLM comparison', 'Comparación del LLM') }}</b>
+      <div>
+        <span class="proposal-math"><b data-current>6.8</b> − 7.4 = <b data-change>−0.6</b></span>
+        <div class="proposal-axis" aria-hidden="true"><span></span></div>
+        <div class="proposal-scale" aria-hidden="true"><span>−1.5</span><span>0</span><span>+1.5</span></div>
+      </div>
+    </li>
+    <li>
+      <b>{{ t('Output classifier', 'Clasificador de salida') }}</b>
+      <span>{{ t('Draft passes the policy check.', 'El texto cumple la política.') }}</span>
+    </li>
+    <li>
+      <b>{{ t('Human review', 'Revisión humana') }}</b>
+      <div>
+        <span role="status" aria-atomic="true"
+              data-correct="{{ t('Up 1.2 points. Last quarter is still 7.4.', 'Subió 1.2 puntos. El anterior sigue en 7.4.') }}">{{ t('Down 0.6 points? Check the scan.', '¿Bajó 0.6 puntos? Revisa el escaneo.') }}</span>
+        <button hidden type="button" data-undo="{{ t('Restore 6.8', 'Restaurar 6.8') }}">{{ t('Correct to 8.6', 'Corregir a 8.6') }}</button>
+        <span data-solution>{{ t('The scan shows 8.6. Correcting the reading gives', 'El escaneo indica 8.6. Al corregir la lectura se obtiene') }} 8.6 − 7.4 = +1.2.</span>
+      </div>
+    </li>
+  </ol>
+</figure>

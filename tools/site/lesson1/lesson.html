@@ -1,0 +1,35 @@
+<div class="reading">
+  <header class="lesson-intro">
+    <h1><em>{{ lesson.label }}</em> · {{ lesson.title }}</h1>
+    <p>{{ lesson.intro }}</p>
+  </header>
+  <div class="reading-open">
+    {{ lesson.objectives | safe }}
+    <div class="recording">
+      <div class="yt-facade" data-yt="{{ lesson.video }}">
+        <a class="yt-link" href="https://youtu.be/{{ lesson.video }}">
+          <img src="{{ lesson.thumbnail }}" alt="{{ t('Play','Reproducir') }} · {{ title }} · {{ lesson.duration }}">
+          <span class="yt-play"></span>
+          <span class="yt-label">{{ lesson.duration }}</span>
+        </a>
+      </div>
+      <div class="film-links">
+        <a href="https://youtu.be/{{ lesson.video }}">YouTube ↗</a>
+        <a href="{{ lesson.url }}transcript/">{{ t('Illustrated transcript','Transcripción ilustrada') }}</a>
+        <a href="{{ lesson.url }}transcript.txt">TXT</a>
+        <button type="button" hidden data-return>{{ t('Return to reading','Volver a la lectura') }} ↓</button>
+      </div>
+    </div>
+  </div>
+  <nav class="lesson-jumps" aria-label="{{ t('On this page','En esta página') }}">
+    <a href="#generation">{{ t('Tokens','Tokens') }}</a>
+    <a href="#training">{{ t('Training','Entrenamiento') }}</a>
+    <a href="#pipeline">{{ t('Model pipeline','Modelos') }}</a>
+    <a href="#harness">{{ t('Harness','Arnés') }}</a>
+    <a href="#control">{{ t('Who decides?','¿Quién decide?') }}</a>
+    <a href="#exercise">{{ t('Exercise','Ejercicio') }}</a>
+    <a href="#check">{{ t('Review','Repaso') }}</a>
+    <a href="#{{ t('chapters','capítulos') }}">{{ t('Chapters','Capítulos') }}</a>
+  </nav>
+  <div id="{{ t('key-ideas','ideas-clave') }}">{{ body | safe }}</div>
+</div>

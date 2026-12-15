@@ -17,6 +17,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from markdown_it import MarkdownIt
 from PIL import Image
 from figures import figure
+from reading import illustrate
 from handouts import TEXT as GUIDES, worked_pair, write_handouts, write_workbook
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -457,6 +458,14 @@ def build_language(es, courses, routes, labs, base, site):
         finders = page == "playground" and lesson["key"] == "4"
         legacy = interactive and not lesson["film"]
         studio = (interactive and not legacy) or page in ("home", "interactive")
+        def reading_assets(extension):
+            if page != "lesson" or lesson["key"] != "1":
+                return ""
+            return "".join(
+                "\n" + read(THEME / f"lesson1/{name}.{extension}")
+                for name in ("lesson", "proposals", "tasks")
+            )
+
         player = ""
         if studio:
             exercise = THEME / f"films/{lesson['key']}.js" if interactive else None
@@ -469,6 +478,7 @@ def build_language(es, courses, routes, labs, base, site):
             + "\n"
             + read(THEME / "library.js")
             + ("\n" + read(THEME / "video.js") if interactive or page == "transcript" else "")
+            + reading_assets("js")
             + ("\n" + read(THEME / "workshop.js") if play else "")
             + ("\n" + read(THEME / "benchmark.js") if page == "home" else "")
             + ("\n" + player if studio else "")
@@ -487,6 +497,7 @@ def build_language(es, courses, routes, labs, base, site):
             + ("\n" + read(THEME / "missions.css") if missions else "")
             + ("\n" + read(THEME / "practice.css") if practice else "")
             + ("\n" + read(THEME / "finders.css") if finders else "")
+            + reading_assets("css")
             + ("\n" + read(THEME / "stages.css") if page == "course" else ""),
             workshop=workshop,
             replay=read(THEME / "replay.js"),
@@ -585,16 +596,21 @@ def build_language(es, courses, routes, labs, base, site):
     for index, item in enumerate(lessons):
         title = item["label"] + " · " + item["title"]
         source, video, path = item["source"], item["video"], item["path"]
-        notes, exercises = item["intro"] + "\n\n", ""
+        illustrated = item["key"] == "1"
+        notes = "" if illustrated else item["intro"] + "\n\n"
+        exercises = ""
+        review = ""
         for name, text in item["sections"].items():
             part = f"## {name}\n{text}\n\n"
-            if name in (
-                "Try it",
-                "Pruébalo",
-                "Check your understanding",
-                "Pon a prueba lo aprendido",
-            ):
+            if illustrated and name in ("What you'll learn", "Vas a aprender"):
+                item["objectives"] = markdown(part, source, routes, t)
+                continue
+            if name in ("Try it", "Pruébalo"):
                 exercises += part
+            elif name in ("Check your understanding", "Pon a prueba lo aprendido"):
+                review = re.sub(r"<!-- chapter .*? -->", "", part)
+                if illustrated:
+                    notes += part
             else:
                 notes += part
             if name == "Términos clave":
@@ -624,6 +640,8 @@ def build_language(es, courses, routes, labs, base, site):
             f'<div id="worked"></div><h3 id="{example_id}">',
             1,
         )
+        if illustrated:
+            notes_html = illustrate(notes_html, item, TEMPLATE.environment, t, es)
         notes_html += f'<p class="linkrow"><a class="primary" href="{item["url"]}practice/">{menu["practice"]} · {item["label"]}</a></p>'
         render(path, "lesson", title, item["intro"][:200], source, notes_html, index)
         for mode, label in [
@@ -638,7 +656,7 @@ def build_language(es, courses, routes, labs, base, site):
                 THEME / "cases.json",
                 index=index,
             )
-        practice = markdown(exercises, source, routes, t)
+        practice = markdown(exercises + review, source, routes, t)
         if index >= 8:
             practice = (
                 f'<p><a href="{home}labs/#{item["key"]}">{menu["labs"]} · {item["label"]}</a></p>'

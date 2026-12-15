@@ -139,7 +139,7 @@
     const rate = () => Number(speed.value);
     const zoom = one("[data-zoom]");
     const dialog = document.createElement("dialog");
-    dialog.setAttribute("aria-label", box.querySelector("h2").textContent);
+    dialog.setAttribute("aria-labelledby", box.getAttribute("aria-labelledby"));
     box.append(dialog);
     const slider = one("[data-adjust]");
     if (slider)

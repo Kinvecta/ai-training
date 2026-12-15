@@ -1,4 +1,4 @@
-# Sesión 1 · ¿Qué es un LLM? Modelos, arneses, chatbots, flujos de trabajo y agentes
+# Sesión 1 · ¿Qué es un LLM? Modelos y arneses
 
 [![Ver en YouTube](https://img.shields.io/badge/ver-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/1XE9o6zsyS4) [![Diapositivas](https://img.shields.io/badge/ver-diapositivas%20%28PDF%29-8A2BE2)](slides.pdf) [![Transcripción](https://img.shields.io/badge/leer-transcripci%C3%B3n-lightgrey)](transcripci%C3%B3n/Sesi%C3%B3n%201%20-%20Qu%C3%A9%20es%20un%20LLM%20-%20transcripci%C3%B3n.txt)
 
@@ -7,60 +7,227 @@
 
 **Duración:** 12:37 · **Para:** Todos · **Versión en aula:** 90 minutos
 
-Una aplicación redacta una respuesta. Otra puede enviársela al cliente. Ambas usan el mismo modelo de lenguaje. ¿De dónde viene la diferencia?
+Un modelo de lenguaje grande (LLM) predice cómo podría continuar un texto. El software que lo rodea, llamado arnés (harness), controla qué información recibe el modelo y qué puede hacer el sistema.
 
 ## Vas a aprender
 
-- Explica cómo genera texto un modelo de lenguaje grande (LLM) y por qué puede equivocarse.
-- Distingue el entrenamiento del modelo de la memoria y el historial de la aplicación.
-- Identifica quién elige cada paso y qué puede leer o modificar el programa.
+- A interpretar la probabilidad del siguiente token y explicar por qué una frase que suena natural puede ser falsa.
+- A seguir el recorrido de una solicitud por varios modelos, una skill (instrucciones reutilizables) y una herramienta.
+- A comparar seis tipos de arnés e identificar quién elige cada paso en un chat, un flujo de trabajo o un agente.
+
+“Usamos ChatGPT” identifica un producto. Para entender su funcionamiento, pregunta qué modelo intervino, qué información recibió y quién autorizó cada acción.
+
+## Cómo genera texto un modelo de lenguaje
+
+<!-- chapter 4 generation -->
+
+Un **token** es una unidad de texto del vocabulario del modelo. Según el tokenizador, una palabra puede dividirse en varios tokens y un espacio puede formar parte del token siguiente. La estimación de tres cuartos de palabra por token es un promedio aproximado para el inglés. La división puede variar mucho en otros idiomas, en nombres propios y en código.
+
+A partir del **contexto** disponible, un LLM que genera texto asigna un puntaje a cada token que podría seguir. Al convertir esos puntajes en probabilidades se obtiene una distribución que suma 1. El sistema aplica una regla de decodificación, elige un token, lo agrega al contexto y repite el cálculo. Cada elección modifica el contexto de la siguiente predicción.
+
+### ¿De dónde sale el viernes como fecha de entrega?
+
+El ejemplo del video empieza con “El reporte se entrega el”. La **decodificación voraz** elige en cada paso el token más probable. Primero gana “viernes” (62 %). Una vez que “viernes” forma parte del contexto, “temprano” encabeza la nueva distribución (44 %).
+
+<!-- figure tokens -->
+
+[Paso a paso con las probabilidades](https://kinvecta.github.io/ai-training/es/sessions/1/#worked)
+
+**¿Qué miden esas cifras?** Si elegimos los tokens al azar según las probabilidades de cada paso, la probabilidad de obtener “viernes temprano” en ese orden es 0.62 × 0.44 = 0.2728, es decir, **27.28 %**. Podemos multiplicar porque la segunda probabilidad ya toma en cuenta que elegimos “viernes”. Con las dos distribuciones de la figura, la decodificación voraz siempre elige ese par.
+
+La fecha sigue sin confirmarse. Si el calendario oficial indica “jueves al mediodía”, esa es la fecha de entrega, aunque “viernes” haya obtenido el mayor puntaje. Para verificar una fecha real, comparte el calendario con la aplicación o autorízala a consultarlo.
+
+## Entrenamiento, inferencia y memoria
+
+<!-- chapter 5 training -->
+
+Los **pesos** son los parámetros numéricos que el modelo aprende durante el entrenamiento. Un modelo grande puede tener miles de millones. Estas tres etapas explican cómo un asistente puede seguir una instrucción nueva sin aprenderla de forma permanente.
+
+1. **Preentrenamiento.** El modelo predice tokens en una colección extensa de textos. El entrenamiento ajusta los pesos para reducir el error de predicción.
+2. **Posentrenamiento.** Con más ejemplos y retroalimentación, el modelo aprende a seguir instrucciones, solicitar el uso de herramientas y rechazar ciertas peticiones.
+3. **Despliegue.** La aplicación ejecuta el modelo entrenado con datos nuevos. Este cálculo se llama **inferencia**. En una conversación habitual, el contexto cambia y los pesos permanecen fijos.
+
+### Seis afirmaciones que puedes comprobar
+
+<!-- chapter 6 beliefs -->
+
+| Afirmación | Qué conviene verificar |
+|---|---|
+| “Buscó el dato”. | El modelo puede inventar una referencia convincente. Abre la fuente citada y revisa si la aplicación hizo una búsqueda o consultó un documento. |
+| “Aprendió mis preferencias”. | La aplicación puede guardar “usa el sistema métrico” e incluir esa instrucción en otro chat. El uso de las conversaciones para entrenar modelos en el futuro depende de las políticas del proveedor. |
+| “Conoce las noticias de hoy”. | La **fecha de corte** indica hasta cuándo llegan, aproximadamente, los datos de entrenamiento. Los datos recientes pueden venir de tu mensaje, de un documento o de un servicio conectado. Verifica la fecha y la fuente. |
+| “La misma pregunta siempre da la misma respuesta”. | El muestreo puede elegir tokens distintos. Incluso con una regla de selección fija, la aplicación puede enviar otro contexto en la siguiente consulta. |
+| “Si lo dice con tanta seguridad, debe ser cierto”. | La fluidez del texto no permite estimar con qué frecuencia se equivoca el modelo. Antes de actuar, coteja los nombres, las fechas y las cifras con el registro original. |
+| “Hay que volver a entrenarlo para personalizarlo”. | Un prompt (la instrucción que le das al modelo), un conjunto de instrucciones reutilizables o los documentos recuperados pueden cambiar la información que recibe el modelo sin modificar sus pesos. |
+
+## En una solicitud pueden intervenir varios modelos
+
+<!-- chapter 7 pipeline -->
+
+Una aplicación puede dividir una solicitud en varias tareas. Un **clasificador** asigna categorías, un **modelo de visión** lee imágenes y un **modelo de embeddings** representa cada texto con un vector numérico que ayuda a encontrar fragmentos relacionados. Un **modelo de reordenamiento** evalúa la relevancia de cada fragmento para la pregunta concreta. El LLM redacta la comparación con esa información. Cada modelo puede tener un proveedor distinto y conviene probarlo por separado.
+
+En el video, un equipo compara propuestas escaneadas de varios proveedores con los puntajes del trimestre pasado. Sigue uno de esos puntajes a lo largo del proceso. Las cifras de este ejemplo son ilustrativas.
+
+<!-- figure proposals -->
+
+[Revisa la comparación de propuestas](https://kinvecta.github.io/ai-training/es/sessions/1/#pipeline)
+
+Si detectas algo extraño en la comparación final, primero coteja el valor extraído con el documento escaneado. Un cálculo exacto con una cifra mal leída puede llevar a una recomendación equivocada. Conserva la página original y los valores intermedios para que quien revise el resultado pueda localizar el error.
 
 ## La regla de oro
 
+<!-- chapter 8 rule -->
+
 > **El modelo piensa. Las skills le enseñan cómo. Las herramientas le permiten actuar. Y el arnés decide cuáles le da.**
 
-## Ideas clave
+En el video, “piensa” resume los cálculos que hace el modelo. Para evaluar un producto, identifica qué aporta cada parte del sistema.
 
-- **Generación.** Un LLM que genera texto suele calcular las probabilidades del siguiente token, una unidad de texto. El sistema elige uno, lo agrega al texto y vuelve a calcular qué podría seguir. Por ejemplo, después de “La reunión empieza a las”, una hora encajaría aunque nadie la haya indicado. Una frase que suena natural puede incluir un nombre o una fecha que jamás apareció en la fuente.
-- **Entrenamiento y memoria.** Durante el entrenamiento se ajustan valores numéricos llamados pesos. En el uso habitual, el modelo puede seguir un ejemplo en el chat sin cambiar esos pesos. La aplicación puede guardar preferencias y usarlas después. Por separado, algunos proveedores pueden usar conversaciones para entrenar otros modelos. Revisa el producto, la configuración de la cuenta y el contrato antes de compartir datos.
-- **El arnés (en inglés, harness).** El software que rodea al modelo reúne instrucciones y controla el acceso a herramientas. Una solicitud puede pasar por varios modelos. Uno podría clasificar un correo y otro redactar la respuesta.
-- **Alcance y autonomía.** El alcance indica a qué puede acceder la aplicación y qué puede modificar. La autonomía indica qué pasos puede dar sin consultarte. Una herramienta que lee todas las carpetas tiene mucho alcance aunque necesite permiso para enviar un solo mensaje.
-- **¿Quién decide?** En un chat sencillo tú diriges la conversación. Un flujo de trabajo sigue pasos definidos de antemano que pueden incluir rutas alternativas. Un agente elige los pasos sobre la marcha dentro de sus permisos. Una aplicación puede combinar las tres formas de trabajo.
+## Qué controla el arnés
 
-### ¿El asistente reservó la sala?
+<!-- chapter 9 harness -->
 
-La coordinadora de un evento le pide a una aplicación que reserve una sala para un taller. La aplicación responde “La sala 3 quedó reservada para el jueves a las 10”. Este es el registro completo del ejemplo ficticio.
+El **arnés** reúne las instrucciones, el historial de la conversación, las preferencias guardadas y la información recuperada para enviarlos al modelo. Verifica los permisos, decide qué llamadas a herramientas ejecutar y puede pedir autorización antes de hacer un cambio. La bitácora puede mostrar qué se solicitó, qué se ejecutó y qué devolvió el servicio.
 
-| Evidencia | Qué demuestra |
+- Una **skill** reúne instrucciones reutilizables y, en ocasiones, recursos de apoyo. Una skill para evaluar propuestas podría exigir que cada puntaje incluya la página de donde se obtuvo. Al cargarla, el arnés modifica las instrucciones de esa tarea.
+- Una **herramienta** es una función que la aplicación puede ejecutar. Una función puede recuperar la página citada y otra puede guardar el puntaje en un registro. Cada operación requiere su propia autorización.
+- **MCP** (Model Context Protocol) es un protocolo que permite a la aplicación identificar y usar herramientas. Al conectar un servidor de documentos, el acceso se limita a los permisos que se configuraron para esa conexión.
+
+<!-- figure harness -->
+
+[Sigue el recorrido de una consulta en el arnés](https://kinvecta.github.io/ai-training/es/sessions/1/#harness)
+
+### El mismo modelo en tres aplicaciones
+
+<!-- chapter 10 same-model -->
+
+Prueba la instrucción “Enumera los archivos de la carpeta de mi proyecto y resume el último que se modificó” en las tres aplicaciones.
+
+- **Chat sin conexión a la carpeta.** El asistente necesita que le compartas la lista con las fechas de modificación y el contenido del archivo elegido.
+- **Agente de programación.** Si tiene acceso de lectura a la carpeta, puede comparar las fechas y abrir el archivo más reciente. Con los permisos correspondientes también puede editar archivos y ejecutar comandos.
+- **Script propio.** Si recibe un solo archivo, puede resumirlo. Para saber si es el más reciente, necesita comparar su fecha de modificación con las demás.
+
+### Seis tipos de arnés
+
+<!-- chapter 11 types -->
+
+| Tipo | Qué revisar antes de usarlo |
 |---|---|
-| La aplicación solo tiene permiso para consultar disponibilidad. | Puede buscar horarios libres. No puede crear reservaciones. |
-| A las 9:02, la sala 3 aparece libre para la hora solicitada. | La sala estaba disponible cuando la aplicación hizo la consulta. |
-| A las 9:03, el asistente dice “quedó reservada”. En el calendario no aparece la reservación. | El asistente afirma haber hecho algo que la aplicación no podía hacer. |
+| Asistente de chat | ¿Qué opciones de carga de archivos, búsqueda, memoria y conexión a otros servicios tiene habilitadas tu cuenta? |
+| Asistente integrado en otra aplicación | ¿Puede leer el mensaje abierto, todo el buzón o las carpetas compartidas? |
+| Plataforma interna o puerta de enlace | ¿Quién puede usar cada modelo? ¿Qué solicitudes y respuestas quedan registradas? |
+| Agente de programación | ¿A qué archivos y destinos de red tiene acceso? ¿Qué comandos puede ejecutar? ¿Qué cambios requieren revisión? |
+| Agente de código abierto en servidores propios | ¿Quién revisa las dependencias, instala las actualizaciones y limita las credenciales que recibe el agente? |
+| Software propio | ¿Qué datos envía el código y qué acciones puede desencadenar una respuesta? |
 
-**Qué puede comunicar la coordinadora.** “La sala 3 estaba libre cuando la consulté. Todavía tengo que reservarla”. Antes de invitar al grupo, puede usar el sistema autorizado y confirmar la sala, el horario y el folio de la reservación.
+### Cómo distinguir el alcance de la autonomía
 
-**Aplícalo en otras tareas.** Subraya el verbo de acción en una respuesta de IA. Si dice “envié”, “guardé” o “cancelé”, identifica qué registro independiente demostraría que la acción se realizó.
+<!-- chapter 12 reach -->
 
-## ¿Qué pasa entre la pregunta y la respuesta?
+El **alcance** indica qué registros puede consultar el sistema y qué operaciones tiene disponibles. La **autonomía** indica cuánto puede hacer sin que una persona vuelva a intervenir. Una herramienta que busca en todos los buzones tiene amplio acceso de lectura aunque alguien deba aprobar cada consulta. Un script puede ejecutarse cada noche sin supervisión y leer un solo archivo público.
 
-**Cómo aprende el modelo.** Durante el preentrenamiento, un modelo de lenguaje aprende patrones al predecir tokens en grandes colecciones de textos. Con el entrenamiento posterior puede aprender a seguir instrucciones, solicitar herramientas o rechazar ciertas peticiones. Una vez en uso, normalmente genera respuestas con los pesos ya aprendidos. Este paso se llama inferencia.
+A mayor alcance, limita el acceso a los datos necesarios. A mayor autonomía, define cuándo detenerse y qué cambios requieren revisión. En esta simulación, cambia solo el permiso de envío.
 
-En el video, “El reporte se entrega el” se completa con “viernes” y después con “temprano”. Cada elección influye en la siguiente predicción. La ilustración toma la opción con mayor puntuación. Otros métodos de selección pueden producir respuestas distintas a la misma pregunta. Para confirmar la fecha, proporciona el calendario vigente o permite que una herramienta autorizada lo consulte. Una instrucción guardada puede indicar dónde buscar sin volver a entrenar el modelo.
+<!-- figure diagram -->
 
-**Una solicitud, varios modelos.** Para comparar propuestas escaneadas con las calificaciones del trimestre pasado, la aplicación puede filtrar la solicitud con un clasificador y leer las imágenes con un modelo de visión. Un modelo de embeddings ayuda a encontrar fragmentos por su significado. Otro modelo los ordena por relevancia. El LLM redacta la comparación y un segundo clasificador la revisa. Una persona aún debe cotejar cada cifra con el original. Un punto decimal mal leído puede pasar por todas las etapas sin que nadie lo detecte.
+[Compara los permisos de envío](https://kinvecta.github.io/ai-training/es/sessions/1/#diagram)
 
-| Seis tipos de arnés del video | Qué conviene revisar |
-|---|---|
-| Asistente de chat | ¿Qué búsquedas y conexiones están activas? |
-| Asistente integrado en otra aplicación | ¿Ve un correo o todo el buzón? |
-| Plataforma interna o puerta de enlace | ¿Quién puede usar cada modelo y qué se registra? |
-| Agente de programación | ¿Qué cambios y comandos requieren autorización? |
-| Agente de código abierto en servidores propios | ¿Quién revisa las dependencias e instala las actualizaciones? |
-| Software propio | ¿Qué envía tu código y qué acciones puede iniciar? |
+### Tres vías de acceso a la API de un modelo
 
-Una aplicación propia puede llamar al proveedor directamente, mediante un servicio en la nube o por una puerta de enlace autorizada. Revisa la versión, el manejo de datos y las condiciones de cada vía. Un estándar de conexión como MCP (Model Context Protocol) permite que la aplicación identifique las herramientas disponibles. Revisa los permisos de cada una.
+<!-- chapter 13 api -->
 
-**¿Hasta dónde conviene automatizar?** De las diez tareas del video, una persona dirige cuatro chats (responder, explicar una norma, proponer nombres y reescribir). Tres flujos siguen pasos definidos (resumir reportes semanales, extraer datos de facturas cada noche y traducir cada formulario). Tres agentes eligen qué investigar (contratos por vencer, fallas en un reporte y posibles proveedores). Si puedes definir los pasos, puede bastar un flujo programado. Pruébalo con entradas distintas. Si un agente elige el camino, pide una revisión antes de que un error desencadene otras acciones.
+Una **interfaz de programación de aplicaciones (API)** permite que un programa solicite una respuesta al modelo. El **endpoint** es la dirección que recibe esa solicitud. Cuando tu programa llama a la API, asume las responsabilidades del arnés.
+
+1. **API directa del proveedor.** Revisa las condiciones del servicio, el manejo de los datos y las versiones disponibles del modelo.
+2. **Servicio en la nube.** Verifica qué cuenta está autorizada, en qué región opera y qué versión del modelo ofrece.
+3. **Puerta de enlace de la organización.** Revisa cómo dirige las solicitudes a cada modelo, controla el acceso y registra el uso.
+
+Primero confirma que tienes autorización para enviar esos datos por la vía elegida. Guarda el endpoint en la configuración y prueba la nueva ruta antes del cambio. Aunque dos rutas ofrezcan el mismo modelo, pueden variar la autenticación, el formato de las solicitudes y las herramientas compatibles.
+
+## ¿Quién elige el siguiente paso?
+
+<!-- chapter 14 control -->
+
+Dos interfaces de chat pueden verse iguales y funcionar de maneras muy distintas. Para identificar el diseño, observa quién decide qué hacer cuando llega un dato nuevo.
+
+| Diseño | ¿Quién elige el siguiente paso? | Falla típica |
+|---|---|---|
+| Chatbot | Una persona lee la respuesta y decide qué preguntar o hacer después. | Alguien actúa con base en un dato falso que parece creíble. |
+| Flujo de trabajo | Quien diseña el flujo define de antemano los pasos y las rutas posibles. Uno de los pasos puede llamar a un LLM. | Un cambio en los datos de entrada desvía el flujo a la ruta equivocada sin que nadie lo advierta. |
+| Agente | Durante la ejecución, el modelo elige una acción permitida, observa el resultado y puede ajustar su plan. | Una suposición equivocada afecta las acciones posteriores. |
+
+En la segunda simulación se cierra un andén. Ambos sistemas pueden consultar el plano del patio. Compara la respuesta programada con la de un modelo que elige qué revisar. Observa quién conserva la autoridad para reservar otro andén.
+
+<!-- figure decisions -->
+
+[Compara las decisiones de despacho](https://kinvecta.github.io/ai-training/es/sessions/1/#decisions)
+
+### ¿Hasta dónde conviene automatizar?
+
+<!-- chapter 15 stages -->
+
+El curso distingue cinco etapas según lo que permite el entorno autorizado.
+
+1. **Chat.** Una persona aporta el contexto, usa prompts guardados y revisa la respuesta.
+2. **API.** Un programa envía los campos seleccionados y recibe una respuesta.
+3. **Flujo de trabajo.** Un script o una herramienta de bajo código organiza la secuencia de llamadas y verifica los resultados.
+4. **Uso de herramientas.** Un programa puede consultar registros o ejecutar operaciones autorizadas.
+5. **Agente.** El modelo elige acciones dentro de un arnés que le proporciona skills, fija límites y exige aprobación en ciertos puntos.
+
+Si ya conoces los pasos, puede bastar la etapa 3. Un flujo de trabajo puede seguir rutas alternativas, reintentar una operación y detenerse para que alguien revise el resultado. Delega la decisión al modelo cuando el siguiente paso dependa de lo que el sistema descubra.
+
+## Ejercicio del video
+
+<!-- chapter 16 exercise -->
+
+### A · Clasifica diez tareas
+
+Elige **chatbot**, **flujo de trabajo** o **agente** para cada tarea. Fíjate en quién toma las decisiones en cada caso. ¿Cambiaría tu respuesta si la misma tarea se resolviera de otra manera?
+
+<!-- figure tasks -->
+
+[Clasifica las diez tareas y consulta las respuestas](https://kinvecta.github.io/ai-training/es/sessions/1/#exercise)
+
+### B · Haz un inventario de una herramienta que use tu equipo
+
+Elige una cuenta específica y revisa su configuración. Para respaldar cada respuesta, identifica el ajuste, la política o el registro de actividad que consultarías.
+
+1. ¿Cuál de los seis tipos de arnés describe mejor la herramienta?
+2. ¿Qué modelos procesan la solicitud, incluidos los que leen archivos u ordenan resultados?
+3. ¿Qué registros puede leer la herramienta y cuáles puede modificar?
+4. ¿Qué acciones puede realizar por su cuenta y en qué puntos necesita que intervenga una persona?
+5. ¿Quién autorizó esta configuración y para qué tipos de datos?
+
+Marca cada dato que te falte como **desconocido**. Si tienes dudas sobre la autorización, identifica quién puede aclararlas antes de usar esos datos.
+
+## Pon a prueba lo aprendido
+
+<!-- chapter 17 check -->
+
+1. Explica en una oración qué calcula un LLM que genera texto.
+   <details><summary>Respuesta</summary>A partir del contexto disponible, estima una distribución de probabilidad para el siguiente token. El sistema elige un token en cada paso y así construye el texto.</details>
+
+2. ¿Por qué el mismo modelo puede presentar riesgos distintos en dos aplicaciones?
+   <details><summary>Respuesta</summary>Un arnés puede limitarse a mostrar un borrador. Otro puede enviárselo a un cliente o darle al modelo acceso a registros privados. Revisa los datos, las herramientas y las autorizaciones.</details>
+
+3. ¿Recordar una preferencia significa que el modelo volvió a entrenarse?
+   <details><summary>Respuesta</summary>No. La aplicación puede guardar la preferencia e incluirla en el contexto de la siguiente solicitud. El entrenamiento modificaría los pesos.</details>
+
+4. Nombra tres tipos de arnés y un permiso que revisarías en cada uno.
+   <details><summary>Respuesta</summary>Revisa si un asistente de chat puede buscar archivos, si uno de correo puede enviar mensajes y si un agente de programación puede ejecutar comandos.</details>
+
+5. ¿Quién elige el siguiente paso en un chatbot, un flujo de trabajo y un agente?
+   <details><summary>Respuesta</summary>En el chat decide quien dirige la conversación. En el flujo decide de antemano quien define las reglas. En el agente, el modelo elige entre las acciones permitidas durante la ejecución.</details>
+
+6. ¿Cuándo elegirías un flujo de trabajo en vez de un agente?
+   <details><summary>Respuesta</summary>Cuando ya conoces los pasos y las excepciones, un flujo facilita probar cada ruta, manejar los casos en que faltan datos y definir en qué puntos hace falta una revisión.</details>
+
+## ¿Qué cambia si sustituyes el modelo?
+
+<!-- chapter 18 bridge -->
+
+Vuelve a la evaluación de propuestas. Cambias el modelo que redacta la comparación y el puntaje sigue siendo incorrecto. ¿Qué componente probarías ahora? Si conservaste el documento escaneado, el valor extraído y la comparación esperada, puedes probar cada componente por separado.
+
+La sesión 2 retoma esta idea y presenta siete fundamentos para cambiar de sistema. Son las herramientas autorizadas, los contenedores, el escaneo, las skills reutilizables, los paquetes aprobados, un marco de integración de APIs de varios proveedores y las evaluaciones guardadas.
 
 ## Términos clave
 
@@ -108,26 +275,6 @@ A envía más de lo necesario. B puede publicar en automático, pero quien dise�
 
 **Llévalo a tu equipo.** Elige una aplicación. Anota el modelo si lo conoces, quién la autorizó, qué puede leer y qué puede cambiar. Marca lo que no puedas comprobar.
 
-## Pon a prueba lo aprendido
-
-1. ¿Cómo genera una oración un LLM típico de texto?
-   <details><summary>Respuesta</summary>Predice posibles tokens sucesivos. El sistema elige cada token a partir de esas predicciones.</details>
-
-2. ¿Cómo cambia el riesgo al conectar tu correo?
-   <details><summary>Respuesta</summary>La aplicación podría leer mensajes privados o enviar respuestas. Revisa cada permiso por separado.</details>
-
-3. ¿Recordar una preferencia significa que el modelo volvió a entrenarse?
-   <details><summary>Respuesta</summary>No. La aplicación puede incluir la preferencia guardada en el contexto. El uso de chats en entrenamientos posteriores es otro tema.</details>
-
-4. ¿Qué aplicaciones de uso diario pueden funcionar como arnés?
-   <details><summary>Respuesta</summary>Un asistente de chat que redacta correos, uno integrado en una hoja de cálculo que explica fórmulas y una aplicación propia que llama a un modelo por la API.</details>
-
-5. ¿Puede un flujo tener rutas alternativas?
-   <details><summary>Respuesta</summary>Sí. Quien lo diseña puede definir una ruta para solicitudes completas y otra para las que llegan con datos faltantes.</details>
-
-6. ¿Cuándo elegirías un flujo de trabajo en vez de un agente?
-   <details><summary>Respuesta</summary>Cuando conoces los pasos y las excepciones de antemano, una ruta predefinida suele ser más fácil de probar y revisar.</details>
-
 ## Para leer más
 
 - [Introducción a los modelos de lenguaje grandes](https://developers.google.com/machine-learning/crash-course/llm?hl=es-419) de Google explica cómo se predice el texto.
@@ -136,6 +283,7 @@ A envía más de lo necesario. B puede publicar en automático, pero quien dise�
 - [La guía de Anthropic](https://www.anthropic.com/research/building-effective-agents) compara flujos de trabajo y agentes (en inglés).
 - [OWASP LLM06](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) explica el riesgo de conceder permisos innecesarios (en inglés).
 - [Los permisos de la API de Google Calendar](https://developers.google.com/workspace/calendar/api/auth?hl=es-419) distinguen entre consultar disponibilidad y editar eventos.
+- [Arquitectura de MCP](https://modelcontextprotocol.io/docs/learn/architecture) describe cómo se conectan los clientes y servidores y qué herramientas ofrecen.
 
 ## Capítulos
 

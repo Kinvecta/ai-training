@@ -49,6 +49,8 @@
 <h2 id="rules">{{ t('Ten rules of thumb','Diez reglas de oro') }}</h2>
 <p>{{ t('These are memory aids from the recordings. Even read-only tools need authorization for each record. Configure network restrictions separately from container packaging. Human approval here is a course policy.', 'Son recordatorios de las grabaciones. Hasta las herramientas de lectura requieren autorización para cada registro. Configura las restricciones de red por separado del contenedor. La aprobación humana es una política de este curso.') }}</p>
 {% for item in lessons %}<p><a href="{{ item.url }}">{{ item.label }}</a> · {{ item.rule }}</p>{% endfor %}
+{% elif page == 'lesson' and lesson.key == '1' %}
+{% include 'lesson1/lesson.html' %}
 {% elif page == 'lesson' %}
 <header class="lesson-intro">
 <div class="lesson-meta"><span>{{ lesson.duration }}</span><span>{{ lesson.chapters|length }} {{ t('chapters','capítulos') }}</span></div>

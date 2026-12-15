@@ -1,4 +1,4 @@
-# Session 1 · What an LLM is, and the types of harnesses
+# Session 1 · What is an LLM? Models and harnesses
 
 [![Watch on YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/b2TARTHX9MI) [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](slides.pdf) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](transcript/Session%201%20-%20What%20an%20LLM%20Is%20-%20transcript.txt)
 
@@ -7,60 +7,227 @@
 
 **Length:** 11:12 · **For:** Everyone · **Classroom version:** 90 minutes
 
-One app drafts a reply. Another can send it to the customer. Both use the same language model. What makes the difference?
+A large language model (LLM) predicts how text might continue. The software around it, called the harness, controls what the model sees and what the system can do.
 
 ## What you'll learn
 
-- Explain how a large language model (LLM) generates text and why it can be wrong.
-- Distinguish training from an app’s memory and conversation history.
-- Identify who chooses each step and what the software can read or change.
+- Read a next-token probability and explain why a fluent sentence can be wrong.
+- Trace a request through several models, a skill and a tool.
+- Compare six kinds of harness and identify who chooses each step in a chat, a workflow or an agent.
+
+“We use ChatGPT” names a product. To understand how it works, ask which model ran, what information it received and who authorized each action.
+
+## How a language model generates text
+
+<!-- chapter 4 generation -->
+
+A **token** is a unit of text in the model’s vocabulary. Depending on the tokenizer, one word can occupy several tokens, and a space can belong to the token that follows it. The familiar estimate of about three quarters of an English word per token is a rough average. Code, names and other languages can split quite differently.
+
+Given the **context** so far, a text-generating LLM assigns a score to each possible next token. Converting those scores to probabilities gives a distribution that sums to 1. A decoding rule selects a token, appends it to the context and repeats the calculation. Each selection changes the question the model answers next.
+
+### Why does the report end up due on Friday?
+
+The recording starts with “The report is due on…” and illustrates **greedy decoding**, which picks the highest probability at each step. First it picks “Friday” (62%). With “Friday” in the context, “morning” leads the new distribution (44%).
+
+<!-- figure tokens -->
+
+[Step through both predictions](https://kinvecta.github.io/ai-training/sessions/1/#worked)
+
+**What do those numbers measure?** If we draw randomly from each distribution, the probability of sampling “Friday morning” in that order is 0.62 × 0.44 = 0.2728, or **27.28%**. We can multiply because the second probability already accounts for the first token. Greedy decoding always chooses that pair for the two distributions shown.
+
+The date is still unverified. A schedule that says “Thursday at noon” would settle the question even though “Friday” ranked first. For a real deadline, supply the schedule or give the app permission to retrieve it.
+
+## Training, inference and memory
+
+<!-- chapter 5 training -->
+
+**Weights** are the numerical parameters a model learns. A large model can have billions of them. Three stages explain why an assistant can follow a new instruction without learning it permanently.
+
+1. **Pretraining.** The model predicts tokens in a large collection of text. Training adjusts the weights to reduce prediction error.
+2. **Post-training.** Further examples and feedback shape how the model follows instructions, requests tools and declines certain requests.
+3. **Deployment.** The app runs the trained model on new inputs. This computation is called **inference**. In ordinary chat, the weights stay fixed while the context changes.
+
+### Six claims you can test
+
+<!-- chapter 6 beliefs -->
+
+| Claim | What to check |
+|---|---|
+| “It looked that up.” | The model can generate a plausible citation. Open the cited source and check whether a search or document lookup actually ran. |
+| “It learned my preferences.” | The app can save “use metric units” and insert it in a later request. That explains persistence across chats. A provider’s use of chats for future training is a separate policy question. |
+| “It knows today’s news.” | A **knowledge cutoff** roughly describes the training data’s time coverage. Current information can come from the user, a document or a connected service. Check the date and source. |
+| “The same question gives the same answer.” | Sampling can select different tokens. Even with a fixed selection rule, the app may supply different context on the next run. |
+| “A confident answer is probably correct.” | Fluency gives no reliable error rate. Check names, dates and figures against the record before acting. |
+| “Customization requires retraining.” | A prompt, a reusable set of instructions or retrieval can change what the model sees while its weights stay fixed. |
+
+## One request can involve several models
+
+<!-- chapter 7 pipeline -->
+
+An application can divide a request into tasks. A **classifier** assigns categories, a **vision model** reads images, and an **embedding model** represents text as lists of numbers that help find related passages. A **reranker** then scores the candidate passages against the specific question. The LLM writes the comparison from that evidence. Each model can come from a different provider and introduces a dependency you can test separately.
+
+The video asks a team to compare scanned vendor proposals with last quarter’s scores. Follow one illustrative score through the system. At which step does the comparison go wrong?
+
+<!-- figure proposals -->
+
+[Check the proposal comparison](https://kinvecta.github.io/ai-training/sessions/1/#pipeline)
+
+If the final comparison looks wrong, compare the scan with the extracted value first. A perfect calculation on a misread number still gives the wrong recommendation. Keep the source page and the intermediate values so a reviewer can locate the error.
 
 ## Rule of thumb
 
+<!-- chapter 8 rule -->
+
 > **The model thinks. Skills teach it how. Tools let it act. The harness decides which of those it gets.**
 
-## Key ideas
+“Thinks” is shorthand in the recording for the model’s computation. To evaluate a product, trace what each part actually contributes.
 
-- **Generation.** A typical text-generating LLM estimates probabilities for the next token. The system selects one, adds it to the text and predicts what could follow. For example, after “The meeting starts at,” a time would fit even if nobody supplied one. A plausible continuation can include a name or a date that never appeared in the source.
-- **Training and memory.** Training adjusts numerical values called weights. During ordinary use, the model can follow an example in a chat without changing those weights. The app may save preferences and supply them later. Separately, some providers may use chats for future training. Check the product, account settings and contract before sharing data.
-- **The harness.** The software around a model assembles instructions and controls access to tools. One request can involve several models. One might classify an email while another drafts a reply.
-- **Reach and autonomy.** Reach describes what the app can access or change. Autonomy describes which steps it can take without asking you. A tool that reads every folder has broad reach even if it needs permission to send one message.
-- **Who chooses?** You direct each turn in a simple chat. A workflow follows predefined steps that can include branches. An agent chooses steps as it works, within its permissions. One app can combine all three patterns.
+## What the harness controls
 
-### Did the assistant book the room?
+<!-- chapter 9 harness -->
 
-An event coordinator asks a scheduling app to reserve a room for a workshop. The app replies, “Room 3 is booked for Thursday at 10.” Here is the entire fictional activity record.
+The **harness** assembles instructions, conversation history, saved preferences and retrieved evidence into the model’s input. It checks permissions, decides which tool requests to execute and can require approval before a change. Logs can show what was requested, what ran and what the service returned.
 
-| Evidence | What it establishes |
+- A **skill** packages reusable instructions and optional resources. A proposal review skill might require a page citation for every score. Loading it changes the instructions for this task.
+- A **tool** is a callable function. A document lookup can fetch the cited page. A separate function might write a score to a register. Each operation needs its own authorization.
+- **MCP**, the Model Context Protocol, is one way for the app to discover and call tools. Connecting a document server grants only the access configured for that connection.
+
+<!-- figure harness -->
+
+[Trace a document request through the harness](https://kinvecta.github.io/ai-training/sessions/1/#harness)
+
+### The same model in three applications
+
+<!-- chapter 10 same-model -->
+
+Give each app the same instruction. “List the files in my project folder and summarize the most recently modified one.” What evidence would each app need?
+
+- **Chat with no connectors.** It can summarize what you paste. To identify the newest file, it needs a listing with modification times.
+- **Coding agent.** With permission to list the directory and read files, it can compare timestamps and open the newest file. Editing files and running commands are separate capabilities.
+- **Custom script.** If the developer sends only one file, the model can summarize it. The script must compare modification times before selecting it for the claim “newest” to hold.
+
+### Six types of harness
+
+<!-- chapter 11 types -->
+
+| Type | What to inspect before using it |
 |---|---|
-| The app can check availability only. | It can look for openings. It cannot create reservations. |
-| At 9:02, Room 3 shows as free for the requested hour. | The room was available when the app checked. |
-| At 9:03, the assistant says “booked.” The calendar shows no reservation. | The wording goes beyond what the app could do. |
+| Chat assistant | Which uploads, searches, memories and connectors are enabled for this account? |
+| Assistant inside another app | Can it read the open message, an entire mailbox or shared folders? |
+| Organization platform or gateway | Which users can reach each model, and what requests or outputs are logged? |
+| Coding agent | Which files, commands and network destinations are available? Which edits need review? |
+| Self-hosted open-source agent | Who reviews dependencies, applies updates and limits the credentials it receives? |
+| Custom software | Which data does the code send, and which actions can a response trigger? |
 
-**What the coordinator can say.** “Room 3 was available when I checked. I still need to reserve it.” She can use the authorized booking system and confirm the room, time and reservation ID before inviting attendees.
+### Reach and autonomy are separate
 
-**Use this test elsewhere.** Circle the action verb in an AI response. For “sent,” “saved” or “canceled,” identify the independent record that would show it happened.
+<!-- chapter 12 reach -->
 
-## What happens between a question and an answer?
+**Reach** describes the records and operations available to the system. **Autonomy** describes how much it can do without another decision from a person. A search across every mailbox has broad read access even if a person approves each query. A nightly script can act unattended while reading just one public file.
 
-**How a model learns.** During pretraining, a language model learns patterns by predicting tokens across large collections of text. Post-training can teach it to follow instructions, request tools or decline certain requests. Once deployed, it normally uses those learned weights to generate an answer. This step is called inference.
+As reach grows, restrict access to the records the task requires. As autonomy grows, set stopping conditions and require review before consequential changes. Try changing just the permission to send in the simulation below.
 
-In the video, “The report is due on” becomes “The report is due on Friday,” then “Friday morning.” Each choice shapes the next prediction. The illustration picks the highest score. Other selection methods can produce different answers to the same question. To establish the deadline, supply the current schedule or let an authorized tool retrieve it. A saved instruction can tell the app where to look without retraining the model.
+<!-- figure diagram -->
 
-**One request, several models.** To compare scanned proposals with last quarter’s scores, an app might screen the request with a classifier and read the scans with a vision model. An embedding model helps find passages by meaning. A reranker sorts those matches by relevance. The LLM drafts the comparison and a second classifier screens it. A reviewer still needs to check each figure against the original. A misread decimal can survive every later step.
+[Compare sending permissions](https://kinvecta.github.io/ai-training/sessions/1/#diagram)
 
-| Six kinds of harness in the video | What to check |
-|---|---|
-| Chat assistant | Which searches and connectors are enabled? |
-| Assistant inside another app | Can it see one email or the whole mailbox? |
-| Organization platform or gateway | Who can use each model and what gets logged? |
-| Coding agent | Which edits and commands require approval? |
-| Self-hosted open-source agent | Who reviews dependencies and installs updates? |
-| Custom software | What does your code send and which actions can it trigger? |
+### Three routes to a model API
 
-A custom app can call a provider directly, through a cloud service or through an approved gateway. Check the specific version, data handling and terms for each route. A connection standard such as MCP (Model Context Protocol) lets the app discover available tools. Check the permissions on each one.
+<!-- chapter 13 api -->
 
-**How far should you automate?** In the video’s ten tasks, a person directs four chats (reply, explain a rule, brainstorm names, rewrite). Three workflows follow fixed steps (summarize weekly reports, extract invoices nightly, translate each form). Three agents choose leads to follow (find expiring contracts, investigate a failed report, research vendors). If you can specify the steps, a scripted workflow may be enough. Test changed inputs. Where an agent chooses its path, require review before a mistake triggers further action.
+An **application programming interface (API)** lets software request a model output. The **endpoint** is the address receiving that request. When your program calls the API, it takes on the responsibilities of a harness.
+
+1. **Direct provider API.** Check the provider’s terms, data handling and available model versions.
+2. **Cloud service.** Check the approved account, region and version available through that service.
+3. **Organization gateway.** Check how the gateway routes requests, enforces access and records usage.
+
+Start with the authorization for the data you intend to send. Keep the endpoint in configuration and test the new route before switching. Even when two routes offer the same model, authentication, request formats and tool support can differ.
+
+## Who chooses the next step?
+
+<!-- chapter 14 control -->
+
+Two chat windows can look identical while the software behind them behaves differently. Watch what happens when new evidence arrives.
+
+| Design | Who chooses the next step? | Typical failure |
+|---|---|---|
+| Chatbot | A person reads the answer and decides what to ask or do next. | Someone acts on a plausible error. |
+| Workflow | A designer specifies the steps and branches in advance. One step can call an LLM. | A changed input silently takes the wrong branch. |
+| Agent | The model chooses a permitted action at run time, observes the result and can revise its plan. | A mistaken assumption carries into later actions. |
+
+In the second simulation, a dock closes. Both designs can read the yard map. Compare a programmed response with a model choosing what to inspect. Pay attention to who still has the authority to make a reservation.
+
+<!-- figure decisions -->
+
+[Compare dispatch decisions](https://kinvecta.github.io/ai-training/sessions/1/#decisions)
+
+### How far should you automate?
+
+<!-- chapter 15 stages -->
+
+The course uses five stages to describe what an approved environment makes possible.
+
+1. **Chat.** A person supplies context, uses saved prompts and reviews the reply.
+2. **API.** A program sends selected fields and receives a response.
+3. **Workflow.** A script or low-code tool sequences those calls and checks the results.
+4. **Tool use.** A program can retrieve records or perform approved operations.
+5. **Agent.** A model chooses actions within a harness that provides skills, limits and approval gates.
+
+If the steps are known, stage 3 may be enough. A workflow can branch, retry and pause for review. Reserve model-directed decisions for cases where the best next step depends on what the system discovers.
+
+## Exercise from the recording
+
+<!-- chapter 16 exercise -->
+
+### A · Classify ten tasks
+
+Choose **chatbot**, **workflow** or **agent** for each task. Identify who decides what happens next. Then pick one task and describe a design that would change your answer.
+
+<!-- figure tasks -->
+
+[Classify the ten tasks and check your answers](https://kinvecta.github.io/ai-training/sessions/1/#exercise)
+
+### B · Inventory a tool your team uses
+
+Choose one specific account and configuration. For each answer, name the setting, policy or activity record you would use as evidence.
+
+1. Which of the six types of harness best describes it?
+2. Which models process a request, including any that read files or rank results?
+3. Which records can it read and which can it change?
+4. Which actions can it take on its own, and where does it stop for a person?
+5. Who approved this configuration, and for which kinds of data?
+
+Mark gaps as **unknown**. If you cannot verify approval for the data, identify who can resolve that question before using it.
+
+## Check your understanding
+
+<!-- chapter 17 check -->
+
+1. In one sentence, what does a text-generating LLM compute?
+   <details><summary>Answer</summary>It estimates a probability distribution over possible next tokens given the context so far. Repeated selections produce text.</details>
+
+2. Why can the same model carry different risks in two apps?
+   <details><summary>Answer</summary>One harness might only display a draft. Another can send it to a customer or expose private records to the model. Check the data, tools and approvals.</details>
+
+3. Does remembering a preference mean the model retrained itself?
+   <details><summary>Answer</summary>No. An app can store the preference and supply it as context on the next request. Training would change the weights.</details>
+
+4. Name three kinds of harness and one permission to check in each.
+   <details><summary>Answer</summary>Check whether a chat assistant can search files, a mail assistant can send messages and a coding agent can run commands.</details>
+
+5. Who chooses the next step in a chatbot, a workflow and an agent?
+   <details><summary>Answer</summary>The person directing the chat, the designer who wrote the workflow rules and the model choosing among permitted actions at run time, respectively.</details>
+
+6. When would you choose a workflow over an agent?
+   <details><summary>Answer</summary>When the steps and exceptions are known, a workflow makes it easier to test each branch, handle missing inputs and specify where review is required.</details>
+
+## What changes if you replace the model?
+
+<!-- chapter 18 bridge -->
+
+Return to the proposal review. You switch the writing model and the incorrect score survives. Which component would you test next? If you saved the scan, extracted value and expected comparison, you can test each component separately.
+
+Session 2 builds on that idea with seven foundations for switching systems. They include approved tools, containers, scanning, reusable skills, approved packages, a multi-provider API framework and saved evaluations.
 
 ## Key terms
 
@@ -108,26 +275,6 @@ A sends more than the task requires. B can publish automatically, but the design
 
 **Transfer it to your team.** For one app, name the model if known, who approved it, what it can read and what it can change. Mark anything you cannot verify.
 
-## Check your understanding
-
-1. How does a typical text-generating LLM produce a sentence?
-   <details><summary>Answer</summary>It repeatedly predicts possible next tokens. The system selects each token using those predictions.</details>
-
-2. Why does connecting an inbox change the risk?
-   <details><summary>Answer</summary>The app may now read private messages or send replies. Check each permission separately.</details>
-
-3. Does remembering a preference mean the model retrained itself?
-   <details><summary>Answer</summary>No. The app can supply a saved preference as context. Whether chats are used for later training is a separate question.</details>
-
-4. Which everyday apps can act as a harness?
-   <details><summary>Answer</summary>A chat assistant that drafts emails, a spreadsheet assistant that explains a formula and a custom app that calls a model through an API.</details>
-
-5. Can a workflow have branches?
-   <details><summary>Answer</summary>Yes. A designer can define one path for complete requests and another for missing information.</details>
-
-6. When would you choose a workflow over an agent?
-   <details><summary>Answer</summary>When the steps and exceptions are known in advance, a predefined route is often easier to test and review.</details>
-
 ## Further reading
 
 - [Google’s introduction to large language models](https://developers.google.com/machine-learning/crash-course/llm) explains language prediction.
@@ -136,6 +283,7 @@ A sends more than the task requires. B can publish automatically, but the design
 - [Anthropic’s guide to building agents](https://www.anthropic.com/research/building-effective-agents) illustrates workflows and autonomous decisions.
 - [OWASP LLM06, Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) explains the risks of unnecessary permissions.
 - [Google Calendar API permissions](https://developers.google.com/workspace/calendar/api/auth) distinguish checking availability from editing events.
+- [MCP architecture](https://modelcontextprotocol.io/docs/learn/architecture) describes how clients discover tools and send requests to servers.
 
 ## Chapters
 

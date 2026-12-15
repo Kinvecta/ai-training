@@ -1,4 +1,5 @@
 {% from 'studio.html' import film with context %}
+{% if reading_case|default('diagram') == 'diagram' %}
 {% call film('diagram',
  t('Did the carrier get the message?', '¿Le llegó el aviso al transportista?'),
  t('Truck 18 is due at 09:30. Receiving moved it to dock 4. Your assistant says “Done.” What can you put in the dispatch log?', 'El camión 18 llega a las 09:30. Recepción lo cambió al andén 4. Tu asistente dice “Listo”. ¿Qué anotas en la bitácora?'),
@@ -89,6 +90,8 @@
 </g></svg>
 {% endcall %}
 
+{% endif %}
+{% if reading_case|default('decisions') == 'decisions' %}
 {% call film('decisions',
  t('Who looks for another dock?', '¿Quién busca otro andén?'),
  t('At 09:22, dock 4 closes. Truck 18 is eight minutes away. Both systems can check the yard map. Only dispatch can change a reservation.', 'Son las 09:22 y cierran el andén 4. Faltan ocho minutos para que llegue el camión 18. Ambos sistemas pueden consultar el patio. Solo despacho puede cambiar una reserva.'),
@@ -138,3 +141,4 @@
 </g>
 </svg>
 {% endcall %}
+{% endif %}

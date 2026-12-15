@@ -1,0 +1,80 @@
+{% set patterns = {'chat': 'Chatbot', 'flow': t('Workflow', 'Flujo'), 'agent': t('Agent', 'Agente')} %}
+{% set tasks = [
+  ('chat',
+    t('You paste a customer email, ask for a reply and request a shorter draft.',
+      'Pegas el correo de un cliente, pides una respuesta y luego solicitas una versión más breve.'),
+    t('You decide whether the draft needs another revision.',
+      'Tú decides si el borrador necesita otra revisión.')),
+  ('flow',
+    t('Every Friday a script collects status reports, summarizes each one and sends them to one inbox.',
+      'Cada viernes un programa reúne los reportes de avance, resume cada uno y envía los resúmenes a un solo buzón.'),
+    t('The script fixes both the sequence and the destination.',
+      'El programa ya define el orden de los pasos y el destino.')),
+  ('agent',
+    t('To find expiring contracts, the model decides which amendments to inspect before drafting renewal notices.',
+      'Para encontrar contratos por vencer, el modelo decide qué convenios modificatorios revisar antes de redactar los avisos de renovación.'),
+    t('Each finding guides the next search. A fixed 30-day filter followed by a template would be a workflow.',
+      'Cada hallazgo guía la siguiente búsqueda. Filtrar por vencimiento a 30 días y usar una plantilla sería un flujo.')),
+  ('chat',
+    t('You select a clause in a new regulation and ask for a plain-language explanation.',
+      'Eliges una cláusula de una nueva norma y pides que te la expliquen en lenguaje sencillo.'),
+    t('You choose the passage and decide what to ask next.',
+      'Tú eliges el fragmento y decides qué preguntar después.')),
+  ('flow',
+    t('Each night a program extracts invoice totals and writes them to a designated spreadsheet column.',
+      'Cada noche un programa extrae los totales de las facturas y los anota en una columna definida de una hoja de cálculo.'),
+    t('A rule maps each field to its column, even when a model reads the invoice.',
+      'Una regla asigna cada dato a su columna aunque un modelo lea la factura.')),
+  ('agent',
+    t('A nightly report fails. The model chooses which logs to examine next until it can propose a fix.',
+      'Falla un reporte nocturno. El modelo decide qué registros consultar en cada paso hasta poder proponer una solución.'),
+    t('The model directs the investigation even if a person must approve the fix.',
+      'El modelo dirige la investigación aunque una persona deba aprobar la solución.')),
+  ('chat',
+    t('You ask for project names, pick two and request variations.',
+      'Pides nombres para un proyecto, eliges dos y solicitas variantes.'),
+    t('Your shortlist determines the next request.',
+      'Tu selección determina la siguiente petición.')),
+  ('flow',
+    t('Every incoming form follows the same route. Translate it, then file it by case number.',
+      'Cada formulario que llega sigue la misma ruta. El sistema lo traduce y lo archiva por número de expediente.'),
+    t('The filing rule is set before the form arrives.',
+      'La regla para archivar ya está definida cuando llega el formulario.')),
+  ('agent',
+    t('While comparing three vendors, the model follows leads across sites and selects new sources when prices conflict.',
+      'Al comparar a tres proveedores, el modelo consulta varios sitios y elige nuevas fuentes cuando los precios difieren.'),
+    t('The model chooses where to look next based on the discrepancy.',
+      'La discrepancia guía al modelo en la elección de la siguiente fuente.')),
+  ('chat',
+    t('You ask for a paragraph rewritten for executives, then flag a detail to restore.',
+      'Pides una versión de un párrafo para la dirección y luego indicas qué detalle debe reincorporarse.'),
+    t('You direct each editorial change.',
+      'Tú diriges cada cambio editorial.'))
+] %}
+<form class="s1-tasks" autocomplete="off" aria-label="{{ t('Classify ten tasks', 'Clasifica diez tareas') }}"
+      data-correct="{{ t('Correct.', 'Correcto.') }}" data-retry="{{ t('Try again.', 'Inténtalo de nuevo.') }}">
+  {% for pattern, prompt, reason in tasks %}
+  {% set number = loop.index %}
+  <div class="task-row" data-answer="{{ pattern }}" role="radiogroup" aria-labelledby="s1-task-{{ number }}">
+    <span id="s1-task-{{ number }}"><b>{{ number }}</b>{{ prompt }}</span>
+    <div class="task-options">
+      {% for value, name in patterns.items() %}
+      <label><input class="sr-only" type="radio" name="s1-task-{{ number }}" value="{{ value }}"><span>{{ name }}</span></label>
+      {% endfor %}
+    </div>
+    <span class="task-feedback" role="status" aria-atomic="true"></span>
+  </div>
+  {% endfor %}
+  <div class="task-actions">
+    <span hidden><b data-score>0</b> / {{ tasks|length }} {{ t('correct', 'aciertos') }}</span>
+    <button type="reset">{{ t('Start over', 'Reiniciar') }}</button>
+  </div>
+  <details>
+    <summary>{{ t('Answer key and reasoning', 'Respuestas y explicación') }}</summary>
+    <ol>
+      {% for pattern, prompt, reason in tasks %}
+      <li><strong>{{ patterns[pattern] }}</strong> · <span>{{ reason }}</span></li>
+      {% endfor %}
+    </ol>
+  </details>
+</form>

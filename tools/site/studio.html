@@ -15,7 +15,8 @@
 <section class="sequence film" id="{{ anchor }}" data-lesson="{{ lesson.key }}" data-fork="{{ fork }}" aria-labelledby="{{ anchor }}-title">
 <header>
   <div class="film-index"><a href="#{{ anchor }}">{{ t('Experiment','Experimento') }} / {{ lesson.key }}{{ 'b' if anchor=='decisions' }}</a><span>{{ t('Simulation','Simulación') }}</span></div>
-  <h2 id="{{ anchor }}-title">{{ title }}</h2>
+  {% if reading_case is defined %}<h3 id="{{ anchor }}-title">{{ title }}</h3>
+  {% else %}<h2 id="{{ anchor }}-title">{{ title }}</h2>{% endif %}
   <p>{{ setup }}</p>
 </header>
 <div class="film-table" hidden>
@@ -53,7 +54,7 @@
     </div>
   </div>
 </div>
-{{ inquiry(lab,anchor) }}
+{% if reading_case is defined %}{% include 'lesson1/evidence.html' %}{% else %}{{ inquiry(lab,anchor) }}{% endif %}
 <details class="film-script" open>
   <summary>{{ t('Compare both outcomes','Compara los dos resultados') }}</summary>
   <ol>{% for row in steps[:fork+1] %}<li><b>{{ row[0] }}</b> · {{ row[1] }}</li>{% endfor %}</ol>

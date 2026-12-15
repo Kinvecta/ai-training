@@ -1,0 +1,24 @@
+<div class="case-reading">
+  {% if anchor == 'diagram' %}
+  <strong>{{ t('What the records prove','Qué demuestran los registros') }}</strong>
+  <dl>
+    <dt>{{ t('Draft D18','Borrador D18') }}</dt>
+    <dd>{{ t('The message was saved. The carrier still needs to be notified.', 'Se guardó el mensaje. Falta avisarle al transportista.') }}</dd>
+    <dt>{{ t('Sent message M29','Mensaje enviado M29') }}</dt>
+    <dd>{{ t('The service sent the message. Delivery and reading are still unconfirmed.', 'El servicio envió el mensaje. Queda por confirmar si llegó y si alguien lo leyó.') }}</dd>
+    <dt>{{ t('Acknowledgment','Acuse de recibo') }}</dt>
+    <dd>{{ t('Ask the driver to confirm the new dock before relying on the change.', 'Pide al conductor que confirme el nuevo andén antes de dar por hecho el cambio.') }}</dd>
+  </dl>
+  {% else %}
+  <strong>{{ t('What changed at the closure?', '¿Qué cambió al cerrar el andén?') }}</strong>
+  <dl>
+    <dt>{{ t('Fixed workflow','Flujo de trabajo fijo') }}</dt>
+    <dd>{{ t('A rule routes the alert to dispatch. The designer could also have specified a search order.', 'Una regla envía la alerta a despacho. El diseñador también podría haber fijado el orden de búsqueda.') }}</dd>
+    <dt>{{ t('Agent','Agente') }}</dt>
+    <dd>{{ t('The model chooses another lookup after discovering that dock 5 lacks refrigeration.', 'Al detectar que el andén 5 carece de refrigeración, el modelo decide hacer otra consulta.') }}</dd>
+    <dt>{{ t('In both designs','En ambos casos') }}</dt>
+    <dd>{{ t('Only dispatch can book a dock. Choosing a lookup and authorizing a change are distinct decisions.', 'Solo despacho puede reservar. Elegir una consulta y autorizar un cambio son decisiones distintas.') }}</dd>
+  </dl>
+  {% endif %}
+  <a href="{{ lesson.url }}playground/#{{ anchor }}-task">{{ t('Further analysis','Análisis adicional') }} · {{ lab.topic }} →</a>
+</div>

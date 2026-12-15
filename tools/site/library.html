@@ -26,9 +26,23 @@
 <div class="entry-copy">
 <div class="entry-meta"><span>{{ item.label }}</span> · {{ item.chapters|length }} {{ t('chapters','capítulos') }}</div>
 <h3><a class="lesson-link" href="{{ item.url }}">{{ item.title }}</a></h3>
+{% if item.key == "1" %}
+<a class="example-link" href="{{ item.url }}#generation">{{ item.intro }}</a>
+{% else %}
 <a class="example-link" href="{{ item.url }}playground/#diagram">{{ item.film_title }}</a>
+{% endif %}
 <nav aria-label="{{ item.label }}">
+{% if item.key == "1" %}
+<a href="{{ item.url }}">{{ t('Read session','Leer la sesión') }} →</a>
+{% if page == "course" %}
+<a href="{{ item.url }}#generation">{{ t('Token prediction','Predicción de tokens') }}</a>
+<a href="{{ item.url }}#harness">{{ t('The harness','El arnés') }}</a>
+<a href="{{ item.url }}#control">{{ t('Chat, workflows and agents','Chat, flujos y agentes') }}</a>
+<a href="{{ item.url }}#exercise">{{ t('Ten tasks','Diez tareas') }}</a>
+{% endif %}
+{% else %}
 <a href="{{ item.url }}#worked">{{ t('Worked example','Ejemplo resuelto') }}</a>
+{% endif %}
 {% for dest, name in [('playground/', t('Playground','Simulador')),('summary/', t('Summary','Resumen')),('practice/', t('Worksheet','Ejercicios')),('transcript/', t('Transcript','Transcripción')),('slides.pdf', t('Slides','Diapositivas')+' PDF')] %}
 <a data-resource="{{ dest }}" href="{{ item.url }}{{ dest }}">{{ name }}</a>{% endfor %}
 </nav>
