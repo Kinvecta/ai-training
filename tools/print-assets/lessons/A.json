@@ -1,0 +1,130 @@
+{
+  "en": {
+    "title": "From an MCP request to a verified change",
+    "takeaway": "An MCP server offers operations to an application. To test a change, follow the arguments, the decision and the saved record. Each step answers a different question.",
+    "concepts": [
+      [
+        "Host, client and server",
+        "The host runs the interface. Its client exchanges protocol messages with the server, which exposes tools, data resources and prompt templates."
+      ],
+      [
+        "Input schema",
+        "The SDK checks the shape of arguments before a tool runs. A valid ID can refer to a missing record. A shared service must also verify the caller’s right to access it."
+      ],
+      [
+        "Elicitation",
+        "The server can request a decision through the client. In this lab, closing a ticket requires both an accepted form and a checked box. The model supplies neither."
+      ]
+    ],
+    "worked": [
+      "A printer still needs a test page",
+      "The technician replaced the toner on TCK-1002. The ticket is open. You decline the close request pending a test print. What should the MCP 2026-07-28 client do?",
+      "Repeat close_ticket with the original arguments, a new JSON-RPC ID and the decline in inputResponses. Echo requestState unchanged if supplied. Expect the call to end after one form. Verify that the printer ticket remains open."
+    ],
+    "caution": "The local test client can answer automatically. A shared service also needs evidence of who approved which change and permission to act on that record.",
+    "rule": "Validate the request, check access to that record and read it again after the decision.",
+    "problems": [
+      [
+        "Identify the missing operation",
+        "A host loads the triage_ticket prompt for TCK-1001, then lists two tools. The model calls the issue urgent. Neither a ticket resource nor a lookup result appears in the trace. How would you verify the priority?",
+        "Separate instructions for finding a fact from a returned field containing it.",
+        "The prompt supplies instructions and the list describes operations. Neither returns the ticket. Request get_ticket for TCK-1001 and check that the structured result has the same ID and priority high. Only then can the report cite the recorded priority."
+      ],
+      [
+        "Test the boundary of a schema",
+        "The lab requires TCK- followed by four digits, an existing ticket and a resolution of 5 to 500 characters. Compare close requests for TCK-102 with “Fixed”, missing TCK-9999 with “Fixed” and open TCK-1002 with “Done”. Which can reach the form?",
+        "Count the characters in each resolution. Treat existence as a separate check.",
+        "None reaches the form. Three digits fail the ID pattern. TCK-9999 and its five-character note pass the schema, but the record is absent. “Done” has only four characters. Use TCK-1002 with “Fixed” as a positive control and expect one form."
+      ],
+      [
+        "Diagnose a repeated question",
+        "A TypeScript client displays a second form after a decline. The second request contains the decline in inputResponses under the expected key. The server asks again whenever acceptedContent returns no payload. Explain the bug and specify a regression test.",
+        "Which distinct user actions can leave the handler without accepted content?",
+        "A decline, a cancellation and no answer can all leave acceptedContent empty. Check inputResponse first and end the call on decline or cancel. Test each response separately on an open ticket. Require one form, a refusal message and an open record in the same process."
+      ],
+      [
+        "Test two independent changes",
+        "A release candidate changes the wording of get_ticket and accidentally returns the printer title for the VPN ticket. A check verifies only that two tool names are present. Design two more checks and say which change each should catch.",
+        "What is visible before the first call? What must you execute to observe the second change?",
+        "Compare the advertised definitions, including descriptions and schemas, with the reviewed copy. This flags the wording change. Call get_ticket on a known TCK-1001 fixture and compare its ID and title with the expected VPN record. A name count misses both defects."
+      ],
+      [
+        "Follow a credential to its audience",
+        "In a proposed shared service, a user presents a valid token issued for the MCP server. The user may read only tickets in team A. A lookup names a team B ticket. Where should the request stop? What credential would an allowed lookup need downstream?",
+        "Separate who the token is for from which record the caller may read.",
+        "The MCP server validates the token and checks team membership against trusted records. Deny access to team B before disclosing its data. For an allowed lookup, use a separate credential issued for the ticket API. The incoming token is intended for the MCP server."
+      ],
+      [
+        "Preserve the meaning of approval",
+        "Ana approves cancellation of booking R17 at 2 p.m., version v4. The studio has already moved it to 4 p.m., version v5. Its HTTP service supports If-Match. Which version should the tool submit? A 412 comes back. Draft the next message after a fresh lookup.",
+        "What exactly did Ana see? Which service can compare versions as part of the change?",
+        "Send If-Match with the original tag “v4”. The booking service rejects the stale change. After confirming v5, say “R17 moved to 4 p.m. I left it in place. Do you want to cancel the new time?” A silent retry with v5 would apply consent to an unseen time."
+      ]
+    ],
+    "method": "Separate the list of available operations from the actual call. Read the result, then decide which state you must verify independently. This lab uses MCP revision 2026-07-28."
+  },
+  "es": {
+    "title": "De la solicitud MCP al cambio comprobado",
+    "takeaway": "Un servidor MCP ofrece operaciones a una aplicación. Para evaluar un cambio, sigue los argumentos, la decisión y el registro guardado. Cada paso responde una pregunta distinta.",
+    "concepts": [
+      [
+        "Host, cliente y servidor",
+        "La aplicación anfitriona administra la interfaz. Su cliente intercambia mensajes con el servidor, que ofrece herramientas, recursos de datos y plantillas de prompts."
+      ],
+      [
+        "Esquema de entrada",
+        "El SDK revisa el formato de los argumentos. Un ID válido puede apuntar a un registro inexistente. Un servicio compartido también debe comprobar el permiso de acceso."
+      ],
+      [
+        "Solicitud de datos",
+        "El servidor puede pedir una decisión a través del cliente. Para cerrar un ticket en el laboratorio hay que aceptar el formulario y marcar la casilla. El modelo no decide."
+      ]
+    ],
+    "worked": [
+      "Falta una impresión de prueba",
+      "Se cambió el tóner y el ticket TCK-1002 sigue abierto. Rechazas el cierre porque falta una impresión de prueba. ¿Qué debe hacer el cliente con MCP 2026-07-28?",
+      "Repite close_ticket con los argumentos originales, un ID de JSON-RPC nuevo y el rechazo en inputResponses. Si recibiste requestState, devuélvelo sin cambios. La llamada debe terminar tras un solo formulario. Verifica que el ticket siga abierto."
+    ],
+    "caution": "El cliente de prueba puede responder en automático. Un servicio compartido necesita verificar quién autorizó qué cambio y con qué permisos sobre ese registro.",
+    "rule": "Valida la solicitud, revisa el permiso sobre ese registro y vuelve a consultarlo después de la decisión.",
+    "problems": [
+      [
+        "Identifica la operación que falta",
+        "La aplicación carga el prompt triage_ticket para TCK-1001 y lista dos herramientas. El modelo dice que el caso es urgente. En la traza no aparece el recurso del ticket ni el resultado de una consulta. ¿Cómo verificarías la prioridad?",
+        "Distingue las instrucciones para buscar el dato del campo que lo contiene.",
+        "El prompt da instrucciones y la lista describe operaciones. Ninguno devuelve el ticket. Pide get_ticket para TCK-1001 y verifica que el resultado estructurado tenga el mismo ID y prioridad high (alta). Así puedes citar la prioridad registrada en el reporte."
+      ],
+      [
+        "Prueba los límites del esquema",
+        "El laboratorio exige TCK- y cuatro dígitos, un ticket existente y una solución de 5 a 500 caracteres. Compara TCK-102 con “Fixed”, TCK-9999 (inexistente) con “Fixed” y TCK-1002 (abierto) con “Done”. ¿Qué solicitudes de cierre llegan al formulario?",
+        "Cuenta los caracteres de cada solución y comprueba por separado si existe el registro.",
+        "Ninguna llega. Tres dígitos incumplen el formato. TCK-9999 y su nota de cinco caracteres pasan la validación, pero el registro no existe. “Done” tiene solo cuatro caracteres. Usa TCK-1002 con “Fixed” como control positivo y espera un formulario."
+      ],
+      [
+        "¿Por qué vuelve a preguntar?",
+        "Tras un rechazo aparece otro formulario en TypeScript. La segunda solicitud incluye el rechazo en inputResponses bajo la clave correcta. El servidor vuelve a preguntar si acceptedContent no devuelve datos. Explica la falla y diseña una prueba de regresión.",
+        "¿Qué decisiones pueden dejar a la función sin contenido aceptado?",
+        "El rechazo, la cancelación y la falta de respuesta pueden dejar vacío acceptedContent. Revisa primero inputResponse y termina ante un rechazo o una cancelación. Prueba ambos casos por separado. Exige un solo formulario, un mensaje de rechazo y el ticket abierto en el mismo proceso."
+      ],
+      [
+        "Detecta dos cambios independientes",
+        "Una versión candidata cambia la descripción de get_ticket y por error devuelve el título de la impresora al consultar el ticket de la VPN. La prueba actual solo verifica que haya dos nombres de herramientas. Diseña dos pruebas más e indica qué detecta cada una.",
+        "¿Qué puedes observar antes de la primera llamada? ¿Qué necesitas ejecutar para ver el otro cambio?",
+        "Compara las definiciones anunciadas con la copia revisada, incluidos los esquemas y las descripciones. Así detectas la nueva redacción. Llama a get_ticket con el caso conocido TCK-1001 y compara su ID y título con los datos esperados de la VPN. Contar nombres pasa por alto ambas fallas."
+      ],
+      [
+        "¿A qué servicio va dirigido el token?",
+        "Un servicio compartido recibe un token válido emitido para el servidor MCP. La persona solo puede leer tickets del equipo A y pide uno del equipo B. ¿Dónde se detiene la petición? ¿Qué credencial haría falta al consultar un ticket permitido en la API de tickets?",
+        "Separa el destinatario del token del permiso para leer un registro concreto.",
+        "El servidor MCP valida el token y verifica la pertenencia al equipo con registros confiables. Deniega el acceso a los datos del equipo B. Si la consulta procede, usa otra credencial emitida para la API de tickets. El token recibido está destinado al servidor MCP."
+      ],
+      [
+        "Conserva el sentido de la autorización",
+        "Ana aprueba cancelar la reservación R17 de las 2 p. m., versión v4. El estudio ya la movió a las 4 p. m., versión v5. Su servicio HTTP admite If-Match. ¿Qué versión debe enviar la herramienta? Recibes un 412. Redacta el mensaje tras volver a consultar.",
+        "¿Qué horario vio Ana? ¿Qué servicio puede verificar la versión al efectuar el cambio?",
+        "Envía If-Match con la etiqueta original “v4”. El servicio rechaza la operación porque la versión cambió. Tras verificar v5, di “R17 pasó a las 4 p. m. Conservé la reservación. ¿Quieres cancelar el nuevo horario?”. Reintentar con v5 aplicaría el permiso a una hora que Ana nunca vio."
+      ]
+    ],
+    "method": "Distingue la lista de operaciones de la llamada que se ejecutó. Lee el resultado y decide qué estado debes verificar por separado. El laboratorio usa MCP 2026-07-28."
+  }
+}
