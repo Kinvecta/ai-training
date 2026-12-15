@@ -1,0 +1,20 @@
+mountStudy(({field,find,all,set,t}) => () => {
+  const time = +field("time").value;
+  const hold = field("pending").checked ? 8 : 0;
+  const next = [8,14,16][+field("estimate").value];
+  const total = 86 + hold + next;
+  const count = [0,20].filter(s => time - s < 60).length;
+  set(".value",time+" s");
+  set("[data-rate]",count+" / 2", count<2);
+  set("[data-budget]","$"+(total/100).toFixed(2)+" / $1", total<=100);
+  find(".time-window i").style.left = ((time-30)/120*100)+"%";
+  all(".time-window b").forEach((b,i)=>b.dataset.good=String(time-i*20<60));
+  all(".meter i")[1].style.width=hold+"%";
+  const attempt = all(".meter i")[2];
+  attempt.style.width = Math.min(next, 14-hold)+"%";
+  attempt.style.background = total > 100 ? "#ff917e" : "var(--gold)";
+  const reasons = [];
+  if (count===2) reasons.push(t("Wait until second 60 for a slot.", "Espera hasta el segundo 60 para liberar un lugar."));
+  if (total>100) reasons.push(t("The budget would be exceeded by ", "Se excedería el presupuesto por ")+"$"+((total-100)/100).toFixed(2)+".");
+  set(".result","86 + "+hold+" + "+next+" = "+total+"¢. "+(reasons.join(" ") || t("Both limits permit the retry. Reserve its cost before sending.","Ambos límites permiten el reintento. Reserva su costo antes del envío.")),!reasons.length);
+});

@@ -57,6 +57,15 @@ async function test(key, lab, es) {
       await field("total").fill("7900");
       break;
     }
+    case "5": {
+      for (const time of [40,59,60,61,80]) for (let i=0;i<3;i++) for (const hold of [false,true]) {
+        await field("time").fill(String(time));
+        await choose("estimate",i);
+        await field("pending").setChecked(hold);
+        assert.equal(await lab.locator(".result").getAttribute("data-good"),String(time>=60 && i!==2 && !hold));
+      }
+      break;
+    }
     default: throw Error("Missing study test for " + key);
   }
 }

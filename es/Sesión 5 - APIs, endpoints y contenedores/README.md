@@ -111,6 +111,8 @@ La ejecución `0412` muestra unos 2,100 tokens de entrada y 400 de salida. Con t
 
 **Revisa el video.** En la solicitud aparece `model-2026-09`, pero el registro de la ejecución `0412` indica `pinned-2026-09`. ¿Serán dos nombres de una misma versión? Consulta a qué versión correspondía cada nombre en la puerta de enlace al momento de la llamada. Mientras tanto, anota la discrepancia y deja la versión pendiente de verificación.
 
+**Dos límites para un reintento.** El contador considera las solicitudes dentro de una ventana de tiempo. El presupuesto cubre toda la ejecución. Esperar puede liberar un lugar, pero no devuelve dinero. Si se agota el tiempo de espera, conserva la reserva hasta aclarar el cobro con el registro de consumo.
+
 ### ¿Hasta dónde puedes llegar con una API?
 
 <!-- chapter 10 stages -->

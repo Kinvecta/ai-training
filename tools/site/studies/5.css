@@ -1,0 +1,7 @@
+.time-window {position:relative;height:42px;margin:7px 0 11px;background:#152942;overflow:hidden;border-radius:5px}
+.time-window i {position:absolute;height:100%;width:50%;background:#153f4a;border-inline:2px solid var(--mint)}
+.time-window b {position:absolute;left:25%;top:50%;translate:-50% -50%;font:650 .8rem var(--mono)}
+.time-window b:last-child {left:41.6667%}
+.time-window b[data-good=false]{color:var(--muted);text-decoration:line-through}
+#retry-window .meter i{flex:none}
+@media(prefers-reduced-motion:no-preference){.time-window i {transition:left .2s}}
