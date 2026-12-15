@@ -1,0 +1,161 @@
+{
+  "nav": [
+    [
+      "request",
+      "API request",
+      "Solicitud a la API"
+    ],
+    [
+      "routes",
+      "Routes",
+      "Rutas"
+    ],
+    [
+      "boundaries",
+      "Container access",
+      "Acceso del contenedor"
+    ],
+    [
+      "controls",
+      "Run controls",
+      "Controles"
+    ]
+  ],
+  "worked": "boundaries",
+  "en": {
+    "title": "Run 0412 · Who approved the summary?",
+    "steps": [
+      [
+        "Input",
+        "analyst-07 · memo.pdf",
+        "The application checks that this analyst may submit the memo through the approved service."
+      ],
+      [
+        "Prompt",
+        "summary v3",
+        "The program loads the reviewed instructions from the library and adds the approved document."
+      ],
+      [
+        "Request",
+        "model-2026-09",
+        "The program sends the request to the configured endpoint with this fictional model version."
+      ],
+      [
+        "Draft",
+        "2.1k in · 0.4k out",
+        "The service returns the draft and token counts, while approval is still pending."
+      ],
+      [
+        "Review",
+        "J. Ortiz · approved",
+        "The reviewer checks the summary against the memo and records the decision under run 0412."
+      ]
+    ],
+    "question": "Which change addresses the problem in this line?",
+    "items": [
+      [
+        "Line 1 · Everyone who receives the script gets the key, even if they never run it.",
+        "Supply the key at launch",
+        "Mask the key in logs",
+        0,
+        "A secrets store can supply the key at run time. Masking logs still leaves a copy in the script. Replace the exposed key."
+      ],
+      [
+        "Line 2 · Two teams use the same script with different authorized endpoints.",
+        "Keep a copy per endpoint",
+        "Load reviewed settings",
+        1,
+        "Both teams can use the same code. Apply each team’s network policy and test its route separately."
+      ],
+      [
+        "Line 3 · The name “latest” now points at an untested model.",
+        "Save the prompt version",
+        "Request the tested release",
+        1,
+        "A saved prompt keeps the instructions stable. Choose an explicit model version where available and test replacements before switching."
+      ],
+      [
+        "Line 4 · Only the renewal clause may leave the organization.",
+        "Extract the clause locally",
+        "Ask for renewal terms only",
+        0,
+        "Filtering the reply comes too late. Send the isolated clause with the reviewed prompt, or stop if the clause cannot be located."
+      ],
+      [
+        "Line 6 · The console feeds a shared log. Only the contract reviewer may see the draft.",
+        "Send the draft to review",
+        "Remove names before printing",
+        0,
+        "Even an unnamed draft can contain protected terms. Record the run ID and review decision separately from the draft."
+      ]
+    ]
+  },
+  "es": {
+    "title": "Ejecución 0412 · ¿Quién aprobó el resumen?",
+    "steps": [
+      [
+        "Entrada",
+        "analyst-07 · memo.pdf",
+        "La aplicación verifica que esta persona tenga permiso de enviar el memorando por el servicio autorizado."
+      ],
+      [
+        "Prompt",
+        "resumen v3",
+        "El programa carga las instrucciones revisadas de la biblioteca y añade el documento autorizado."
+      ],
+      [
+        "Solicitud",
+        "model-2026-09",
+        "El programa envía la solicitud al endpoint configurado con esta versión ficticia del modelo."
+      ],
+      [
+        "Borrador",
+        "2,100 de entrada · 400 de salida",
+        "El servicio devuelve el borrador y el consumo de tokens mientras la aprobación sigue pendiente."
+      ],
+      [
+        "Revisión",
+        "J. Ortiz · aprobado",
+        "J. Ortiz coteja el resumen con el memorando y registra la decisión en la ejecución 0412."
+      ]
+    ],
+    "question": "¿Qué cambio resuelve el problema de esta línea?",
+    "items": [
+      [
+        "Línea 1 · Quien recibe el programa obtiene la llave aunque nunca lo ejecute.",
+        "Entregar la llave al iniciar",
+        "Ocultarla en los registros",
+        0,
+        "Un gestor de secretos puede entregar la llave al iniciar el proceso. Ocultarla en el registro deja una copia en el código. Sustituye la llave expuesta."
+      ],
+      [
+        "Línea 2 · Dos equipos usan el mismo programa con distintos endpoints autorizados.",
+        "Copiar el programa por destino",
+        "Leer la configuración revisada",
+        1,
+        "Ambos equipos pueden usar el mismo código. Aplica la política de red de cada uno y prueba cada ruta por separado."
+      ],
+      [
+        "Línea 3 · El nombre «latest» ahora apunta a un modelo sin probar.",
+        "Guardar la versión del prompt",
+        "Pedir la versión probada",
+        1,
+        "Guardar el prompt conserva las instrucciones. Elige una versión específica del modelo si está disponible y prueba el reemplazo antes de cambiarla."
+      ],
+      [
+        "Línea 4 · Solo la cláusula de renovación puede salir de la organización.",
+        "Extraer la cláusula localmente",
+        "Pedir solo los plazos de renovación",
+        0,
+        "Filtrar la respuesta sería demasiado tarde. Envía la cláusula aislada con el prompt revisado o detén la ejecución si no puedes ubicarla."
+      ],
+      [
+        "Línea 6 · La consola alimenta un registro compartido. Solo quien revisa el contrato puede ver el borrador.",
+        "Pasarlo a revisión",
+        "Imprimirlo sin nombres",
+        0,
+        "El borrador puede contener condiciones confidenciales incluso sin nombres. Registra el identificador de ejecución y la decisión de revisión por separado."
+      ]
+    ]
+  }
+}

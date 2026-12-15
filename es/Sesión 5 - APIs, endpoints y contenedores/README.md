@@ -7,27 +7,78 @@
 
 **Duración:** 7:43 · **Para:** Quienes automatizan · **Versión en aula:** 90 minutos
 
-Un servicio autorizado recibe una nota privada. ¿Cómo pudo pasar si la aplicación solo se conectó a la dirección correcta? Revisa los archivos, los campos y la solicitud de red.
+Cuando un programa llama a un modelo, se convierte en su arnés. Decide qué texto recibe el modelo, a qué servicio se envía y quién puede autorizar la entrega del resultado.
 
 ## Vas a aprender
 
-- Compara tres formas de acceder a un modelo mediante una API, la interfaz que conecta dos programas.
-- Identifica los controles que necesita tu aplicación cuando llama a un modelo.
-- Verifica tanto el destino como los datos que viajan por la red.
+- Reconstruye una llamada al modelo a partir de los datos de entrada y el registro de auditoría.
+- Compara tres vías de acceso a un modelo e identifica qué requiere un cambio de ruta.
+- Explica cómo los permisos de archivos, la política de red y cuatro controles de ejecución limitan al programa.
 
-## La regla de oro
+## ¿Por qué desconfiar de un programa que funciona?
 
-> **Llámalo desde tu código. Deja el endpoint en la configuración. Séllalo en un contenedor.**
+<!-- chapter 3 ownership -->
 
-“Séllalo” describe una meta de diseño. Docker permite conexiones de salida de forma predeterminada. Tu equipo debe limitar el acceso a la red y decidir qué archivos compartir.
+Un equipo comparte con otro departamento una copia de su programa para resumir documentos. La copia incluye una llave vigente, la dirección del servicio anterior y el nombre de un modelo que pronto dejará de estar disponible. Ningún departamento sabe qué instrucciones produjeron el resumen del viernes.
 
-## Ideas clave
+Cada problema tiene una solución distinta. Hay que restringir el acceso a los **secretos** y sustituir los que queden expuestos. Conviene guardar los **parámetros** en una configuración revisada para que los cambios lleguen a todas las copias. El **registro de ejecución** vincula el resultado con la configuración que se usó ese día.
 
-- Tu software se convierte en el arnés (en inglés, harness) que rodea al modelo. Asigna responsables de las instrucciones, el manejo de datos, los registros, las credenciales y la red, la revisión humana y los límites de gasto.
-- Compara la API del proveedor del modelo, el servicio de nube y la plataforma interna. Revisa qué datos admite cada servicio, cuánto tiempo los conserva y qué versiones ofrece. La autorización de la app de chat podría excluir la API.
-- Guarda el endpoint, la dirección del servicio, en una configuración revisada. Al cambiar de proveedor, verifica las credenciales, los campos de la solicitud, los límites y el formato de respuesta. Prueba ambos servicios con los mismos casos.
-- Dale al contenedor solo los archivos necesarios. Si puedes, compártelos en modo de solo lectura. Aplica controles al tráfico de salida y comprueba que se bloquee un destino no autorizado.
-- Entrega las llaves al ejecutar el programa. Registra el identificador de la ejecución, las versiones del prompt y del modelo, el consumo y la decisión de quien revisa. Excluye las llaves y el texto confidencial. Comprueba qué límites de uso y gasto detienen el proceso.
+### Sigue una solicitud desde la biblioteca hasta la revisión
+
+<!-- chapter 4 request -->
+
+Una **interfaz de programación de aplicaciones (API)** define cómo un programa le solicita un servicio a otro. El **endpoint** es la dirección que recibe la solicitud. La autorización para usar una aplicación de chat podría excluir la API del mismo proveedor. Antes de enviar un documento, verifica el servicio, el uso previsto, las condiciones de manejo de datos y el plazo de conservación.
+
+En la grabación, el programa recupera un prompt, agrega un memorando, especifica una versión probada del modelo y envía la solicitud a la dirección configurada. La respuesta llega como borrador. Sigue la ejecución `0412` e identifica dónde termina la labor del modelo.
+
+<!-- figure trace -->
+
+[Reconstruye la solicitud de resumen y su registro de auditoría](https://kinvecta.github.io/ai-training/es/sessions/5/#trace)
+
+### Seis responsabilidades del arnés
+
+<!-- chapter 5 duties -->
+
+Tu equipo puede aprovechar la infraestructura compartida para algunos controles. Identifica quién opera cada uno y qué evidencia puede mostrar.
+
+| Responsabilidad | Cómo revisar la ejecución 0412 |
+|---|---|
+| Instrucciones | Recupera de la biblioteca la versión 3 del prompt de resumen. |
+| Datos | Compara los campos enviados en una prueba con los que se autorizaron para este uso. |
+| Registro | Usa el identificador de ejecución para relacionar a quien hizo la solicitud con el modelo, el consumo y la revisión. |
+| Credenciales y red | Verifica que el proceso haya recibido la llave al ejecutarse y que solo se haya conectado al servicio autorizado. |
+| Revisión | Identifica el borrador preciso que aprobó J. Ortiz. |
+| Costo | Calcula el consumo de la llamada y revisa si alcanza el presupuesto para otra. |
+
+## Elige la ruta antes que el modelo
+
+<!-- chapter 6 routes -->
+
+En el video cambia el endpoint y se conserva el mismo modelo. Al cambiar la ruta también puede cambiar quién tiene a su cargo los datos.
+
+1. **Proveedor del modelo.** La aplicación llama directamente a su API. Consulta las condiciones de la cuenta y las versiones disponibles.
+2. **Servicio en la nube.** La aplicación usa un modelo disponible en tu cuenta de nube. Verifica la región, los permisos y la oferta de modelos en esa región.
+3. **Plataforma interna.** Una puerta de enlace, o *gateway*, dirige las solicitudes. Revisa a qué proveedores puede enviarlas y qué guarda en sus propios registros.
+
+### ¿Cuándo basta con editar una línea?
+
+<!-- chapter 7 settings -->
+
+Guarda el **endpoint** en una configuración revisada. **Fija la versión** del modelo si el servicio lo permite, ya que un nombre como `latest` puede apuntar a otra versión con el tiempo. Mantén **un formato interno de solicitud** y adapta los campos al conectar cada proveedor. Aplica una **lista de destinos permitidos** mediante la política de red.
+
+Cambiar una sola opción funciona cuando ya se autorizó y probó la segunda ruta. Procesa el mismo memorando ficticio por ambas vías. Comprueba la autenticación, los campos que recibió cada servicio, los hechos que presentan ambos borradores y los registros de consumo. Incluso si la solicitud se autentica y se procesa correctamente, aún faltan las otras tres comprobaciones.
+
+## ¿A qué puede acceder un contenedor?
+
+<!-- chapter 8 boundaries -->
+
+Una **imagen de contenedor** reúne el código y las dependencias. Un **contenedor** ejecuta ese código con permisos específicos. En la grabación, la imagen incluye las bibliotecas revisadas, el código y el prompt guardado. Un gestor de secretos proporciona la llave al iniciar el proceso.
+
+Tres decisiones determinan qué información puede salir del equipo.
+
+- **Acceso a archivos.** Un montaje de enlace permite que el contenedor vea un archivo o una carpeta del equipo anfitrión. El modo de solo lectura impide editar el original. El programa aún puede copiar su contenido.
+- **Acceso a la red.** Docker permite conexiones salientes de forma predeterminada. La única salida que muestra el video requiere una política de red que haga cumplir ese límite. Comprueba que la llamada autorizada funcione y que se bloquee una llamada a otro destino de prueba.
+- **Contenido de la solicitud.** Arma la solicitud con los campos autorizados. El servicio recibe lo que la aplicación incluye, incluso cuando el destino es correcto.
 
 ### ¿Qué datos salieron del museo?
 
@@ -41,32 +92,105 @@ Una educadora de un museo pide una cédula de 40 palabras para una obra. El serv
 
 **Corrige primero la exportación.** Arma un registro solo con los tres campos públicos. Agrega a las notas ficticias la marca `SAMPLE-18`. En el entorno de pruebas, revisa la solicitud antes de enviarla. Debe incluir los tres campos y excluir la marca. Si revisaras únicamente la cédula, podrías pasar por alto el envío de datos privados.
 
-## Sigue una solicitud desde el código hasta la revisión
+En un centro de atención telefónica surge el mismo problema. Compara las dos rutas. Si ambos registros ocultan el número de teléfono, ¿qué evidencia te permitiría distinguirlas?
 
-Una persona pega una llave en un programa y otra copia el programa para un segundo departamento. Ahora circula una credencial, hay dos versiones del prompt y nadie sabe cuál produjo el resumen del viernes. Las seis responsabilidades de la grabación te ayudan a reconstruir esa ejecución.
+<!-- figure diagram -->
 
-| Responsabilidad | Evidencia que debes buscar |
-|---|---|
-| Instrucciones | El programa cargó la versión 3 del prompt de resumen revisado desde la biblioteca del equipo. |
-| Datos | La solicitud incluyó solo la parte autorizada del memorando. |
-| Registro | La ejecución `0412` vincula a quien hizo la solicitud con el prompt, el modelo y el consumo. |
-| Credenciales y red | El proceso obtuvo una llave durante la ejecución y usó la ruta autorizada. |
-| Revisión | Una persona identificada comparó el borrador con el memorando y registró su decisión. |
-| Costo | La aplicación comprobó el saldo disponible antes de permitir otra llamada. |
+[Sigue un número telefónico desde la transcripción hasta la API](https://kinvecta.github.io/ai-training/es/sessions/5/#diagram)
 
-El registro de ejemplo muestra unos 2,100 tokens de entrada y 400 de salida. Suman 2,500 tokens. Para estimar el costo, aplica la tarifa del servicio a cada cantidad por separado. Un límite de frecuencia restringe las llamadas por periodo. Un límite de gasto también debe considerar el tamaño y el precio de cada llamada.
+## Cuatro controles para cada ejecución
 
-## ¿Cuándo basta con cambiar una línea?
+<!-- chapter 9 controls -->
 
-En la demostración de 2026 se cambia una opción para dirigir la solicitud al proveedor del modelo, a un servicio de nube o a la plataforma interna. Los identificadores de los modelos son ilustrativos. Compara las condiciones de uso de datos, las versiones disponibles, los precios y las autorizaciones de cada ruta.
+1. **Entrega la llave al iniciar el proceso.** Restringe el acceso al proceso que la necesita. Exclúyela del código, las imágenes, los prompts y los registros.
+2. **Registra la versión probada del modelo.** Antes de cambiarla, prueba el reemplazo con las mismas entradas.
+3. **Conserva un registro de auditoría.** Anota el identificador de ejecución, quién inició la solicitud, la hora, las versiones del prompt y del modelo, el consumo, el resultado y la decisión de quien revisa. Usa referencias protegidas a los documentos y borradores cuando el texto completo pudiera exponer datos privados.
+4. **Aplica los límites antes de la siguiente llamada.** Un límite de frecuencia restringe las solicitudes por periodo. Una alerta de presupuesto informa sobre el gasto. Para controlar el gasto, la aplicación debe reservar fondos suficientes para la llamada o rechazarla.
 
-Conserva un solo formato interno de solicitud. Si un proveedor espera otros campos, adapta los datos al conectarte. Un solo cambio funciona cuando ya probaste la conexión nueva, las credenciales, las reglas de red y el manejo de la respuesta. Procesa el mismo memorando ficticio por ambas rutas y compara los hechos y los registros de consumo.
+La ejecución `0412` muestra unos 2,100 tokens de entrada y 400 de salida. Con tarifas ficticias de 2 y 8 dólares por millón de tokens, respectivamente, el costo estimado es de **(2,100 × 2 + 400 × 8) / 1,000,000 = 0.0074 dólares**. Dos llamadas de 2,500 tokens pueden costar distinto por la diferencia entre las tarifas de entrada y salida.
 
-## Prepara el entorno de práctica de la etapa 2
+**Revisa el video.** En la solicitud aparece `model-2026-09`, pero el registro de la ejecución `0412` indica `pinned-2026-09`. ¿Serán dos nombres de una misma versión? Consulta a qué versión correspondía cada nombre en la puerta de enlace al momento de la llamada. Mientras tanto, anota la discrepancia y deja la versión pendiente de verificación.
 
-Cada grupo empieza con una imagen de contenedor escaneada, dependencias revisadas, una biblioteca pequeña de prompts con pruebas y documentos ficticios. Restringe la red de capacitación y entrega por separado llaves con límites bajos. Verifica el acceso al servicio del modelo y el bloqueo de otros destinos y archivos ajenos a la práctica. Revoca las llaves de capacitación y restablece el entorno entre grupos.
+### ¿Hasta dónde puedes llegar con una API?
 
-Una llamada autorizada corresponde a la etapa 2. Un programa que la repite en un horario fijo con validación y revisión te lleva a la etapa 3 sin delegar al modelo la decisión del siguiente paso.
+<!-- chapter 10 stages -->
+
+El curso empieza con el chat manual en la etapa 1. Un programa que hace una llamada autorizada al modelo llega a la etapa 2. Si programas la llamada, validas el borrador y esperas la revisión, ya tienes un flujo de trabajo de la etapa 3. En la etapa 4, el modelo puede solicitar herramientas. En la etapa 5, un agente puede elegir su siguiente acción y utilizar instrucciones reutilizables llamadas *skills*. Para el resumen semanal basta con las primeras tres etapas.
+
+## La regla de oro
+
+<!-- chapter 11 rule -->
+
+> **Llámalo desde tu código. Deja el endpoint en la configuración. Séllalo en un contenedor.**
+
+“Séllalo” describe una meta de diseño. Revisa los permisos efectivos cada vez que reutilices una imagen escaneada en otro entorno.
+
+## Ejercicio de la grabación
+
+<!-- chapter 12 exercise -->
+
+### A · Encuentra cinco problemas en seis líneas
+
+Solo se permite enviar al modelo la cláusula de renovación de un contrato. La variable `doc` contiene el contrato completo. Lee el pseudocódigo de la diapositiva con una llave ficticia. Identifica las cinco líneas que cambiarías antes de hacer una prueba.
+
+```text
+1  API_KEY = "example-only"
+2  url = "https://api.vendor.example/v1"
+3  model = "latest"
+4  prompt = "Summarize this: " + doc
+5  reply = send(url, API_KEY, model, prompt)
+6  print(reply)
+```
+
+<!-- figure tasks -->
+
+[Revisa las cinco decisiones de diseño y compara las correcciones](https://kinvecta.github.io/ai-training/es/sessions/5/#tasks)
+
+### B · Diseña el servicio semanal de resumen de contratos
+
+Dibuja un contenedor. Señala qué se ejecuta dentro, el único endpoint del modelo que puede contactar, el origen de la llave, los campos del registro y los límites de frecuencia y gasto. Marca dónde se detendría el proceso si faltara la cláusula de renovación.
+
+<details><summary>Compara tu diseño</summary>
+
+Empaqueta el código, las bibliotecas y el prompt revisados. Entrega solo la cláusula autorizada como entrada de solo lectura. Si falla la extracción, pide una revisión antes de llamar al modelo. Entrega una llave de corta duración al inicio y restringe las conexiones salientes a la puerta de enlace autorizada.
+
+Registra quién hizo la solicitud, el identificador de ejecución, la hora, las versiones, el consumo, el resultado y quién revisó. Una política de ejemplo permite dos solicitudes por minuto y un dólar por ejecución. Cuenta los reintentos y reserva el costo máximo estimado de cada solicitud antes de enviarla. Si se agota el tiempo de espera, el cargo final queda por confirmar.
+
+</details>
+
+## Pon a prueba lo aprendido
+
+<!-- chapter 13 check -->
+
+1. ¿Qué seis responsabilidades asume el equipo al sustituir el chat por un programa propio?
+   <details><summary>Respuesta</summary>Gestiona las instrucciones, el manejo de datos, el registro, las credenciales y la red, la revisión y el costo.</details>
+
+2. ¿Qué tres vías pueden llegar al mismo modelo?
+   <details><summary>Respuesta</summary>La API del proveedor, un servicio en la nube y una plataforma interna.</details>
+
+3. ¿Por qué elegir primero la ruta?
+   <details><summary>Respuesta</summary>Determina qué servicio recibe los datos y qué condiciones aplican. Elige un modelo disponible en una ruta autorizada para ese uso.</details>
+
+4. ¿Qué ganas al configurar el endpoint por separado?
+   <details><summary>Respuesta</summary>Un solo cambio revisado puede redirigir a los clientes compatibles. Prueba las credenciales, la correspondencia entre los campos, el manejo de respuestas y la política de red de la nueva ruta.</details>
+
+5. ¿Cómo puede un contenedor con un solo destino y una entrada de solo lectura divulgar el nombre de un donante?
+   <details><summary>Respuesta</summary>El programa puede leer un campo privado y enviarlo a la dirección permitida. Limita la entrada e inspecciona una solicitud de prueba.</details>
+
+6. ¿Qué cuatro controles revisarías para explicar por qué se detuvo el programa después de dos llamadas?
+   <details><summary>Respuesta</summary>Verifica la credencial de ejecución, la versión fijada del modelo, el registro de auditoría y los límites aplicados. El registro debe distinguir entre una credencial rechazada, un límite de gasto y una versión que ya no está disponible.</details>
+
+## ¿Qué cambia cuando se repite la llamada?
+
+<!-- chapter 14 bridge -->
+
+Una solicitud autorizada puede producir un borrador útil. El próximo lunes podría faltar un contrato o aparecer dos veces. La sesión 6 añade un horario, validaciones de entrada, revisión y entrega para poder poner a prueba ese proceso recurrente.
+
+## Entorno de práctica de la etapa 2 para facilitadores
+
+<!-- chapter 15 sandbox -->
+
+Prepara para cada grupo una imagen escaneada, documentos ficticios y una biblioteca de prompts con resultados esperados. Entrega por separado las llaves de capacitación con límites bajos. Prueba las restricciones de archivos y red antes de la clase. Revoca las credenciales y restablece el entorno entre grupos.
 
 ## Términos clave
 
@@ -125,32 +249,6 @@ Lee los eventos en orden. Para cada uno, anota la decisión, el control que inte
 5. **Quedan 0.** El contador impide otra llamada. La persona puede editar a mano. El registro debe mostrar dos solicitudes enviadas y una respuesta recibida. Eso no basta para calcular el cobro final.
 
 </details>
-
-## Pon a prueba lo aprendido
-
-1. ¿Cómo puede una carpeta de solo lectura exponer datos privados?
-
-   <details><summary>Respuesta</summary>El programa puede incluir en la solicitud cualquier campo al que tenga acceso de lectura. Limita los archivos a los que tiene acceso y los campos que envía.</details>
-
-2. ¿Cuáles son tres vías de acceso a un modelo?
-
-   <details><summary>Respuesta</summary>La API del proveedor, un servicio de nube y una plataforma interna.</details>
-
-3. ¿La aprobación del chat incluye la API?
-
-   <details><summary>Respuesta</summary>Verifica que cubra esa API, el tipo de datos y el uso. Los términos y la retención pueden variar.</details>
-
-4. ¿Por qué guardar el endpoint en la configuración?
-
-   <details><summary>Respuesta</summary>Puedes cambiar la dirección sin editar el programa. Otro proveedor podría exigir cambios de código y pruebas.</details>
-
-5. ¿Qué impide que un contenedor llegue a otros servicios?
-
-   <details><summary>Respuesta</summary>Una política de red aplicada. Docker permite conexiones de salida de forma predeterminada.</details>
-
-6. ¿Una alerta detiene la cuarta llamada?
-
-   <details><summary>Respuesta</summary>La alerta avisa. La aplicación o el servicio debe aplicar el límite.</details>
 
 ## Para leer más
 

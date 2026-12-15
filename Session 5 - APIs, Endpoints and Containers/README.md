@@ -7,27 +7,78 @@
 
 **Length:** 6:07 · **For:** Automators · **Classroom version:** 90 minutes
 
-An approved service receives a private note. How can that happen if the application contacted only the right address? Trace the files, fields and network request.
+When a program calls a model, the program becomes its harness. It selects the words the model sees, the service that receives them and the person who can release the result.
 
 ## What you'll learn
 
-- Compare three ways to access a model through an API.
-- Identify the controls your application needs around a model call.
-- Check both the destination and the data that crosses the network.
+- Reconstruct a model call from its inputs and audit record.
+- Compare three routes to a model and identify what a change of route requires.
+- Explain how file access, network policy and four run controls limit a program.
 
-## Rule of thumb
+## Why a working script can be hard to trust
 
-> **Call it from code. Keep the endpoint in config. Seal it in a container.**
+<!-- chapter 3 ownership -->
 
-“Seal it” describes a design goal. Docker enables outgoing connections by default. Your team must restrict network access and decide which files to share.
+A team copies its summary script into a second department. The copy contains a live key, the address of the old service and the name of a model due for retirement. Neither department can say which instructions produced Friday’s summary.
 
-## Key ideas
+Each problem has a different remedy. A **secret** needs controlled access and replacement if exposed. A **setting** belongs in reviewed configuration so a change can reach all the copies. A **run record** ties the result to the exact settings used that day.
 
-- Your software becomes the harness around the model. Assign responsibility for instructions, data handling, logging, credentials and network access, human review and spending limits.
-- Consider the model vendor, a cloud provider or an internal gateway. Check approval for the data, retention terms and available model versions for each service. An approval for the chat app may exclude the API.
-- Keep the endpoint in reviewed configuration. When you change providers, check credentials, request fields, limits and response formats. Run the same sample tasks before switching.
-- Give the container only the files it needs. Share inputs as read-only when possible. Enforce outbound restrictions with network controls and check that an unapproved destination is blocked.
-- Supply keys at run time. Record the run ID, prompt and model versions, usage and review decision. Keep keys and sensitive text out of logs. Set limits on calls and spending, and check which limits actually stop work.
+### Follow a request from the library to the reviewer
+
+<!-- chapter 4 request -->
+
+An **application programming interface (API)** defines how one program asks another for a service. An **endpoint** is the address that receives a request. Approval to use a chat app may exclude its provider’s API. Check the service, use case, data terms and retention policy before sending a document.
+
+In the recording, the program retrieves a saved prompt, adds a memo, specifies a tested model version and sends the request to the configured address. The answer comes back as a draft. Follow run `0412` and identify where the model’s work ends.
+
+<!-- figure trace -->
+
+[Reconstruct the summary request and its audit record](https://kinvecta.github.io/ai-training/sessions/5/#trace)
+
+### Six responsibilities of a harness
+
+<!-- chapter 5 duties -->
+
+Your team may rely on shared infrastructure for some controls. Identify who operates each one and what evidence they can provide.
+
+| Responsibility | How to check run 0412 |
+|---|---|
+| Instructions | Retrieve version 3 of the summary prompt from the library. |
+| Data | Compare the fields sent in a test request with the fields approved for this use. |
+| Logging | Connect the caller, model, usage and review records using the run ID. |
+| Credentials and network | Verify that the process received a key at run time and reached only the approved service. |
+| Review | Match J. Ortiz’s approval to the specific draft reviewed. |
+| Cost | Check how much the call consumed and whether the program can afford another. |
+
+## Choose the route before the model
+
+<!-- chapter 6 routes -->
+
+The video holds the model constant and changes the endpoint. A different route can put a different party in charge of the data.
+
+1. **Model vendor.** The application calls the maker’s API directly. Check the account’s terms and available model versions.
+2. **Cloud service.** The application uses a deployment in your cloud account. Check the region, access roles and models available there.
+3. **Organization gateway.** An internal service routes requests. Check which providers it can choose and what it retains in its own logs.
+
+### When does one edit suffice?
+
+<!-- chapter 7 settings -->
+
+Keep the **endpoint** in reviewed configuration. **Pin the version** to a tested release when available, since a name such as `latest` may change its target. Use **one internal request format**, translating fields at the connection to each provider. Enforce a **list of allowed destinations** through network policy.
+
+Changing one setting works when the second route is already authorized and tested. Run the same fictional memo through both routes. Check authentication, the fields each service received, the facts in both drafts and the usage records. Even a successful authenticated request leaves the other three checks open.
+
+## What a container can reach
+
+<!-- chapter 8 boundaries -->
+
+A **container image** packages code and dependencies. A **container** runs that image with specific permissions. The recording places the reviewed libraries, code and saved prompt inside the image. A secrets store supplies a key at run time.
+
+Three different decisions determine what can leave the machine.
+
+- **File access.** A bind mount makes a host file or folder visible to the container. A read-only mount protects the original from edits. The program can still copy its contents.
+- **Network access.** Docker normally allows outgoing connections. The single exit shown in the video requires an enforced network policy. Test that the approved call succeeds and a call to an unrelated test destination fails.
+- **Request contents.** Build the request from approved fields. The service receives whatever your application includes, even when the destination is correct.
 
 ### What left the museum?
 
@@ -41,32 +92,105 @@ A museum educator asks for a 40-word label. The model service is approved for pu
 
 **Fix the export first.** Build a new record from just the three public fields. Test with a fictional note containing `SAMPLE-18`. Inspect the outgoing request in the test environment. It should contain all three fields and no marker. Checking the label alone could miss the disclosure.
 
-## Follow one request from code to review
+The same distinction matters in a call center. Compare the two paths below. If both logs hide the phone number, what evidence would distinguish them?
 
-A developer pastes a key into a script. Another person copies the script for a second department. Now a credential is circulating, two versions of the prompt exist and nobody knows which produced last Friday’s summary. The recording’s six responsibilities give you a way to reconstruct that run.
+<!-- figure diagram -->
 
-| Responsibility | Evidence to look for |
-|---|---|
-| Instructions | The program loaded the reviewed summary prompt, version 3, from the team library. |
-| Data | The request included only the approved portion of the memo. |
-| Logging | Run `0412` connects the caller, prompt, model and usage records. |
-| Credentials and network | The process obtained a key at run time and used the approved route. |
-| Review | A named reviewer compared the returned draft with the memo and recorded a decision. |
-| Cost | The application checked the remaining allowance before permitting another call. |
+[Track a callback number from the transcript to the API](https://kinvecta.github.io/ai-training/sessions/5/#diagram)
 
-The sample log shows about 2,100 input tokens and 400 output tokens. That adds up to 2,500 tokens. To estimate cost, price the two counts separately under the service’s terms. A rate limit restricts calls over time. A spending limit must also account for the size and price of each call.
+## Four controls for each run
 
-## When can you switch with one edit?
+<!-- chapter 9 controls -->
 
-The 2026 demonstration changes a setting to route a request directly to the model vendor, through a cloud account or through the organization’s gateway. Its model identifiers are illustrative. Compare each route’s data terms, available versions, pricing and approvals before choosing.
+1. **Supply the key at run time.** Restrict access to the process that needs it. Keep it out of source files, images, prompts and logs.
+2. **Record the tested model version.** Test a replacement on the same inputs before you switch.
+3. **Keep an audit record.** Record the run ID, caller, time, prompt and model versions, usage, outcome and review decision. Use protected references to documents and drafts when raw text would expose private data.
+4. **Enforce limits before the next call.** A rate limit bounds requests per period. A budget alert tells someone about spending. To stop work, the app must check and reserve enough budget for a call or decline it.
 
-Keep one internal request format. If a provider expects different fields, translate them at the point of connection. One edit works only after the new connection, credentials, network rules and response handling have been tested. Run the same fictional memo through both routes and compare the facts and usage records.
+Run `0412` shows roughly 2,100 input tokens and 400 output tokens. With illustrative prices of $2 and $8 per million tokens respectively, the estimate is **(2,100 × 2 + 400 × 8) / 1,000,000 = $0.0074**. Identical totals of 2,500 tokens can cost different amounts because the input and output rates differ.
 
-## Prepare the Stage 2 practice environment
+**Audit the recording.** The request diagram labels the model `model-2026-09`, while the run record for `0412` shows `pinned-2026-09`. Could both names refer to one version? Look up the gateway’s version mapping at the time of the call. Until you have it, record the discrepancy and leave the version unverified.
 
-Start each group with a scanned container image, reviewed dependencies, a small prompt library with tests and fictional documents. Restrict the training network and issue low-limit keys separately. Verify that the model endpoint works, unrelated destinations are blocked and unrelated host files are unavailable. Revoke training keys and reset the environment between groups.
+### How far can you go with an API?
 
-One approved call is Stage 2. A script that repeats it on a schedule with checks and review can take you to Stage 3 without giving the model control over the next step.
+<!-- chapter 10 stages -->
+
+The course starts with manual chat at stage 1. A program making one approved model call reaches stage 2. Scheduling that call, checking the draft and waiting for review gives you a stage 3 workflow. Stage 4 adds model requests for tools. At stage 5 an agent can choose its next action and draw on reusable skills. The weekly summary needs only the first three stages.
+
+## Rule of thumb
+
+<!-- chapter 11 rule -->
+
+> **Call it from code. Keep the endpoint in config. Seal it in a container.**
+
+“Seal it” is a design goal. Check the deployed permissions every time you reuse a scanned image in a new environment.
+
+## Exercise from the recording
+
+<!-- chapter 12 exercise -->
+
+### A · Find five problems in six lines
+
+Only the renewal clause of a contract may go to the model. The variable `doc` contains the whole contract. Read the pseudocode from the slide with a fictional key. Identify the five lines you would change before running a test.
+
+```text
+1  API_KEY = "example-only"
+2  url = "https://api.vendor.example/v1"
+3  model = "latest"
+4  prompt = "Summarize this: " + doc
+5  reply = send(url, API_KEY, model, prompt)
+6  print(reply)
+```
+
+<!-- figure tasks -->
+
+[Review the five design decisions and compare fixes](https://kinvecta.github.io/ai-training/sessions/5/#tasks)
+
+### B · Specify the weekly contract service
+
+Sketch a container. Label what runs inside, its sole permitted model endpoint, the source of the key, the audit fields and the rate and cost limits. Then mark where a missing renewal clause would interrupt the run.
+
+<details><summary>Compare your design</summary>
+
+Package the reviewed code, libraries and prompt. Provide only the approved clause as read-only input. If extraction fails, stop for a person before any model call. Supply a short-lived key at launch and restrict outbound traffic to the approved gateway.
+
+Log the caller, run ID, timestamp, versions, usage, outcome and reviewer. An illustrative policy allows two requests per minute and $1 per run. Count retries and reserve the maximum estimated cost of each request before sending. A timeout leaves the final charge uncertain.
+
+</details>
+
+## Check your understanding
+
+<!-- chapter 13 check -->
+
+1. Which six jobs must the team cover when it replaces a chat app with its own program?
+   <details><summary>Answer</summary>Manage instructions, data handling, logging, credentials and network access, review and cost.</details>
+
+2. Which three routes might reach the same model?
+   <details><summary>Answer</summary>The vendor’s API, a cloud deployment and an organization gateway.</details>
+
+3. Why choose the route first?
+   <details><summary>Answer</summary>It determines which service receives the data and which terms apply. Choose a model available through a route approved for that use.</details>
+
+4. What does configuring the endpoint separately buy you?
+   <details><summary>Answer</summary>One reviewed setting can redirect compatible clients. Test credentials, field mappings, response handling and network policy for the new route.</details>
+
+5. How can a container with one allowed endpoint and a read-only input still disclose a donor’s name?
+   <details><summary>Answer</summary>The program can read a private field and send it to the permitted address. Limit the input and inspect a test request.</details>
+
+6. Which four controls would let you explain why the application stopped after two calls?
+   <details><summary>Answer</summary>Check the runtime credential, pinned model version, audit log and enforced limits. The log should distinguish a denied credential from a budget decision or an unavailable version.</details>
+
+## What changes when the call repeats?
+
+<!-- chapter 14 bridge -->
+
+A single approved request can produce a useful draft. Next Monday, one contract may be missing or arrive twice. Session 6 adds a schedule, input checks, review and delivery to make that recurring work testable.
+
+## A stage 2 practice environment for facilitators
+
+<!-- chapter 15 sandbox -->
+
+Start each group with a scanned image, fictional documents and a library of prompts with expected results. Issue separate low-limit training keys. Test file and network restrictions before class. Revoke the credentials and reset the environment between groups.
 
 ## Key terms
 
@@ -125,32 +249,6 @@ Read these events in order. For each, record the decision, the control responsib
 5. **0 left.** The counter prevents another call. The reviewer can edit by hand. The log should show two requests sent and one reply received. It cannot establish the final bill.
 
 </details>
-
-## Check your understanding
-
-1. How can a read-only folder still expose private data?
-
-   <details><summary>Answer</summary>The program can copy readable fields into a request. Limit the files it sees and the fields it sends.</details>
-
-2. Name three possible routes to a model.
-
-   <details><summary>Answer</summary>The vendor API, a cloud provider and an internal gateway.</details>
-
-3. Can you use an API because the chat app was approved?
-
-   <details><summary>Answer</summary>Check the approval for that API, data type and use. Terms and retention may differ.</details>
-
-4. Why keep the endpoint in configuration?
-
-   <details><summary>Answer</summary>You can change the address without editing application code. A new provider may still require code changes and testing.</details>
-
-5. What stops a container from reaching other services?
-
-   <details><summary>Answer</summary>An enforced network policy. Docker permits outbound connections by default.</details>
-
-6. Will an alert stop a fourth call?
-
-   <details><summary>Answer</summary>An alert only notifies someone. The application or service must enforce the limit.</details>
 
 ## Further reading
 
