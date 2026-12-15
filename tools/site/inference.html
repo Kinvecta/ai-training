@@ -2,6 +2,12 @@
 <section class="inquiry" aria-labelledby="{{ anchor }}-task">
   <div class="task-heading" id="{{ anchor }}-task">{{ t('Analysis','Análisis') }} · {{ lab.topic }}</div>
   <p class="prompt">{% if anchor=='cost' %}{{ t('Two readers extract invoice IDs. A digital error costs $1 to correct. Set the cost of correcting a scan to $3. At what share of scans do the readers have the same expected cost?', 'Dos lectores extraen folios de facturas. Corregir un error digital cuesta $1. Fija en $3 el costo de corregir un error de escaneo. ¿Con qué porcentaje de facturas escaneadas se igualan los costos esperados?') }}{% else %}{{ lab.question }}{% endif %}</p>
+  {% if anchor=='cost' %}
+  <div class="price-note" role="status" hidden>
+    {{ t('The chart uses a different scan price. This question assumes $3 per scan error.', 'La gráfica usa otro costo. Esta pregunta supone $3 por error de escaneo.') }}
+    <button type="button">{{ t('Set chart to $3','Usar $3 en la gráfica') }}</button>
+  </div>
+  {% endif %}
   <form hidden>
     <fieldset>
       <legend class="sr-only">{{ t('Select a conclusion','Elige una conclusión') }}</legend>

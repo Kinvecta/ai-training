@@ -1,3 +1,5 @@
+.sample-study .price-note {color:var(--gold);font-size:.94rem;margin:8px 0}
+.sample-study .price-note button {display:block;margin:8px 0}
 .risk-plot {
   --a:#51e5b1;
   --b:#84c6ff;

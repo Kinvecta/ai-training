@@ -14,7 +14,7 @@ async function assess(page) {
     for (const i of [0, 1, 2]) {
       await task.locator("label").nth(i).click();
       assert.equal(await task.locator("[data-valid]:visible").count(), 0);
-      await task.locator("button").click();
+      await task.locator('button[type="submit"]').click();
       assert.ok(await responses.nth(i).isVisible());
       assert.ok((await responses.nth(i).innerText()).length > 30);
       if ((await responses.nth(i).getAttribute("data-valid")) === "1") {
@@ -43,6 +43,14 @@ async function assess(page) {
       const base = root + lang;
       await page.goto(base + query);
       await page.locator("#risk-scan:enabled").waitFor();
+      const price = page.locator('.risk-price input[value="3"]');
+      assert.ok(await price.isChecked());
+      await page.locator("#risk-scan").fill("10");
+      assert.deepEqual(await page.locator("[data-cost]").allTextContents(), ["$15.00", "$15.00"]);
+      await page.locator('.risk-price input[value="1"]').check();
+      await page.locator(".price-note button").click();
+      assert.ok(await price.isChecked());
+      assert.ok(await page.locator(".price-note").isHidden());
       await page.evaluate(() => {
         const slider = document.getElementById("risk-scan");
         for (const price of [1, 2, 3]) {

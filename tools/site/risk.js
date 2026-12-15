@@ -3,6 +3,12 @@
   if (!root) return;
   const find = selector => root.querySelector(selector);
   const slider = find("#risk-scan");
+  const reminder = document.querySelector(".sample-study .price-note");
+  const fixedPrice = find('.risk-price input[value="3"]');
+  reminder.querySelector("button").onclick = () => {
+    fixedPrice.click();
+    fixedPrice.focus();
+  };
   const chart = find(".risk-chart");
   const ticks = root.querySelectorAll("[data-tick]");
   const percent = document.documentElement.lang.startsWith("es") ? " %" : "%";
@@ -14,6 +20,7 @@
   function draw() {
     const scans = Number(slider.value);
     const price = Number(find(".risk-price input:checked").value);
+    reminder.hidden = price === 3;
     const ceiling = 40 * price;
     root.style.setProperty("--share", scans + "%");
     find("[data-share]").textContent = scans + percent;
