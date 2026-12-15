@@ -54,7 +54,8 @@ for (const host of document.querySelectorAll("[data-replay]")) {
           "En este equipo ficticio, cada respuesta tomaba 12 minutos. Suma el tiempo de revisión a 3 minutos de redacción. Compara diez respuestas de igual calidad sin incluir la preparación.",
         );
   const unit = tokens ? "tokens" : scores ? t("correct", "aciertos") : "min";
-  const measure = v => fmt(v) + " " + (scores && v === 1 ? t("correct","acierto") : unit);
+  const measure = (v) =>
+    fmt(v) + " " + (scores && v === 1 ? t("correct", "acierto") : unit);
   function takeaway() {
     if (tokens) {
       const delta = Number(slider.value) - 300;
@@ -132,18 +133,19 @@ for (const host of document.querySelectorAll("[data-replay]")) {
   const label = (i, n) => {
     const total = val(i, n);
     if (tokens)
-      return (
-        fmt(Math.abs(total - limit)) +
-        (total > limit ? t(" over", " de más") : t(" left", " libres"))
-      );
+      return total === limit
+        ? t("Exact fit", "Justo")
+        : fmt(Math.abs(total - limit)) +
+            (total > limit ? t(" over", " de más") : t(" left", " libres"));
     if (scores)
       return n >= urgent && misses[i].includes(urgent)
         ? t("Missed #", "Falló el ") + urgent
-        : n === 10
-          ? total >= 8
+        : n - total > 2
+          ? t("Below 8", "Menos de 8")
+          : n === count
             ? t("Pass", "Aprobado")
-            : t("Hold", "En espera")
-          : t("In progress", "En curso");
+            : t("In progress", "En curso");
+    if (!n) return t("Ready", "Listo");
     return total === 12 * n
       ? i === 0
         ? t("Baseline", "Referencia")
@@ -190,11 +192,15 @@ for (const host of document.querySelectorAll("[data-replay]")) {
       <div class="replay-buttons">
         ${button("back", "←", t("Back one step", "Retroceder un paso"))}
         <button class="play" data-action="play"></button>
-        ${button("step", "→", t("Forward one step", "Avanzar un paso"))}
-        ${button("end", "▶│", t("Skip to end", "Ir al final"))}
+        ${button("step", t("Step →", "Paso →"), t("Forward one step", "Avanzar un paso"))}
+        ${button("end", t("End", "Fin"), t("Skip to end", "Ir al final"))}
         ${button("reset", "↺", t("Reset settings", "Reiniciar ajustes"))}
         <select aria-label="${t("Playback speed", "Velocidad de reproducción")}"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
       </div>
+    </div>
+    <div class="focus-step">
+      ${button("inspect", "")}
+      <div><p class="insight"></p><p class="equation" role="status"></p></div>
     </div>
     <div class="budget-key">${key.map((k) => `<span>${k}</span>`).join("")}</div>
     <div class="plot">
@@ -202,7 +208,7 @@ for (const host of document.querySelectorAll("[data-replay]")) {
       <div class="tracks">${names
         .map(
           (name, i) => `<div style="--track:${colors[i]}">
-        <div class="reading"><strong>${name}</strong><b></b><span></span></div>
+        <div class="metric"><strong>${name}</strong><b></b><span></span></div>
         <div class="lane" aria-hidden="true">${
           scores
             ? steps
@@ -214,7 +220,6 @@ for (const host of document.querySelectorAll("[data-replay]")) {
         )
         .join("")}</div>
     </div>
-    <p class="equation" role="status"></p>
     <div class="takeaway" hidden><p></p>${button("challenge", prompt)}</div>
     <details><summary>${t("All steps as a table", "Ver la tabla de pasos")}</summary><div class="table-wrap" tabindex="0"></div></details>
   </div>`;
@@ -227,6 +232,129 @@ for (const host of document.querySelectorAll("[data-replay]")) {
   const rows = Array.from(host.querySelectorAll(".tracks > div"));
   let step = 0,
     timer = 0;
+  const inspect = find('[data-action="inspect"]');
+  const insight = find(".insight");
+  const speedMs = () => 1500 / Number(speed.value);
+  const milestone = () => {
+    if (scores) return urgent;
+    if (tokens)
+      return Math.min(count, Math.floor(2400 / Number(slider.value)) + 1);
+    return 1;
+  };
+
+  // Explain each moving comparison at its own scale, including the initial state.
+  function explain(n) {
+    const tick = milestone();
+    inspect.textContent = scores
+      ? n === urgent
+        ? t("Before the ticket", "Antes del ticket")
+        : t("Inspect #", "Revisar el ") + urgent
+      : tokens
+        ? n === tick
+          ? Number(slider.value) === 300
+            ? t("Try 310", "Probar 310")
+            : t("Fit exactly", "Ajustar al límite")
+          : t("Inspect chunk ", "Ver fragmento ") + tick
+        : Number(slider.value) === 9
+          ? t("Try 6 min", "Probar 6 min")
+          : t("Try 9 min", "Probar 9 min");
+    if (!scores && n === count && n === tick)
+      inspect.textContent = t("Before the last chunk", "Antes del último");
+    if (!scores && !tokens && n === count)
+      inspect.textContent = t("One reply", "Una respuesta");
+    inspect.setAttribute("aria-label", inspect.textContent);
+    inspect.title = inspect.textContent;
+    if (scores) {
+      if (n < urgent)
+        return t(
+          "Watch A and B on the starred ticket. Just one urgent miss rules a model out.",
+          "Compara A y B en el ticket con estrella. Un solo error urgente descarta al modelo.",
+        );
+      if (n === urgent)
+        return misses[1].includes(urgent)
+          ? t(
+              "B missed the urgent ticket. Even a perfect finish cannot make B eligible.",
+              "B falló en el ticket urgente. Aunque acierte en el resto, B queda descartado.",
+            )
+          : misses[0].includes(urgent)
+            ? t(
+                "A missed the urgent ticket. Check B’s total against the threshold of eight.",
+                "A falló en el ticket urgente. Compara los aciertos de B con la meta de ocho.",
+              )
+            : t(
+                "A and B both got the urgent ticket right. Now check their totals.",
+                "A y B acertaron en el ticket urgente. Revisa sus totales.",
+              );
+      const needed = Math.max(0, 8 - val(4, n));
+      if (misses[4].includes(urgent))
+        return t(
+          "Your model missed the urgent ticket. The overall score cannot reverse that result.",
+          "Tu modelo falló en el ticket urgente. El puntaje total no cambia esa decisión.",
+        );
+      if (needed > count - n)
+        return t(
+          "Your model cleared the urgent ticket but can no longer reach eight correct.",
+          "Tu modelo acertó en el urgente pero ya no puede alcanzar ocho aciertos.",
+        );
+      return needed
+        ? t(
+            `Your model needs ${needed} more. Tickets left · ${count - n}.`,
+            `Aciertos necesarios · ${needed}. Tickets restantes · ${count - n}.`,
+          )
+        : t(
+            "Your model met both requirements on this test set.",
+            "Tu modelo cumplió los dos requisitos en esta prueba.",
+          );
+    }
+    if (tokens) {
+      const delta = limit - val(4, n);
+      const rate = Number(slider.value);
+      if (!n)
+        return t(
+          `After the reply and instructions, 2,400 tokens remain. Eight chunks need ${fmt(count * rate)}.`,
+          `Tras reservar respuesta e instrucciones quedan 2,400 tokens. Ocho fragmentos requieren ${fmt(count * rate)}.`,
+        );
+      if (delta < 0)
+        return t(
+          `Chunk ${tick} is the first that crosses the limit. The striped part exceeds the window.`,
+          `El fragmento ${tick} es el primero que rebasa el límite. Las franjas indican el exceso.`,
+        );
+      if (n < count && delta < rate)
+        return t(
+          `Another ${rate} tokens would put you ${fmt(rate - delta)} over the limit.`,
+          `Otros ${rate} tokens rebasarían el límite por ${fmt(rate - delta)}.`,
+        );
+      if (n === count)
+        return delta === 0
+          ? t(
+              "Eight chunks fill the window with the reply still reserved.",
+              "Los ocho fragmentos llenan la ventana y conservan la reserva para la respuesta.",
+            )
+          : t(
+              "All eight fit. You can increase the chunk size and run again.",
+              "Los ocho caben. Prueba con fragmentos más grandes.",
+            );
+      return t(
+        `${fmt(delta)} tokens remain. The next chunk needs ${rate}.`,
+        `Quedan ${fmt(delta)} tokens. El siguiente fragmento necesita ${rate}.`,
+      );
+    }
+    const cost = Number(slider.value) + 3;
+    if (!n)
+      return t(
+        `Start with one reply at ${cost} min. The pale tracks show the ten-reply totals.`,
+        `Empieza con una respuesta de ${cost} min. Las franjas tenues proyectan los totales de diez respuestas.`,
+      );
+    if (cost !== 12)
+      return t(
+        `The dashed line marks ${12 * n} min at the old pace. You ${cost < 12 ? "save" : "lose"} ${Math.abs(12 - cost)} min per reply.`,
+        `La línea punteada marca ${12 * n} min al ritmo anterior. ${cost < 12 ? "Ahorras" : "Pierdes"} ${Math.abs(12 - cost)} min por respuesta.`,
+      );
+    return t(
+      "Three minutes to draft and nine to review match the old pace.",
+      "Tres minutos para redactar y nueve para revisar igualan el ritmo anterior.",
+    );
+  }
 
   // The scale stays fixed while learners compare different settings.
   function ruler() {
@@ -258,8 +386,8 @@ for (const host of document.querySelectorAll("[data-replay]")) {
     if (slider) find(".dials b").textContent = slider.value;
     rows.forEach((row, i) => {
       if (scores) return;
-      row.style.setProperty("--forecast", percent(val(i, count)));
       const rate = val(i, 1) - val(i, 0);
+      row.style.setProperty("--forecast", percent(val(i, count)));
       const piece = (value, color) =>
         `<i style="width:${percent(value)};background:${color}"></i>`;
       const segment = tokens
@@ -284,6 +412,8 @@ for (const host of document.querySelectorAll("[data-replay]")) {
       stepLabel + " " + n + " / " + count,
     );
     find(".timeline b").textContent = timeline.getAttribute("aria-valuetext");
+    timeline.style.setProperty("--complete", (100 * n) / count + "%");
+    timeline.style.setProperty("--stride", 100 / count + "%");
     play.textContent = timer
       ? t("Ⅱ Pause", "Ⅱ Pausa")
       : n === count
@@ -294,6 +424,22 @@ for (const host of document.querySelectorAll("[data-replay]")) {
     ).disabled = n === count;
     find('[data-action="back"]').disabled = n === 0;
     plot.classList.toggle("ready", n === 0);
+    find(".scope").style.setProperty(
+      "--motion-time",
+      (timer ? Math.min(speedMs() * 0.53, 840) : 260) + "ms",
+    );
+    find(".scope").classList.toggle("running", !!timer);
+    const rowSet = host.querySelectorAll("tbody tr");
+    rowSet.forEach((tr, i) => tr.classList.toggle("current-step", n === i));
+    insight.textContent = explain(n);
+    inspect.classList.toggle(
+      "at-limit",
+      scores
+        ? n === urgent
+        : tokens
+          ? n === milestone()
+          : Number(slider.value) === 9,
+    );
     rows.forEach((row, i) => {
       const v = val(i, n);
       row.querySelector("b").textContent = measure(v);
@@ -313,13 +459,23 @@ for (const host of document.querySelectorAll("[data-replay]")) {
           const hit = !misses[i].includes(j + 1);
           cell.textContent = seen ? (hit ? "✓" : "×") : "";
           cell.dataset.state = seen ? (hit ? "hit" : "miss") : "";
+          cell.classList.toggle("just-read", j + 1 === n);
         });
       } else {
         row.style.setProperty("--pos", percent(v));
         row.style.setProperty("--boundary", percent(tokens ? limit : 12 * n));
-        if (tokens && i === 4)
+        if (i === 4)
           row.querySelector("strong").textContent =
-            names[i] + " · " + slider.value;
+            names[i] + " · " + (tokens ? slider.value : "3 + " + slider.value);
+        row.classList.toggle("crossed", tokens && v > limit);
+        if (!tokens) {
+          row.style.setProperty("--gap-from", percent(Math.min(v, 12 * n)));
+          row.style.setProperty("--gap-size", percent(Math.abs(v - 12 * n)));
+          row.style.setProperty(
+            "--gap-color",
+            v > 12 * n ? "#ff9589" : "#51e2bf",
+          );
+        }
       }
     });
     const v = val(4, n);
@@ -328,24 +484,13 @@ for (const host of document.querySelectorAll("[data-replay]")) {
       : scores
         ? `${n} − ${n - v}`
         : `(3 + ${slider.value}) × ${n}`;
-    const message =
-      n === 0
-        ? tokens
-          ? t(
-              "Start with 1,600 reserved. Watch the dashed line at 4,000.",
-              "Empieza con 1,600 reservados. Observa la línea de 4,000.",
-            )
-          : scores
-            ? t(
-                `Compare A and B when ticket ${urgent} arrives.`,
-                `Compara A y B cuando llegue el ticket ${urgent}.`,
-              )
-            : t(
-                "The dashed line follows the old 12-minute pace.",
-                "La línea punteada sigue el ritmo anterior de 12 minutos.",
-              )
-        : `${expression} = ${measure(v)} · ${label(4, n)}.`;
-    find(".equation").textContent = message;
+    find(".equation").textContent =
+      n === 0 && scores
+        ? t(
+            `Misses selected · ${misses[4].length}   Target · 8/10`,
+            `Errores marcados · ${misses[4].length}   Meta · 8/10`,
+          )
+        : `${names[4]} · ${expression} = ${measure(v)} · ${label(4, n)}.`;
     find(".takeaway").hidden = n !== count;
     if (n === count) find(".takeaway p").textContent = takeaway();
     find('[data-action="challenge"]').hidden = scores
@@ -353,12 +498,20 @@ for (const host of document.querySelectorAll("[data-replay]")) {
       : +slider.value === (tokens ? 310 : 9);
   }
   function pause() {
-    clearInterval(timer);
+    clearTimeout(timer);
     timer = 0;
   }
-  function schedule() {
+  function schedule(position = step) {
     pause();
-    timer = setInterval(() => move(step + 1), 1500 / Number(speed.value));
+    timer = setTimeout(
+      () => {
+        const next = step + 1;
+        // Allow an extra beat to read the decision point without slowing every step.
+        if (next < count) schedule(next);
+        move(next);
+      },
+      speedMs() * (position === milestone() && (tokens || scores) ? 1.55 : 1),
+    );
   }
   function move(n) {
     step = Math.min(count, Math.max(0, n));
@@ -376,6 +529,7 @@ for (const host of document.querySelectorAll("[data-replay]")) {
   host.addEventListener("input", (e) => {
     if (e.target === speed) {
       if (timer) schedule();
+      draw();
       return;
     }
     pause();
@@ -399,11 +553,25 @@ for (const host of document.querySelectorAll("[data-replay]")) {
         void plot.offsetWidth;
         plot.classList.remove("rewind");
       }
-      schedule();
+      schedule(step + 1);
       move(step + 1);
-      const buttons = find(".transport");
-      if (find(".equation").getBoundingClientRect().bottom > innerHeight)
-        buttons.scrollIntoView({ block: "start", behavior: "instant" });
+      // Keep the pause control under the pointer throughout playback.
+      const transport = find(".transport").getBoundingClientRect();
+      if (transport.top < 0 || transport.bottom > innerHeight)
+        find(".transport").scrollIntoView({
+          block: "nearest",
+          behavior: "instant",
+        });
+    } else if (action === "inspect") {
+      if (scores) move(step === urgent ? urgent - 1 : urgent);
+      else if (tokens && step === count && step === milestone()) move(step - 1);
+      else if (!tokens && step === count) move(1);
+      else if (tokens && step !== milestone()) move(milestone());
+      else {
+        slider.value = tokens ? 300 : Number(slider.value) === 9 ? 6 : 9;
+        readSettings();
+        move(tokens ? count : Math.max(1, step));
+      }
     } else if (action === "reset" || action === "challenge") {
       const reset = action === "reset";
       if (slider) slider.value = reset ? slider.defaultValue : tokens ? 310 : 9;
