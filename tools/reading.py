@@ -30,7 +30,7 @@ def illustrate(html, lesson, env, t, es):
                 href=f"https://youtu.be/{lesson['video']}?t={60 * m + s}",
                 attrs={"aria-label": t("Play", "Reproducir") + f" {time} · {title}"},
             )
-            link.string = "▶ " + time
+            link.string = "▶ " + time + " ↗"
             cue.append(link)
             wrap.append(cue)
             marker.extract()
@@ -47,6 +47,16 @@ def illustrate(html, lesson, env, t, es):
                 "films/1.html" if case else f"lesson1/{name}.html"
             )
             assets[name] = template.render(lesson=lesson, t=t, es=es, reading_case=name)
+    for link in doc.select(".video-cue a, .chapters li > a:first-child"):
+        seconds = link["href"].split("?t=")[-1]
+        link["href"] = f"https://www.youtube.com/watch?v={lesson['video']}&t={seconds}"
+        link["target"] = "_blank"
+        link["rel"] = "noopener"
+        link["title"] = t(
+            "Watch on YouTube in a new tab", "Ver en YouTube en otra pestaña"
+        )
+        if link.get("aria-label"):
+            link["aria-label"] += " · " + link["title"]
     for table in doc.select("table"):
         labels = [th.get_text(strip=True) for th in table.select("th")]
         for row in table.select("tbody tr"):

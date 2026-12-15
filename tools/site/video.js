@@ -64,7 +64,7 @@
     if (facade) {
       const fallback = article.querySelector(".film-links a");
       youtube(fallback, link.href, stamp);
-      selector.value = String(seconds);
+      if (!chapters[0]?.target) selector.value = String(seconds);
     }
     const src = new URL("https://www.youtube-nocookie.com/embed/" + id);
     src.search = new URLSearchParams({autoplay: "1", rel: "0", playsinline: "1", start: seconds});
@@ -86,7 +86,7 @@
       if (normalClick(e) && play(link)) e.preventDefault();
     });
   }
-  for (const link of moments) enhance(link);
+  for (const link of moments) if (!link.target) enhance(link);
   if (facade) enhance(facade.querySelector(".yt-link"));
   if (chapters.length && facade) {
     const controls = document.createElement("div");
@@ -96,14 +96,30 @@
       const row = link.parentElement.cloneNode(true);
       row.querySelector(".read-clip")?.remove();
       const text = row.textContent.trim();
-      link.setAttribute("aria-label", t("Play from ", "Reproducir desde ") + text);
+      link.setAttribute("aria-label", t("Play from ", "Reproducir desde ") + text + (link.title ? " · " + link.title : ""));
       selector.add(new Option(text, String(startTime(link))));
     }
-    const button = document.createElement("button");
-    button.type = "button";
-    button.textContent = t("▶ Play chapter", "▶ Ver capítulo");
-    button.onclick = () => play(chapters[selector.selectedIndex]);
-    controls.append(selector, button);
+    if (chapters[0].target === "_blank") {
+      // Use a native link so a chapter can open without losing the reading.
+      const jump = document.createElement("a");
+      jump.target = "_blank";
+      jump.rel = "noopener";
+      jump.textContent = "▶ YouTube ↗";
+      const update = () => {
+        const chapter = chapters[selector.selectedIndex];
+        jump.href = chapter.href;
+        jump.setAttribute("aria-label", chapter.getAttribute("aria-label"));
+      };
+      selector.onchange = update;
+      update();
+      controls.append(selector, jump);
+    } else {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = t("▶ Play chapter", "▶ Ver capítulo");
+      button.onclick = () => play(chapters[selector.selectedIndex]);
+      controls.append(selector, button);
+    }
     facade.after(controls);
   }
   // Stop the old chapter before jumping to a different section of text.

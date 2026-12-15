@@ -4,7 +4,9 @@
 {% from "workshop.html" import game with context %}
 {% macro watch(item) %}
 <blockquote class="plain video-cue"><strong>{{ t('Watch for this','Fíjate en esto') }}</strong>{{ item.case.watch }}
-<a href="https://youtu.be/{{ item.video }}?t={{ item.clip.seconds }}">▶ {{ item.clip.stamp }} · {{ item.clip.title }}</a></blockquote>
+{% if item.key == '1' %}
+<a href="https://www.youtube.com/watch?v={{ item.video }}&amp;t={{ item.clip.seconds }}" target="_blank" rel="noopener">▶ {{ item.clip.stamp }} · {{ item.clip.title }} ↗</a>
+{% else %}<a href="https://youtu.be/{{ item.video }}?t={{ item.clip.seconds }}">▶ {{ item.clip.stamp }} · {{ item.clip.title }}</a>{% endif %}</blockquote>
 {% endmacro %}
 {% macro activity(item) %}
 {% set q = item.quiz %}

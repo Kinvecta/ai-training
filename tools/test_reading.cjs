@@ -154,34 +154,59 @@ const topicOrder = [
       assert.equal(await tasks.locator("[data-score]").innerText(), "10");
       await tasks.locator("button[type=reset]").click();
       assert.equal(await tasks.locator("input:checked").count(), 0);
-      for (const trigger of [".yt-link", ".watch-controls button"]) {
-        await page.locator(trigger).click();
-        await page.locator("[data-return]").click();
-        assert.equal(await page.locator("iframe").count(), 0);
-        assert.ok(
-          await page
-            .locator(trigger)
-            .evaluate((node) => node === document.activeElement),
-        );
-      }
-      const section = page.locator("#harness .video-cue a");
-      await section.click();
+      const poster = page.locator(".yt-link");
+      await poster.click();
       assert.equal(
         new URL(
           await page.locator("iframe").getAttribute("src"),
         ).searchParams.get("start"),
-        lang ? "288" : "263",
+        "0",
       );
       await page.locator("[data-return]").click();
-      assert.ok(
-        await section.evaluate(
-          (el) =>
-            el === document.activeElement &&
-            el.getBoundingClientRect().top >= 0 &&
-            el.getBoundingClientRect().bottom <= innerHeight,
-        ),
-      );
       assert.equal(await page.locator("iframe").count(), 0);
+      assert.ok(
+        await poster.evaluate((node) => node === document.activeElement),
+      );
+      const times = await chapter.evaluateAll((nodes) =>
+        nodes.map((n) => n.href),
+      );
+      const selector = page.locator(".watch-controls select");
+      const jump = page.locator(".watch-controls a");
+      for (const [i, href] of times.entries()) {
+        await selector.selectOption({ index: i });
+        assert.equal(await jump.getAttribute("href"), href);
+        assert.equal(await chapter.nth(i).getAttribute("target"), "_blank");
+        assert.equal(
+          new URL(href).searchParams.get("v"),
+          lang ? "1XE9o6zsyS4" : "b2TARTHX9MI",
+        );
+      }
+      await page
+        .context()
+        .route("https://www.youtube.com/watch**", (r) =>
+          r.fulfill({ contentType: "text/html", body: "Chapter test" }),
+        );
+      await selector.selectOption({ index: 8 });
+      for (const link of [
+        jump,
+        page.locator("#harness .video-cue a"),
+        chapter.nth(8),
+      ]) {
+        const urlBefore = page.url();
+        const [popup] = await Promise.all([
+          page.waitForEvent("popup"),
+          link.click(),
+        ]);
+        await popup.waitForLoadState("domcontentloaded");
+        assert.equal(popup.url(), times[8]);
+        assert.equal(
+          new URL(popup.url()).searchParams.get("t"),
+          lang ? "288" : "263",
+        );
+        await popup.close();
+        assert.equal(page.url(), urlBefore);
+        assert.equal(await page.locator("iframe").count(), 0);
+      }
       for (const width of [320, 390, 605, 768, 1024, 1320]) {
         await page.setViewportSize({ width, height: 820 });
         assert.ok(
@@ -200,6 +225,20 @@ const topicOrder = [
       await page.locator('.lesson-jumps a[href="#training"]').click();
       await page.waitForFunction(
         () => document.querySelector(".topnav [hreflang]").hash === "#training",
+      );
+      await page.goto(url + "sessions/1/transcript/");
+      const stamps = page.locator('.transcript-section h2 a[target="_blank"]');
+      assert.deepEqual(
+        await stamps.evaluateAll((nodes) => nodes.map((a) => a.href)),
+        times,
+      );
+      await page.goto(url + "sessions/1/playground/");
+      assert.ok(
+        times.includes(
+          await page
+            .locator('.video-cue a[target="_blank"]')
+            .getAttribute("href"),
+        ),
       );
       await page.close();
 

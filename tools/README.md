@@ -31,7 +31,7 @@ The English and Spanish session READMEs supply the teaching text. Keep each `<!-
 
 A `<!-- figure tokens -->` marker followed by a Markdown link gives GitHub readers a route to the figure. [The reading builder](reading.py) replaces the link on the website with [the interactive figure](site/lesson1/tokens.html). The two probability distributions come from figure 1 of the recording. The scores in the proposal exercise are illustrative. The two dispatch simulations use the same artwork as the playground, with the statistical exercises available there.
 
-Run `node tools/test_reading.cjs` against the preview to check both languages, with and without JavaScript. Set `BROWSER=webkit` to repeat the check in WebKit. The test intercepts the external video request and verifies its start time and return control.
+Run `node tools/test_reading.cjs` against the preview to check both languages, with and without JavaScript. Set `BROWSER=webkit` to repeat the check in WebKit. The full recording plays in the lesson. Timestamp links open YouTube in a separate tab so readers keep their place. The test intercepts external video requests, checks all 18 timestamps and verifies the full player’s close control.
 
 ## Deployment
 

@@ -11,7 +11,8 @@ const base = process.env.COURSE_URL || "http://127.0.0.1:8000/";
       const errors = [];
       page.on("pageerror",e=>errors.push(e.message));
       page.setDefaultTimeout(5000);
-      const url = base + prefix + "sessions/1/";
+      // The first session uses native chapter links, covered in test_reading.cjs.
+      const url = base + prefix + "sessions/2/";
       const frame = page.locator(".yt-facade iframe");
       const chapter = page.locator(".chapters li > a:first-child");
       const cue = page.locator(".video-cue a").first();

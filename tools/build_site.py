@@ -689,9 +689,15 @@ def build_language(es, courses, routes, labs, base, site):
                 if chapter_count:
                     paragraphs.append("</section>")
                 chapter_count += 1
+                time_label = f"{m}:{s}"
+                chapter_link_html = (
+                    f'<a href="https://www.youtube.com/watch?v={video}&amp;t={seconds}" target="_blank" rel="noopener">▶ {time_label} ↗</a>'
+                    if illustrated
+                    else f'<a href="https://youtu.be/{video}?t={seconds}">▶ {time_label}</a>'
+                )
                 paragraphs.append(
                     f'<section class="transcript-section" id="clip-{chapter_count}"><h2>'
-                    f'<a href="https://youtu.be/{video}?t={seconds}">▶ {m}:{s}</a> {escape(next(chapter_names))}</h2>'
+                    f'{chapter_link_html} {escape(next(chapter_names))}</h2>'
                     f'<a class="chapter-art" href="{item["url"]}slides.pdf#page={chapter_count}">'
                     f'<img src="{item["url"]}frames/slide-{chapter_count-1:03d}.jpg" width="1920" height="1080" '
                     f'loading="lazy" decoding="async" alt="{t("Open original slide", "Abrir diapositiva original")} {chapter_count} (PDF)"></a>'

@@ -14,11 +14,13 @@
 .reading .yt-facade:not(.playing) .yt-link:hover .yt-play { transform:scale(.85); }
 .reading .film-links { gap:0 12px; font-size:.83rem; }
 .reading .film-links a { min-height:39px; }
+.reading .watch-controls + .film-links > a:first-child { display:none; }
 .reading .film-links button { padding:0; background:none; border:none; color:var(--gold); font:600 .9rem var(--sans); cursor:pointer; min-height:44px; }
 .reading .film-links button:hover { text-decoration:underline; }
 .reading .watch-controls { flex-wrap:nowrap; margin:4px 0 0; gap:6px; }
-.reading .watch-controls :is(select,button) { padding:6px 8px; font-size:.87rem; min-height:39px; border-radius:8px; }
-.reading .watch-controls button { flex:0 0 auto; }
+.reading .watch-controls :is(select,a) { padding:6px 8px; font-size:.87rem; min-height:39px; border-radius:8px; }
+.reading .watch-controls a { flex:0 0 auto; display:flex; align-items:center; background:var(--gold); color:var(--navy); font-weight:650; text-decoration:none; }
+.reading .watch-controls a:hover { background:#ffda66; }
 .reading .watch-controls select { flex:1 1 auto; }
 .reading-open:has(.playing) { display:block; }
 .reading-open:has(.playing) .recording { margin-top:18px; }
