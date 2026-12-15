@@ -7,24 +7,101 @@
 
 **Duración:** 9:48 · **Para:** Todos · **Versión en aula:** 90 minutos
 
-Imagina que tu proveedor te da 30 días para cambiar el modelo que prepara el reporte semanal. ¿Qué debes cambiar, qué puedes reutilizar y cómo sabrás si el reporte sigue siendo confiable?
+Un proveedor puede retirar un modelo cuando tu equipo aún lo necesita. La resiliencia en IA consiste en mantener el trabajo en marcha y demostrar que el reemplazo cumple la misma función.
 
 ## Vas a aprender
 
-- Identifica de qué versión, proveedor, dirección de servicio o arnés depende tu equipo.
-- Compara dos sistemas con los mismos ejemplos y criterios.
-- Define cómo decidir si aceptas el cambio y qué harás si falla.
+- Distingue cuatro tipos de cambio y reconoce de qué depende cada uno.
+- Sigue un cambio de modelo desde la configuración hasta la evaluación de resultados.
+- Revisa siete componentes de un flujo y prepara un plan si retiran el modelo en 30 días.
 
-## La regla de oro
+## ¿Qué puedes conservar al cambiar de modelo?
 
-> **Renta el modelo. Quédate con las conexiones. Quédate con el know-how. Y quédate con las pruebas.**
+<!-- chapter 3 resilience -->
 
-## Ideas clave
+En la sesión 1 el modelo generaba una respuesta y el arnés le proporcionaba archivos, llamaba a las herramientas y aplicaba los permisos. Cada componente tiene su propio ciclo de vida. El proveedor puede retirar una versión o subir el precio hasta volver inviable un reporte semanal. Un cambio en el manejo de datos puede dejar al servicio fuera de las políticas de tu organización.
 
-- **Distingue los cambios.** Si dos versiones admiten la misma interfaz, cambiar de modelo puede ser tan sencillo como modificar un ajuste. Cambiar de proveedor también puede afectar la autenticación, los formatos de entrada, las herramientas, los costos y el manejo de datos. Revisa las diferencias antes de estimar el trabajo.
-- **Lleva un registro.** Guarda el identificador del modelo y el endpoint (la dirección del servicio) en la configuración. Fija una versión cuando sea posible y revisa los avisos de retiro. Incluso una versión específica puede dejar de estar disponible o dar respuestas distintas entre ejecuciones.
-- **Comprueba qué puedes trasladar.** Una instrucción guardada puede mencionar una ruta o una herramienta que solo existe en una aplicación. Pruébala en el sistema nuevo con datos de ejemplo y revisa qué lee y qué produce.
-- **Prueba dos tipos de cambio.** Repite casos conocidos para detectar cambios de comportamiento. Agrega ejemplos recientes para reflejar necesidades nuevas, como un reporte que ahora incluye varias monedas. Si baja la calificación, revisa las entradas, las herramientas, los criterios y el modelo.
+Empieza por definir qué trabajo tiene que continuar. Cada viernes una analista elabora un reporte a partir de una hoja de cálculo. Finanzas necesita el total de cada moneda y una lista de las filas con datos incompletos. Un reemplazo debe entregar ambos resultados. Un párrafo bien redactado por sí solo no resuelve ninguna de las dos necesidades.
+
+### ¿Qué significa ser independiente del proveedor?
+
+<!-- chapter 4 ownership -->
+
+Para una tarea concreta, un equipo es **independiente del proveedor** si puede trasladarla a otro servicio a un costo aceptable. El video distingue lo que rentas, como el acceso a un modelo o una aplicación, de lo que controlas. Tener el control significa poder recuperar, modificar, probar y reutilizar el trabajo.
+
+Ambas partes se comunican mediante una **interfaz**. En el reporte, la aplicación solicita los campos `amount` (importe) y `currency` (moneda) para cada fila. Un adaptador traduce entre esos campos y el formato del proveedor. Si el nuevo servicio representa los valores faltantes de otra forma, quizá tengas que modificar el adaptador y puedas conservar las fórmulas.
+
+### Cuatro cambios que parecen uno solo
+
+<!-- chapter 5 switches -->
+
+| Cambio | ¿Qué podría fallar? | ¿Cómo lo compruebas? |
+|---|---|---|
+| Versión del modelo | El mismo prompt produce clasificaciones distintas. | Prueba ambas versiones con los casos guardados. |
+| Proveedor | El nuevo servicio representa de otra forma las solicitudes a herramientas. | Traduce una solicitud y revisa los campos de la respuesta. |
+| Endpoint | Otra ruta al mismo modelo en la nube requiere credenciales distintas. | Confirma el destino, el acceso y las reglas para los datos. |
+| Arnés | La aplicación nueva no identifica la hoja activa. | Indica el nombre de la hoja y comprueba qué filas leyó. |
+
+### Cuatro afirmaciones que conviene cuestionar
+
+<!-- chapter 6 beliefs -->
+
+1. **Necesitamos varios proveedores en producción.** Un equipo que usa un solo servicio puede ensayar con una alternativa autorizada.
+2. **Una puerta de enlace nos da independencia.** La puerta de enlace dirige la solicitud. ¿Qué pasa con las instrucciones que solo guardaste en la aplicación anterior?
+3. **Siempre hay que reconstruir el sistema.** Con interfaces compatibles, la edición puede reducirse a una línea. Reunir las pruebas lleva más tiempo.
+4. **Solo podemos usar funciones comunes.** Puedes aprovechar una función especializada mediante una interfaz bien definida. Documenta qué se pierde con la alternativa.
+
+## Siete fundamentos y un ciclo de evaluación
+
+<!-- chapter 7 loop -->
+
+Sigue el recorrido del reporte. Una herramienta lee el archivo autorizado. Un programa empaquetado transforma los datos. El equipo revisa el software y mantiene las instrucciones para resolver excepciones. Una interfaz común envía los datos al modelo. Por último, el equipo compara el resultado con respuestas conocidas.
+
+Esa comparación cierra el ciclo. Si una prueba falla, recupera la entrada y la configuración de esa ejecución para investigar. Una hoja faltante y una suma incorrecta exigen soluciones distintas. Los siete fundamentos del curso sirven para planear el trabajo. En algunos equipos el proveedor se encarga de una parte.
+
+### ¿Qué evidencia puede recuperar el equipo?
+
+<!-- chapter 8 foundations -->
+
+| Fundamento | Qué deberías poder mostrar |
+|---|---|
+| Herramientas autorizadas | Lista de conexiones, incluidas las herramientas MCP, sus permisos y una llamada de prueba. |
+| Contenedores | Imagen exacta y configuración de ejecución de las pruebas. Confirma la autorización para el nuevo uso. |
+| Análisis de componentes | Resultados de revisar los componentes modificados y quién atendió los hallazgos. |
+| Skills | Paquete revisado de instrucciones y archivos de apoyo con número de versión. |
+| Paquetes de código | Dependencias autorizadas con sus versiones para que otro equipo pueda reproducir el entorno. |
+| Capa de API | Campos de entrada y salida estables, más la configuración del endpoint, el modelo y la versión del prompt. |
+| Evaluaciones guardadas | Entradas de prueba, resultados esperados, criterios de calificación y resultados anteriores. |
+
+### Cuándo basta con cambiar una línea
+
+<!-- chapter 9 configuration -->
+
+En el video se ejecuta dos veces un flujo que genera resúmenes. La configuración indica una puerta de enlace, un modelo, un formato de respuesta llamado **esquema** y una versión del prompt. Los nombres son ilustrativos. Compara las dos ejecuciones e identifica la línea que cambia.
+
+<!-- figure trace -->
+
+[Compara las dos configuraciones](https://kinvecta.github.io/ai-training/es/sessions/2/#trace)
+
+Ambas respuestas contienen los campos `summary` y `fields`. En estas dos pruebas se conservó la estructura. Para verificar el contenido, coteja cada importe con el original y revisa qué ocurre cuando falta la moneda. Un campo válido puede contener un valor inventado.
+
+### Una skill en tres aplicaciones
+
+<!-- chapter 10 skills -->
+
+Una **skill** reúne instrucciones y los archivos que necesita para funcionar. El equipo revisa una versión, analiza su contenido y la guarda en un registro interno. En el video, los arneses A y B la ejecutan bien. El arnés C lee las instrucciones pero no encuentra un archivo. Corrige la referencia, publica una versión revisada y repite las pruebas en los tres.
+
+Usa un archivo con dos hojas que tengan totales distintos. Pide mayo por nombre. Aunque la suma sea correcta, si usa las filas de abril la prueba debe fallar.
+
+## ¿Qué nos dice una caída en la calificación?
+
+<!-- chapter 11 drift -->
+
+Una **evaluación** combina una entrada, un resultado esperado y un criterio para calificar la respuesta. Guarda lo necesario para repetirla. La **línea base** es el rendimiento del sistema actual en esas condiciones. Repite los mismos casos para estimar cuánto varían los resultados.
+
+En la gráfica ilustrativa del video, la calificación baja a **0.48** en la semana 7, por debajo del umbral de **0.70**. La caída coincide con un cambio de modelo. Prueba ambas versiones con los mismos datos, instrucciones y herramientas. Si la diferencia persiste, tienes evidencia de un cambio en el comportamiento del modelo.
+
+Más adelante, la calificación baja poco a poco al cambiar el trabajo. Es la **deriva del caso de uso**. Una prueba con puras facturas digitales podría mantener una calificación alta aunque cada vez lleguen más copias escaneadas. Conserva casos fijos para comparar y agrega una muestra reciente para detectar cambios en el trabajo. La forma de la curva por sí sola no identifica la causa.
 
 ### ¿Por qué rechazó la impresora seis etiquetas?
 
@@ -41,32 +118,82 @@ La supervisora prueba las cuatro combinaciones con las mismas órdenes. Una etiq
 
 **Siguiente prueba.** Conserva la instrucción precisa, repite la comparación con órdenes nuevas y registra por separado los códigos equivocados y las etiquetas rechazadas. Un código equivocado que sí se imprime podría desviar un envío.
 
-## ¿Podrías cambiar de modelo en 30 días?
+### Cuando cambia la proporción de facturas escaneadas
 
-Imagina que el proveedor retirará tu modelo el próximo mes. Un equipo que usa un solo proveedor puede estar preparado para el cambio. Otro con acceso a diez modelos desde una misma plataforma podría quedar atado a una aplicación si es el único lugar donde guarda sus instrucciones, herramientas y pruebas.
+Un lector funciona mejor con los originales digitales y el otro con las copias escaneadas. Para estimar los aciertos del próximo mes, multiplica cada tasa por la proporción de facturas de ese tipo y suma los resultados. Cambia las proporciones sin modificar los lectores.
 
-**Identifica qué va a cambiar.** Una **versión** nueva requiere comparar resultados en las mismas tareas. Cambiar de **proveedor** puede exigir adaptar las solicitudes y procesar respuestas distintas. Otro **endpoint** puede cambiar el destino de los datos y las credenciales de acceso. Con otro **arnés** puede variar el manejo de archivos, permisos y herramientas. Un mismo cambio puede afectar los cuatro aspectos.
+<!-- figure diagram -->
 
-Para cada uno de los siete fundamentos del video, indica si lo controla tu equipo o un proveedor. Distingue lo que falta de lo que no aplica. Pide ver las pruebas.
+[Prueba los lectores de facturas](https://kinvecta.github.io/ai-training/es/sessions/2/#diagram)
 
-| Fundamento | Qué deberías poder mostrar |
-|---|---|
-| Herramientas autorizadas | Lista de conexiones, incluidas las herramientas MCP, sus permisos y una llamada de prueba. |
-| Contenedores | Imagen exacta y configuración de ejecución de las pruebas. Confirma la autorización para el nuevo uso. |
-| Análisis de componentes | Resultados de revisar los componentes modificados y quién atendió los hallazgos. |
-| Skills | Paquete revisado de instrucciones y archivos de apoyo con número de versión. |
-| Paquetes de código | Dependencias autorizadas con sus versiones para que otro equipo pueda reproducir el entorno. |
-| Capa de API | Campos de entrada y salida estables, más la configuración del endpoint, el modelo y la versión del prompt. |
-| Evaluaciones guardadas | Entradas de prueba, resultados esperados, criterios de calificación y resultados anteriores. |
+## La regla de oro
 
-**Dos cambios del video.** Los modelos A y B aceptan la misma solicitud, devuelven los mismos campos y pasan las mismas pruebas. Esa preparación permite cambiar una sola línea de configuración. Una skill revisada del catálogo interno funciona en las aplicaciones A y B, pero falla en C porque cambia la ruta de un archivo. Corrige la referencia y repite las pruebas en las tres. Compartir el formato por sí solo no garantiza la compatibilidad.
+<!-- chapter 12 rule -->
 
-**Prepara la transición.**
+> **Renta el modelo. Quédate con las conexiones. Quédate con el know-how. Y quédate con las pruebas.**
 
-1. Confirma la fecha límite, quién decide y el plan de respaldo. Registra la versión actual y fíjala si es posible.
-2. Acuerden una calificación mínima y qué errores impedirían el cambio. Prueba los mismos casos en ambos sistemas y revisa cada falla.
-3. Si la alternativa falla, conserva la versión actual mientras esté disponible y autorizada. Prepara una opción manual antes del retiro. Si pasa las pruebas, solicita autorización y cambia la configuración.
-4. Repite las pruebas periódicamente y después de cada cambio. Si la calificación cae de golpe tras una actualización, revisa la versión. Si baja poco a poco en tareas recientes, examina los datos nuevos y las necesidades de los usuarios. La forma de la gráfica por sí sola no identifica la causa.
+Las herramientas y la API mantienen las conexiones. Los prompts y las skills conservan el método. Con los datos de entrada, las calificaciones y las decisiones guardadas, otra persona puede reproducir la comparación.
+
+## Cómo autorizar un reemplazo
+
+<!-- chapter 13 playbook -->
+
+1. **Registra el cambio.** Confirma la fecha límite e identifica a la persona que puede autorizar el reemplazo.
+2. **Conserva una línea base.** Fija una versión específica cuando sea posible. Registra el endpoint y las versiones del prompt y de las herramientas. Fijar una versión no impide su retiro.
+3. **Define los criterios antes de probar.** Acuerden una calificación mínima y qué errores impedirían el cambio, como inventar una moneda.
+4. **Prueba ambos sistemas.** Compara los mismos casos, examina cada error y repite las pruebas dudosas.
+5. **Decide.** Si la alternativa cumple los criterios, pide autorización y cambia la configuración. Si falla, conserva la versión anterior mientras siga disponible y autorizada. Prepara un proceso manual antes de la fecha límite.
+6. **Da seguimiento.** Repite las pruebas periódicamente y después de cada cambio. Documenta cuándo volver a la versión anterior o usar el proceso manual.
+
+## Ejercicio del video
+
+<!-- chapter 14 exercise -->
+
+### A · Revisa un flujo semanal
+
+Para cada fundamento, registra quién lo controla y qué evidencia puedes recuperar. Distingue entre lo que falta y lo que tu flujo no necesita. Practica con estas decisiones sobre el reporte del viernes.
+
+<!-- figure tasks -->
+
+[Revisa la evidencia del equipo](https://kinvecta.github.io/ai-training/es/sessions/2/#tasks)
+
+### B · Prepara un plan si retiran el modelo en 30 días
+
+¿Dónde aparece el nombre del modelo? ¿Qué casos guardados demostrarían que funciona el nuevo? ¿Qué instrucciones dependen de la aplicación anterior? ¿Quién autoriza el cambio? Identifica el mayor riesgo para el reporte del próximo viernes y asigna a alguien para resolverlo.
+
+<details><summary>Compara tu plan</summary>
+
+Si nadie puede reproducir la calificación del mes pasado, pide ahora a alguien de Finanzas que indique los resultados correctos para varios archivos. Incluye uno con varias monedas y otro al que le falte una. Ejecuta el sistema anterior antes de perder acceso. Exige que el reemplazo reproduzca los totales y señale la excepción. La persona responsable del reporte debe aprobar el resultado o asignar una revisión manual.
+
+</details>
+
+## Pon a prueba lo aprendido
+
+<!-- chapter 15 check -->
+
+1. ¿Puede estar listo para el cambio un equipo que usa un solo proveedor?
+   <details><summary>Respuesta</summary>Sí. Un ensayo exitoso con otra opción demuestra que se puede trasladar la tarea probada.</details>
+
+2. Nombra cuatro fundamentos y una evidencia de cada uno.
+   <details><summary>Respuesta</summary>Por ejemplo, una lista de permisos de herramientas, el identificador por contenido de una imagen de contenedor, una skill con versión y un conjunto de pruebas con respuestas verificadas.</details>
+
+3. ¿Para qué guardar cada resultado si ya tienes la calificación total?
+   <details><summary>Respuesta</summary>Puede haber un empate aunque un modelo invente una moneda y el otro omita un importe. El primer error podría impedir el cambio.</details>
+
+4. ¿Cómo distingues un cambio de modelo de un cambio en el trabajo?
+   <details><summary>Respuesta</summary>Prueba ambas versiones con las mismas entradas guardadas. Después compara los casos anteriores con los recientes usando una sola versión. Ambos cambios pueden coincidir.</details>
+
+5. ¿Dónde guardas la versión del modelo y el endpoint?
+   <details><summary>Respuesta</summary>En una configuración revisada que permita reproducir cada ejecución. Guarda las credenciales por separado.</details>
+
+6. ¿Por qué probar una skill en cada arnés?
+   <details><summary>Respuesta</summary>Aunque el formato sea común, las rutas, los permisos y las herramientas disponibles pueden variar.</details>
+
+## ¿Y si todavía no hay una respuesta verificada?
+
+<!-- chapter 16 bridge -->
+
+Una evaluación guardada permite comparar el folio de una factura con un valor conocido. Cuando el modelo redacta un reporte nuevo, ¿quién comprueba una afirmación desconocida? En la sesión 3 seguirás una afirmación desde el documento original hasta la aprobación final.
 
 ## Términos clave
 
@@ -116,26 +243,6 @@ Pospón el cambio. En la segunda fila, el modelo actual detecta que falta la mon
 </details>
 
 **Amplía el inventario.** Para cada uno de los siete fundamentos de la lección, indica quién lo controla y qué evidencia podrías trasladar a la nueva aplicación.
-
-## Pon a prueba lo aprendido
-
-1. ¿Qué hace portátil a un flujo?
-   <details><summary>Respuesta</summary>Puedes trasladar los pasos esenciales a otro sistema y verificar los resultados a un costo aceptable.</details>
-
-2. ¿Qué cuatro dependencias revisarías primero?
-   <details><summary>Respuesta</summary>Por ejemplo, la versión del modelo, el endpoint, el proveedor y el arnés. Registra quién controla cada una.</details>
-
-3. ¿Qué puede ocultar un empate en la calificación?
-   <details><summary>Respuesta</summary>Dos modelos pueden fallar en casos distintos. Revisa cada error crítico e incluye comentarios de las personas que usan el sistema.</details>
-
-4. ¿Un conjunto fijo de pruebas detecta todos los cambios en el trabajo?
-   <details><summary>Respuesta</summary>No. Compara los requisitos recientes con las pruebas y agrega casos representativos cuando cambie el trabajo.</details>
-
-5. ¿Fijar la versión evita que retiren el modelo?
-   <details><summary>Respuesta</summary>No. Revisa los avisos del proveedor y prepara una alternativa probada.</details>
-
-6. ¿Por qué volver a probar una skill compartida?
-   <details><summary>Respuesta</summary>Otra aplicación puede tener archivos, permisos o herramientas distintos aunque lea el mismo formato.</details>
 
 ## Para leer más
 

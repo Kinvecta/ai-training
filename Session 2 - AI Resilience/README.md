@@ -7,24 +7,101 @@
 
 **Length:** 8:41 · **For:** Everyone · **Classroom version:** 90 minutes
 
-Imagine your provider gives you 30 days to move a weekly report to a different model. What has to change, what can you reuse, and how will you know the report still deserves your team’s trust?
+A model can disappear on a provider’s schedule. AI resilience is the ability to keep a workflow running and demonstrate that the replacement still does the job.
 
 ## What you'll learn
 
-- Identify dependencies on a model version, provider, endpoint or harness.
-- Compare two systems using the same examples and scoring criteria.
-- Set a threshold for accepting a change and plan what to do if it fails.
+- Distinguish four kinds of change and identify the dependencies each exposes.
+- Trace a model change from a configuration file to a scored result.
+- Audit seven parts of a workflow and plan for a retirement in 30 days.
 
-## Rule of thumb
+## What survives a switch?
 
-> **Rent the model. Own the connections. Own the know-how. Own the proof.**
+<!-- chapter 3 resilience -->
 
-## Key ideas
+In Session 1 the model generated a response while the harness supplied files, called tools and enforced permissions. Those parts have different lifetimes. A provider may retire a version. A price change can make a weekly report too expensive. A change in data handling may put a previously approved service outside your organization’s rules.
 
-- **Separate the changes.** Switching a model version can be as simple as editing a setting when both versions support the same interface. Moving providers may also change authentication, input formats, tool behavior, costs and data handling. Check the actual differences before estimating the work.
-- **Keep a record.** Store the model identifier and endpoint in configuration. Pin a version where available and monitor retirement notices. Even a named version can become unavailable or produce different answers across runs.
-- **Test what you can move.** A saved instruction might refer to a file path or tool name that only exists in one app. Try it in the replacement system with a sample input and check what it actually reads and produces.
-- **Test two kinds of change.** Repeat a stable set of cases to see whether behavior changed. Add current examples to catch new demands, such as a report that now includes multiple currencies. If a score drops, check the inputs, tools and scoring rules as well as the model.
+Start with the work that must continue. Suppose an analyst prepares a report from a spreadsheet every Friday. The finance team expects a total for each currency and a list of rows with missing information. An alternative has to preserve both results. Generating a fluent paragraph on Friday would satisfy neither requirement.
+
+### What does it mean to be vendor agnostic?
+
+<!-- chapter 4 ownership -->
+
+A team is **vendor agnostic** for a particular task when it can move that task to another provider at an acceptable cost. The recording separates what you rent, such as access to a hosted model or an app, from what you control. Control means you can retrieve, change, test and reuse the work.
+
+The boundary between the two is an **interface**. In our report, the application asks for `amount` and `currency` in each row. An adapter translates between those fields and the provider’s format. If the next service represents missing values differently, the adapter may need to change while the spreadsheet formulas stay intact.
+
+### Four changes that can look like one
+
+<!-- chapter 5 switches -->
+
+| Change | What could break? | What to test |
+|---|---|---|
+| Model version | The same prompt produces different classifications. | Run the saved cases on both versions. |
+| Provider | The new service encodes tool requests differently. | Translate one request and check the returned fields. |
+| Endpoint | A cloud route to the same model needs different credentials. | Confirm the destination, access and data policy. |
+| Harness | A new app cannot see the workbook’s active sheet. | Name the sheet explicitly and verify the selected rows. |
+
+### Four claims to challenge
+
+<!-- chapter 6 beliefs -->
+
+1. **We need several vendors in production.** A team running one service can rehearse a switch with an approved alternative.
+2. **Our gateway makes us portable.** A gateway routes a request. What happens to instructions saved only in the old app?
+3. **A switch always means rebuilding.** Compatible interfaces can reduce the edit to one line. The evidence for making it takes longer.
+4. **We must stick to common features.** Use a specialized feature behind a clearly defined interface and document what the fallback loses.
+
+## Seven foundations and a feedback loop
+
+<!-- chapter 7 loop -->
+
+Follow the report through the system. A tool reads the approved workbook. A packaged program runs the transformation. The team reviews its software and maintains instructions for how to handle exceptions. A common interface passes the data to the model. Finally, the team compares the output with known answers.
+
+That last step closes the loop. When a test fails, use the recorded input and settings to locate the cause. A missing sheet calls for a different repair than an incorrect calculation. These seven foundations are a planning framework from the course. Some teams rely on a supplier for part of it.
+
+### What evidence can the team carry away?
+
+<!-- chapter 8 foundations -->
+
+| Foundation | What you should be able to show |
+|---|---|
+| Approved tools | A list of connections, including MCP tools, their permissions and a test call. |
+| Containers | The exact image and runtime settings used in testing. Confirm approval for the new use. |
+| Scanning | Results of checking changed components and who reviewed the findings. |
+| Skills | A reviewed, versioned package of instructions and supporting files. |
+| Code packages | Approved dependencies with recorded versions so another team can recreate the environment. |
+| API layer | Stable input and output fields, plus settings for endpoint, model and prompt version. |
+| Stored evaluations | Test inputs, expected results, scoring rules and past runs. |
+
+### When a one-line edit is enough
+
+<!-- chapter 9 configuration -->
+
+The recording shows two runs of a summary workflow. Its configuration specifies a gateway, a model, a response format called a **schema**, and a prompt version. The names below are illustrative. Follow the two runs and identify which line changed.
+
+<!-- figure trace -->
+
+[Compare the two configurations](https://kinvecta.github.io/ai-training/sessions/2/#trace)
+
+The fields `summary` and `fields` are present in both responses. That observation establishes structural compatibility for these runs. To test meaning, compare each returned amount with its source and check how the model handles a missing currency. A valid field can contain an invented value.
+
+### One skill in three applications
+
+<!-- chapter 10 skills -->
+
+A **skill** packages instructions with any files they depend on. A team reviews a version, checks its contents and stores it in an internal registry. In the recording, harnesses A and B run it successfully. Harness C reads the instructions but fails to locate a file. Fix the reference, publish a reviewed revision and repeat the test in all three.
+
+A useful test has two sheets with different totals. Ask for May by name. A correct calculation on April’s rows should fail the test.
+
+## What did the score change tell us?
+
+<!-- chapter 11 drift -->
+
+An **evaluation** pairs an input with an expected result and a scoring rule. Save enough information to repeat it. A **baseline** is the performance of the current system under those conditions. Compare repeated runs on the same cases to see how much scores fluctuate.
+
+In the recording’s illustrative chart, the score falls to **0.48** in week 7, below the **0.70** threshold. The drop coincides with a model change. Replay both versions on the same inputs with the same instructions and tools. If the difference persists, you have evidence of a change in model behavior.
+
+Later, the score slides as the work changes. This is **use-case drift**. A test suite made entirely of digital invoices could keep scoring well while more customers send scans. Keep a stable set for comparison and a recent sample to detect changes in the work. The shape of a curve alone cannot tell you the cause.
 
 ### Why did the printer reject six labels?
 
@@ -41,32 +118,82 @@ The supervisor tries all four combinations on the same orders. A label passes on
 
 **Next test.** Keep the precise instruction, repeat the comparison on unseen orders and track wrong codes separately from rejected labels. A wrong code that prints could misroute a shipment.
 
-## Could you switch in 30 days?
+### When the mix of invoices changes
 
-Imagine the provider will retire your model next month. A team using one provider can still be ready to switch. A team with a gateway to ten models may be stuck if its instructions, tools and tests exist only inside one app.
+One reader does better on digital originals and the other on scans. Estimate next month’s accuracy by weighting each rate by its share of the workload. Change the share of scans while holding both readers fixed.
 
-**Identify what will change.** A new **version** calls for a comparison on the same tasks. A new **provider** may require translating requests and handling different responses. A new **endpoint** can change where data goes and which credentials work. A new **harness** can change how files, permissions and tools behave. A single move can affect all four.
+<!-- figure diagram -->
 
-For each of the video’s seven foundations, mark who controls it, your team or a supplier. Mark anything missing or inapplicable separately. Ask to see the evidence.
+[Test the invoice readers](https://kinvecta.github.io/ai-training/sessions/2/#diagram)
 
-| Foundation | What you should be able to show |
-|---|---|
-| Approved tools | A list of connections, including MCP tools, their permissions and a test call. |
-| Containers | The exact image and runtime settings used in testing. Confirm approval for the new use. |
-| Scanning | Results of checking changed components and who reviewed the findings. |
-| Skills | A reviewed, versioned package of instructions and supporting files. |
-| Code packages | Approved dependencies with recorded versions so another team can recreate the environment. |
-| API layer | Stable input and output fields, plus settings for endpoint, model and prompt version. |
-| Stored evaluations | Test inputs, expected results, scoring rules and past runs. |
+## Rule of thumb
 
-**Two switches from the recording.** Models A and B accept the same request, return the same fields and pass the same tests. That preparation makes a one-line configuration change possible. A reviewed skill from the team’s registry works in apps A and B but fails in C because a file path differs. Fix the reference and retest in all three. A shared format alone cannot prove compatibility.
+<!-- chapter 12 rule -->
 
-**Plan the handoff.**
+> **Rent the model. Own the connections. Own the know-how. Own the proof.**
 
-1. Confirm the deadline, the decision maker and a fallback. Record the current version and pin it if possible.
-2. Agree on a minimum score and errors that would block the change. Run the same cases on both systems and inspect individual failures.
-3. If the candidate fails, keep the current version while available and approved. Arrange a manual alternative before retirement. If it passes, obtain approval and change the configuration.
-4. Repeat tests on a schedule and after changes. A sudden drop after an update suggests checking the version. A slow decline on recent work suggests reviewing new inputs and user needs. The shape of the graph alone cannot identify the cause.
+The tools and API carry the connections. The prompts and skills carry the method. The saved inputs, scores and decisions let another person reproduce the comparison.
+
+## How to approve a replacement
+
+<!-- chapter 13 playbook -->
+
+1. **Record the change.** Confirm the deadline and identify who can approve the replacement.
+2. **Preserve a baseline.** Pin a specific version where possible. Record the endpoint, prompt and tool versions. Pinning cannot prevent retirement.
+3. **Set the criteria first.** Agree on a minimum score and any disqualifying error, such as an invented currency.
+4. **Run both systems.** Compare the same cases, inspect individual failures and repeat uncertain trials.
+5. **Decide.** If the candidate passes, obtain approval and change the configuration. Otherwise keep the old version while available and authorized. Prepare a manual process before the deadline.
+6. **Monitor.** Repeat checks on a schedule and after each change. Record when to revert or use the manual process.
+
+## Exercise from the recording
+
+<!-- chapter 14 exercise -->
+
+### A · Audit a weekly workflow
+
+For each of the seven foundations, record who controls it and what evidence you can retrieve. Distinguish a missing capability from one your workflow does not need. Try these decisions for the Friday report.
+
+<!-- figure tasks -->
+
+[Audit the team’s evidence](https://kinvecta.github.io/ai-training/sessions/2/#tasks)
+
+### B · Plan for a retirement in 30 days
+
+Where is the model named? Which saved cases would prove the new one works? Which instructions depend on the old app? Who approves the change? Identify the single gap that most threatens next Friday’s report and assign someone to close it.
+
+<details><summary>Compare a handoff plan</summary>
+
+If nobody can reproduce last month’s score, have a finance reviewer label several workbooks now. Include one with multiple currencies and one with a missing currency. Run the old system before access ends. Require the replacement to reproduce the totals and flag the exception. Have the report owner approve the result or assign a manual review.
+
+</details>
+
+## Check your understanding
+
+<!-- chapter 15 check -->
+
+1. Can a team using just one vendor be ready to switch?
+   <details><summary>Answer</summary>Yes. A successful rehearsal on an alternative demonstrates portability for the tested task.</details>
+
+2. Name four foundations and an artifact for each.
+   <details><summary>Answer</summary>For example, a tool permission list, a container image digest, a versioned skill and a set of labeled evaluation cases.</details>
+
+3. Why keep individual results if you have a total score?
+   <details><summary>Answer</summary>Two models can tie even if one invents a currency and the other simply omits an amount. The first error may block release.</details>
+
+4. How would you distinguish a model change from a change in workload?
+   <details><summary>Answer</summary>Test both versions on the same saved inputs. Then compare saved and recent cases with the version held fixed. Both changes can happen together.</details>
+
+5. Where do the model version and endpoint belong?
+   <details><summary>Answer</summary>In reviewed configuration so you can identify and reproduce the settings for each run. Keep credentials separate.</details>
+
+6. Why does a skill need a test in each harness?
+   <details><summary>Answer</summary>A shared file format leaves differences in paths, permissions and available tools.</details>
+
+## What if the answer has no test key?
+
+<!-- chapter 16 bridge -->
+
+A saved evaluation can compare an invoice ID with a known value. When a model drafts a new report, who checks an unfamiliar claim? Session 3 takes that question from the source document to the final sign-off.
 
 ## Key terms
 
@@ -116,26 +243,6 @@ Hold the switch. The current model flags the missing currency but loses the amou
 </details>
 
 **Extend the inventory.** For each of the seven foundations in the lesson, record who controls it and one piece of evidence you could carry to the new app.
-
-## Check your understanding
-
-1. What makes a workflow portable?
-   <details><summary>Answer</summary>You can move its essential steps and verify its outcomes on another system at an acceptable cost.</details>
-
-2. Which four dependencies might you check first?
-   <details><summary>Answer</summary>Examples include the model version, endpoint, provider and harness. Record who controls each one.</details>
-
-3. What can a shared score hide?
-   <details><summary>Answer</summary>Two models can fail on different cases. Review critical errors individually and include human feedback.</details>
-
-4. Can a fixed test set reveal every change in the work?
-   <details><summary>Answer</summary>No. Compare recent real requirements with the test set and add representative cases when the work changes.</details>
-
-5. Does pinning a model prevent retirement?
-   <details><summary>Answer</summary>No. Monitor the provider’s notices and plan a tested alternative.</details>
-
-6. Why retest a shared skill?
-   <details><summary>Answer</summary>A destination app may have different files, permissions or tools even if it reads the same format.</details>
 
 ## Further reading
 
