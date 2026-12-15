@@ -1,0 +1,156 @@
+{
+  "nav": [
+    [
+      "units",
+      "Tokens",
+      "Tokens"
+    ],
+    [
+      "capacity",
+      "Context window",
+      "Ventana de contexto"
+    ],
+    [
+      "conversation",
+      "Chat costs",
+      "Costo del chat"
+    ],
+    [
+      "retrieval",
+      "Retrieval",
+      "Recuperación"
+    ],
+    [
+      "methods",
+      "Six methods",
+      "Seis métodos"
+    ]
+  ],
+  "worked": "conversation",
+  "en": {
+    "title": "Three questions, three equally long answers",
+    "steps": [
+      [
+        "Turn 1",
+        "1,200 in · 300 out",
+        "Instructions and the first question go in, then the model writes the first answer."
+      ],
+      [
+        "Turn 2",
+        "2,600 in · 300 out",
+        "The application includes the first question and answer alongside the instructions and new question."
+      ],
+      [
+        "Turn 3",
+        "4,100 in · 300 out",
+        "Both exchanges return as input, so another 300-token answer takes more context than the first."
+      ],
+      [
+        "Total",
+        "7,900 in · 900 out",
+        "Sum the three input counts to estimate usage across calls, then price the outputs separately."
+      ]
+    ],
+    "question": "Which source or method would you use first?",
+    "items": [
+      [
+        "The remote work policy might be filed under “telework.” You need the current eligibility rules.",
+        "Search terms and meaning",
+        "Count remote work requests",
+        0,
+        "Search for both phrases and related concepts, then confirm the policy version and effective date. Request counts describe usage."
+      ],
+      [
+        "A customer asks for the latest status of ticket INC-20418.",
+        "Filter by the exact ID",
+        "Find similar tickets",
+        0,
+        "Check access and account ownership, then query the current record. Similar cases can help explain an issue after you identify the right ticket."
+      ],
+      [
+        "Finance needs total spending by vendor this year in each currency.",
+        "Rank invoice excerpts",
+        "Group payment records",
+        1,
+        "Use a structured query with date and status filters. Account for duplicates and reversals before summing by vendor and currency."
+      ],
+      [
+        "Two managers appear on an org chart. Only the connecting lines show who reports to whom.",
+        "Extract the names",
+        "Inspect the original slide",
+        1,
+        "Retrieving the image preserves the reporting lines. A plain list of names loses the relationship."
+      ],
+      [
+        "A retry setting is defined in one file and used through a shared function. Where is the retry count enforced?",
+        "Follow code references",
+        "Read the release notes",
+        0,
+        "An authorized search agent can trace the setting through the function and tests. Confirm the implementation in the current version."
+      ]
+    ]
+  },
+  "es": {
+    "title": "Tres preguntas y tres respuestas de la misma extensión",
+    "steps": [
+      [
+        "Turno 1",
+        "1,200 de entrada · 300 de salida",
+        "El modelo recibe las instrucciones y la primera pregunta, y genera la primera respuesta."
+      ],
+      [
+        "Turno 2",
+        "2,600 de entrada · 300 de salida",
+        "La aplicación incluye la primera pregunta y su respuesta junto con las instrucciones y la pregunta nueva."
+      ],
+      [
+        "Turno 3",
+        "4,100 de entrada · 300 de salida",
+        "Los dos intercambios vuelven como entrada, así que para contestar con otros 300 tokens se necesita más contexto."
+      ],
+      [
+        "Total",
+        "7,900 de entrada · 900 de salida",
+        "Suma los tres conteos de entrada para estimar el consumo de las llamadas y calcula el costo de la salida por separado."
+      ]
+    ],
+    "question": "¿Qué fuente o método usarías primero?",
+    "items": [
+      [
+        "La política de trabajo remoto podría estar bajo “teletrabajo”. Necesitas los requisitos vigentes.",
+        "Buscar por términos y significado",
+        "Contar las solicitudes",
+        0,
+        "Busca ambas expresiones y conceptos afines. Confirma la versión y la vigencia de la política. El conteo de solicitudes describe el uso."
+      ],
+      [
+        "Un cliente pide el estado más reciente del ticket INC-20418.",
+        "Filtrar por el ID exacto",
+        "Buscar tickets similares",
+        0,
+        "Verifica el permiso y la cuenta del cliente, y consulta el registro actual. Los casos similares pueden ayudar después de identificar el ticket correcto."
+      ],
+      [
+        "Finanzas necesita el gasto total por proveedor de este año, separado por moneda.",
+        "Ordenar extractos de facturas",
+        "Agrupar los pagos",
+        1,
+        "Usa una consulta estructurada con filtros de fecha y estado. Considera duplicados y pagos revertidos antes de sumar por proveedor y moneda."
+      ],
+      [
+        "En un organigrama aparecen dos gerentes. Solo las líneas indican quién le reporta a quién.",
+        "Extraer los nombres",
+        "Revisar la diapositiva",
+        1,
+        "Recuperar la imagen conserva las líneas de mando. En una lista de nombres se pierde esa relación."
+      ],
+      [
+        "Un archivo define el número de reintentos y una función compartida lo usa. ¿Dónde se aplica el límite?",
+        "Seguir referencias del código",
+        "Leer las notas de la versión",
+        0,
+        "Un agente autorizado puede seguir el parámetro hasta la función y sus pruebas. Comprueba la implementación en la versión actual."
+      ]
+    ]
+  }
+}

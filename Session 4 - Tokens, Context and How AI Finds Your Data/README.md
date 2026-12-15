@@ -7,25 +7,122 @@
 
 **Length:** 6:59 · **For:** Everyone · **Classroom version:** 90 minutes
 
-A search result can tell you how many cameras a library owns. To promise one to a visitor, you need a current count of what is available and the rules for lending it.
+An answer depends on the evidence the application puts in the request. Tokens measure how much fits. Retrieval determines which parts of your files and records reach the model.
 
 ## What you'll learn
 
-- Estimate input and output costs separately using a worked example.
-- Explain why context limits, chat history and caching can affect results and cost.
-- Choose a retrieval method and check whether the user may see the results.
+- Read a token count and budget for a response.
+- Calculate the cost of a multi-turn conversation and test a caching assumption.
+- Choose among six ways to retrieve evidence and verify who can see it.
 
-## Rule of thumb
+## What did the application send?
 
-> **Send less. Cache what's stable. Fetch with the finder that fits.**
+<!-- chapter 3 request -->
 
-## Key ideas
+Suppose the summary from Session 3 leaves out the Friday report. You can see the entire memo in the chat. The model may have received an excerpt, a summary of an earlier exchange or the original document. Inspect the actual request or the application’s evidence log before deciding what failed.
 
-- **Count for the model you use.** A token is a unit of text. Four characters per token is a rough guide for some English prose. The language, punctuation, numbers and model’s tokenizer can change the count. Use the model’s counter for planning. For a usage-based bill, multiply the recorded count in each category by its own rate, then add any separate fees.
-- **Leave room for the answer.** Instructions, tool definitions, conversation history, documents and the question can all occupy context. Check the model’s input, output and combined limits where applicable. A long request may be rejected, shortened or summarized. A passage can fit and still be overlooked.
-- **Read the usage breakdown.** Reusing more history can increase the input billed per turn. Apps may also summarize history or select relevant turns. Reusing a cached opening section can lower the input charge. That text can still occupy space in the context window. Check minimum lengths, expiration, write fees and storage fees before assuming savings.
-- **Match the source to the question.** Use a structured query for totals and verify filters, date ranges and units. Combine keyword and semantic search when wording varies. Check the source document, date and relevant passage before relying on a retrieved answer.
-- **Respect access.** An index can contain text, metadata or numerical representations of documents. Enforce the user’s access rights before returning results. Test that removing access to a source also stops its contents from appearing in search results.
+The recording connects three complaints to that inspection. An unexpected bill calls for counting repeated input. A forgotten detail calls for checking which turns survived. A missing table calls for checking whether retrieval preserved the rows and column labels. Each problem needs a different correction.
+
+## How a tokenizer divides text
+
+<!-- chapter 4 units -->
+
+A **tokenizer** maps text to units in a model’s vocabulary. A token can contain a word, part of one, a space or a punctuation mark. About four characters per token is a rough estimate for some English prose. Names, languages, codes and punctuation change the ratio.
+
+The recording illustrates “The quarterly report is due Friday.” with eight pieces. Read the blocks from left to right. The dots inside the blocks below stand for spaces.
+
+`The` `·quarter` `ly` `·report` `·is` `·due` `·Friday` `.`
+
+The shorter line `PO-2026-0412: $41,250.00` takes fourteen pieces in the illustration. The split within `0412` is one reason character counts mislead. A second tokenizer in the demonstration counts nine tokens for the original sentence. Use the counter for your target model and confirm actual usage after a run.
+
+### Which counts belong on the bill?
+
+<!-- chapter 5 usage -->
+
+Count each unit once at the applicable rate. A usage report can show a total with subtotals beneath it, so adding every line can double-count work.
+
+| Category | What to look for |
+|---|---|
+| Input | System instructions, tool descriptions, earlier messages, retrieved material and the current question. |
+| Cached input | A repeated beginning of the request, called a prefix, may qualify for a discounted rate. Split it out of total input when the report includes it there. |
+| Output and reasoning | Some services include internal reasoning in billed output. A short visible answer can represent many more generated tokens. |
+| Images and audio | Check how the provider measures each type of media and which input or output rates apply. |
+| Search and tools | Creating **embeddings**, numerical representations for similarity search, can incur indexing charges. Some tools also charge per call. |
+
+## How much evidence can fit?
+
+<!-- chapter 6 capacity -->
+
+The **context window** limits what a model can process in one request. In the recording’s example, instructions, tool definitions, history, retrieved documents and the new question all share space with the answer. Check the model’s separate input and output limits as well as any combined limit.
+
+Consider an illustrative **4,000-token** combined window. Instructions and the question take 600 tokens. Set aside 1,000 for the reply. The remaining 4,000 − 600 − 1,000 = **2,400 tokens** can hold eight equal passages of at most **300 tokens each**, including their citations. At 350 each, you need 400 more tokens than the window allows.
+
+Reserving 1,000 tokens helps plan capacity. The actual output count depends on what the model generates. A cache discount can reduce the price of repeated input while that input still occupies the same space.
+
+### Why does the third question cost more?
+
+<!-- chapter 7 conversation -->
+
+The video shows an application that resends the conversation on each turn. Each answer becomes part of the next input. Other applications may select, shorten or summarize history. Follow the three requests in the video. Assume no cache discount for the first calculation.
+
+<!-- figure trace -->
+
+[Follow the three turns and total their token counts](https://kinvecta.github.io/ai-training/sessions/4/#trace)
+
+The last call uses **4,100 input tokens**. The whole exchange uses **1,200 + 2,600 + 4,100 = 7,900 input tokens** and **3 × 300 = 900 output tokens**. Using the last call alone would miss 3,800 input tokens from the first two requests. This example uses a different context window large enough for each request.
+
+Suppose each million input tokens costs $2 and each million output tokens costs $8. These fictional rates exclude extra fees. For 1,000 conversations per month, the input costs 7.9 × $2 = **$15.80** and the output costs 0.9 × $8 = **$7.20**. The total is **$23.00**. Input accounts for most of the bill here because of its volume. Another workload can reverse that result.
+
+### Six decisions that depend on token counts
+
+<!-- chapter 8 tradeoffs -->
+
+1. **Cost.** Multiply usage in each price category by its rate and the number of runs. Include retries.
+2. **Capacity.** Decide which evidence must fit before allocating space to optional examples.
+3. **Speed.** Measure time to the first token and time to completion. Generating a long answer can dominate the second.
+4. **Rate limits.** Test the busiest minute. Concurrent jobs can exceed a service’s token or request allowance even when every call fits.
+5. **Quality.** Check whether the model uses a required exception when it appears deep in a long document. A passage can fit and still be overlooked.
+6. **Switching models.** Count and evaluate the same workload again. The tokenizer, rates and limits can all change.
+
+Start a new chat when the topic changes. For a related question, preserve the facts and source references needed to answer it. Compare the effect on accuracy as well as cost.
+
+## How the application finds evidence
+
+<!-- chapter 9 retrieval -->
+
+In **retrieval-augmented generation (RAG)**, the application finds material and supplies it as context for the answer. The model can propose a search. The surrounding software, or harness, controls which searches run and what evidence comes back.
+
+The recording asks which vendors scored lowest on site safety last quarter. Four searches run in parallel.
+
+| Search | Returned evidence | What it establishes |
+|---|---|---|
+| Semantic | A passage about safety lapses on page 4 of a memo | Related observations, even when the wording differs. |
+| Keyword | The identifier `VND-0412` | An exact code to check against the vendor register. |
+| Structured | Three rows from a scores table | Values to compare after checking dates, units, missing vendors and ties. |
+| Multimodal | A chart on scanned page 7 | A visual cross-check once the axes and labels are clear. |
+
+The illustrated answer names **Vendor C at 2.1 out of 5**. To verify “lowest,” inspect the scores of all eligible vendors for that quarter. The memo can explain an incident. A mention of a safety lapse alone cannot establish a ranking.
+
+### Six ways to get material into context
+
+<!-- chapter 10 methods -->
+
+The six approaches can work together. The choice depends on whether the answer requires complete coverage, a particular record, a calculation or a visual relationship.
+
+1. **Full context.** Include a short authorized document in full when every clause matters and it fits.
+2. **Semantic search.** Find passages by meaning, often by comparing embeddings. Similarity can surface paraphrases.
+3. **Keyword search.** Look for distinctive terms. For a precise identifier, use an exact-match field when available.
+4. **Agentic search.** Let a model choose successive searches through approved files when the next step depends on a result. Set limits and check the files it used.
+5. **Structured query.** Filter rows and compute counts or sums using the fields in a table. Check date ranges, currency and duplicate rows.
+6. **Multimodal retrieval.** Retrieve a page or image when spatial layout carries meaning. Verify labels and connections against the original.
+
+An **index** can store passages, metadata and embeddings derived from protected documents. Apply the user’s permissions before returning results. Test a permission change by verifying that a revoked document disappears from snippets, citations and answers to fresh requests.
+
+### Which source settles which question?
+
+<!-- chapter 11 sources -->
+
+For prose, combine meaning with exact terms to find the current policy. For live inventory, use an approved connection to query the current records. A single question can require both.
 
 ### How many cameras can the library lend today?
 
@@ -40,31 +137,79 @@ At 10 a.m., a librarian asks, “Can a visitor borrow two cameras from the North
 
 **Use the same approach elsewhere.** Split “how many are available?” from “how many are allowed?” Give the model the timestamped counts and the relevant policy passage. The answer needs no borrower names or complete loan history.
 
-## Follow three chat turns and one search
+Now apply that reasoning to trip records. A data dictionary defines what a column measures. Decide whether adding more rows or adding a definition would better resolve an ambiguous zero.
 
-**Read the token counts.** The slide splits “The quarterly report is due Friday.” into eight tokens and a purchase order code plus an amount into fourteen. These are illustrations. Codes and punctuation can split into many small pieces. A different tokenizer can split the same sentence differently.
+<!-- figure diagram -->
 
-The video shows an app that resends the conversation with each request. Read across each row, then add the columns to estimate the entire exchange.
+[Compare two ways to interpret a recorded tip of zero](https://kinvecta.github.io/ai-training/sessions/4/#diagram)
 
-| Turn | What goes in | Input tokens | Output tokens |
-|---|---|---|---|
-| 1 | Instructions and first question | 1,200 | 300 |
-| 2 | Previous exchange and new question, plus instructions | 2,600 | 300 |
-| 3 | Both exchanges and new question, plus instructions | 4,100 | 300 |
-| **Total** | **Three requests** | **7,900** | **900** |
+## Rule of thumb
 
-The last request alone misses 3,800 input tokens from earlier calls. Start a fresh chat when the topic changes. For related work, preserve the facts you need. Check how much repeated input qualified for a cache discount. Some services also charge for reasoning, images, audio, tool calls or creating embeddings for search. Compare actual charges before deciding which part to shorten.
+<!-- chapter 12 rule -->
 
-Longer answers can take more time to generate. Many simultaneous requests can hit a limit on requests or tokens per minute even when each request fits the context window. Test at the busiest expected hour and repeat the measurements after switching models.
+> **Send less. Cache what's stable. Fetch with the finder that fits.**
 
-**Which vendor scored lowest on site safety last quarter?** The recording combines four ways to find evidence.
+## Exercise from the recording
 
-1. Semantic search finds a related passage on page 4 of a memo, even if it uses different wording.
-2. An exact search for the vendor ID helps distinguish similar names.
-3. A structured query retrieves the quarter’s scores. Check the date range, missing rows, scoring scale and ties before ranking vendors.
-4. Multimodal search finds a chart on a scanned page. Inspect the axes and labels on the original.
+<!-- chapter 13 exercise -->
 
-The illustrated answer names Vendor C at 2.1 out of 5. Use the scores table to verify the ranking and the memo for context. Two other approaches complete the six in the video. Include a short authorized brief in full, or let an agent choose successive searches through approved files when one result determines where to look next.
+### A · Count a month of requests
+
+On an approved tool, measure one non-sensitive prompt with its source material. Record input, output and monthly frequency. If you have just a tokenizer, label output as an estimate. Without a service, use the three-turn conversation above.
+
+Assume 1,200 tokens on turn 2 and 2,600 on turn 3 qualify as cached input at **$0.50 per million**. The remaining tokens keep their original rates. Ignore cache write and storage fees. What would 1,000 conversations cost? Which assumption would you verify first?
+
+<details><summary>Check your bill</summary>
+
+3,800 of 7,900 input tokens per conversation receive the discount. For 1,000 conversations, regular input costs 4.1 × $2 = $8.20, cached input costs 3.8 × $0.50 = $1.90 and output still costs $7.20. The new total is **$17.30**, a saving of **$5.70**.
+
+Check the reported cache hits. A changed prefix, minimum length or expired entry can reduce reuse. Include any storage or write fees in a real estimate. If you shorten the prompt instead, retest the answer against the source.
+
+</details>
+
+### B · Choose a retrieval method for six questions
+
+Choose the evidence for the first five questions. For each, identify a case where the other method might help with a different part of the task.
+
+<!-- figure tasks -->
+
+[Match five questions to the evidence they need](https://kinvecta.github.io/ai-training/sessions/4/#tasks)
+
+**Sixth question.** You need a summary of a three-page brief. The recommendation is on page 1 and its only exception is on page 3. The approved document fits. Would you send the best-matching paragraph or all three pages?
+
+<details><summary>Compare your reasoning</summary>
+
+Include the whole brief, ask for the recommendation and any conditions with page references, then check both pages. If the result loses the exception, you have evidence that the failure occurred even with the source available.
+
+</details>
+
+## Check your understanding
+
+<!-- chapter 14 check -->
+
+1. Can you count tokens reliably by dividing characters by four?
+   <details><summary>Answer</summary>That is a rough estimate for some English prose. Check the actual text with the target tokenizer.</details>
+
+2. Why can a later chat turn cost more?
+   <details><summary>Answer</summary>Prior questions and answers can reappear as input. The cost depends on retained history, output length and actual discounts.</details>
+
+3. What shares the combined context window?
+   <details><summary>Answer</summary>Instructions, tool definitions, history, documents, the new question and generated output all need space.</details>
+
+4. What does a cache hit change?
+   <details><summary>Answer</summary>It can reduce the cost of processing a repeated prefix. That prefix still counts toward context capacity.</details>
+
+5. Which methods could support an invoice audit?
+   <details><summary>Answer</summary>Use exact identifiers to locate invoices, a structured query to total eligible payments by currency and semantic search to locate the policy on exceptions.</details>
+
+6. Why test an index after removing a user’s access?
+   <details><summary>Answer</summary>The indexed material may outlast a permission change at the source. Verify that the application excludes it from that user’s results.</details>
+
+## Who controls the request when your code sends it?
+
+<!-- chapter 15 bridge -->
+
+The library example needed a count and a policy passage. If you write a program to send those two items, where will the request go and how will you confirm that borrower names stayed out? Session 5 follows the request through an API endpoint and a container’s network controls.
 
 ## Key terms
 
@@ -126,26 +271,6 @@ Find the current remote work policy, locate ticket `INC-20418`, total approved i
 6. Include the entire short brief if permitted and within the limit. Check the summary against it.
 
 </details>
-
-## Check your understanding
-
-1. Can you count tokens reliably by dividing characters by four?
-   <details><summary>Answer</summary>That is only a rough estimate for some English text. Check with the model’s tokenizer.</details>
-
-2. Does every turn cost more than the last?
-   <details><summary>Answer</summary>No. It depends on the history included, output length, cache use and pricing plan.</details>
-
-3. Does a long context guarantee that the model uses every detail?
-   <details><summary>Answer</summary>No. Verify key details against the original even if the whole document fits.</details>
-
-4. When might caching help?
-   <details><summary>Answer</summary>When requests repeat a qualifying prefix while the cache remains valid and savings exceed any extra charges.</details>
-
-5. How would you verify an invoice total?
-   <details><summary>Answer</summary>Check the query’s filters, dates and currencies, then reconcile the total with the source records.</details>
-
-6. Why test access after a permission change?
-   <details><summary>Answer</summary>A search index can lag behind the source. Confirm that restricted records stay out of results.</details>
 
 ## Further reading
 

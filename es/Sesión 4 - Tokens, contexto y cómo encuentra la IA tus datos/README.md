@@ -7,25 +7,122 @@
 
 **Duración:** 8:17 · **Para:** Todos · **Versión en aula:** 90 minutos
 
-Una búsqueda puede decirte cuántas cámaras tiene una biblioteca. Para ofrecerle una a quien la visita, necesitas saber cuántas hay disponibles y qué reglas de préstamo están vigentes.
+Una respuesta depende de la evidencia que la aplicación incluya en la solicitud. Los tokens permiten medir cuánto cabe. El método de recuperación determina qué partes de tus archivos y registros llegan al modelo.
 
 ## Vas a aprender
 
-- Estima por separado el costo de entrada y de salida con un ejemplo resuelto.
-- Explica cómo influyen el límite de contexto, el historial y el caché en los resultados y el costo.
-- Elige cómo obtener la información y verifica si la persona tiene permiso para verla.
+- Interpretar un conteo de tokens y reservar espacio para la respuesta.
+- Calcular el costo de una conversación de varios turnos y estimar el ahorro con la caché.
+- Elegir entre seis formas de recuperar evidencia y comprobar quién puede verla.
 
-## La regla de oro
+## ¿Qué envió la aplicación?
 
-> **Manda menos. Guarda en caché lo que no cambia. Usa el buscador correcto.**
+<!-- chapter 3 request -->
 
-## Ideas clave
+Supón que el resumen de la sesión 3 omite el reporte del viernes. Tú ves el memorando completo en el chat. Al modelo pudo haberle llegado un fragmento, un resumen de un intercambio anterior o el documento original. Revisa la solicitud que se envió o el registro de fuentes de la aplicación antes de decidir qué falló.
 
-- **Cuenta según el modelo.** Un token es una unidad de texto. Cuatro caracteres por token es una aproximación para algunos textos en inglés. El idioma, la puntuación, las cifras y la forma en que el modelo divide el texto cambian el conteo. Usa el contador del modelo para planear. Si pagas por consumo, multiplica el conteo registrado de cada categoría por su tarifa y suma los cargos adicionales.
-- **Reserva espacio para la respuesta.** Las instrucciones, las definiciones de herramientas, el historial, los documentos y la pregunta pueden ocupar contexto. Consulta los límites de entrada, de salida y del conjunto cuando corresponda. El sistema podría rechazar, recortar o resumir una solicitud larga. Incluso un fragmento que cabe puede pasar inadvertido.
-- **Revisa el desglose del consumo.** Incluir más historial puede aumentar la entrada que se cobra en cada turno. Las aplicaciones también pueden resumir el historial o elegir mensajes relevantes. Reutilizar el inicio de la solicitud desde el caché puede reducir el cobro por entrada. Ese texto aún puede ocupar espacio en la ventana de contexto. Antes de calcular el ahorro revisa la longitud mínima, la vigencia y los cargos por escritura y almacenamiento.
-- **Elige la fuente según la pregunta.** Para calcular totales, usa una consulta estructurada y revisa filtros, fechas y unidades. Combina palabras clave y búsqueda semántica cuando varíe la redacción. Verifica el documento de origen, la fecha y el fragmento pertinente antes de usar la respuesta.
-- **Respeta los permisos.** Un índice puede contener texto, metadatos o representaciones numéricas de documentos. Aplica los permisos de la persona antes de devolver resultados. Comprueba que al quitarle acceso a una fuente también deje de aparecer su contenido en las búsquedas.
+La grabación presenta tres problemas. Si la factura te sorprende, cuenta las entradas repetidas. Si falta un dato que ya mencionaste, comprueba qué turnos se conservaron. Si desaparece una tabla, averigua si se recuperaron las filas y sus encabezados. Cada problema requiere una corrección distinta.
+
+## Cómo divide el texto un tokenizador
+
+<!-- chapter 4 units -->
+
+Un **tokenizador** convierte el texto en unidades del vocabulario de un modelo. Un token puede contener una palabra, parte de ella, un espacio o un signo de puntuación. La estimación de cuatro caracteres por token se refiere a ciertos textos en inglés. El idioma, los nombres, los códigos y la puntuación cambian esa proporción.
+
+La grabación divide “El cierre trimestral es el viernes.” en ocho fragmentos. Lee los bloques de izquierda a derecha. Los puntos medios dentro de los bloques representan espacios.
+
+`El` `·cierre` `·trim` `estral` `·es` `·el` `·viernes` `.`
+
+La línea `PO-2026-0412: $41,250.00` es más corta y ocupa catorce fragmentos en el ejemplo. La división de `0412` ilustra por qué contar caracteres puede dar una idea equivocada. Otro tokenizador del ejemplo cuenta nueve tokens en la oración original. Usa el contador del modelo elegido y confirma el consumo después de una ejecución.
+
+### ¿Qué conteos entran en la factura?
+
+<!-- chapter 5 usage -->
+
+Cuenta cada unidad una vez a la tarifa correspondiente. Un informe de consumo puede mostrar un total y luego su desglose. Si sumas todas las líneas podrías contar dos veces el mismo trabajo.
+
+| Categoría | Qué revisar |
+|---|---|
+| Entrada | Instrucciones del sistema, descripciones de herramientas, mensajes previos, material recuperado y pregunta actual. |
+| Entrada en caché | El inicio repetido de una solicitud, llamado prefijo, puede tener una tarifa reducida. Sepáralo de la entrada total si el informe ya lo incluye ahí. |
+| Salida y razonamiento | Algunos servicios incluyen el razonamiento interno en la salida facturada. Una respuesta breve puede implicar muchos más tokens de los que ves. |
+| Imágenes y audio | Revisa cómo mide el proveedor cada tipo de contenido y qué tarifa de entrada o salida corresponde. |
+| Búsqueda y herramientas | Crear **embeddings**, representaciones numéricas que permiten buscar por similitud, puede generar cargos de indexación. Algunas herramientas cobran por llamada. |
+
+## ¿Cuánta evidencia cabe?
+
+<!-- chapter 6 capacity -->
+
+La **ventana de contexto** limita lo que un modelo puede procesar en una solicitud. En el ejemplo de la grabación, las instrucciones, las definiciones de herramientas, el historial, los documentos recuperados y la pregunta nueva comparten espacio con la respuesta. Revisa los límites de entrada y salida del modelo, además del límite combinado.
+
+Supón una ventana de **4,000 tokens**. Las instrucciones y la pregunta ocupan 600. Reserva 1,000 para la respuesta. Quedan 4,000 − 600 − 1,000 = **2,400 tokens** para ocho fragmentos iguales de hasta **300 tokens cada uno**, incluidas sus referencias. Si cada uno ocupa 350, rebasas el límite por 400 tokens.
+
+Reservar 1,000 tokens ayuda a planear el espacio. El consumo real de salida depende de lo que genere el modelo. Un descuento por caché puede abaratar la entrada repetida, que sigue ocupando el mismo espacio.
+
+### ¿Por qué cuesta más la tercera pregunta?
+
+<!-- chapter 7 conversation -->
+
+En el video, una aplicación reenvía la conversación con cada solicitud. Cada respuesta pasa a formar parte de la entrada siguiente. Otras aplicaciones seleccionan, recortan o resumen el historial. Sigue las tres solicitudes del video. Para el primer cálculo, supón que no hay descuento por caché.
+
+<!-- figure trace -->
+
+[Sigue los tres turnos y suma los tokens](https://kinvecta.github.io/ai-training/es/sessions/4/#trace)
+
+La última llamada usa **4,100 tokens de entrada**. La conversación completa usa **1,200 + 2,600 + 4,100 = 7,900 tokens de entrada** y **3 × 300 = 900 de salida**. Si solo cuentas la última solicitud, omites los 3,800 tokens de entrada de las dos anteriores. Este ejemplo usa una ventana distinta, con espacio suficiente para procesar cada solicitud.
+
+Supón que cada millón de tokens de entrada cuesta $2 y cada millón de salida cuesta $8. Son tarifas ficticias sin cargos adicionales. Para 1,000 conversaciones al mes, la entrada cuesta 7.9 × $2 = **$15.80** y la salida cuesta 0.9 × $8 = **$7.20**. El total es de **$23.00**. Aquí la entrada representa la mayor parte del costo por su volumen. En otra tarea podría costar más la salida.
+
+### Seis decisiones que dependen del conteo
+
+<!-- chapter 8 tradeoffs -->
+
+1. **Costo.** Multiplica el consumo de cada categoría por su tarifa y el número de ejecuciones. Incluye los reintentos.
+2. **Capacidad.** Decide qué evidencia es indispensable antes de reservar espacio para ejemplos opcionales.
+3. **Velocidad.** Mide cuánto tarda en llegar el primer token y cuánto tarda la respuesta completa. Generar una respuesta larga puede consumir la mayor parte del tiempo.
+4. **Límites de uso.** Prueba el minuto de mayor demanda. Varias solicitudes simultáneas pueden rebasar el límite de tokens o llamadas del servicio aunque cada solicitud quepa.
+5. **Calidad.** Comprueba si el modelo aplica una excepción que aparece a mitad de un documento largo. Un fragmento puede caber en la ventana y pasar inadvertido.
+6. **Cambio de modelo.** Vuelve a medir y evaluar la misma tarea. Pueden cambiar el tokenizador, las tarifas y los límites.
+
+Abre un chat nuevo al cambiar de tema. Para una pregunta relacionada, conserva los datos y las referencias necesarios para responderla. Compara el efecto en la precisión y en el costo.
+
+## Cómo encuentra la aplicación la evidencia
+
+<!-- chapter 9 retrieval -->
+
+En la **generación aumentada por recuperación (RAG)**, la aplicación localiza material y lo incluye como contexto para la respuesta. El modelo puede proponer una búsqueda. El software que lo rodea, o arnés, controla qué búsquedas se ejecutan y qué evidencia regresa.
+
+La grabación pregunta qué proveedores obtuvieron la calificación más baja en seguridad en sitio el trimestre pasado. Se ejecutan cuatro búsquedas en paralelo.
+
+| Búsqueda | Evidencia recuperada | Qué aporta |
+|---|---|---|
+| Semántica | Un pasaje sobre fallas de seguridad en la página 4 de un memorando | Observaciones relacionadas, aunque estén redactadas de otra manera. |
+| Por palabras clave | El identificador `VND-0412` | Un código exacto que puedes comprobar en el registro de proveedores. |
+| Estructurada | Tres filas de una tabla de calificaciones | Valores para comparar tras revisar fechas, unidades, proveedores faltantes y empates. |
+| Multimodal | Una gráfica de la página 7 escaneada | Una comprobación visual al identificar los ejes y las etiquetas. |
+
+La respuesta del ejemplo señala al **proveedor C con 2.1 de 5**. Para verificar que su calificación sea la más baja, revisa los puntajes de todos los proveedores que debían evaluarse ese trimestre. El memorando puede explicar un incidente. Una mención de una falla de seguridad por sí sola no establece la posición del proveedor.
+
+### Seis métodos para incorporar material al contexto
+
+<!-- chapter 10 methods -->
+
+Puedes combinar los seis métodos. La elección depende de si necesitas una revisión completa, un registro concreto, un cálculo o una relación visual.
+
+1. **Documento completo.** Incluye todo el documento autorizado cuando sea breve, quepa y cada cláusula importe.
+2. **Búsqueda semántica.** Encuentra pasajes por significado, a menudo mediante la comparación de embeddings. Permite localizar paráfrasis.
+3. **Búsqueda por palabras clave.** Busca términos distintivos. Para un identificador preciso, filtra por coincidencia exacta en su campo cuando sea posible.
+4. **Búsqueda agéntica.** Deja que el modelo elija búsquedas sucesivas en archivos autorizados cuando el siguiente paso dependa de un resultado. Fija límites y revisa los archivos consultados.
+5. **Consulta estructurada.** Filtra filas y calcula cantidades o sumas con los campos de una tabla. Revisa fechas, monedas y filas duplicadas.
+6. **Recuperación multimodal.** Recupera una página o imagen cuando la disposición de los elementos aporte significado. Comprueba etiquetas y conexiones en el original.
+
+Un **índice** puede guardar pasajes, metadatos y embeddings derivados de documentos protegidos. Aplica los permisos de la persona antes de entregar resultados. Al revocar el acceso a un documento, comprueba que deje de aparecer en fragmentos, citas y respuestas a solicitudes nuevas de esa persona.
+
+### ¿Qué fuente resuelve cada pregunta?
+
+<!-- chapter 11 sources -->
+
+Para encontrar una política vigente, combina el significado con términos exactos. Para consultar el inventario al momento, usa una conexión autorizada a los registros actuales. Una misma pregunta puede requerir ambas cosas.
 
 ### ¿Cuántas cámaras puede prestar hoy la biblioteca?
 
@@ -40,31 +137,79 @@ A las 10 de la mañana, una persona le pregunta a la bibliotecaria si puede llev
 
 **Aplícalo en otros casos.** Responde dos preguntas por separado. ¿Cuántas unidades hay disponibles? ¿Cuántas se permiten por persona? Dale al modelo las cantidades con la hora de consulta y el fragmento pertinente de la política. Puedes omitir los nombres de quienes pidieron préstamos y su historial.
 
-## Sigue tres turnos de chat y una búsqueda
+Aplica ese razonamiento a los registros de viajes. Un diccionario de datos define qué mide una columna. Decide si conviene agregar más filas o incluir una definición para interpretar un cero ambiguo.
 
-**Interpreta el conteo de tokens.** La diapositiva divide “El cierre trimestral es el viernes.” en ocho tokens y una clave de orden de compra con un importe en catorce. Son ejemplos ilustrativos. Los códigos y signos de puntuación pueden dividirse en muchos fragmentos. Otro tokenizador puede dividir la misma frase de otra manera.
+<!-- figure diagram -->
 
-El video muestra una aplicación que reenvía la conversación con cada solicitud. Lee cada fila y luego suma las columnas para estimar el intercambio completo.
+[Compara dos maneras de interpretar una propina registrada en cero](https://kinvecta.github.io/ai-training/es/sessions/4/#diagram)
 
-| Turno | Qué se envía | Tokens de entrada | Tokens de salida |
-|---|---|---|---|
-| 1 | Instrucciones y primera pregunta | 1,200 | 300 |
-| 2 | Intercambio anterior, pregunta nueva e instrucciones | 2,600 | 300 |
-| 3 | Ambos intercambios, pregunta nueva e instrucciones | 4,100 | 300 |
-| **Total** | **Tres solicitudes** | **7,900** | **900** |
+## La regla de oro
 
-Si solo cuentas la última solicitud, dejas fuera 3,800 tokens de entrada de las anteriores. Abre otro chat cuando cambies de tema. Para tareas relacionadas, conserva los datos necesarios. Revisa qué parte de la entrada repetida recibió un descuento por caché. Algunos servicios también cobran por razonamiento, imágenes, audio, llamadas a herramientas o creación de embeddings para búsquedas. Compara los cargos reales antes de decidir qué recortar.
+<!-- chapter 12 rule -->
 
-Las respuestas largas pueden tardar más en generarse. Varias solicitudes simultáneas pueden alcanzar el límite de solicitudes o tokens por minuto aunque cada una quepa en la ventana de contexto. Prueba el volumen previsto para la hora de mayor demanda y repite las mediciones al cambiar de modelo.
+> **Manda menos. Guarda en caché lo que no cambia. Usa el buscador correcto.**
 
-**¿Qué proveedor obtuvo la calificación más baja en seguridad en sitio el trimestre pasado?** El video combina cuatro formas de encontrar evidencia.
+## Ejercicio de la grabación
 
-1. La búsqueda semántica localiza un fragmento relacionado en la página 4 de un memorando, aunque use otras palabras.
-2. Una búsqueda exacta por identificador ayuda a distinguir proveedores con nombres similares.
-3. Una consulta estructurada obtiene las calificaciones del trimestre. Antes de ordenar a los proveedores, revisa el periodo, los registros faltantes, la escala y los empates.
-4. La búsqueda multimodal encuentra una gráfica en una página escaneada. Revisa los ejes y las etiquetas en el original.
+<!-- chapter 13 exercise -->
 
-La respuesta del ejemplo identifica al proveedor C con 2.1 de 5. Verifica la posición en la tabla de calificaciones y consulta el memorando para entender el contexto. Dos métodos completan los seis del video. Puedes incluir un informe breve autorizado completo o dejar que un agente elija búsquedas sucesivas entre archivos autorizados cuando un resultado determine dónde buscar después.
+### A · Calcula un mes de solicitudes
+
+En una herramienta autorizada, mide un prompt sin datos sensibles junto con su material de referencia. Anota la entrada, la salida y la frecuencia mensual. Si solo cuentas con un tokenizador, indica que la salida es una estimación. Si no tienes el servicio, usa la conversación de tres turnos.
+
+Supón que 1,200 tokens del turno 2 y 2,600 del turno 3 reciben la tarifa de entrada en caché de **$0.50 por millón**. Los demás conservan su precio original. Omite los cargos de escritura y almacenamiento de caché. ¿Cuánto costarían 1,000 conversaciones? ¿Qué supuesto verificarías primero?
+
+<details><summary>Comprueba la factura</summary>
+
+De los 7,900 tokens de entrada de cada conversación, 3,800 reciben el descuento. Para 1,000 conversaciones, la entrada normal cuesta 4.1 × $2 = $8.20, la entrada en caché cuesta 3.8 × $0.50 = $1.90 y la salida sigue costando $7.20. El nuevo total es de **$17.30**, un ahorro de **$5.70**.
+
+Comprueba cuántos tokens recibieron el descuento. Un cambio en el prefijo, una longitud mínima o el vencimiento de la entrada en caché pueden reducir el ahorro. Incluye los cargos de escritura o almacenamiento en una estimación real. Si decides acortar el prompt, vuelve a verificar la respuesta en la fuente.
+
+</details>
+
+### B · Elige cómo obtener evidencia para seis preguntas
+
+Elige la evidencia para las primeras cinco preguntas. En cada caso, identifica otra parte de la tarea en la que te podría servir la segunda opción.
+
+<!-- figure tasks -->
+
+[Relaciona cinco preguntas con la evidencia necesaria](https://kinvecta.github.io/ai-training/es/sessions/4/#tasks)
+
+**Sexta pregunta.** Necesitas resumir un informe de tres páginas. La recomendación está en la página 1 y su única excepción en la página 3. El documento autorizado cabe completo. ¿Enviarías el párrafo más parecido a la pregunta o las tres páginas?
+
+<details><summary>Compara tu razonamiento</summary>
+
+Incluye el informe completo, pide la recomendación y sus condiciones con referencias de página y comprueba ambas páginas. Si se pierde la excepción, tienes evidencia de que el error ocurrió aun con la fuente disponible.
+
+</details>
+
+## Pon a prueba lo aprendido
+
+<!-- chapter 14 check -->
+
+1. ¿Basta con dividir el número de caracteres entre cuatro para contar tokens?
+   <details><summary>Respuesta</summary>Es una aproximación para ciertos textos en inglés. Comprueba el texto real con el tokenizador del modelo elegido.</details>
+
+2. ¿Por qué puede costar más un turno posterior del chat?
+   <details><summary>Respuesta</summary>Las preguntas y respuestas previas pueden volver a enviarse como entrada. El costo depende del historial conservado, la extensión de la respuesta y los descuentos aplicados.</details>
+
+3. ¿Qué comparte la ventana de contexto combinada?
+   <details><summary>Respuesta</summary>Las instrucciones, las definiciones de herramientas, el historial, los documentos, la pregunta nueva y la salida generada ocupan espacio.</details>
+
+4. ¿Qué cambia al reutilizar una entrada en caché?
+   <details><summary>Respuesta</summary>Puede bajar el costo de procesar un prefijo repetido. El prefijo sigue ocupando espacio en el contexto.</details>
+
+5. ¿Qué métodos usarías en una auditoría de facturas?
+   <details><summary>Respuesta</summary>Usa identificadores exactos para localizar las facturas, una consulta estructurada para sumar pagos por moneda y búsqueda semántica para localizar la política de excepciones.</details>
+
+6. ¿Por qué probar un índice después de retirar el acceso de una persona?
+   <details><summary>Respuesta</summary>El material indexado puede persistir después del cambio de permisos en la fuente. Verifica que la aplicación lo excluya de los resultados de esa persona.</details>
+
+## ¿Quién controla la solicitud cuando la envía tu código?
+
+<!-- chapter 15 bridge -->
+
+En la biblioteca se necesitaban un conteo y un fragmento de la política. Si escribes un programa para enviar esos datos, ¿a dónde irá la solicitud y cómo comprobarás que se excluyeron los nombres de quienes solicitaron préstamos? La sesión 5 sigue la solicitud hasta el endpoint de una API y examina los controles de red de un contenedor.
 
 ## Términos clave
 
@@ -126,26 +271,6 @@ Busca la política vigente de trabajo a distancia, localiza el ticket `INC-20418
 6. Incluye el informe breve completo si tienes autorización y cabe en la ventana. Coteja el resumen con el original.
 
 </details>
-
-## Pon a prueba lo aprendido
-
-1. ¿Basta dividir los caracteres entre cuatro para contar tokens?
-   <details><summary>Respuesta</summary>Solo sirve como aproximación para algunos textos en inglés. Usa el tokenizador del modelo.</details>
-
-2. ¿Cada turno cuesta más que el anterior?
-   <details><summary>Respuesta</summary>No. Depende del historial incluido, la longitud de la respuesta, el uso del caché y el plan de precios.</details>
-
-3. ¿Una ventana amplia garantiza que el modelo use cada detalle?
-   <details><summary>Respuesta</summary>No. Comprueba los datos importantes en el original aunque quepa todo el documento.</details>
-
-4. ¿Cuándo puede ayudar el caché?
-   <details><summary>Respuesta</summary>Cuando las solicitudes repiten un prefijo que cumple los requisitos, el caché sigue vigente y el ahorro supera los cargos adicionales.</details>
-
-5. ¿Cómo verificarías el total de las facturas?
-   <details><summary>Respuesta</summary>Revisa filtros, fechas y monedas de la consulta. Luego compara el total con los registros originales.</details>
-
-6. ¿Por qué probar el acceso después de cambiar permisos?
-   <details><summary>Respuesta</summary>Un índice puede tardar en actualizarse. Confirma que los registros restringidos queden fuera de los resultados.</details>
 
 ## Para leer más
 
