@@ -28,7 +28,7 @@
         "Locate the dependency",
         "The same model and provider now run in a different spreadsheet app. “Use the active sheet” returns April’s total while May is selected. Identify the dependency and design a test that would expose a silent failure.",
         "What information does the app have to supply before the model can calculate anything?",
-        "The harness supplies the sheet selection. Give April and May different totals, request May by name and check both the selected rows and the sum. Repeat with April active. If the app cannot select by name, export May alone and verify the export."
+        "The harness supplies the sheet selection. Give April and May different totals. Run the original instruction with May active, then with April active. Inspect the rows and sum each time. Repeat with May explicitly named to test whether naming a sheet avoids the failure."
       ],
       [
         "Decide what a score can prove",
@@ -52,7 +52,7 @@
         "Find the losses behind a tie",
         "Two screeners each classify 94 of the same 100 research abstracts correctly. They misclassify two abstracts in common and share no other errors. How many correct decisions would the switch reverse? Design a review before using the new screener.",
         "Divide the papers into four groups by whether each system was correct.",
-        "Each makes six errors, two in common. The replacement fixes four errors and introduces four, reversing four correct decisions. Both get 90 right. Review the eight disagreements for false exclusions, then inspect the two shared errors for a common blind spot."
+        "Each makes six errors, two in common. The replacement fixes four errors and introduces four, reversing four correct decisions. They agree on 90 correct decisions. Review the eight disagreements for false exclusions, then inspect the two shared errors for a common blind spot."
       ],
       [
         "Plan for the last Friday",
@@ -92,7 +92,7 @@
         "Ubica la dependencia",
         "El modelo y el proveedor siguen iguales en una nueva aplicación de hojas de cálculo. “Usa la hoja activa” devuelve el total de abril aunque está seleccionado mayo. Identifica la dependencia y diseña una prueba que detecte el error.",
         "¿Qué dato debe aportar la aplicación antes de que el modelo calcule la suma?",
-        "El arnés indica qué hoja usar. Asigna totales distintos a abril y mayo, pide mayo por nombre y comprueba las filas y la suma. Repite con abril como hoja activa. Si la aplicación no admite el nombre de la hoja, exporta solo mayo y valida el archivo."
+        "El arnés indica qué hoja usar. Asigna totales distintos a abril y mayo. Prueba la instrucción original con mayo activo y luego con abril. Revisa las filas y la suma de cada prueba. Después pide mayo por nombre para saber si indicar la hoja evita el error."
       ],
       [
         "Interpreta una calificación",
@@ -116,7 +116,7 @@
         "Examina un empate",
         "Dos sistemas clasifican los mismos 100 artículos por su resumen. Cada uno acierta en 94. Coinciden en dos errores y todos los demás errores son distintos. ¿Cuántos aciertos se perderían al cambiar de sistema? Propón una revisión previa al cambio.",
         "Forma cuatro grupos según acierte o falle cada sistema.",
-        "Cada uno falla en seis, dos en común. El reemplazo corrige cuatro errores y pierde cuatro aciertos. Ambos aciertan en 90 artículos. Revisa los ocho desacuerdos para detectar exclusiones indebidas y los dos errores compartidos para identificar una posible limitación común."
+        "Cada uno falla en seis, dos en común. El reemplazo corrige cuatro errores y pierde cuatro aciertos. Coinciden en 90 aciertos. Revisa los ocho desacuerdos para detectar exclusiones indebidas y los dos errores compartidos para identificar una posible limitación común."
       ],
       [
         "Prepara el último viernes",
