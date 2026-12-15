@@ -73,6 +73,8 @@ La última llamada usa **4,100 tokens de entrada**. La conversación completa us
 
 Supón que cada millón de tokens de entrada cuesta $2 y cada millón de salida cuesta $8. Son tarifas ficticias sin cargos adicionales. Para 1,000 conversaciones al mes, la entrada cuesta 7.9 × $2 = **$15.80** y la salida cuesta 0.9 × $8 = **$7.20**. El total es de **$23.00**. Aquí la entrada representa la mayor parte del costo por su volumen. En otra tarea podría costar más la salida.
 
+**Compara un cambio a la vez.** Mantén constantes la longitud de la salida y el volumen. Con estas tarifas, cobrar 1,000 tokens de entrada a precio de caché ahorra $1.50 por cada 1,000 ejecuciones. Eliminarlos ahorra $2.00, pero el modelo pierde ese contexto. Verifica la respuesta con un caso conocido antes de adoptar la versión corta.
+
 ### Seis decisiones que dependen del conteo
 
 <!-- chapter 8 tradeoffs -->

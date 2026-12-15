@@ -73,6 +73,8 @@ The last call uses **4,100 input tokens**. The whole exchange uses **1,200 + 2,6
 
 Suppose each million input tokens costs $2 and each million output tokens costs $8. These fictional rates exclude extra fees. For 1,000 conversations per month, the input costs 7.9 × $2 = **$15.80** and the output costs 0.9 × $8 = **$7.20**. The total is **$23.00**. Input accounts for most of the bill here because of its volume. Another workload can reverse that result.
 
+**Compare one change at a time.** Start with the same output length and volume. Caching 1,000 input tokens at these rates saves $1.50 per 1,000 runs. Removing the same 1,000 tokens saves $2.00, but the model loses that context. Check the revised answer against a known case before adopting the shorter version.
+
 ### Six decisions that depend on token counts
 
 <!-- chapter 8 tradeoffs -->

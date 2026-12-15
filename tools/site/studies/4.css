@@ -1,0 +1,4 @@
+.count-grid {grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+.count-grid label:last-child {grid-column:1/-1}
+#monthly-cost .meter:nth-of-type(4) i {background:var(--mint)}
+#monthly-cost .meter:last-child i {background:var(--gold)}

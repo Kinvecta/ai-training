@@ -47,6 +47,16 @@ async function test(key, lab, es) {
       assert.equal(await lab.locator(".result").getAttribute("data-good"),"true");
       break;
     }
+    case "4": {
+      const bills = () => lab.locator(".value").allTextContents();
+      assert.deepEqual(await bills(),["$23.00","$17.30","$21.00"]);
+      await field("runs").fill("2000");
+      assert.deepEqual(await bills(),["$46.00","$34.60","$42.00"]);
+      await field("total").fill("10");
+      assert.deepEqual(await bills(),["—","—","—"]);
+      await field("total").fill("7900");
+      break;
+    }
     default: throw Error("Missing study test for " + key);
   }
 }

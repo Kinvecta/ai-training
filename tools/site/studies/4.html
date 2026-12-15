@@ -1,0 +1,27 @@
+{% from 'labs/shell.html' import block with context %}
+{% from 'studies/shared.html' import ask, choose with context %}
+{% set anchor = 'monthly-cost' %}
+{% set name = t("Estimate a month", "Estimar un mes") %}
+{% set chapter = 13 %}
+<div class="lab-page study">
+{% call block(anchor, chapter, t("What would your workload cost?", "¿Cuánto costaría tu carga de trabajo?"),
+  t("Enter counts from a usage report. Keep the prompt private. Compare two independent changes to the same input and hold the output fixed. Which option frees space in a request?", "Usa cifras de un reporte de consumo. Conserva el prompt en privado. Compara dos cambios independientes a la misma entrada, con la misma salida. ¿Qué opción libera espacio en la solicitud?")) %}
+<div class="bench" hidden>
+<div class="split">
+<div class="inputs count-grid">
+{% for key, label, n in [('total',t('Input per run','Entrada por ejecución'),7900),('written',t('Output per run','Salida por ejecución'),900),('hits',t('Of input, cached','Entrada en caché'),3800),('trim',t('Or remove','O eliminar'),1000),('runs',t('Runs per month','Ejecuciones por mes'),1000)] %}
+<label>{{ label }}<input name="{{ key }}" type="number" inputmode="numeric" min="0" max="1000000000" step="1" value="{{ n }}" required></label>
+{% endfor %}
+</div>
+<div class="screen">
+<small>{{ t('Monthly cost · USD','Costo mensual · USD') }}</small>
+{% for label in [t('Original','Original'),t('Cache hit','Con caché'),t('Shorter prompt','Prompt corto')] %}
+<div class="line"><span>{{ label }}</span><strong class="value"></strong></div><div class="meter"><i></i></div>
+{% endfor %}
+</div>
+</div>
+<p class="result" role="status"></p>
+</div>
+<small class="lab-note">{{ t("Illustrative USD rates per million tokens. Regular input $2, cached input $0.50 and actual output $8. At the initial settings the three monthly bills are $23.00, $17.30 and $21.00. Storage and write fees are excluded.", "Tarifas ilustrativas en USD por millón de tokens. Entrada normal $2, entrada en caché $0.50 y salida real $8. Los tres costos mensuales iniciales son $23.00, $17.30 y $21.00. Se excluyen el almacenamiento y la escritura.") }}</small>
+{% endcall %}
+</div>
