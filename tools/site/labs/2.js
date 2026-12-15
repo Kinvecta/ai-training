@@ -175,7 +175,7 @@
         reveal(cell, i % 2);
       },
     );
-    find(".sw-report p").textContent = early
+    find(".sw-report [role=status]").textContent = early
       ? t(
           "Read across. On each sample the candidate loses 0.38. Keep the pinned version and investigate the candidate.",
           "Lee cada fila. En ambas muestras el candidato pierde 0.38. Conserva la versión fijada e investiga el candidato.",

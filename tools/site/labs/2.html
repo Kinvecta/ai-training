@@ -64,6 +64,7 @@ t('A portable workflow keeps the request and its tests when the model changes. S
  <p class="sw-result" role="status">{{ t('At week 7 the score is 0.48, below 0.70. Compare models on the same inputs, then compare old and recent inputs on each model.', 'En la semana 7 el puntaje es 0.48, por debajo de 0.70. Compara ambos modelos con las mismas entradas y después con las muestras anteriores y recientes.') }}</p>
  <div class="sw-menu" hidden><button data-replay-pair class="lab-go">{{ t('Run the controlled comparison','Ejecutar comparación controlada') }}</button></div>
  <div class="sw-report" hidden>
+  <p>{{ t('Separate diagnostic samples for this period. Each cell scores 100 cases. Compare models across each row and samples down each column.', 'Muestras de diagnóstico independientes para este periodo. Cada celda resume 100 casos. Compara modelos por fila y muestras por columna.') }}</p>
   <div class="sw-cross">{% for x in [t('Sample','Muestra'),t('Pinned','Fijado'),t('Candidate','Candidato'),t('Stored','Guardada'),'','',t('Recent','Reciente'),'',''] %}<span>{{ x }}</span>{% endfor %}</div>
   <p role="status"></p>
  </div>
