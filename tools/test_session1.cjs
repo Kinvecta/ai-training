@@ -60,7 +60,7 @@ async function run(browser, es) {
     await get(".course-lab .lab-cue").evaluateAll((a) =>
       a.map((n) => Number(new URL(n.href).searchParams.get("t"))),
     ),
-    es ? [91, 91, 146, 229, 339, 518] : [85, 85, 133, 209, 309, 468],
+    es ? [91, 91, 146, 229, 339, 518, 438] : [85, 85, 133, 209, 309, 468, 399],
   );
   const tokens = () => get(".dc-context b:visible").allTextContents();
   const first = es ? "viernes" : "Friday";
@@ -225,7 +225,7 @@ async function run(browser, es) {
     viewport: { width: 320, height: 800 },
   });
   await plain.goto(url + "playground/");
-  assert.equal(await plain.locator(".lab-page .course-lab:visible").count(), 4);
+  assert.equal(await plain.locator(".lab-page .course-lab:visible").count(), 5);
   assert.equal(
     await plain.locator(".lab-page button:enabled:visible").count(),
     0,

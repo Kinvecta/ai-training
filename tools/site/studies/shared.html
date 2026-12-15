@@ -1,0 +1,10 @@
+{% macro ask(prompt, answers, correct) -%}
+<fieldset class="ask">
+  <legend>{{ prompt }}</legend>
+  {% for option, why in answers %}<button type="button" data-why="{{ why }}" data-correct="{{ 1 if loop.index0 == correct else 0 }}" aria-pressed="false">{{ option }}</button>{% endfor %}
+  <span role="status"></span>
+</fieldset>
+{%- endmacro %}
+{% macro choose(id,label,options,selected=0) -%}
+<label>{{ label }}<select name="{{ id }}">{% for name in options %}<option value="{{ loop.index0 }}"{% if loop.index0==selected %} selected{% endif %}>{{ name }}</option>{% endfor %}</select></label>
+{%- endmacro %}

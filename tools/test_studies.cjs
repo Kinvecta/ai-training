@@ -1,0 +1,76 @@
+const { chromium, webkit } = require("playwright");
+const assert = require("node:assert/strict");
+const base = process.env.COURSE_URL || "http://127.0.0.1:8000/";
+const engine = process.env.BROWSER === "webkit" ? webkit : chromium;
+const keys = (process.argv.slice(2).join("") || "12345678ab").toLowerCase();
+
+async function test(key, lab, es) {
+  const field = name => lab.locator('[name="' + name + '"]');
+  const choose = (name, n) => field(name).selectOption(String(n));
+  const output = () => lab.locator(".result").innerText();
+  const check = (pattern) => output().then(s => assert.match(s, pattern));
+  for (const group of await lab.locator(".ask").all()) {
+    const why = group.locator('[role="status"]');
+    for (const b of await group.locator("button").all()) {
+      await b.click();
+      assert.equal(await why.getAttribute("data-good"), String((await b.getAttribute("data-correct"))==="1"));
+      assert.ok((await why.innerText()).length > 15);
+    }
+  }
+  switch (key) {
+    case "1":
+      for (const x of [0,1,2]) for (const y of [0,1]) {
+        await choose("scope", x);
+        await choose("start", y);
+        assert.deepEqual(await lab.locator(".map-grid i").evaluate(i=>[i.style.left,i.style.top]), [(8+42*x)+"%",y?"21%":"79%"]);
+      }
+      break;
+    default: throw Error("Missing study test for " + key);
+  }
+}
+(async () => {
+  const browser = await engine.launch();
+  try {
+    const p = await browser.newPage({reducedMotion:"reduce"});
+    const plain = await browser.newPage({javaScriptEnabled:false});
+    const errors=[];
+    p.on("pageerror",e=>errors.push(e.message));
+    p.setDefaultTimeout(5500);
+    for(const k of keys) for(const lang of ["","es/"]) {
+      const home=base+lang+"sessions/"+k+"/";
+      let chapterLinks, id;
+      for(const part of ["","playground/"]){
+        const url=home+part;
+        assert.ok((await p.goto(url)).ok(),url);
+        const lab=p.locator(".study .course-lab");
+        assert.equal(await lab.count(),1,url);
+        assert.ok(await lab.locator(".bench").isVisible(),JSON.stringify(errors));
+        if (!part) {
+          chapterLinks=await p.locator(".chapters li > a:first-child").evaluateAll(a=>a.map(x=>x.href));
+          id=await lab.getAttribute("id");
+        } else {
+          assert.equal(await lab.getAttribute("id"),id);
+          await p.locator('.lab-nav a[href="#'+id+'"]').click();
+          assert.ok(await p.locator(".study .course-lab:target").isVisible());
+        }
+        assert.ok(chapterLinks.includes(await lab.locator(".lab-cue").first().getAttribute("href")));
+        await p.setViewportSize({width:lang?320:1240,height:820});
+        await test(k,lab,!!lang);
+        for (const width of [320,390,680,1040,1240]) {
+          await p.setViewportSize({width,height:840});
+          const overflow=await lab.evaluate(el=>[document.documentElement,el,...el.querySelectorAll("button,select,div,p,label,fieldset,span")].filter(x=>x.clientWidth && x.scrollWidth>x.clientWidth+3).map(x=>x.className));
+          assert.deepEqual(overflow,[],url+" at "+width+"px "+overflow);
+        }
+        if(process.env.SHOTS && part){
+          await p.setViewportSize({width:lang?320:1240,height:900});
+          await lab.screenshot({path:process.env.SHOTS+"/"+k+(lang?"es":"en")+".png"});
+        }
+        await plain.goto(url);
+        assert.ok(await plain.locator(".study .lab-note").isVisible());
+        assert.ok(await plain.locator(".study .bench").isHidden());
+        assert.deepEqual(errors,[]);
+      }
+      console.log(engine.name(),home,"lesson, playground, outcomes, layouts, static reading passed");
+    }
+  } finally {await browser.close()}
+})();

@@ -3,4 +3,5 @@
   {% for anchor, name in experiments[1:] %}
   <a href="{{ lesson.url }}playground/#{{ anchor }}"><b>{{ loop.index + 1 }}</b> {{ name }}</a>
   {% endfor %}
+  {% if lesson.study is defined %}<a href="{{ lesson.url }}playground/#{{ lesson.study.anchor }}"><b>{{ experiments|length + 1 }}</b> {{ lesson.study.name }}</a>{% endif %}
 </nav>

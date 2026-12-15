@@ -379,8 +379,16 @@ def build_language(es, courses, routes, labs, base, site):
             item["inline_lab"] = PLAYGROUNDS[key][2]
             # Index the rendered prompts so search and navigation cannot drift
             # from the actual activities in either edition.
+            context = dict(lesson=item, t=t, es=es, base=base, home=home)
+            study = f"studies/{key}.html"
+            if (THEME / study).exists():
+                module = TEMPLATE.environment.get_template(study).make_module(context)
+                item["study"] = dict(anchor=module.anchor, name=module.name,
+                                     chapter=module.chapter, html=str(module))
             template = TEMPLATE.environment.get_template(f"labs/{key}.html")
-            item["lab_html"] = template.render(lesson=item, t=t, es=es, base=base, home=home)
+            item["lab_html"] = template.render(**context)
+            if "study" in item:
+                item["lab_html"] += item["study"]["html"]
             doc = BeautifulSoup(item["lab_html"], "html.parser")
             sections = doc.select(".course-lab")
             links = doc.select(".lab-nav a:has(b)")
@@ -496,6 +504,12 @@ def build_language(es, courses, routes, labs, base, site):
                 if extension == "css":
                     names.insert(0, "lab")
                 files.extend(f"labs/{name}" for name in names)
+            if "study" in lesson:
+                if extension == "css" and "labs/lab" not in files:
+                    files.append("labs/lab")
+                files.append("studies/common")
+                if (THEME / f"studies/{lesson['key']}.{extension}").exists():
+                    files.append(f"studies/{lesson['key']}")
             return "".join(
                 "\n" + read(THEME / f"{name}.{extension}") for name in files
             )

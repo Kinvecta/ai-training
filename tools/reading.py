@@ -143,5 +143,16 @@ def illustrate(html, lesson, env, t, es):
         assets["experiment"] = env.get_template(f"labs/{key}.html").render(
             lesson=lesson, t=t, es=es, lesson_inline=True
         )
+    if study := lesson.get("study"):
+        # Put the exercise at the end of the concept it tests. The same HTML
+        # also appears in the playground, with a localized video timestamp.
+        heading = doc.select(".reading-heading")[seen.index(study["chapter"])]
+        following = heading.find_next_sibling(class_="reading-heading")
+        marker = Comment(" figure study ")
+        if following:
+            following.insert_before(marker)
+        else:
+            heading.parent.append(marker)
+        assets["study"] = study["html"]
     worked.insert_before(doc.new_tag("div", id="worked"))
     return re.sub(r"<!-- figure (\w+) -->", lambda m: assets[m[1]], str(doc))

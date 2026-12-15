@@ -1,0 +1,30 @@
+{% from 'labs/shell.html' import block with context %}
+{% from 'studies/shared.html' import ask, choose with context %}
+{% set anchor = 'reach-map' %}
+{% set name = t("Map permissions", "Mapa de permisos") %}
+{% set chapter = 12 %}
+<div class="lab-page study">
+{% call block(anchor, chapter, t("How far can the same model act?", "¿Hasta dónde puede actuar el mismo modelo?"),
+  t("A reporting script reads one approved file after you confirm. Before changing either setting, predict what happens if the same script runs every Friday without asking.", "Un script de reportes lee un archivo autorizado cuando lo confirmas. Antes de mover los controles, predice qué cambia si se ejecuta cada viernes sin preguntar.")) %}
+<div class="bench" hidden>
+{{ ask(t('Which dimension increases?', '¿Qué dimensión aumenta?'), [
+(t('Reach','Alcance'),t('The schedule grants no additional files.','El horario no da acceso a más archivos.')),
+(t('Autonomy','Autonomía'),t('The script can start on its own. Its file permissions stay fixed.','El script ya puede empezar solo. Conserva los mismos permisos de lectura.')),
+(t('Both','Ambas'),t('A schedule and a permission grant are separate settings.','El horario y los permisos se configuran por separado.'))], 1) }}
+<div class="split">
+  <div class="inputs">
+    {{ choose('scope',t('Read permission','Permiso de lectura'),[t('One file','Un archivo'),t('One project','Un proyecto'),t('All projects','Todos los proyectos')]) }}
+    {{ choose('start',t('Run condition','Ejecución'),[t('Confirm each run','Confirmar cada vez'),t('Every Friday','Cada viernes')]) }}
+  </div>
+  <div class="map-plot" aria-hidden="true">
+    <b>↑ {{ t('Autonomy','Autonomía') }}</b>
+    <div class="map-grid"><span>{{ t('Unattended','Automática') }}</span><span>{{ t('Confirm','Confirmar') }}</span><i></i></div>
+    <div class="map-x"><span>{{ t('File','Archivo') }}</span><span>{{ t('Project','Proyecto') }}</span><span>{{ t('All','Todos') }}</span></div>
+    <b>{{ t('Reach','Alcance') }} →</b>
+  </div>
+</div>
+<p class="result" role="status"></p>
+</div>
+<small class="lab-note">{{ t("The axes are qualitative. A scheduled job can be highly autonomous within a single file. Reading all projects with confirmation still gives broad access.", "Los ejes son cualitativos. Un proceso programado puede tener mucha autonomía sobre un solo archivo. Leer todos los proyectos con confirmación sigue dando acceso amplio.") }}</small>
+{% endcall %}
+</div>
