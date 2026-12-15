@@ -1,0 +1,109 @@
+{% from 'studio.html' import film with context %}
+{% call film('diagram',
+  t('Who actually saves time?', '¿Quién ahorra tiempo de verdad?'),
+  t('In a support study, the most experienced, highest-skilled staff got slightly faster with AI and quality dipped. What if reviewing drafts from a new skill keeps quality steady but slows them down? These times are fictional and exclude setup.', 'En un estudio de soporte, el personal con mayor experiencia y destreza ganó algo de rapidez con IA y la calidad bajó un poco. ¿Y si revisar los borradores de una nueva habilidad mantiene la calidad pero les toma más tiempo? Los tiempos son ficticios y excluyen la preparación inicial.'),
+  t('Of the next 40 replies, how many go to new hires?', 'De las próximas 40 respuestas, ¿cuántas se asignan al personal nuevo?'),
+  [t('20 of 40', '20 de 40'), t('5 of 40', '5 de 40')], [
+  [t('Before the pilot', 'Antes de la prueba'), t('New hires average 12 minutes per reply. Experienced staff average seven. Track these groups separately.', 'El personal nuevo tarda en promedio 12 minutos por respuesta. El de mayor experiencia, siete. Mide cada grupo por separado.')],
+  [t('With the skill', 'Con la habilidad'), t('After drafting and review, the averages are nine minutes for new hires and eight for experienced staff.', 'Con la redacción y la revisión incluidas, el personal nuevo tarda nueve minutos y el de mayor experiencia, ocho.')],
+  [t('The tradeoff', 'El contraste'), t('Each new hire’s reply saves three minutes. Each experienced worker’s reply takes one extra minute. Which side will weigh more?', 'Por respuesta, el personal nuevo ahorra tres minutos y el de mayor experiencia tarda uno más. ¿Qué lado pesará más?')],
+  [t('Assign replies', 'Asignar respuestas'),
+   t('Twenty replies save 3 minutes each. The other twenty cost 1 extra minute each. How much time did the team save?', 'Veinte respuestas ahorran 3 minutos cada una. Las otras veinte cuestan 1 minuto más por respuesta. ¿Cuánto tiempo ahorró el equipo?'),
+   t('Five replies save 3 minutes each. The other 35 cost 1 extra minute each. Did the skill itself change?', 'Cinco respuestas ahorran 3 minutos cada una. Las otras 35 cuestan 1 minuto más por respuesta. ¿Cambió la habilidad?')],
+  [t('Decide on rollout', 'Decide el alcance'),
+   t('60 saved − 20 extra = 40 minutes saved. Try the other assignment before recommending the skill to every team.', '60 de ahorro − 20 adicionales = 40 minutos ahorrados. Prueba la otra distribución antes de ampliar el uso de la habilidad.'),
+   t('15 saved − 35 extra = 20 minutes lost. At these rates, 10 replies by new hires and 30 by experienced staff would break even.', '15 de ahorro − 35 adicionales = 20 minutos perdidos. Con estas cifras, 10 respuestas del personal nuevo y 30 del experimentado darían un saldo de cero.')]
+], 2, [('https://economics.mit.edu/sites/default/files/2026-11/GenerativeAIatWork_qjae044.pdf', t('Study of differences by experience · QJE (PDF)', 'Estudio sobre diferencias por experiencia · QJE (PDF)')), ('https://agentskills.io/specification', 'Agent Skills')], [t('Replies assigned to new hires out of 40', 'Respuestas asignadas al personal nuevo de 40 en total'), 40, 20, 5]) %}
+{# Each envelope represents one response. The balance weighs minutes, so the
+   left group gets a weight of three per envelope and the right group one. #}
+<svg viewBox="0 0 600 365" aria-hidden="true" text-anchor="middle">
+  <defs>
+    <linearGradient id="pilot-alloy" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#edfbff"/><stop offset=".35" stop-color="#abc0d5"/><stop offset=".48" stop-color="#5f829c"/><stop offset="1" stop-color="#375575"/>
+    </linearGradient>
+    <radialGradient id="pilot-dial">
+      <stop stop-color="#274969"/><stop offset="1" stop-color="#0b203b"/>
+    </radialGradient>
+    <g id="pilot-letter">
+      <rect x="-12" y="-7" width="24" height="14" rx="2" fill="currentColor"/>
+      <path d="M-11 6L-3 -1M3 -1L11 6" stroke="#132c49" opacity=".55"/>
+      <path d="M-11 -6L0 2L11 -6" fill="#f1ffff" fill-opacity=".3" stroke="#0a2436" stroke-width="1.5" stroke-linejoin="round"/>
+    </g>
+  </defs>
+  {# A fixed stopwatch identifies the unit shared by both staff groups. #}
+  <g transform="translate(300 53)">
+    <path d="M0 -34v-8m-6 0h12M24 -25l5 -6" stroke="#c6d9e6" stroke-width="6" stroke-linecap="round"/>
+    <circle r="34" fill="url(#pilot-dial)" stroke="#a6cbe1" stroke-width="2"/>
+    {% for angle in range(0,360,30) %}<path transform="rotate({{ angle }})" d="M0 -25v-4" stroke="#7cadc9" stroke-width="2"/>{% endfor %}
+    <path data-k="0 0 0 1 1 0;1 0 0 1 1 246" d="M0 4V-21" stroke="#ffcf41" stroke-width="3" stroke-linecap="round"/>
+    <circle r="4" fill="#ffcf41"/>
+  </g>
+  {% for center,label,old,new,color,impact in [
+    (140,t('New hires','Personal nuevo'),12,9,'#58ebc1',t('3 min saved','3 min de ahorro')),
+    (460,t('Experienced','Con experiencia'),7,8,'#ff9b86',t('1 min extra','1 min adicional'))] %}
+  <g transform="translate({{ center }} 0)">
+    <text y="30" fill="{{ color }}" font-size="24">{{ label }}</text>
+    <g data-fade="-1 0 .1 .38"><text y="76" font-size="34" class="digits">{{ old }} min</text></g>
+    <g data-fade=".38 .9"><text y="76" font-size="31" class="digits">{{ old }} → <tspan fill="{{ color }}">{{ new }} min</tspan></text></g>
+    <text data-fade="1.12 1.78" y="108" fill="{{ color }}" font-size="24">{{ impact }}</text>
+  </g>
+  {% endfor %}
+  <g data-fade="-1 0 2 2.32"><text x="300" y="148" font-size="23" fill="#c7daf0">{{ t('40 customer replies','40 respuestas a clientes') }}</text></g>
+  {# Initial bundle, handed to the selected route at the start of the split. #}
+  <g color="#bfdaf5" data-fade="-1 0 2 2.05">
+    {% for i in range(40) %}<use href="#pilot-letter" x="{{ 34 + (i%20)*28 }}" y="{{ 172 + (i//20)*19 }}"/>{% endfor %}
+  </g>
+  <ellipse cx="300" cy="313" rx="99" ry="6" fill="#040e1b"/>
+  <path d="M251 311L294 270H306L349 311Z" fill="#244566" stroke="#92adcb" stroke-width="1.5"/>
+  <path d="M265 305h70M275 296h50M286 287h28" stroke="#678ba8" opacity=".7"/>
+  {# Beam and empty trays before assignment. #}
+  <g data-fade="-1 0 2 2.04">
+    <rect x="140" y="266" width="320" height="12" fill="url(#pilot-alloy)"/>
+    {% for c in [140,460] %}<path d="M{{ c-109 }} 256h218l-14 15h-190Z" fill="url(#pilot-alloy)"/>{% endfor %}
+  </g>
+  {% for novice,tilt,delta in [(20,-8,22),(5,8,-22)] %}
+  <g data-route="{{ loop.index0 }}">
+    <g data-fade="2 2.04">
+      <g data-k="3 300 272; 3.72 300 272 1 1 {{ tilt*1.08 }}; 4 300 272 1 1 {{ tilt }}">
+        <rect x="-160" y="-6" width="320" height="12" rx="4" fill="url(#pilot-alloy)"/>
+      </g>
+      {% for left,n,c,ink,dy in [(true,novice,140,'#58ebc1',delta), (false,40-novice,460,'#ff9b86',-delta)] %}
+      <g color="{{ ink }}">
+        <text x="{{ c }}" y="148" font-size="26" data-fade="2.72 2.96 3.02 3.3" class="digits">{{ n }} × {{ 3 if left else 1 }} min</text>
+        <text x="{{ c }}" y="143" font-size="31" data-fade="3.3 3.8" class="digits" fill="{{ ink }}">{{ n*(3 if left else 1) }} min</text>
+        <g data-k="3 0 0; 3.72 0 {{ dy*1.08 }}; 4 0 {{ dy }}">
+          <path d="M{{ c-109 }} 256h218l-14 15h-190Z" fill="url(#pilot-alloy)"/>
+          <path d="M{{ c-109 }} 256h218" stroke="{{ ink }}" stroke-width="3"/>
+          {% for j in range(n) %}
+          {% set i = j if left else j + novice %}
+          {% set x = 34 + (i%20)*28 %}{% set y = 172 + (i//20)*19 %}
+          {% set target = c + ((j%7) - ([7, n-7*(j//7)]|min - 1)/2)*29 %}
+          {% set start = 2.05 + j*0.011 %}
+          <g data-k="{{ start }} {{ x }} {{ y }};{{ start+0.19 }} {{ (x+target)/2 }} {{ y-20 }} .94 1 {{ 8 if left else -8 }};{{ start+0.51 }} {{ target }} {{ 245-(j//7)*18 }}">
+            <use href="#pilot-letter"/>
+          </g>
+          {% endfor %}
+        </g>
+      </g>
+      {% endfor %}
+    </g>
+    <text x="300" y="349" font-size="29" data-fade="3.68 4" fill="{{ '#58ebc1' if novice==20 else '#ff9b86' }}">{{ t('40 minutes saved','40 minutos ahorrados') if novice==20 else t('20 minutes lost','20 minutos perdidos') }}</text>
+  </g>
+  {% endfor %}
+  <g data-custom>
+    <rect data-beam x="140" y="266" width="320" height="12" rx="4" fill="url(#pilot-alloy)"/>
+    {% for c,ink in [(140,'#58ebc1'),(460,'#ff9b86')] %}
+    <text data-weight x="{{ c }}" y="143" font-size="23" class="digits" fill="{{ ink }}"></text>
+    <g data-pan>
+      <path d="M{{ c-109 }} 256h218l-14 15h-190Z" fill="url(#pilot-alloy)"/>
+      <path d="M{{ c-109 }} 256h218" stroke="{{ ink }}" stroke-width="3"/>
+    </g>
+    {% endfor %}
+    {% for i in range(40) %}<use href="#pilot-letter"/>{% endfor %}
+    <text data-balance x="300" y="349" font-size="29"></text>
+  </g>
+  <circle cx="300" cy="272" r="13" fill="#11263d" stroke="#d6e8f3" stroke-width="2"/>
+  <circle cx="300" cy="272" r="6" fill="#ffcf41"/>
+  <text data-fade="-1 0 3.1 3.45" x="300" y="347" font-size="23" fill="#ffd65b">{{ t('Minutes saved vs. minutes lost','Ahorro frente a tiempo extra') }}</text>
+</svg>
+{% endcall %}

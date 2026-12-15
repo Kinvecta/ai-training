@@ -1,0 +1,104 @@
+{% from 'studio.html' import film with context %}
+{# Each arrow is one message. Only rightbound arrows count as tool requests. #}
+{% macro message(stage, to_server, color, text) %}
+  {% set y=128+(stage-1)*55 %}
+  {% set direction=1 if to_server else -1 %}
+  {% set left=75 if to_server else 525 %}
+  {% set right=600-left %}
+  {% set start=stage-0.88 %}
+  <g transform="translate(0 {{ y }})" color="{{ color }}">
+    <text x="300" y="-10" font-size="24" fill="{{ color }}" class="digits" data-fade="{{ start+0.27 if stage==1 else start+0.11 }} {{ start+0.52 }}">{{ text }}</text>
+    <g transform="translate({{ left }} 0) scale({{ direction }} 1)">
+      <path data-trace="{{ start }} {{ start+0.69 }}" d="M0 0H441" stroke="currentColor" stroke-width="3"/>
+      <path data-fade="{{ start+0.61 }} {{ start+0.7 }}" d="M429 -8L447 0L429 8Z" fill="currentColor"/>
+      <circle r="6" fill="currentColor" data-fade="{{ start }} {{ start+0.1 }}"/>
+    </g>
+    <g data-k="{{ start }} {{ left }} 0 .2 0;{{ start+0.34 }} 300 0 1 1;{{ start+0.69 }} {{ right }} 0 .4 .9;{{ stage }} {{ right }} 0 1 0">
+      <ellipse rx="38" ry="15" fill="url(#ticket-pulse)"/>
+      <circle r="6" fill="white"/>
+    </g>
+    <circle data-k="{{ start+0.57 }} {{ right }} 0 .3 0;{{ start+0.7 }} {{ right }} 0 .4 1;{{ stage }} {{ right }} 0 1.7 0" r="12" fill="none" stroke="currentColor" stroke-width="2"/>
+  </g>
+{% endmacro %}
+{% call film('diagram',
+  t('Why did the same form pop up twice?', '¿Por qué volvió a salir el formulario?'),
+  t('The technician replaced the toner. You want a test print before closing TCK-1002. Your log shows two close requests. Should you see two forms?', 'El técnico cambió el tóner. Quieres una prueba de impresión antes de cerrar TCK-1002. El registro muestra dos solicitudes de cierre. ¿Deben aparecer dos formularios?'),
+  t('What does the client send on its second request?', '¿Qué envía el cliente en la segunda solicitud?'),
+  [t('Include my answer', 'Incluir mi respuesta'), t('Leave it out', 'Omitirla')], [
+  [t('The open ticket', 'El ticket abierto'), t('Start with an open ticket and a proposed resolution. Watch the messages between the client and the lab server.', 'Partimos de un ticket abierto y una propuesta de solución. Sigue los mensajes entre el cliente y el servidor del laboratorio.')],
+  [t('First request', 'Primera solicitud'), t('The client sends close_ticket with the ticket ID and resolution. In this lab, only a checked, accepted confirmation can close it.', 'El cliente envía close_ticket con el ID y la solución. En este laboratorio solo se cierra el ticket si marcas la casilla y aceptas.')],
+  [t('You decline', 'Rechazas el cierre'), t('The server returns input_required. The client shows one form. You decline. How will the server learn your decision?', 'El servidor devuelve input_required. El cliente muestra un formulario y rechazas el cierre. ¿Cómo recibirá el servidor tu decisión?')],
+  [t('Second request', 'Segunda solicitud'),
+   t('The client repeats close_ticket with your decline in inputResponses. This is the second half of one MCP multi-round-trip interaction.', 'El cliente repite close_ticket con tu rechazo en inputResponses. Es la segunda parte de una sola interacción de varias rondas en MCP.'),
+   t('Simulate a client bug. It starts a fresh close_ticket request, dropping your answer. The server still needs a decision.', 'Simula un error del cliente. Inicia una nueva solicitud de close_ticket y omite tu respuesta. El servidor aún necesita una decisión.')],
+  [t('Count the forms', 'Cuenta los formularios'),
+   t('“NOT closed” is the expected reply. Two requests, one form. What evidence would confirm the ticket stayed open?', 'La respuesta esperada es “NOT closed”. Dos solicitudes y un formulario. ¿Cómo demostrarías que el ticket sigue abierto?'),
+   t('A fresh request triggers input_required again. The ticket is still open, but the second form breaks the one-prompt promise.', 'La nueva solicitud provoca otro input_required. El ticket sigue abierto, pero ya se mostraron dos formularios para una sola decisión.')],
+  [t('Check the test', 'Verifica el resultado'),
+   t('The Python test reads get_ticket and tickets://TCK-1002 again. Both report open. In the lab, try a missing ticket. Expect zero forms.', 'La prueba de Python consulta get_ticket y tickets://TCK-1002. Ambos devuelven open. Prueba con un ticket inexistente. No debe aparecer ningún formulario.'),
+   t('The lab test stops on a second prompt. A status check alone would miss this bug. Include your answer and compare.', 'La prueba se detiene ante una segunda pregunta. Consultar solo el estado no detectaría el error. Incluye tu respuesta y compara.')]
+], 2, [('https://blog.modelcontextprotocol.io/posts/2026-07-28/', t('MCP multi-round-trip requests', 'Solicitudes de varias rondas en MCP')), ('https://github.com/Kinvecta/ai-training/blob/main/Deep%20Dive%20A%20-%20Build%20an%20MCP%20Server%20from%20Scratch/lab/test_server.py#L58-L101', t('Lab test', 'Prueba del laboratorio'))]) %}
+<svg viewBox="0 0 600 392" aria-hidden="true" text-anchor="middle">
+  <defs>
+    <radialGradient id="ticket-pulse"><stop stop-color="#fff"/><stop offset=".4" stop-color="#6bdafa" stop-opacity=".5"/><stop offset="1" stop-color="#6bdafa" stop-opacity="0"/></radialGradient>
+    <linearGradient id="ticket-paper" x2="0" y2="1"><stop stop-color="#f6fbff"/><stop offset="1" stop-color="#bbcfe9"/></linearGradient>
+    <linearGradient id="ticket-rail" x2="0" y2="1"><stop stop-color="#456685"/><stop offset="1" stop-color="#193554"/></linearGradient>
+  </defs>
+  {# Fixture and lifelines stay put throughout the exchange. #}
+  <g transform="translate(75 37)" stroke="#76dffc" stroke-width="3" stroke-linejoin="round">
+    <path d="M-28 16v-36h56v36m-56 0h56l9 6h-74Z" fill="#133653"/>
+    <path d="M-15 -10l8 7-8 7m14 1h14" fill="none"/>
+  </g>
+  <g transform="translate(525 37)">
+    {% for row in [-17,0,17] %}
+    <g transform="translate(0 {{ row }})">
+      <rect x="-29" y="-7" width="58" height="14" rx="3" fill="#324762" stroke="#b2d4ec" stroke-width="1.6"/>
+      <path d="M-21 0h15" stroke="#8bacce" stroke-width="3"/>
+      <circle cx="19" r="3.2" fill="#51e5b1"/><circle cx="9" r="3.2" fill="#ffcf41"/>
+    </g>
+    {% endfor %}
+  </g>
+  {% for x,device in [(75,t('Client','Cliente')),(525,t('Server','Servidor'))] %}
+    <text x="{{ x }}" y="87" font-size="23">{{ device }}</text>
+    <rect x="{{ x-2 }}" y="96" width="4" height="205" rx="2" fill="url(#ticket-rail)"/>
+    {% for i in range(4) %}<circle cx="{{ x }}" cy="{{ 128+i*55 }}" r="5" fill="#203852" stroke="#587795" stroke-width="2"/>{% endfor %}
+  {% endfor %}
+  <g data-k="0 300 164 1.26 1 -3;.42 300 51">
+    <path d="M-149 -36H149V-9A9 9 0 0 0 149 9V36H-149V9A9 9 0 0 0 -149 -9Z" fill="url(#ticket-paper)"/>
+    <path d="M94 -36V36" stroke="#4b759d" stroke-width="2" stroke-dasharray="5 4"/>
+    <g class="digits" font-size="22">
+      <text x="-82" y="-5" fill="#0c2642">TCK-1002</text>
+      <text x="42" y="-5" fill="#075742">{{ t('OPEN','ABIERTO') }}</text>
+    </g>
+    <text x="-27" y="23" font-size="22" fill="#36516c">{{ t('Replaced toner','Cambio de tóner') }}</text>
+    {% for i in range(9) %}<path d="M{{ 104+i*4 }} -24v48" stroke="#0d3559" stroke-width="{{ [2,3,1,2,3,1,2,1,3][i] }}"/>{% endfor %}
+  </g>
+  {{ message(1,true,'#75dafa','close_ticket') }}
+  {{ message(2,false,'#ffcf41','input_required') }}
+  <g data-k="1.72 75 184 .12 0;2 300 217 1 1;2.08 300 217 1 1;2.24 300 217 .8 0">
+    <rect x="-99" y="-21" width="198" height="42" rx="21" fill="#ffcf41"/>
+    <path d="M-76 -7l14 14m-14 0 14 -14" stroke="#452714" stroke-width="4" stroke-linecap="round"/>
+    <text x="12" y="8" class="digits" font-size="25" fill="#142644">decline</text>
+  </g>
+  {% for correct in [true,false] %}
+  {% set ink='#51e5b1' if correct else '#ff9e84' %}
+  <g data-route="{{ loop.index0 }}">
+    {{ message(3,true,'#75dafa','close_ticket + decline' if correct else 'close_ticket') }}
+    {{ message(4,false,ink,'NOT closed' if correct else 'input_required') }}
+    <text x="450" y="339" font-size="24" fill="{{ ink }}" data-fade="3.85 4">{{ t('Forms shown','Formularios') }} · {{ 1 if correct else 2 }}</text>
+    <g data-fade="4.12 4.85">
+      {% if correct %}
+      <text x="300" y="376" font-size="22" fill="{{ ink }}" class="digits">get_ticket + tickets://TCK-1002 → open</text>
+      {% else %}
+      <text x="300" y="376" font-size="24" fill="{{ ink }}">{{ t('Test failed · Expected one form','Prueba fallida · Se esperaba un formulario') }}</text>
+      {% endif %}
+    </g>
+  </g>
+  {% endfor %}
+  <path d="M30 310h540M300 319v25" stroke="#435978" stroke-width="1.5"/>
+  <text x="150" y="339" font-size="24" fill="#75dafa" data-fade="-1 0 2.34 2.36">{{ t('Close requests','Solicitudes de cierre') }} · <tspan data-number=".2 1 0 1">0</tspan></text>
+  <text x="150" y="339" font-size="24" fill="#75dafa" data-fade="2.34 2.36">{{ t('Close requests','Solicitudes de cierre') }} · 2</text>
+  <text x="450" y="339" font-size="24" fill="#ffcf41" data-fade="-1 0 3.85 4">{{ t('Forms shown','Formularios') }} · <tspan data-number="1.6 2 0 1">0</tspan></text>
+  <text x="300" y="376" font-size="23" fill="#b4cde3" data-fade="-1 0 4 4.12">{{ t('How many forms did you see?','¿Cuántos formularios viste?') }}</text>
+</svg>
+{% endcall %}

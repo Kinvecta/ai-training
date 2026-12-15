@@ -1,0 +1,37 @@
+{
+  "en": {
+    "topic": "Heterogeneous effects and fixed costs",
+    "question": "A shift handles 40 replies. Including review, the skill saves three minutes per reply for new hires and costs experienced staff one extra minute per reply. Setup takes 12 minutes once per shift. How many replies must new hires handle at minimum for strictly positive net savings?",
+    "options": [
+      "11 replies",
+      "13 replies",
+      "14 replies"
+    ],
+    "feedback": [
+      "Eleven replies would save four minutes before setup. Charging the 12 minutes of setup turns that into an eight-minute loss.",
+      "At 13 replies, new hires save 39 minutes. The other 27 replies and setup consume all 39. That is the break-even point.",
+      "At 14 replies, new hires save 42 minutes. Experienced staff need 26 extra and setup takes 12. The shift saves four minutes."
+    ],
+    "method": "3n − (40 − n) − 12 > 0",
+    "interpretation": "Let n count replies assigned to new hires. Reassigning one reply to them adds three minutes of savings and removes one minute of extra work. Each reassignment improves the net by four minutes.",
+    "limit": "This projection holds quality and case difficulty constant. If new hires receive easier cases, the observed time difference may partly reflect assignment practices."
+  },
+  "es": {
+    "topic": "Efectos heterogéneos y costos fijos",
+    "question": "En un turno de 40 respuestas, incluida la revisión, la habilidad ahorra tres minutos por respuesta al personal nuevo y cuesta un minuto extra al experimentado. La preparación toma 12 minutos por turno. ¿Cuántas respuestas debe atender como mínimo el personal nuevo para lograr un ahorro neto positivo?",
+    "options": [
+      "11 respuestas",
+      "13 respuestas",
+      "14 respuestas"
+    ],
+    "feedback": [
+      "Con once respuestas ahorras cuatro minutos antes de la preparación. Al descontar los 12 minutos de preparación, pierdes ocho.",
+      "Con 13 respuestas, el personal nuevo ahorra 39 minutos. Las otras 27 respuestas y la preparación consumen los 39. Es el punto de equilibrio.",
+      "Con 14 respuestas, el personal nuevo ahorra 42 minutos. El experimentado necesita 26 adicionales y la preparación toma 12. El turno ahorra cuatro minutos."
+    ],
+    "method": "3n − (40 − n) − 12 > 0",
+    "interpretation": "La variable n cuenta las respuestas asignadas al personal nuevo. Reasignarle una respuesta suma tres minutos de ahorro y elimina un minuto de trabajo adicional. Cada cambio mejora el saldo en cuatro minutos.",
+    "limit": "Esta proyección mantiene constantes la calidad y la dificultad. Si el personal nuevo recibe casos más sencillos, la asignación puede explicar parte de la diferencia observada."
+  },
+  "answer": 2
+}
