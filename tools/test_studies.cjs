@@ -33,6 +33,20 @@ async function test(key, lab, es) {
       }
       break;
     }
+    case "3": {
+      await field("review").check();
+      await lab.locator("[data-run-checks]").click();
+      await check(/1\/2/);
+      await choose("engine",1);
+      assert.equal(await field("review").isChecked(),false);
+      assert.equal(await lab.locator("[data-revision]").innerText(),"—");
+      await lab.locator("[data-run-checks]").click();
+      await check(/2\/2/);
+      assert.equal(await lab.locator(".result").getAttribute("data-good"),"false");
+      await field("review").check();
+      assert.equal(await lab.locator(".result").getAttribute("data-good"),"true");
+      break;
+    }
     default: throw Error("Missing study test for " + key);
   }
 }

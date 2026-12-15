@@ -134,6 +134,8 @@ Al revisar un titular basado en un estudio publicado, aplica el mismo criterio. 
 4. **Publica.** Guarda la versión revisada junto con las pruebas para que alguien más pueda repetirlas.
 5. **Reutiliza.** Cuando cambie el prompt, el formato de la fuente o el modelo, repite la revisión y las pruebas. Registra qué versión generó cada resultado.
 
+**Dos pruebas distintas.** Primero modifica una nota que no tenga autoridad sobre el contrato. El calendario debe mantenerse. Después cambia la fecha de entrega en una copia de prueba. El calendario debe reflejar ese cambio. Un prompt que siempre repite la fecha anterior puede pasar la primera prueba y fallar la segunda.
+
 ## La regla de oro
 
 <!-- chapter 12 rule -->
