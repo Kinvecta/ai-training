@@ -1,0 +1,71 @@
+{% if key == '2' %}
+  <div class="walk-config">
+    <div><span>endpoint</span>approved-gateway</div>
+    <div><span>model</span><b data-run="0 1">{{ steps[0][1] }}</b><b data-run="2 3">{{ steps[2][1] }}</b></div>
+    <div><span>schema</span>vendor-neutral</div>
+    <div><span>prompt</span>summary_v4</div>
+    <footer><span>{{ t('Checks','Pruebas') }}</span><i data-run="0 2">···</i><i data-run="1 3">{{ t('✓ shape  ✓ facts  ✓ tone','✓ formato  ✓ datos  ✓ tono') }}</i></footer>
+  </div>
+{% elif key == '3' %}
+  <div class="walk-memo">
+    <div><span>{{ t('AI draft','Borrador de IA') }}</span><b>{{ steps[0][1] }}</b></div>
+    <div data-since="1"><span>{{ t('Source','Fuente') }}</span><b>{{ steps[1][1] }}</b></div>
+    <div data-run="2"><span>{{ t('Missing','Falta') }}</span><b>{{ t('Expenditure report','Reporte de gastos') }}</b></div>
+    <div data-run="3"><span>{{ t('Revised','Revisión') }}</span><b>{{ steps[3][1] }}</b></div>
+  </div>
+{% elif key == '4' %}
+  <div class="walk-bars">
+    {% for n in [1200, 2600, 4100] %}
+    <div data-since="{{ loop.index0 }}"><span>{{ steps[loop.index0][0] }}</span><i style="--share:{{ n / 44 }}%"></i><b>{{ '{:,}'.format(n + 300) }}</b></div>
+    {% endfor %}
+    <footer><span>{{ t('Input','Entrada') }}</span><span>{{ t('Output per turn','Salida por turno') }} · 300</span><b>{{ t('Total per turn','Total por turno') }}</b></footer>
+  </div>
+{% elif key in ['5','7','A'] %}
+  {% set events = {
+    '5': ([t('Staff','Equipo'),t('App','App'),'API'], [(0,1,'memo.pdf'), (1,1,'v3'), (1,2,'POST'), (2,1,'2.1k + 0.4k'), (0,1,'✓ J. Ortiz')]),
+    '7': ([t('User','Usuario'),t('Harness','Arnés'),t('Service','Servicio')], [(1,2,'4521'),(2,1,t('open','abierto')),(0,1,t('email?','¿correo?')),(0,1,t('× declined','× rechazado')),(1,0,t('0 sent','0 envíos'))]),
+    'A': ([t('Client','Cliente'),t('Server','Servidor')], [(0,1,'server/discover'),(0,1,'tools/list'),(0,1,'get_ticket'),(1,0,'TCK-1001')])
+  } %}
+  {% set actors, messages = events[key] %}
+  <svg viewBox="0 0 360 160" class="walk-wire" fill="none">
+    {% for actor in actors %}
+      {% set x=54+loop.index0*252/(actors|length-1) %}
+      <rect x="{{ x-49 }}" y="4" width="98" height="26" rx="6" fill="#1c3859"/>
+      <text x="{{ x }}" y="22">{{ actor }}</text>
+      <path d="M{{ x }} 30V157" stroke="#57789f" stroke-dasharray="3 4"/>
+    {% endfor %}
+    {% for a,b,caption in messages %}
+      {% set x=54+a*252/(actors|length-1) %}
+      {% set y=54+b*252/(actors|length-1) %}
+      {% set z=50+loop.index0*25 %}
+      <g data-since="{{ loop.index0 }}" color="{{ '#ff917d' if key=='7' and loop.index==4 else '#64e3bc' if b<a else '#9cc9ff' }}">
+        {% if a==b %}<path d="M{{ x }} {{ z-15 }}h-26v15h26" stroke="currentColor"/>
+        {% else %}<path d="M{{ x }} {{ z }}H{{ y }}" stroke="currentColor" pathLength="1" class="travel"/>{% endif %}
+        <path d="M0 0l-8 -4v8Z" fill="currentColor" transform="translate({{ y }} {{ z }}) scale({{ -1 if b<a else 1 }} 1)"/>
+        <text x="{{ (x+y)/2 if x!=y else x+32 }}" y="{{ z-4 }}">{{ caption }}</text>
+      </g>
+    {% endfor %}
+  </svg>
+{% elif key == '6' %}
+  <div class="walk-checks">
+    {% for name, value, reason in steps[:4] %}
+    <div data-since="{{ loop.index0 }}"><span>{{ name }}</span><b>{{ '×' if loop.index == 3 else '✓' }}</b></div>
+    {% endfor %}
+    <footer data-since="4">{{ t('Delivery blocked', 'Envío detenido') }}</footer>
+  </div>
+{% elif key == '8' %}
+  <div class="walk-load">
+    <div>{% for n in [480,2000,150] %}<i data-since="{{ loop.index0 }}" style="--share:{{ 100*n/2630 }}%"></i>{% endfor %}</div>
+    {% for n in ['480','2,000','150'] %}
+    <p data-since="{{ loop.index0 }}"><b>{{ steps[loop.index0][0] }}</b><span>{{ '+' if not loop.first }}{{ n }}</span></p>
+    {% endfor %}
+  </div>
+{% elif key == 'B' %}
+  <div class="walk-pipeline">
+    <div><b>A</b><span>× {{ t('Stopped','Rechazo') }}</span></div>
+    <div data-since="1"><b>B</b><span>✓ {{ t('Patched','Corregido') }}</span></div>
+    {% for name, value, reason in steps[2:] %}
+    <div data-since="{{ loop.index+1 }}"><b>R</b><span>{{ name }}</span></div>
+    {% endfor %}
+  </div>
+{% endif %}

@@ -4,9 +4,7 @@
 {% from "workshop.html" import game with context %}
 {% macro watch(item) %}
 <blockquote class="plain video-cue"><strong>{{ t('Watch for this','Fíjate en esto') }}</strong>{{ item.case.watch }}
-{% if item.key == '1' %}
-<a href="https://www.youtube.com/watch?v={{ item.video }}&amp;t={{ item.clip.seconds }}" target="_blank" rel="noopener">▶ {{ item.clip.stamp }} · {{ item.clip.title }} ↗</a>
-{% else %}<a href="https://youtu.be/{{ item.video }}?t={{ item.clip.seconds }}">▶ {{ item.clip.stamp }} · {{ item.clip.title }}</a>{% endif %}</blockquote>
+<a href="https://www.youtube.com/watch?v={{ item.video }}&amp;t={{ item.clip.seconds }}" target="_blank" rel="noopener">▶ {{ item.clip.stamp }} · {{ item.clip.title }} ↗</a></blockquote>
 {% endmacro %}
 {% macro activity(item) %}
 {% set q = item.quiz %}
@@ -51,43 +49,14 @@
 <h2 id="rules">{{ t('Ten rules of thumb','Diez reglas de oro') }}</h2>
 <p>{{ t('These are memory aids from the recordings. Even read-only tools need authorization for each record. Configure network restrictions separately from container packaging. Human approval here is a course policy.', 'Son recordatorios de las grabaciones. Hasta las herramientas de lectura requieren autorización para cada registro. Configura las restricciones de red por separado del contenedor. La aprobación humana es una política de este curso.') }}</p>
 {% for item in lessons %}<p><a href="{{ item.url }}">{{ item.label }}</a> · {{ item.rule }}</p>{% endfor %}
-{% elif page == 'lesson' and lesson.key == '1' %}
-{% include 'lesson1/lesson.html' %}
 {% elif page == 'lesson' %}
-<header class="lesson-intro">
-<div class="lesson-meta"><span>{{ lesson.duration }}</span><span>{{ lesson.chapters|length }} {{ t('chapters','capítulos') }}</span></div>
-<h1><em>{{ lesson.label }}</em> · {{ lesson.title }}</h1>
-<p>{{ lesson.intro }}</p>
-</header>
-<div class="yt-facade" data-yt="{{ lesson.video }}"><a class="yt-link" href="https://youtu.be/{{ lesson.video }}"><img src="{{ lesson.thumbnail }}" alt="{{ t('Play','Reproducir') }} · {{ title }}"><span class="yt-play"></span></a></div>
-<div class="film-links"><a href="https://youtu.be/{{ lesson.video }}">YouTube ↗</a>
-<a href="{{ lesson.url }}transcript/">{{ t('Illustrated transcript','Transcripción ilustrada') }}</a>
-<a href="{{ lesson.url }}transcript.txt">{{ t('Transcript','Transcripción') }} (TXT)</a></div>
-<nav class="lesson-jumps" aria-label="{{ t('On this page','En esta página') }}">
-<a href="#diagram">{{ t('Interactive case','Caso interactivo') }}</a>
-<a href="#{{ t('key-ideas','ideas-clave') }}">{{ t('Key ideas','Ideas clave') }}</a>
-<a href="#worked">{{ t('Worked example','Ejemplo resuelto') }}</a>
-<a href="#{{ t('chapters','capítulos') }}">{{ t('Chapters','Capítulos') }}</a></nav>
-{{ watch(lesson) }}
-{% if lesson.film %}{{ lesson.film | safe }}{% else %}{% include 'scenes.html' %}{% endif %}
-<section class="sec">
-<h2>{{ lesson.case.title }}</h2>
-<p>{{ lesson.case.plain }}</p>
-{{ diagram(lesson) }}<p>{{ lesson.case.scenario }}</p>
-<p class="linkrow"><a class="primary" href="{{ lesson.url }}playground/">{{ t('Try it in the playground','Pruébalo en el simulador') }}</a><a href="{{ lesson.url }}summary/">{{ t('Review the worked example','Ver el ejemplo resuelto') }}</a></p></section>
-<div class="session-facts">{% for k,v in lesson.facts[1:] %}<span><b>{{ k }}</b> · {{ v }}</span>{% endfor %}</div>
-{{ body|safe }}
-<section class="sec"><h2>{{ t('What is easy to get wrong?', '¿En qué es fácil equivocarse?') }}</h2>
-<p>{{ lesson.guide.mistake }}</p>
-<p>{{ lesson.guide.practice[3][0] }}</p>
-<details><summary>{{ t('Compare your reasoning','Compara tu razonamiento') }}</summary><p>{{ lesson.guide.practice[3][2] }}</p></details>
-<a href="{{ lesson.url }}practice/#missions">{{ t('Practice with four cases','Practica con cuatro casos') }}</a></section>
+{% include 'reading/lesson.html' %}
 {% elif page == 'interactive' %}
 <h1>{{ title }}</h1><p>{{ description }}</p>
 <p class="linkrow"><a href="#desk">{{ t('Jump to the support desk experiments','Ir a los experimentos de la mesa de ayuda') }} ↓</a></p>
 <div class="screenings">
 {% for item in lessons %}
-  {% if item.film %}{% with lesson=item, poster=true %}{% include 'films/' ~ item.key ~ '.html' %}{% endwith %}{% endif %}
+  {% with lesson=item, poster=true %}{% include 'films/' ~ item.key ~ '.html' %}{% endwith %}
 {% endfor %}
 </div>
 <h2 id="desk">{{ t('Support desk experiments','Experimentos de la mesa de ayuda') }}</h2>
@@ -110,7 +79,7 @@
 <a href="#predict">{{ t('Test a prediction','Haz una predicción') }}</a>
 <a href="#missions">{{ t('Four challenges','Cuatro retos') }}</a>
 <a href="{{ lesson.url }}worksheet.pdf">{{ t('Practice on paper','Practica en papel') }} (PDF)</a></p>
-{% if lesson.film %}{{ lesson.film | safe }}{% else %}{% include 'scenes.html' %}{% endif %}
+{{ lesson.film | safe }}
 {% if lesson.key in ['2','4','8'] %}<section class="sec" id="compare" data-replay="{{ lesson.key }}" hidden></section>{% endif %}
 {% if lesson.key == '4' %}{% include 'finders.html' %}{% endif %}
 <div id="predict">{{ experiment(lesson) }}</div>

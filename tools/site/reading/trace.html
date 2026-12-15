@@ -1,0 +1,31 @@
+{% set key = lesson.key %}
+{% set steps = lesson.activity.steps %}
+<figure class="walk" id="trace" data-topic="{{ key }}">
+  <figcaption>{{ lesson.activity.title }}</figcaption>
+  <div class="walk-live" hidden>
+    <div class="walk-pick" role="group" aria-label="{{ t('Steps', 'Pasos') }}">
+      {% for name, value, reason in steps %}
+      <button type="button" aria-pressed="false"><span>{{ loop.index }}</span>{{ name }}</button>
+      {% endfor %}
+    </div>
+    <div class="walk-stage">
+      <div class="walk-drawing" aria-hidden="true">
+        {% include 'reading/visuals.html' %}
+      </div>
+      <div class="walk-feedback" aria-live="polite" aria-atomic="true">
+        <div class="walk-active"><strong></strong><span></span></div>
+        {% for name, value, reason in steps %}
+        <div class="walk-spacer" aria-hidden="true"><strong>{{ value }}</strong><span>{{ reason }}</span></div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="walk-actions">
+      <button type="button" data-back>← {{ t('Back','Atrás') }}</button>
+      <span></span>
+      <button type="button" data-forward data-next-label="{{ t('Next step','Siguiente') }} →" data-restart="{{ t('Restart','Reiniciar') }} ↺"></button>
+    </div>
+  </div>
+  <ol class="walk-text">
+    {% for name, value, reason in steps %}<li><strong>{{ name }}</strong> · <b>{{ value }}</b> <span>{{ reason }}</span></li>{% endfor %}
+  </ol>
+</figure>

@@ -25,13 +25,21 @@ Open [the local site](http://127.0.0.1:8000/). Each build replaces the generated
 - Edit [content.html](site/content.html) for page layouts and [base.html](site/base.html) for shared navigation. The Spanish glossary uses the key terms from each Spanish session. Lab instructions and the research brief are available in English.
 - Before merging, check the English and Spanish home pages, session navigation, video fallback links, practice feedback, file downloads and narrow screens.
 
-### Session 1 reading
+### Illustrated readings
 
-The English and Spanish session READMEs supply the teaching text. Keep each `<!-- chapter 4 generation -->` marker immediately after the relevant heading. The number selects a chapter from the local recording. The name gives that topic a shared link in both languages. Chapters 1–3 introduce the lesson and its objectives. Chapters 4–18 have individual links beside their headings.
+Each English and Spanish lesson README supplies the teaching text. The introduction and objectives share a row with the recording. Add a marker such as `<!-- chapter 4 generation -->` immediately after a topic heading. Match the number to the recording and use the same anchor in both languages. Each recording has its own timestamps. The first linked topic is chapter 4 in Session 1 and chapter 3 elsewhere.
 
-A `<!-- figure tokens -->` marker followed by a Markdown link gives GitHub readers a route to the figure. [The reading builder](reading.py) replaces the link on the website with [the interactive figure](site/lesson1/tokens.html). The two probability distributions come from figure 1 of the recording. The scores in the proposal exercise are illustrative. The two dispatch simulations use the same artwork as the playground, with the statistical exercises available there.
+A figure marker followed by a Markdown link gives GitHub readers a route to the figure. [The reading builder](reading.py) replaces that link on the website. Session 1 has a [next-token figure](site/lesson1/tokens.html), a proposal comparison, a harness diagram, two dispatch simulations and ten classification tasks. The token probabilities follow figure 1 of the recording. The proposal scores are illustrative.
 
-Run `node tools/test_reading.cjs` against the preview to check both languages, with and without JavaScript. Set `BROWSER=webkit` to repeat the check in WebKit. The full recording plays in the lesson. Timestamp links open YouTube in a separate tab so readers keep their place. The test intercepts external video requests, checks all 18 timestamps and verifies the full player’s close control.
+The other readings use three markers in the order the topic requires.
+
+- `<!-- figure trace -->` introduces an example from the recording. The [diagram template](site/reading/visuals.html) shows each step. The same step labels, values and explanations form an ordered list when JavaScript is off.
+- `<!-- figure diagram -->` embeds the same simulation as the playground, with [reading prompts](site/reading/evidence.html). The linked playground contains the extended analysis.
+- `<!-- figure tasks -->` supplies the decisions in the recorded exercise. Each row contains the case, two possible answers, a zero-based correct index and a rationale. Keep the reasoning useful on a second attempt.
+
+The [reading files](site/reading/) use the session number or uppercase deep dive letter. For example, [Session 2](site/reading/2.json) gives the topic links, the target of `#worked` and the content of each step and decision in both languages. The build checks chapter coverage, paired answer indices, figure markers and local links.
+
+Against a preview, run `node tools/test_reading.cjs` for Session 1, `node tools/test_lessons.cjs` for the remaining lessons and `node tools/test_video.cjs` for playback links across the series. Set `BROWSER=webkit` to repeat the checks in WebKit. The full recording plays inline. Chapter links open YouTube in a separate tab so readers keep their place. The tests intercept external requests. Verify actual streaming separately.
 
 ## Deployment
 

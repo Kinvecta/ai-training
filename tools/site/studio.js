@@ -294,7 +294,11 @@
     one("[data-prev]").onclick = () => jump(Math.ceil(time) - 1);
     one("[data-next]").onclick = () =>
       waiting() ? choose() : jump(Math.floor(time) + 1);
-    one("[data-end]").onclick = () => jump(max);
+    one("[data-end]").onclick = () => {
+      jump(max);
+      if (!dialog.open && one(".film-choice").getBoundingClientRect().bottom > innerHeight)
+        one(".film-choice").scrollIntoView({ block: "end", behavior: "instant" });
+    };
     one("[data-reset]").onclick = () => {
       select(-1);
       jump(0);

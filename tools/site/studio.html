@@ -54,7 +54,9 @@
     </div>
   </div>
 </div>
-{% if reading_case is defined %}{% include 'lesson1/evidence.html' %}{% else %}{{ inquiry(lab,anchor) }}{% endif %}
+{% if reading_case is defined %}
+  {% if lesson.key == '1' %}{% include 'lesson1/evidence.html' %}{% else %}{% include 'reading/evidence.html' %}{% endif %}
+{% else %}{{ inquiry(lab,anchor) }}{% endif %}
 <details class="film-script" open>
   <summary>{{ t('Compare both outcomes','Compara los dos resultados') }}</summary>
   <ol>{% for row in steps[:fork+1] %}<li><b>{{ row[0] }}</b> · {{ row[1] }}</li>{% endfor %}</ol>

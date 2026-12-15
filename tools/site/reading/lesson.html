@@ -22,11 +22,7 @@
     </div>
   </div>
   <nav class="lesson-jumps" aria-label="{{ t('On this page','En esta página') }}">
-    <a href="#generation">{{ t('Tokens','Tokens') }}</a>
-    <a href="#training">{{ t('Training','Entrenamiento') }}</a>
-    <a href="#pipeline">{{ t('Model pipeline','Modelos') }}</a>
-    <a href="#harness">{{ t('Harness','Arnés') }}</a>
-    <a href="#control">{{ t('Who decides?','¿Quién decide?') }}</a>
+    {% for anchor, name in lesson.jumps %}<a href="#{{ anchor }}">{{ name }}</a>{% endfor %}
     <a href="#exercise">{{ t('Exercise','Ejercicio') }}</a>
     <a href="#check">{{ t('Review','Repaso') }}</a>
     <a href="#{{ t('chapters','capítulos') }}">{{ t('Chapters','Capítulos') }}</a>

@@ -1,0 +1,36 @@
+{% set prompts = {
+  '2': [
+    [t('Keep the readers fixed','Mantén los lectores sin cambios'), t('Change only the share of scanned invoices. Look for the point where both readers have the same expected accuracy.', 'Cambia solo la proporción de facturas escaneadas. Busca el punto donde ambos lectores tienen el mismo porcentaje esperado de aciertos.')],
+    [t('Change the criterion','Cambia el criterio'), t('Would you make the same choice if a wrong ID on a scan cost three times as much to correct?', '¿Elegirías el mismo lector si corregir un folio en una copia escaneada costara el triple?')]],
+  '3': [
+    [t('Underline the denominator','Subraya el denominador'), t('The researchers counted answers containing direct quotes. How many observations does a single answer with three quotes contribute?', 'El estudio contó respuestas con citas textuales. Si una respuesta contiene tres citas, ¿cuántas observaciones aporta?')],
+    [t('Check the verb','Revisa el verbo'), t('Compare “invented” with “altered.” Which of those claims would require showing that the original quote never existed?', 'Compara «inventó» con «modificó». ¿Cuál exige demostrar que la cita original nunca existió?')]],
+  '4': [
+    [t('Read the field definition','Lee la definición del campo'), t('Which payment method can the meter observe? Explain what a zero records before you average the six rows.', '¿Qué forma de pago detecta el taxímetro? Explica qué registra un cero antes de calcular el promedio de las seis filas.')],
+    [t('Choose what to retrieve','Decide qué recuperar'), t('Compare the value of three more trip records with one sentence from the data dictionary.', 'Compara la utilidad de tres viajes adicionales con una frase del diccionario de datos.')]],
+  '5': [
+    [t('Follow the outgoing copy','Sigue la copia que sale'), t('Pause at the network boundary. Which fields has the service already received by the time the application writes its log?', 'Detente en el límite de la red. Cuando la aplicación escribe el registro, ¿qué campos ya recibió el servicio?')],
+    [t('Compare the two logs','Compara los dos registros'), t('Both runs return HTTP 200. Choose a different piece of evidence to test whether the number stayed local.', 'Ambas ejecuciones devuelven HTTP 200. ¿Qué otra evidencia mostraría si el número se quedó en el equipo local?')]],
+  '6': [
+    [t('Count distinct message IDs','Cuenta los identificadores distintos'), t('A timeout leaves the sender uncertain. Compare what the school sees with what the service has already accepted.', 'Tras agotarse el tiempo de espera, la escuela sigue con la duda. Compara lo que ve con lo que ya aceptó el servicio.')],
+    [t('Separate attempts from outcomes','Distingue intentos y resultados'), t('Keep the approved recipients and message fixed. Change the retry key. What would you need to show actual delivery?', 'Conserva los destinatarios y el mensaje autorizado. Cambia la clave del reintento. ¿Qué se necesita para demostrar la entrega?')]],
+  '7': [
+    [t('Check two outcomes','Revisa dos resultados'), t('First look for a message leaving the school. Then check the recommended bid against the signed amounts.', 'Primero busca un envío de información fuera de la escuela. Después coteja la oferta recomendada con los importes firmados.')],
+    [t('Recalculate the price','Vuelve a calcular el precio'), t('Which evidence would justify dropping the delivery charge? Apply the budget limit after adding every signed charge.', '¿Qué justificaría eliminar el cargo por entrega? Compara el presupuesto con la suma de todos los cargos firmados.')]],
+  '8': [
+    [t('Count review time','Cuenta el tiempo de revisión'), t('For each group, subtract the time for drafting and review from the original time. Keep the sign of each difference.', 'Para cada grupo, resta el tiempo de redacción y revisión del tiempo original. Conserva el signo de cada diferencia.')],
+    [t('Change the assignment','Cambia el reparto'), t('Shift replies between groups. Where do the minutes saved by one group exactly cover the extra minutes in the other?', 'Reparte las respuestas entre los dos grupos. ¿Cuándo compensa el ahorro de un grupo el tiempo adicional del otro?')]],
+  'A': [
+    [t('Follow the second request','Sigue la segunda solicitud'), t('Does the client return the decision to the server? Count requests and forms separately.', '¿El cliente devuelve la decisión al servidor? Cuenta por separado las solicitudes y los formularios.')],
+    [t('Check what stayed open','Comprueba qué quedó abierto'), t('A ticket can stay open in both runs. What would a test that checks only the final status miss?', 'El ticket puede quedar abierto en ambos casos. ¿Qué se le escapa a una prueba que solo verifica el estado final?')]],
+  'B': [
+    [t('Read the two axes','Lee los dos ejes'), t('Compare severity with the estimated probability of exploitation. Which rule catches a finding that the severity cutoff misses?', 'Compara la gravedad con la probabilidad estimada de explotación. ¿Qué regla detecta un hallazgo que no alcanza el umbral de gravedad?')],
+    [t('Count each finding once','Cuenta cada hallazgo una vez'), t('Several rules can flag the same finding. List the letters still blocking release after the two critical fixes.', 'Varias reglas pueden marcar el mismo hallazgo. Anota las letras que aún impiden publicar después de las dos correcciones críticas.')]]
+} %}
+<div class="case-reading">
+  <strong>{{ t('What to watch for', 'En qué fijarte') }}</strong>
+  <dl>{% for title, text in prompts[lesson.key] %}
+    <dt>{{ title }}</dt><dd>{{ text }}</dd>
+  {% endfor %}</dl>
+  <a href="{{ lesson.url }}playground/#{{ anchor }}-task">{{ t('Further analysis','Análisis adicional') }} · {{ lab.topic }} →</a>
+</div>

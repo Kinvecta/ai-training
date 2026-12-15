@@ -17,7 +17,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from markdown_it import MarkdownIt
 from PIL import Image
 from figures import figure
-from reading import illustrate
+from reading import illustrate, reading_data
 from handouts import TEXT as GUIDES, worked_pair, write_handouts, write_workbook
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -216,7 +216,7 @@ def load_lessons(es, routes, base):
                 ),
                 case=CASES[key][LANGS[es]],
                 guide=GUIDES[key][LANGS[es]],
-                example=re.search(r"(?m)^### (.+)$", notes)[1],
+                example=" ".join(re.findall(r"(?m)^###? (.+)$", notes)),
                 narration=narration,
                 chapters=[(f"{m}:{s}", name) for m, s, name in chapters],
                 terms=[
@@ -369,12 +369,9 @@ def build_language(es, courses, routes, labs, base, site):
         hours, minutes = divmod((seconds + 59) // 60, 60)
         path_times.append((f"{hours} h " if hours else "") + f"{minutes} min")
     by_key = {item["key"]: item for item in lessons}
-    scenes = {row["key"]: row["es" if es else "en"] for row in json.loads(read(THEME / "scenes.json"))}
     for item in lessons:
         key = item["key"]
-        if not (THEME / f"films/{key}.html").exists():
-            item.update(film=None, film_title=item["case"]["title"], film_search="")
-            continue
+        item.update(reading_data(item, THEME, es))
         item["analysis"] = {}
         for anchor, suffix in [("diagram", "")] + ([("decisions", "b")] if key == "1" else []):
             task = json.loads(read(THEME / f"analysis/{key}{suffix}.json"))
@@ -456,14 +453,18 @@ def build_language(es, courses, routes, labs, base, site):
         interactive = page in ("lesson", "playground")
         practice = page in ("lab", "labs", "glossary", "playground")
         finders = page == "playground" and lesson["key"] == "4"
-        legacy = interactive and not lesson["film"]
-        studio = (interactive and not legacy) or page in ("home", "interactive")
+        studio = interactive or page in ("home", "interactive")
+
         def reading_assets(extension):
-            if page != "lesson" or lesson["key"] != "1":
+            if page != "lesson":
                 return ""
+            files = ["reading/lesson", "reading/tasks"]
+            if lesson["key"] == "1":
+                files += ["lesson1/tokens", "lesson1/proposals"]
+            else:
+                files.append("reading/trace")
             return "".join(
-                "\n" + read(THEME / f"lesson1/{name}.{extension}")
-                for name in ("lesson", "proposals", "tasks")
+                "\n" + read(THEME / f"{name}.{extension}") for name in files
             )
 
         player = ""
@@ -472,17 +473,15 @@ def build_language(es, courses, routes, labs, base, site):
             adjust = read(exercise) if exercise and exercise.exists() else "null"
             player = read(THEME / "studio.js").replace("/* exercise */ null", adjust)
         html = TEMPLATE.render(
-            scene=scenes.get(lesson["key"]) if legacy else None,
             style=read(THEME / "site.css"),
             script=read(THEME / "site.js")
             + "\n"
             + read(THEME / "library.js")
-            + ("\n" + read(THEME / "video.js") if interactive or page == "transcript" else "")
+            + ("\n" + read(THEME / "video.js") if page == "lesson" else "")
             + reading_assets("js")
             + ("\n" + read(THEME / "workshop.js") if play else "")
             + ("\n" + read(THEME / "benchmark.js") if page == "home" else "")
             + ("\n" + player if studio else "")
-            + ("\n" + read(THEME / "scenes.js") if legacy else "")
             + ("\n" + read(THEME / "risk.js") if page == "home" else "")
             + ("\n" + read(THEME / "missions.js") if missions else "")
             + ("\n" + read(THEME / "practice.js") if practice else "")
@@ -492,7 +491,6 @@ def build_language(es, courses, routes, labs, base, site):
             + ("\n" + read(THEME / "paths.css") if page == "start" else "")
             + ("\n" + read(THEME / "workshop.css") if play else "")
             + ("\n" + read(THEME / "studio.css") if studio else "")
-            + ("\n" + read(THEME / "scenes.css") if legacy else "")
             + ("\n" + read(THEME / "risk.css") if page == "home" else "")
             + ("\n" + read(THEME / "missions.css") if missions else "")
             + ("\n" + read(THEME / "practice.css") if practice else "")
@@ -596,21 +594,19 @@ def build_language(es, courses, routes, labs, base, site):
     for index, item in enumerate(lessons):
         title = item["label"] + " · " + item["title"]
         source, video, path = item["source"], item["video"], item["path"]
-        illustrated = item["key"] == "1"
-        notes = "" if illustrated else item["intro"] + "\n\n"
+        notes = ""
         exercises = ""
         review = ""
         for name, text in item["sections"].items():
             part = f"## {name}\n{text}\n\n"
-            if illustrated and name in ("What you'll learn", "Vas a aprender"):
+            if name in ("What you'll learn", "Vas a aprender"):
                 item["objectives"] = markdown(part, source, routes, t)
                 continue
             if name in ("Try it", "Pruébalo"):
                 exercises += part
             elif name in ("Check your understanding", "Pon a prueba lo aprendido"):
                 review = re.sub(r"<!-- chapter .*? -->", "", part)
-                if illustrated:
-                    notes += part
+                notes += part
             else:
                 notes += part
             if name == "Términos clave":
@@ -634,14 +630,7 @@ def build_language(es, courses, routes, labs, base, site):
         )
         if next(chapter_links, None) is not None:
             raise ValueError(f"Chapter links missing in {source}")
-        example_id = slug(item["example"])
-        notes_html = notes_html.replace(
-            f'<h3 id="{example_id}">',
-            f'<div id="worked"></div><h3 id="{example_id}">',
-            1,
-        )
-        if illustrated:
-            notes_html = illustrate(notes_html, item, TEMPLATE.environment, t, es)
+        notes_html = illustrate(notes_html, item, TEMPLATE.environment, t, es)
         notes_html += f'<p class="linkrow"><a class="primary" href="{item["url"]}practice/">{menu["practice"]} · {item["label"]}</a></p>'
         render(path, "lesson", title, item["intro"][:200], source, notes_html, index)
         for mode, label in [
@@ -692,8 +681,6 @@ def build_language(es, courses, routes, labs, base, site):
                 time_label = f"{m}:{s}"
                 chapter_link_html = (
                     f'<a href="https://www.youtube.com/watch?v={video}&amp;t={seconds}" target="_blank" rel="noopener">▶ {time_label} ↗</a>'
-                    if illustrated
-                    else f'<a href="https://youtu.be/{video}?t={seconds}">▶ {time_label}</a>'
                 )
                 paragraphs.append(
                     f'<section class="transcript-section" id="clip-{chapter_count}"><h2>'
@@ -787,7 +774,19 @@ def check(base):
     pages = {p: BeautifulSoup(read(p), "html.parser") for p in OUT.rglob("*.html")}
     errors = []
     count = 0
+    topic_ids = {}
     for path, doc in pages.items():
+        if doc.select_one(".reading"):
+            anchors = [tag["id"] for tag in doc.select(".reading-heading")]
+            ids = [tag["id"] for tag in doc.select("[id]")]
+            key = path.parent.name
+            if (
+                topic_ids.setdefault(key, anchors) != anchors
+                or len(set(ids)) != len(ids)
+                or len(doc.select(".answers-list details.answer")) != 6
+                or doc.select(".reading details .film, .reading details .walk")
+            ):
+                errors.append(f"{path}: check topic links, visible figures and review answers")
         if len(doc.select("h1")) != 1:
             errors.append(f"{path}: expected one title")
         if doc.select_one(".page-exercise") and not (

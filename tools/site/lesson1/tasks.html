@@ -51,30 +51,4 @@
     t('You direct each editorial change.',
       'Tú diriges cada cambio editorial.'))
 ] %}
-<form class="s1-tasks" autocomplete="off" aria-label="{{ t('Classify ten tasks', 'Clasifica diez tareas') }}"
-      data-correct="{{ t('Correct.', 'Correcto.') }}" data-retry="{{ t('Try again.', 'Inténtalo de nuevo.') }}">
-  {% for pattern, prompt, reason in tasks %}
-  {% set number = loop.index %}
-  <div class="task-row" data-answer="{{ pattern }}" role="radiogroup" aria-labelledby="s1-task-{{ number }}">
-    <span id="s1-task-{{ number }}"><b>{{ number }}</b>{{ prompt }}</span>
-    <div class="task-options">
-      {% for value, name in patterns.items() %}
-      <label><input class="sr-only" type="radio" name="s1-task-{{ number }}" value="{{ value }}"><span>{{ name }}</span></label>
-      {% endfor %}
-    </div>
-    <span class="task-feedback" role="status" aria-atomic="true"></span>
-  </div>
-  {% endfor %}
-  <div class="task-actions">
-    <span hidden><b data-score>0</b> / {{ tasks|length }} {{ t('correct', 'aciertos') }}</span>
-    <button type="reset">{{ t('Start over', 'Reiniciar') }}</button>
-  </div>
-  <details>
-    <summary>{{ t('Answer key and reasoning', 'Respuestas y explicación') }}</summary>
-    <ol>
-      {% for pattern, prompt, reason in tasks %}
-      <li><strong>{{ patterns[pattern] }}</strong> · <span>{{ reason }}</span></li>
-      {% endfor %}
-    </ol>
-  </details>
-</form>
+{% include 'reading/tasks.html' %}
