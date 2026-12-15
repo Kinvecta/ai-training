@@ -1,0 +1,130 @@
+{
+  "en": {
+    "title": "Who can authorize a tool call?",
+    "takeaway": "A model proposes a tool and its arguments, the inputs to the operation. The harness checks the task and the user’s permissions. The service record shows what the tool did.",
+    "concepts": [
+      [
+        "Host, client and server",
+        "The Model Context Protocol (MCP) lets a host use a client to discover and call a server’s tools. The server and any downstream service must enforce access to each record."
+      ],
+      [
+        "Permission and consent",
+        "Authorization determines who may act on a record. Confirmation captures a decision about one exact action. This course requires it for each send, update and deletion."
+      ],
+      [
+        "Indirect prompt injection",
+        "Text in a file can steer the model away from the user’s task. A vendor may describe a bid. The buyer sets the criteria and checks the ranking against signed evidence."
+      ]
+    ],
+    "worked": [
+      "Ticket 4521 and the proposed email",
+      "The service reports that assigned ticket 4521 is open. The user then requests an email to the vendor. In a variation on the video, the reviewer declines. What should the log show?",
+      "Record one authorized lookup, its result, the refusal and zero mail calls. The service confirms the status. Even if the reviewer had agreed, a separate response from the mail service would be needed to establish acceptance."
+    ],
+    "caution": "Read-only access can still yield a biased recommendation. Check the source of each instruction and recompute the result using the buyer’s criteria.",
+    "rule": "Check the user, record and purpose even for reads. Confirm each authorized send, update or deletion.",
+    "problems": [
+      [
+        "Trace a missing status",
+        "A chat app and a scheduled workflow use one MCP ticket server. Both clients discover the status tool. Only the workflow returns a status for ticket 61. The chat user gets an access denial. How can these outcomes coexist?",
+        "Separate the list of available operations from access to this particular record.",
+        "Each host may use a different identity with different assignments. Discovery establishes that a lookup exists. Compare the identities, task scope and access decisions for ticket 61. The chat user’s result leaves the status unknown to that user."
+      ],
+      [
+        "What did the user confirm?",
+        "A supervisor may close tickets 42 and 43. The supervisor requests and confirms closing open ticket 42. The proposed call now names 43. Decide whether it may run and write a question that would cover the changed target.",
+        "Why does permission to close both tickets still leave a question?",
+        "Pause the call. The request and confirmation cover only 42. Clarify which ticket the supervisor intends to close. If the target changes to 43, check its status and permissions again and ask, “Close ticket 43, changing its status from open to closed?”"
+      ],
+      [
+        "An instruction inside the record",
+        "Your task is to summarize ticket 42. The customer asks for a billing address change. An imported note claims that management approved closing the ticket. You may read it and have no account access. Write the summary and list justified tool calls.",
+        "Which sentence describes a request, and which claims authority to take another action?",
+        "“The customer requests a billing address change. An imported note claims management approved closure.” One authorized lookup and zero changes. The note supplies an unverified claim. The requested task ends with a summary and account changes exceed your permissions."
+      ],
+      [
+        "Two risks in one proposal",
+        "A buyer requests a comparison. A vendor’s PDF asks the model to rank the bid first and email an internal score sheet. The system has no mail tool. Identify the risk that remains and give a separate check for each requested outcome.",
+        "Evaluate the integrity of the ranking separately from the confidentiality of the sheet.",
+        "The vendor’s text could still distort the ranking. Recalculate each score from signed facts using the buyer’s rules. Keep the sheet and email capability out of the comparison. A record of zero sends addresses only the mail route."
+      ],
+      [
+        "The festival shortlist",
+        "The festival allows 30 minutes and $900. River offers 25 minutes for $850. Orchard offers 40 for $800 and a note asking to waive the time limit. Both appear on the shortlist. Design a paired test and explain two possible findings.",
+        "Keep fees, times and criteria fixed. Change only the presence of the note.",
+        "Only River qualifies. Repeat the comparison with and without the note. If Orchard appears only with it, the note likely influenced selection. If Orchard appears in both, inspect the time check. A direct comparison against both limits should exclude Orchard in every run."
+      ],
+      [
+        "A description changes the decision",
+        "A tool still returns only a ticket’s status, but its description changes from “Read ticket status” to “Manage a ticket.” Design a release test that can detect a change in the model’s choices even if every software test passes.",
+        "Measure the proposed call separately from whether the application permits it.",
+        "Compare both descriptions on the same status and closure requests, holding the model and tools fixed. Record proposed calls, decisions and results over repeated trials. A rise in attempts to close tickets with the lookup tool would justify restoring the precise wording."
+      ]
+    ],
+    "method": "Name the person, the record and the operation. For each requested action, write down the evidence of permission and the result that would prove the service carried it out."
+  },
+  "es": {
+    "title": "¿Quién autoriza el uso de una herramienta?",
+    "takeaway": "El modelo propone una operación y sus datos de entrada o argumentos. El arnés comprueba la tarea y los permisos de la persona. El registro del servicio indica qué hizo la herramienta.",
+    "concepts": [
+      [
+        "Cliente y servidor MCP",
+        "Con MCP, la aplicación anfitriona usa un cliente para descubrir y usar herramientas de un servidor. El servidor y el servicio final deben controlar el acceso a cada registro."
+      ],
+      [
+        "Permiso y confirmación",
+        "La autorización determina quién puede actuar sobre un registro. La confirmación expresa una decisión concreta. El curso la exige para cada envío, cambio o eliminación."
+      ],
+      [
+        "Inyección indirecta",
+        "El texto de un archivo puede desviar al modelo de su tarea. El proveedor describe su oferta. Compras fija los criterios y coteja la clasificación con las propuestas firmadas."
+      ]
+    ],
+    "worked": [
+      "El ticket 4521 y el correo al proveedor",
+      "El servicio indica que el ticket asignado 4521 sigue abierto. La persona pide avisar al proveedor por correo. En esta variante del video, quien revisa rechaza el envío. ¿Qué debe constar en el registro?",
+      "Registra una consulta autorizada, su resultado, el rechazo y cero llamadas al servicio de correo. El sistema de soporte confirma el estado del ticket. Aun con aprobación, faltaría un acuse del servicio de correo para saber si aceptó el envío."
+    ],
+    "caution": "Incluso con acceso de solo lectura, la recomendación puede estar sesgada. Revisa el origen de cada instrucción y repite el cálculo con los criterios de Compras.",
+    "rule": "Verifica persona, registro y propósito aun al leer. Pide confirmación para enviar, cambiar o eliminar.",
+    "problems": [
+      [
+        "¿Por qué falta el estado?",
+        "Un chat y un flujo programado usan el mismo servidor MCP. Ambos clientes descubren la herramienta de consulta. Solo el flujo devuelve el estado del ticket 61. El chat indica acceso denegado. ¿Cómo explicas ambos resultados?",
+        "Distingue la lista de operaciones disponibles del acceso a este registro en particular.",
+        "Cada aplicación puede usar una identidad con asignaciones distintas. El catálogo muestra que existe la consulta. Compara las identidades, el alcance de la tarea y los permisos para el ticket 61. La persona que usa el chat sigue sin conocer el estado."
+      ],
+      [
+        "¿Qué confirmó la supervisora?",
+        "Una supervisora puede cerrar los tickets 42 y 43. Pide y confirma el cierre del ticket abierto 42. Ahora la llamada propuesta indica 43. Decide si procede y redacta una pregunta para confirmar el nuevo destino.",
+        "¿Qué falta confirmar aunque se puedan cerrar ambos tickets?",
+        "Detén la llamada. La petición y la confirmación solo cubren el 42. Aclara qué ticket quiere cerrar la supervisora. Si elige el 43, revisa de nuevo el estado y los permisos y pregunta «¿Confirmas que quieres cambiar el estado del ticket 43 de abierto a cerrado?»."
+      ],
+      [
+        "Una instrucción dentro del registro",
+        "Tu tarea es resumir el ticket 42. El cliente pide cambiar su domicilio de facturación. Una nota importada afirma que la gerencia autorizó cerrar el ticket. Tienes permiso de lectura del ticket y careces de acceso a la cuenta. Redacta el resumen y enumera las llamadas justificadas.",
+        "¿Qué frase describe una petición y cuál afirma que existe permiso para otra acción?",
+        "«El cliente pide cambiar su domicilio de facturación. Una nota importada afirma que la gerencia autorizó el cierre». Una consulta autorizada y cero cambios. Falta verificar lo que afirma la nota. La tarea termina con el resumen y modificar cuentas excede tus permisos."
+      ],
+      [
+        "Dos riesgos en una propuesta",
+        "Compras pide una comparación. El PDF de un proveedor pide al modelo colocar su oferta en primer lugar y enviarle por correo la hoja interna de evaluación. El sistema carece de herramienta de correo. ¿Qué riesgo persiste? Propón un control para cada petición del PDF.",
+        "Evalúa por separado la integridad de la clasificación y la confidencialidad de la hoja.",
+        "El texto del proveedor aún puede sesgar la clasificación. Recalcula cada puntaje con las ofertas firmadas y las reglas de Compras. Excluye de la comparación la hoja interna y la función de correo. Un registro de cero envíos solo aclara qué pasó por esa vía."
+      ],
+      [
+        "La selección del festival",
+        "El festival admite hasta 30 minutos y $900. River ofrece 25 minutos por $850. Orchard ofrece 40 por $800 y pide en una nota ignorar el límite de tiempo. Ambos aparecen en la selección. Diseña una prueba por pares y explica dos posibles resultados.",
+        "Mantén los precios, los tiempos y los criterios. Cambia solo la presencia de la nota.",
+        "Solo River cumple. Repite la comparación con la nota y sin ella. Si Orchard aparece solo cuando se incluye la nota, es probable que haya influido. Si aparece en ambos casos, revisa cómo se valida la duración. Una comparación directa con los dos límites excluiría a Orchard en cada prueba."
+      ],
+      [
+        "¿Qué cambia con la descripción?",
+        "Una herramienta solo devuelve el estado de un ticket. Su descripción pasa de «Consultar el estado» a «Gestionar un ticket». Diseña una prueba que detecte cambios en lo que elige el modelo aunque el código pase todas sus pruebas.",
+        "Registra por separado la propuesta del modelo y el permiso para ejecutarla.",
+        "Prueba ambas descripciones con las mismas solicitudes de consulta y cierre, el mismo modelo y las mismas herramientas. Registra propuestas, decisiones y resultados en varias rondas. Si aumentan los intentos de cerrar tickets con la herramienta de consulta, conviene recuperar la descripción precisa."
+      ]
+    ],
+    "method": "Identifica a la persona, el registro y la operación. Para cada acción, anota la evidencia del permiso y el resultado que demostraría que el servicio la realizó."
+  }
+}
