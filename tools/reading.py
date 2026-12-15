@@ -14,6 +14,7 @@ PLAYGROUNDS = {
     "4": ("What fits in a request?", "¿Qué cabe en una solicitud?", "usage"),
     "5": ("What crossed the API boundary?", "¿Qué recibió la API?", "settings"),
     "6": ("When can the report go out?", "¿Cuándo se puede enviar el reporte?", "validation"),
+    "7": ("Who can run the tool?", "¿Quién puede ejecutar la herramienta?", "design"),
 }
 
 FIRST_NAV = [
