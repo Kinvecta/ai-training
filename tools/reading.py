@@ -13,6 +13,7 @@ PLAYGROUNDS = {
     "3": ("From brief to sign-off", "Del encargo a la aprobación", "disclosure"),
     "4": ("What fits in a request?", "¿Qué cabe en una solicitud?", "usage"),
     "5": ("What crossed the API boundary?", "¿Qué recibió la API?", "settings"),
+    "6": ("When can the report go out?", "¿Cuándo se puede enviar el reporte?", "validation"),
 }
 
 FIRST_NAV = [

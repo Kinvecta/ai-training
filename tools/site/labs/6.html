@@ -1,0 +1,120 @@
+{% from 'labs/shell.html' import block, jumping, cue with context %}
+<div class="lab-page lab-six">
+{% if not lesson_inline|default(false) %}
+<h1><em>{{ lesson.label }}</em> · {{ t('When can the report go out?', '¿Cuándo se puede enviar el reporte?') }}</h1>
+{{ jumping([('lab-start',t('Run Monday’s report','Ejecutar el flujo')),('roster-check',t('Check the inputs','Revisar entradas')),('release-test',t('Test v3','Probar v3'))]) }}
+{% endif %}
+
+{% call block('lab-start',7,t('Follow one report through six steps','Sigue un reporte por seis pasos'),
+t('The script chooses the next step. The model drafts the report. You’re the team lead. Run the workflow, then compare each draft with the source before signing off.',
+'El programa elige cada paso. El modelo redacta el reporte. Tú diriges el equipo. Ejecuta el flujo y coteja cada borrador con la fuente antes de aprobarlo.')) %}
+<div class="w6-board" data-w6 hidden>
+  <div class="w6-bar">
+    <label>{{ t('Trial','Prueba') }}
+      <select data-w6-draft autocomplete="off">
+        <option value="A">{{ t('A · Monday’s report','A · Reporte del lunes') }}</option>
+        <option value="B">{{ t('B · Added link','B · Con enlace') }}</option>
+        <option value="C">{{ t('C · Revised draft','C · Versión editada') }}</option>
+      </select>
+    </label>
+    <span class="w6-count">{{ t('Team inbox','Buzón del equipo') }} <b data-w6-mail>0</b></span>
+  </div>
+  <div class="w6-grid">
+    <div class="w6-track">
+      <div class="w6-col"><b>{{ t('Fixed path','Pasos fijos') }}</b><b>{{ t('Audit log','Bitácora') }}</b></div>
+      {% for name in t(['Trigger','Inputs','Draft','Validate','Review','Delivery'],['Inicio','Entradas','Borrador','Validación','Revisión','Entrega']) %}
+      <div class="w6-row"><span><i>{{ loop.index }}</i>{{ name }}</span><b>—</b></div>
+      {% endfor %}
+    </div>
+    <div class="w6-proof">
+      <div class="w6-paper">
+        <b>{{ t('Source · Project Alpha','Fuente · Proyecto Alpha') }}</b>
+        <div>{{ t('On track · R. Diaz','A tiempo · R. Díaz') }} · <time>2026-11-14</time></div>
+      </div>
+      <div class="w6-copy">
+        <b>{{ t('Draft','Borrador') }} <span data-w6-id></span></b>
+        <div data-w6-body></div>
+      </div>
+      <div class="w6-checks">
+        {% for name in t(['Format','Fields','Links','Recipients'],['Formato','Campos','Enlaces','Destinatarios']) %}
+          <span><b>—</b> {{ name }}</span>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  <div class="w6-controls">
+    <button class="lab-go" data-w6-run></button>
+    <button data-w6-step>{{ t('Step','Un paso') }}</button>
+    <button data-w6-approve class="lab-go" hidden>{{ t('Approve and send','Aprobar y enviar') }}</button>
+    <button data-w6-return hidden>{{ t('Return for edits','Pedir cambios') }}</button>
+    <button data-w6-reset>{{ t('Restart','Reiniciar') }}</button>
+  </div>
+  <div class="w6-note" role="status" aria-atomic="true"></div>
+</div>
+<noscript>{{ t('On Monday the script pulls five reports, drafts with prompt v2 and checks format, fields, links and recipients. A shortened link blocks the run. A wrong date can pass all four tests. The lead must compare it with November 14 on the original before approving delivery to the team inbox.', 'El lunes el programa reúne cinco reportes, usa el prompt v2 y valida formato, campos, enlaces y destinatarios. Un enlace acortado detiene la entrega. Una fecha equivocada puede pasar las cuatro pruebas. Quien dirige el equipo debe cotejarla con el 14 de noviembre del original antes de aprobar el envío al buzón del equipo.') }}</noscript>
+<small class="lab-note">{{ cue(8) }} {{ t('Try B and C. Which mistake needs human review? Each trial uses a fresh simulated inbox.', 'Prueba B y C. ¿Qué error requiere revisión humana? Cada prueba inicia con un buzón simulado vacío.') }}</small>
+{% endcall %}
+
+{% if not lesson_inline|default(false) %}
+{% call block('roster-check',13,t('Five files, five teams. What’s missing?', 'Cinco archivos y cinco equipos. ¿Qué falta?'),
+t('Problem 3 on the worksheet requires one report per team for week 12. Compare a file count with a roster check. Resolve each exception using submissions from the coordinator.', 'El ejercicio 3 exige un reporte por equipo de la semana 12. Compara el conteo de archivos con la lista de equipos. Resuelve cada problema con las entregas de la coordinación.')) %}
+<div class="w6-board" data-w6-roster hidden>
+  <div class="w6-files">
+    {% for name in ['A12','B12','B12','C11','D12','C12','E12'] %}<span>{{ name }}</span>{% endfor %}
+  </div>
+  <div class="w6-eval">
+    <div><b>{{ t('Count only','Solo cantidad') }}</b><span data-w6-count></span></div>
+    <div><b>{{ t('Week + roster','Semana y lista') }}</b><span data-w6-strict></span></div>
+  </div>
+  <div class="w6-roster">
+    {% for team in 'ABCDE' %}<div><b>{{ team }}</b><i></i><span></span></div>{% endfor %}
+  </div>
+  <div class="w6-fixes">
+    {% for action in t(['Archive B’s duplicate','Replace C11 with C12','Receive E12'],['Archivar la copia de B','Sustituir C11 por C12','Recibir E12']) %}
+      <label><input type="checkbox" autocomplete="off">{{ action }}</label>
+    {% endfor %}
+    <button data-w6-undo>{{ t('Reset','Reiniciar') }}</button>
+  </div>
+  <div role="status" class="w6-note"></div>
+</div>
+<noscript>{{ t('A12, B12, B12, C11 and D12 pass a count of five. Hold the run. Resolve the duplicate B, replace the old C report and collect E for week 12.', 'A12, B12, B12, C11 y D12 suman cinco. Detén la ejecución. Resuelve el duplicado de B, sustituye el reporte anterior de C y pide el de E de la semana 12.') }}</noscript>
+{% endcall %}
+
+{% call block('release-test',10,t('Should the team publish prompt v3?', '¿Conviene publicar el prompt v3?'),
+t('Test both versions on the same inputs with the same model. Select a case to inspect its expected outcome, or run all six. Then switch to trial X or Y to find a defect.', 'Prueba ambas versiones con las mismas entradas y el mismo modelo. Selecciona un caso para revisar el resultado esperado o ejecuta los seis. Luego cambia a la prueba X o Y y busca la falla.')) %}
+<div class="w6-board" data-w6-test hidden>
+  <div class="w6-bar">
+    <label>{{ t('Candidate','Versión') }}
+      <select data-w6-version autocomplete="off">
+        <option value="pass">{{ t('v3 · Recording','v3 · Video') }}</option>
+        <option value="omit">{{ t('v3 · Trial X','v3 · Prueba X') }}</option>
+        <option value="route">{{ t('v3 · Trial Y','v3 · Prueba Y') }}</option>
+      </select>
+    </label>
+    <button data-w6-all class="lab-go">{{ t('Run all six','Probar los seis') }}</button>
+  </div>
+  <div class="w6-suite">
+    <div>
+      <div class="w6-title"><span>{{ t('Test case','Caso de prueba') }}</span><span>v2</span><span>v3</span></div>
+      {% for name in t(['Weekly report','Short week','Two owners','Late report','Empty notes','Embedded instruction'],['Reporte semanal','Semana corta','Dos responsables','Reporte tardío','Notas vacías','Instrucción en el texto']) %}
+        <button class="w6-case" aria-pressed="false"><span>{{ name }}</span><i>—</i><i>—</i></button>
+      {% endfor %}
+    </div>
+    <div class="w6-inspect">
+      <div class="w6-expected"></div>
+      <div class="w6-observed"></div>
+      <div class="w6-total"></div>
+    </div>
+  </div>
+  <div class="w6-controls">
+    <button data-w6-release>{{ t('Publish v3','Publicar v3') }}</button>
+    <button data-w6-hold>{{ t('Keep v2','Conservar v2') }}</button>
+    <button data-w6-retest>{{ t('Reset','Reiniciar') }}</button>
+  </div>
+  <div class="w6-note" role="status" aria-atomic="true"></div>
+</div>
+<noscript>{{ t('The recording’s v3 passes all six cases. If v3 drops a second owner, keep v2. Test both versions on the same two-owner report before attributing the failure to the prompt.', 'En el video, v3 pasa los seis casos. Si v3 omite a la segunda persona responsable, conserva v2. Prueba ambas versiones con el mismo reporte de dos responsables antes de atribuir la falla al prompt.') }}</noscript>
+<p class="lab-next">{{ cue(11) }} <a href="{{ lesson.url }}#measures">{{ t('After release, measure time saved and errors that reach readers','Tras la publicación, mide el tiempo ahorrado y los errores que llegan a los lectores') }}</a></p>
+{% endcall %}
+{% endif %}
+</div>
