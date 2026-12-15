@@ -18,7 +18,7 @@
     ],
     "worked": [
       "A vendor’s score changes direction",
-      "A proposal review app reads a scan as 6.8 out of 10. The previous score was 7.4. Its report says the vendor lost 0.6 points. A reviewer sees 8.6 on the original. Where did the error enter?",
+      "A vision model reads a proposal scan as 6.8 out of 10. The previous score was 7.4. Its report says the vendor lost 0.6 points. A reviewer sees 8.6 on the original. Where did the error enter?",
       "The vision model transposed two digits. The comparison used its input correctly. Substitute the verified score and the change becomes 8.6 − 7.4 = +1.2. Retain the source page and the extracted value so a reviewer can locate the first discrepancy."
     ],
     "caution": "The highest-ranked date can still be wrong. A schedule can verify a deadline. Token probabilities only describe how the text might continue.",
@@ -82,7 +82,7 @@
     ],
     "worked": [
       "Un cambio de signo en la evaluación",
-      "Una aplicación lee 6.8 de 10 en una propuesta escaneada. El puntaje anterior era 7.4. El informe indica una caída de 0.6 puntos. Alguien ve 8.6 en el original. ¿Dónde se originó el error?",
+      "Un modelo de visión lee 6.8 de 10 en una propuesta escaneada. El puntaje anterior era 7.4. El informe indica una caída de 0.6 puntos. Alguien ve 8.6 en el original. ¿Dónde se originó el error?",
       "El modelo de visión invirtió dos dígitos. La resta era correcta con los datos recibidos. Al sustituir el puntaje verificado, el cambio es 8.6 − 7.4 = +1.2. Conserva la página original y el valor extraído para ubicar la primera discrepancia."
     ],
     "caution": "La fecha más probable puede ser incorrecta. El calendario permite verificar el plazo. Las probabilidades solo describen cómo podría continuar el texto.",
