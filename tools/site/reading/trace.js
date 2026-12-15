@@ -8,10 +8,48 @@
   const back = panel.querySelector("[data-back]");
   const forward = panel.querySelector("[data-forward]");
   const output = panel.querySelector(".walk-active");
+  const play = panel.querySelector("[data-walk-play]");
+  const last = rows.length - 1;
   let current = 0;
+  let timer;
+
+  function stop() {
+    clearTimeout(timer);
+    timer = undefined;
+    play.textContent = current === last ? "↻ " + play.dataset.repeat
+      : "▶ " + (current ? play.dataset.resume : play.dataset.play);
+    play.dataset.running = "false";
+  }
+
+  function advance() {
+    if (current === last) return;
+    play.textContent = "Ⅱ " + play.dataset.pause;
+    play.dataset.running = "true";
+    // Allow time for the explanation as well as the drawing.
+    const words = output.innerText.trim().split(/\s+/).length;
+    timer = setTimeout(() => {
+      select(current + 1);
+      advance();
+    }, Math.max(3500, words * 330));
+  }
+
+  play.addEventListener("click", () => {
+    if (timer !== undefined) return stop();
+    document.dispatchEvent(new CustomEvent("kin-play", { detail: walk }));
+    if (current === last) select(0);
+    advance();
+  });
+  document.addEventListener("kin-play", e => {
+    if (e.detail !== walk) stop();
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stop();
+  });
 
   function select(index) {
     current = index;
+    stop();
+    panel.style.setProperty("--walk-extent", (100 * (index + 1) / rows.length) + "%");
     walk.dataset.frame = index;
     steps.forEach((b, n) => b.setAttribute("aria-pressed", String(index === n)));
     panel.querySelectorAll("[data-since]").forEach(node => {

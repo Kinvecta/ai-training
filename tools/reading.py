@@ -131,11 +131,17 @@ def illustrate(html, lesson, env, t, es):
     worked = doc.find("h3") if first else doc.find(id=lesson["worked"])
     if not worked:
         raise ValueError(f"Missing worked example in {key}")
-    worked.insert_before(doc.new_tag("div", id="worked"))
     if lesson.get("inline_lab"):
         anchor = lesson["inline_lab"]
-        doc.find(id=anchor).insert_before(Comment(" figure experiment "))
+        following = doc.find(id=anchor)
+        marker = Comment(" figure experiment ")
+        # A chapter that opens a new section belongs after the experiment.
+        if following.find_previous_sibling() is None:
+            following.parent.find_previous_sibling(class_="sec").append(marker)
+        else:
+            following.insert_before(marker)
         assets["experiment"] = env.get_template(f"labs/{key}.html").render(
             lesson=lesson, t=t, es=es, lesson_inline=True
-        ) + env.get_template("labs/continue.html").render(lesson=lesson, t=t)
+        )
+    worked.insert_before(doc.new_tag("div", id="worked"))
     return re.sub(r"<!-- figure (\w+) -->", lambda m: assets[m[1]], str(doc))

@@ -1,8 +1,9 @@
 {% from 'labs/shell.html' import block, jumping, cue with context %}
 <div class="lab-page sk8">
+{% set experiments = [('lab-start',t('Load a skill','Cargar una skill')),('contract-record',t('Audit a contract','Revisar un contrato')),('agent-mail',t('Approve a send','Autorizar el envío')),('pilot-review',t('Assess the pilot','Evaluar el piloto'))] %}
 {% if not lesson_inline|default(false) %}
 <h1><em>{{ lesson.label }}</em> · {{ lesson.lab_title }}</h1>
-{{ jumping([('lab-start',t('Load a skill','Cargar una skill')),('contract-record',t('Audit a contract','Revisar un contrato')),('agent-mail',t('Approve a send','Autorizar el envío')),('pilot-review',t('Assess the pilot','Evaluar el piloto'))]) }}
+{{ jumping(experiments) }}
 {% endif %}
 {% call block('lab-start',4,t('How much of a skill enters context?','¿Qué parte de una skill entra en el contexto?'),t('The host knows six skill names and descriptions. A matching request can load one set of instructions, followed by individual files. Build the monthly report from the video, then test the worksheet’s 3,000-token allowance for skill material.','La aplicación conoce los nombres y descripciones de seis skills. Una solicitud pertinente puede activar unas instrucciones y después archivos específicos. Arma el reporte mensual del video y prueba el límite de 3,000 tokens de la hoja de ejercicios para este material.')) %}
 <div class="sk8-card sk8-loading" hidden>
@@ -115,5 +116,7 @@
 <noscript>{{ t('Time fell from six hours to two, and corrections from nine to three. Four teams now reuse the library and two workflows run in production. Match difficulty and review standards before attributing the change to the skill.', 'El tiempo bajó de seis horas a dos y las correcciones de nueve a tres. Cuatro equipos reutilizan la biblioteca y dos flujos están en producción. Compara tareas de dificultad similar bajo los mismos criterios antes de atribuir el cambio a la skill.') }}</noscript>
 <p class="lab-next">{{ cue(9) }} <a href="{{ lesson.url }}#stages">{{ t('Choose a training stage for each role','Elige una etapa de capacitación por función') }}</a> · {{ cue(12) }} <a href="{{ lesson.url }}#exercise">{{ t('Test the skill on five requests','Prueba la skill con cinco solicitudes') }}</a> · <a href="#compare">{{ t('Include review time','Incluye el tiempo de revisión') }}</a></p>
 {% endcall %}
+{% else %}
+{% include 'labs/continue.html' %}
 {% endif %}
 </div>

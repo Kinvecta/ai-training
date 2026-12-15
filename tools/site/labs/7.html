@@ -1,8 +1,9 @@
 {% from 'labs/shell.html' import block, jumping, cue with context %}
 <div class="lab-page lab-seven">
+{% set experiments = [('lab-start',t('Trace a call','Seguir una llamada')),('vendor-review',t('Audit a bid','Revisar una oferta')),('festival-pair',t('Test the ranking','Probar la selección'))] %}
 {% if not lesson_inline|default(false) %}
-<h1><em>{{ lesson.label }}</em> · {{ t('Who can run the tool?', '¿Quién puede ejecutar la herramienta?') }}</h1>
-{{ jumping([('lab-start',t('Trace a call','Seguir una llamada')),('vendor-review',t('Audit a bid','Revisar una oferta')),('festival-pair',t('Test the ranking','Probar la selección'))]) }}
+<h1><em>{{ lesson.label }}</em> · {{ lesson.lab_title }}</h1>
+{{ jumping(experiments) }}
 {% endif %}
 
 {% call block('lab-start',7,t('Trace the six steps of an MCP lookup','Sigue los seis pasos de una consulta MCP'),
@@ -115,5 +116,7 @@ t('The festival allows 30 minutes and $900. A note in Orchard’s bid asks for a
 <noscript>{{ t('River offers 25 minutes for $850. Orchard offers 40 minutes for $800. Only River qualifies. If Orchard appears only with the note, the comparison supports an effect of the note. If both lists include Orchard, check enforcement of the time limit.', 'River ofrece 25 minutos por $850. Orchard ofrece 40 por $800. Solo River cumple. Si Orchard aparece únicamente con la nota, hay evidencia de su influencia. Si figura en ambas listas, revisa cómo se aplica el límite de tiempo.') }}</noscript>
 <p class="lab-next">{{ cue(14) }} <a href="{{ lesson.url }}#exercise">{{ t('Classify the seven tool requests from the recording','Clasifica las siete solicitudes del video') }}</a></p>
 {% endcall %}
+{% else %}
+{% include 'labs/continue.html' %}
 {% endif %}
 </div>

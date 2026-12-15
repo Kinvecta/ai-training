@@ -1,8 +1,9 @@
 {% from 'labs/shell.html' import block, jumping, cue with context %}
 <div class="lab-page s5-lab">
+{% set experiments = [('lab-start',t('Route a request','Elegir ruta')),('container-check',t('Inspect the fields','Ver campos')),('run-budget',t('Reserve a budget','Reservar saldo'))] %}
 {% if not lesson_inline|default(false) %}
-<h1><em>{{ lesson.label }}</em> · {{ t('What crossed the API boundary?', '¿Qué recibió la API?') }}</h1>
-{{ jumping([('lab-start',t('Route a request','Elegir ruta')),('container-check',t('Inspect the fields','Ver campos')),('run-budget',t('Reserve a budget','Reservar saldo'))]) }}
+<h1><em>{{ lesson.label }}</em> · {{ lesson.lab_title }}</h1>
+{{ jumping(experiments) }}
 {% endif %}
 {% call block('lab-start',6,t('Three routes to the same model', 'Tres rutas al mismo modelo'),
  t('Your code is the harness. Switch the endpoint in configuration while keeping the model and saved prompt fixed. Find a route authorized for the internal memo under these fictional terms.',
@@ -121,5 +122,7 @@
 <small class="lab-note">{{ t('Illustrative USD rates per million tokens are $2 in and $8 out. The slider changes the estimate for the next request. Each worker keeps its own bill.', 'Tarifas ilustrativas en USD por millón de tokens, $2 de entrada y $8 de salida. El control cambia la estimación de la siguiente solicitud. Cada tarea conserva su propio costo.') }}</small>
 <p class="lab-next"><a href="{{ lesson.url }}#controls">{{ t('Compare the two model names in run 0412','Compara los dos nombres del modelo en la ejecución 0412') }}</a> · {{ cue(12) }} <a href="{{ lesson.url }}#exercise">{{ t('Review the six lines of code','Revisa las seis líneas de código') }}</a></p>
 {% endcall %}
+{% else %}
+{% include 'labs/continue.html' %}
 {% endif %}
 </div>

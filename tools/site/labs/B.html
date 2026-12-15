@@ -1,8 +1,9 @@
 {% from 'labs/shell.html' import block, jumping, cue with context %}
 <div class="lab-page ddb">
+{% set experiments = [('lab-start',t('Follow the digest','Seguir el digest')),('image-layers',t('Inspect layers','Examinar capas')),('release-policy',t('Apply the policy','Aplicar la política'))] %}
 {% if not lesson_inline|default(false) %}
-<h1><em>{{ lesson.label }}</em> · {{ t('Which image can ship?','¿Qué imagen se puede publicar?') }}</h1>
-{{ jumping([('lab-start',t('Follow the digest','Seguir el digest')),('image-layers',t('Inspect layers','Examinar capas')),('release-policy',t('Apply the policy','Aplicar la política'))]) }}
+<h1><em>{{ lesson.label }}</em> · {{ lesson.lab_title }}</h1>
+{{ jumping(experiments) }}
 {% endif %}
 {% call block('lab-start',5,t('What happens when a tag moves?','¿Qué pasa cuando cambia una etiqueta?'),t('A registry stores images. A tag points to one of them. A digest identifies specific content. Staging tested R on linux/amd64. Move the stable tag to S, a rebuild of the same commit. What would production pull?','Un registro almacena imágenes. Una etiqueta apunta a una de ellas. El digest identifica un contenido específico. En pruebas se validó R en linux/amd64. Mueve la etiqueta stable a S, otra compilación del mismo commit. ¿Qué descargaría producción?')) %}
 <div class="ddb-card ddb-promotion" hidden>
@@ -107,5 +108,7 @@
 <small class="lab-note">{{ t('In this exercise HIGH starts at CVSS 7.0 and CRITICAL at 9.0. EPSS estimates the probability of exploitation in the wild within the next 30 days. KEV records known exploitation. These policies are examples.', 'En este ejercicio la gravedad alta inicia en CVSS 7.0 y la crítica en 9.0. EPSS estima la probabilidad de explotación en los próximos 30 días. KEV registra casos de explotación conocida. Estas políticas son ejemplos.') }} <a href="https://www.first.org/cvss/v3.1/specification-document#Qualitative-Severity-Rating-Scale">CVSS</a> · <a href="https://www.first.org/epss/">EPSS</a> · <a href="https://github.com/cisagov/kev-data">CISA KEV</a></small>
 <p class="lab-next">{{ cue(16) }} <a href="{{ base }}labs/b/">{{ t('Read the lab’s image scan settings','Revisa el análisis de imágenes del laboratorio en inglés') }}</a> · <a href="{{ lesson.url }}#behavior">{{ t('What if only the model changes?','¿Y si solo cambia el modelo?') }}</a></p>
 {% endcall %}
+{% else %}
+{% include 'labs/continue.html' %}
 {% endif %}
 </div>

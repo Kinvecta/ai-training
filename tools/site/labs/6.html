@@ -1,8 +1,9 @@
 {% from 'labs/shell.html' import block, jumping, cue with context %}
 <div class="lab-page lab-six">
+{% set experiments = [('lab-start',t('Run Monday’s report','Ejecutar el flujo')),('roster-check',t('Check the inputs','Revisar entradas')),('release-test',t('Test v3','Probar v3'))] %}
 {% if not lesson_inline|default(false) %}
-<h1><em>{{ lesson.label }}</em> · {{ t('When can the report go out?', '¿Cuándo se puede enviar el reporte?') }}</h1>
-{{ jumping([('lab-start',t('Run Monday’s report','Ejecutar el flujo')),('roster-check',t('Check the inputs','Revisar entradas')),('release-test',t('Test v3','Probar v3'))]) }}
+<h1><em>{{ lesson.label }}</em> · {{ lesson.lab_title }}</h1>
+{{ jumping(experiments) }}
 {% endif %}
 
 {% call block('lab-start',7,t('Follow one report through six steps','Sigue un reporte por seis pasos'),
@@ -116,5 +117,7 @@ t('Test both versions on the same inputs with the same model. Select a case to i
 <noscript>{{ t('The recording’s v3 passes all six cases. If v3 drops a second owner, keep v2. Test both versions on the same two-owner report before attributing the failure to the prompt.', 'En el video, v3 pasa los seis casos. Si v3 omite a la segunda persona responsable, conserva v2. Prueba ambas versiones con el mismo reporte de dos responsables antes de atribuir la falla al prompt.') }}</noscript>
 <p class="lab-next">{{ cue(11) }} <a href="{{ lesson.url }}#measures">{{ t('After release, measure time saved and errors that reach readers','Tras la publicación, mide el tiempo ahorrado y los errores que llegan a los lectores') }}</a></p>
 {% endcall %}
+{% else %}
+{% include 'labs/continue.html' %}
 {% endif %}
 </div>

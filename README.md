@@ -129,30 +129,30 @@ Each video is also a 90-minute classroom module. Every session page has key idea
 
 [**Download the 71-page workbook**](https://kinvecta.github.io/ai-training/workbook.pdf) · [Cuaderno en español](https://kinvecta.github.io/ai-training/es/workbook.pdf). Use the index on page 1. Pages 2–11 are summaries, 12–51 are worksheets and 52–71 contain the answer keys.
 
-[![Interactive comparison of five ways to fill a 4,000-token window](docs/assets/context.png)](https://kinvecta.github.io/ai-training/sessions/4/playground/)
+[![Interactive comparison of five ways to fill a 4,000-token window](docs/assets/context.png)](https://kinvecta.github.io/ai-training/sessions/4/playground/#compare)
 
-**Compare five runs side by side.** [Score ten tickets](https://kinvecta.github.io/ai-training/sessions/2/playground/), [fill a context window](https://kinvecta.github.io/ai-training/sessions/4/playground/) or [measure review time](https://kinvecta.github.io/ai-training/sessions/8/playground/). Change your inputs, step through the chart and compare the arithmetic with the [source notes](https://kinvecta.github.io/ai-training/sources/).
+**Compare five runs side by side.** [Score ten tickets](https://kinvecta.github.io/ai-training/sessions/2/playground/#compare), [fill a context window](https://kinvecta.github.io/ai-training/sessions/4/playground/#compare) or [measure review time](https://kinvecta.github.io/ai-training/sessions/8/playground/#compare). Change your inputs, step through the chart and compare the arithmetic with the [source notes](https://kinvecta.github.io/ai-training/sources/).
 
 [**Run the workshop challenge**](https://kinvecta.github.io/ai-training/challenge/) · Compare a draft with a booking, catch a last-minute change and make ten decisions. Your score links back to the lessons worth revisiting.
 
 [Search the course library](https://kinvecta.github.io/ai-training/course/#browse) by topic, worked example or chapter. Mark completed sessions as you go. Your last lesson and completed sessions stay in this browser and carry over when you switch languages.
 
-A support ticket reports that a VPN disconnects every 30 minutes. Compare the draft reply to the record, test a workflow and decide which version of the software can ship. Each playground uses fictional data and runs locally in the browser. Change two settings, predict the result and check your reasoning against all four outcomes.
+Explore **34 experiments** linked to video chapters. Test a model switch, fit evidence into a request or investigate why two builds gave different results. Each simulation runs in your browser with sample data.
 
-[![A support ticket passes from the original record to a draft with two claims and a check against the source](docs/assets/verification.svg)](https://kinvecta.github.io/ai-training/sessions/3/playground/)
+[![A support ticket passes from the original record to a draft with two claims and a check against the source](docs/assets/verification.svg)](https://kinvecta.github.io/ai-training/sessions/3/playground/#diagram)
 
 | Lesson | Interactive playground | Printable PDFs |
 |---|---|---|
 | [1](https://kinvecta.github.io/ai-training/sessions/1/) | [From tokens to actions](https://kinvecta.github.io/ai-training/sessions/1/playground/) | [Summary](https://kinvecta.github.io/ai-training/sessions/1/summary.pdf) · [Worksheet](https://kinvecta.github.io/ai-training/sessions/1/worksheet.pdf) |
-| [2](https://kinvecta.github.io/ai-training/sessions/2/) | [Can the team switch models?](https://kinvecta.github.io/ai-training/sessions/2/playground/) | [Summary](https://kinvecta.github.io/ai-training/sessions/2/summary.pdf) · [Worksheet](https://kinvecta.github.io/ai-training/sessions/2/worksheet.pdf) |
-| [3](https://kinvecta.github.io/ai-training/sessions/3/) | [Catch a confident mistake](https://kinvecta.github.io/ai-training/sessions/3/playground/) | [Summary](https://kinvecta.github.io/ai-training/sessions/3/summary.pdf) · [Worksheet](https://kinvecta.github.io/ai-training/sessions/3/worksheet.pdf) |
-| [4](https://kinvecta.github.io/ai-training/sessions/4/) | [Make room for an answer](https://kinvecta.github.io/ai-training/sessions/4/playground/) | [Summary](https://kinvecta.github.io/ai-training/sessions/4/summary.pdf) · [Worksheet](https://kinvecta.github.io/ai-training/sessions/4/worksheet.pdf) |
-| [5](https://kinvecta.github.io/ai-training/sessions/5/) | [Trace an API request](https://kinvecta.github.io/ai-training/sessions/5/playground/) | [Summary](https://kinvecta.github.io/ai-training/sessions/5/summary.pdf) · [Worksheet](https://kinvecta.github.io/ai-training/sessions/5/worksheet.pdf) |
-| [6](https://kinvecta.github.io/ai-training/sessions/6/) | [Stop a bad handoff](https://kinvecta.github.io/ai-training/sessions/6/playground/) | [Summary](https://kinvecta.github.io/ai-training/sessions/6/summary.pdf) · [Worksheet](https://kinvecta.github.io/ai-training/sessions/6/worksheet.pdf) |
-| [7](https://kinvecta.github.io/ai-training/sessions/7/) | [Separate a request from authority](https://kinvecta.github.io/ai-training/sessions/7/playground/) | [Summary](https://kinvecta.github.io/ai-training/sessions/7/summary.pdf) · [Worksheet](https://kinvecta.github.io/ai-training/sessions/7/worksheet.pdf) |
-| [8](https://kinvecta.github.io/ai-training/sessions/8/) | [Count the review time](https://kinvecta.github.io/ai-training/sessions/8/playground/) | [Summary](https://kinvecta.github.io/ai-training/sessions/8/summary.pdf) · [Worksheet](https://kinvecta.github.io/ai-training/sessions/8/worksheet.pdf) |
-| [A](https://kinvecta.github.io/ai-training/sessions/a/) | [Follow a ticket closure](https://kinvecta.github.io/ai-training/sessions/a/playground/) | [Summary](https://kinvecta.github.io/ai-training/sessions/a/summary.pdf) · [Worksheet](https://kinvecta.github.io/ai-training/sessions/a/worksheet.pdf) |
-| [B](https://kinvecta.github.io/ai-training/sessions/b/) | [Follow the approved image](https://kinvecta.github.io/ai-training/sessions/b/playground/) | [Summary](https://kinvecta.github.io/ai-training/sessions/b/summary.pdf) · [Worksheet](https://kinvecta.github.io/ai-training/sessions/b/worksheet.pdf) |
+| [2](https://kinvecta.github.io/ai-training/sessions/2/) | [Testing a model switch](https://kinvecta.github.io/ai-training/sessions/2/playground/) | [Summary](https://kinvecta.github.io/ai-training/sessions/2/summary.pdf) · [Worksheet](https://kinvecta.github.io/ai-training/sessions/2/worksheet.pdf) |
+| [3](https://kinvecta.github.io/ai-training/sessions/3/) | [From brief to sign-off](https://kinvecta.github.io/ai-training/sessions/3/playground/) | [Summary](https://kinvecta.github.io/ai-training/sessions/3/summary.pdf) · [Worksheet](https://kinvecta.github.io/ai-training/sessions/3/worksheet.pdf) |
+| [4](https://kinvecta.github.io/ai-training/sessions/4/) | [What fits in a request?](https://kinvecta.github.io/ai-training/sessions/4/playground/) | [Summary](https://kinvecta.github.io/ai-training/sessions/4/summary.pdf) · [Worksheet](https://kinvecta.github.io/ai-training/sessions/4/worksheet.pdf) |
+| [5](https://kinvecta.github.io/ai-training/sessions/5/) | [What crossed the API boundary?](https://kinvecta.github.io/ai-training/sessions/5/playground/) | [Summary](https://kinvecta.github.io/ai-training/sessions/5/summary.pdf) · [Worksheet](https://kinvecta.github.io/ai-training/sessions/5/worksheet.pdf) |
+| [6](https://kinvecta.github.io/ai-training/sessions/6/) | [When can the report go out?](https://kinvecta.github.io/ai-training/sessions/6/playground/) | [Summary](https://kinvecta.github.io/ai-training/sessions/6/summary.pdf) · [Worksheet](https://kinvecta.github.io/ai-training/sessions/6/worksheet.pdf) |
+| [7](https://kinvecta.github.io/ai-training/sessions/7/) | [Who can run the tool?](https://kinvecta.github.io/ai-training/sessions/7/playground/) | [Summary](https://kinvecta.github.io/ai-training/sessions/7/summary.pdf) · [Worksheet](https://kinvecta.github.io/ai-training/sessions/7/worksheet.pdf) |
+| [8](https://kinvecta.github.io/ai-training/sessions/8/) | [From skill to pilot](https://kinvecta.github.io/ai-training/sessions/8/playground/) | [Summary](https://kinvecta.github.io/ai-training/sessions/8/summary.pdf) · [Worksheet](https://kinvecta.github.io/ai-training/sessions/8/worksheet.pdf) |
+| [A](https://kinvecta.github.io/ai-training/sessions/a/) | [Inside the ticket server](https://kinvecta.github.io/ai-training/sessions/a/playground/) | [Summary](https://kinvecta.github.io/ai-training/sessions/a/summary.pdf) · [Worksheet](https://kinvecta.github.io/ai-training/sessions/a/worksheet.pdf) |
+| [B](https://kinvecta.github.io/ai-training/sessions/b/) | [Which image can ship?](https://kinvecta.github.io/ai-training/sessions/b/playground/) | [Summary](https://kinvecta.github.io/ai-training/sessions/b/summary.pdf) · [Worksheet](https://kinvecta.github.io/ai-training/sessions/b/worksheet.pdf) |
 
 [Who picks the next step?](https://kinvecta.github.io/ai-training/sessions/1/practice/) Classify a weekly reporting task, then check your reasoning. You can also [verify a meeting summary](https://kinvecta.github.io/ai-training/sessions/3/practice/) or [decide what to do with a support ticket](https://kinvecta.github.io/ai-training/sessions/7/practice/). Each scenario gives feedback and leads into the session exercises and review questions.
 
@@ -298,7 +298,7 @@ Watch the sessions in order in the [YouTube playlist](https://www.youtube.com/pl
 <b><a href="https://youtu.be/BnhkCMgtz7A">Session 2 · AI resilience: switch models and vendors without rebuilding</a></b><br>
 <sub><b>Length:</b> 8:41 · <b>For:</b> Everyone · <a href="Session%202%20-%20AI%20Resilience/">Materials&nbsp;→</a></sub>
 <p>A model can pass more tests overall while failing the cases that matter most. Set the acceptance criteria before you compare results.</p>
-<p><a href="https://kinvecta.github.io/ai-training/sessions/2/playground/">Can the team switch models?</a> · <a href="https://kinvecta.github.io/ai-training/sessions/2/practice/">Worksheet and answer key</a></p>
+<p><a href="https://kinvecta.github.io/ai-training/sessions/2/playground/">Testing a model switch</a> · <a href="https://kinvecta.github.io/ai-training/sessions/2/practice/">Worksheet and answer key</a></p>
 </td>
 </tr>
 <tr>
@@ -307,7 +307,7 @@ Watch the sessions in order in the [YouTube playlist](https://www.youtube.com/pl
 <b><a href="https://youtu.be/dVc_o2oqTbQ">Session 3 · Safe prompting and verification</a></b><br>
 <sub><b>Length:</b> 6:41 · <b>For:</b> Everyone · <a href="Session%203%20-%20Safe%20Prompting%20and%20Verification/">Materials&nbsp;→</a></sub>
 <p>Compare each claim with the original record. A correct number in one sentence tells you nothing about the next sentence.</p>
-<p><a href="https://kinvecta.github.io/ai-training/sessions/3/playground/">Catch a confident mistake</a> · <a href="https://kinvecta.github.io/ai-training/sessions/3/practice/">Worksheet and answer key</a></p>
+<p><a href="https://kinvecta.github.io/ai-training/sessions/3/playground/">From brief to sign-off</a> · <a href="https://kinvecta.github.io/ai-training/sessions/3/practice/">Worksheet and answer key</a></p>
 </td>
 </tr>
 <tr>
@@ -316,7 +316,7 @@ Watch the sessions in order in the [YouTube playlist](https://www.youtube.com/pl
 <b><a href="https://youtu.be/YGxlkAdf1RQ">Session 4 · Tokens, context and how AI finds your data</a></b><br>
 <sub><b>Length:</b> 6:59 · <b>For:</b> Everyone · <a href="Session%204%20-%20Tokens%2C%20Context%20and%20How%20AI%20Finds%20Your%20Data/">Materials&nbsp;→</a></sub>
 <p>A context budget has to cover the request and the response. Count the instructions and the material retrieved for this request.</p>
-<p><a href="https://kinvecta.github.io/ai-training/sessions/4/playground/">Make room for an answer</a> · <a href="https://kinvecta.github.io/ai-training/sessions/4/practice/">Worksheet and answer key</a></p>
+<p><a href="https://kinvecta.github.io/ai-training/sessions/4/playground/">What fits in a request?</a> · <a href="https://kinvecta.github.io/ai-training/sessions/4/practice/">Worksheet and answer key</a></p>
 </td>
 </tr>
 <tr>
@@ -325,7 +325,7 @@ Watch the sessions in order in the [YouTube playlist](https://www.youtube.com/pl
 <b><a href="https://youtu.be/LbK3n2ddfek">Session 5 · APIs, endpoints and containers</a></b><br>
 <sub><b>Length:</b> 6:07 · <b>For:</b> Automators · <a href="Session%205%20-%20APIs%2C%20Endpoints%20and%20Containers/">Materials&nbsp;→</a></sub>
 <p>The address in configuration tells the application where to send a request. A network policy can restrict which destinations it can reach.</p>
-<p><a href="https://kinvecta.github.io/ai-training/sessions/5/playground/">Trace an API request</a> · <a href="https://kinvecta.github.io/ai-training/sessions/5/practice/">Worksheet and answer key</a></p>
+<p><a href="https://kinvecta.github.io/ai-training/sessions/5/playground/">What crossed the API boundary?</a> · <a href="https://kinvecta.github.io/ai-training/sessions/5/practice/">Worksheet and answer key</a></p>
 </td>
 </tr>
 <tr>
@@ -334,7 +334,7 @@ Watch the sessions in order in the [YouTube playlist](https://www.youtube.com/pl
 <b><a href="https://youtu.be/zAT5IMap_YI">Session 6 · Building workflows that don't break</a></b><br>
 <sub><b>Length:</b> 7:04 · <b>For:</b> Automators · <a href="Session%206%20-%20Building%20Workflows/">Materials&nbsp;→</a></sub>
 <p>An approval applies to a particular draft. A missing field or a later edit should send the work back for review.</p>
-<p><a href="https://kinvecta.github.io/ai-training/sessions/6/playground/">Stop a bad handoff</a> · <a href="https://kinvecta.github.io/ai-training/sessions/6/practice/">Worksheet and answer key</a></p>
+<p><a href="https://kinvecta.github.io/ai-training/sessions/6/playground/">When can the report go out?</a> · <a href="https://kinvecta.github.io/ai-training/sessions/6/practice/">Worksheet and answer key</a></p>
 </td>
 </tr>
 <tr>
@@ -343,7 +343,7 @@ Watch the sessions in order in the [YouTube playlist](https://www.youtube.com/pl
 <b><a href="https://youtu.be/tU5EvfIRKd8">Session 7 · Tools, MCP and prompt injection</a></b><br>
 <sub><b>Length:</b> 7:35 · <b>For:</b> Automators · <a href="Session%207%20-%20Tools%2C%20MCP%20and%20Prompt%20Injection/">Materials&nbsp;→</a></sub>
 <p>A sentence inside a support ticket is evidence of what somebody wrote. The application must check who requested an action and what they may do.</p>
-<p><a href="https://kinvecta.github.io/ai-training/sessions/7/playground/">Separate a request from authority</a> · <a href="https://kinvecta.github.io/ai-training/sessions/7/practice/">Worksheet and answer key</a></p>
+<p><a href="https://kinvecta.github.io/ai-training/sessions/7/playground/">Who can run the tool?</a> · <a href="https://kinvecta.github.io/ai-training/sessions/7/practice/">Worksheet and answer key</a></p>
 </td>
 </tr>
 <tr>
@@ -352,7 +352,7 @@ Watch the sessions in order in the [YouTube playlist](https://www.youtube.com/pl
 <b><a href="https://youtu.be/RnQR570l17k">Session 8 · Agents, skills and running the program</a></b><br>
 <sub><b>Length:</b> 7:14 · <b>For:</b> Automators and leaders · <a href="Session%208%20-%20Agents%2C%20Skills%20and%20Running%20the%20Program/">Materials&nbsp;→</a></sub>
 <p>A reusable set of drafting instructions can shorten writing time while increasing review time. Measure both on comparable work.</p>
-<p><a href="https://kinvecta.github.io/ai-training/sessions/8/playground/">Count the review time</a> · <a href="https://kinvecta.github.io/ai-training/sessions/8/practice/">Worksheet and answer key</a></p>
+<p><a href="https://kinvecta.github.io/ai-training/sessions/8/playground/">From skill to pilot</a> · <a href="https://kinvecta.github.io/ai-training/sessions/8/practice/">Worksheet and answer key</a></p>
 </td>
 </tr>
 <tr>
@@ -361,7 +361,7 @@ Watch the sessions in order in the [YouTube playlist](https://www.youtube.com/pl
 <b><a href="https://youtu.be/UQZCd-izZZI">Deep Dive A · Build an MCP server from scratch</a></b><br>
 <sub><b>Length:</b> 20:30 · <b>For:</b> Builders · <a href="Deep%20Dive%20A%20-%20Build%20an%20MCP%20Server%20from%20Scratch/">Materials&nbsp;→</a></sub>
 <p>The sample server asks for confirmation. A valid request can still end without a change.</p>
-<p><a href="https://kinvecta.github.io/ai-training/sessions/a/playground/">Follow a ticket closure</a> · <a href="https://kinvecta.github.io/ai-training/sessions/a/practice/">Worksheet and answer key</a></p>
+<p><a href="https://kinvecta.github.io/ai-training/sessions/a/playground/">Inside the ticket server</a> · <a href="https://kinvecta.github.io/ai-training/sessions/a/practice/">Worksheet and answer key</a></p>
 </td>
 </tr>
 <tr>
@@ -370,7 +370,7 @@ Watch the sessions in order in the [YouTube playlist](https://www.youtube.com/pl
 <b><a href="https://youtu.be/zGLWpj00n3U">Deep Dive B · DevSecOps: containers, scanning and CI/CD</a></b><br>
 <sub><b>Length:</b> 19:41 · <b>For:</b> Builders and reviewers · <a href="Deep%20Dive%20B%20-%20DevSecOps%20Containers%2C%20Scanning%20and%20CI-CD/">Materials&nbsp;→</a></sub>
 <p>A tag can move to a new build. Check the content digest of the artifact you are about to deploy.</p>
-<p><a href="https://kinvecta.github.io/ai-training/sessions/b/playground/">Follow the approved image</a> · <a href="https://kinvecta.github.io/ai-training/sessions/b/practice/">Worksheet and answer key</a></p>
+<p><a href="https://kinvecta.github.io/ai-training/sessions/b/playground/">Which image can ship?</a> · <a href="https://kinvecta.github.io/ai-training/sessions/b/practice/">Worksheet and answer key</a></p>
 </td>
 </tr>
 </table>

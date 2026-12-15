@@ -1,8 +1,9 @@
 {% from 'labs/shell.html' import block, jumping, cue with context %}
 <div class="lab-page s3-lab">
+{% set experiments = [('lab-start',t('Check the input','Filtrar datos')),('brief-builder',t('Build a brief','Armar el prompt')),('memo-audit',t('Audit a draft','Verificar el borrador'))] %}
 {% if not lesson_inline|default(false) %}
-<h1><em>{{ lesson.label }}</em> · {{ t('From brief to sign-off','Del encargo a la aprobación') }}</h1>
-{{ jumping([('lab-start',t('Check the input','Filtrar datos')),('brief-builder',t('Build a brief','Armar el prompt')),('memo-audit',t('Audit a draft','Verificar el borrador'))]) }}
+<h1><em>{{ lesson.label }}</em> · {{ lesson.lab_title }}</h1>
+{{ jumping(experiments) }}
 {% endif %}
 {% call block('lab-start',4,t('What would the tool receive?', '¿Qué recibiría la herramienta?'),
  t('A manager needs the supplier’s delivery dates. In this example, the work account permits just the internal schedule. Select which parts of the email to send and follow them to the approval check.',
@@ -104,5 +105,7 @@
 <noscript>{{ t('Keep the March deadline, the quote and the vendor count. Correct the budget. The excerpt establishes no spending, approver, speaker or April review.', 'Conserva el plazo de marzo, la cita y la cantidad de proveedores. Corrige el presupuesto. No constan el gasto, la persona que aprobó, quién habló ni la revisión de abril.') }}</noscript>
 <p class="lab-next">{{ cue(11) }} <a href="{{ lesson.url }}#reuse">{{ t('Save the brief with an owner and two tests','Guarda el prompt con un responsable y dos pruebas') }}</a> · <a href="{{ lesson.url }}#exercise">{{ t('Audit the migration plan','Verifica el plan de migración') }}</a></p>
 {% endcall %}
+{% else %}
+{% include 'labs/continue.html' %}
 {% endif %}
 </div>

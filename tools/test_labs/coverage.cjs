@@ -16,12 +16,11 @@ const keys = (process.argv.slice(2).join("") || "2345678ab").toLowerCase();
     const errors = [];
     p.setDefaultTimeout(6500);
     p.on("pageerror", (e) => errors.push([p.url(), e.message]));
-    for (const k of keys)
-      for (const lang of ["", "es/"]) {
-        const home = base + lang,
-          url = home + "sessions/" + k + "/";
-        const nav = await p.goto(home + "interactive/");
-        assert.ok(nav.ok());
+    for (const lang of ["", "es/"]) {
+      const home = base + lang;
+      const nav = await p.goto(home + "interactive/");
+      assert.ok(nav.ok(), nav.status() + " " + nav.url());
+      for (const k of keys) {
         assert.equal(
           await p
             .locator(
@@ -30,16 +29,46 @@ const keys = (process.argv.slice(2).join("") || "2345678ab").toLowerCase();
             .count(),
           1,
         );
+      }
+      for (const k of keys) {
+        const url = home + "sessions/" + k + "/";
         assert.ok((await p.goto(url)).ok());
         const chapters = await p
           .locator(".chapters li > a:first-child")
           .evaluateAll((links) => links.map((a) => a.href));
         const first = await p.locator(".course-lab").first().getAttribute("id");
         assert.equal(first, "lab-start");
+        const next = await p.locator(".lab-continue a").evaluateAll((links) =>
+          links.map((a) => a.origin + a.pathname + a.hash),
+        );
+        const tour = p.locator("#trace");
+        const play = tour.locator("[data-walk-play]");
+        await play.click();
+        assert.equal(await play.getAttribute("data-running"), "true");
+        await tour.locator(".walk-pick button").last().click();
+        assert.equal(await play.getAttribute("data-running"), "false");
+        await play.click();
+        assert.equal(await tour.getAttribute("data-frame"), "0");
+        await play.click();
+        assert.equal(await play.getAttribute("data-running"), "false");
         for (const part of ["", "playground/"]) {
           if (part) assert.ok((await p.goto(url + part)).ok());
           const labs = p.locator(".course-lab");
           assert.ok((await labs.count()) >= (part ? 3 : 1));
+          if (part) {
+            const destinations = await labs.evaluateAll((nodes) =>
+              nodes.map((el, i) => location.href + (i ? "#" + el.id : "")),
+            );
+            assert.deepEqual(next, destinations);
+            if ("248".includes(k)) {
+              const chart = p.locator("#compare");
+              await chart.locator('[data-action="inspect"]').click();
+              assert.equal(
+                await chart.locator(".timeline input").inputValue(),
+                { 2: "7", 4: "8", 8: "1" }[k],
+              );
+            }
+          }
           const ids = await p
             .locator("[id]")
             .evaluateAll((els) => els.map((e) => e.id));
@@ -65,7 +94,7 @@ const keys = (process.argv.slice(2).join("") || "2345678ab").toLowerCase();
               [
                 document.documentElement,
                 ...document.querySelectorAll(
-                  ".lab-page, .lab-page :is(button,label,select,section,header,.lab-toggle),.film-chapters",
+                  ".walk-actions, .lab-continue, .lab-page, .lab-page :is(button,label,select,section,header,.lab-toggle),.film-chapters",
                 ),
               ]
                 .filter(
@@ -132,6 +161,7 @@ const keys = (process.argv.slice(2).join("") || "2345678ab").toLowerCase();
           "lesson, chapter links, language, controls, layouts and no-script passed",
         );
       }
+    }
   } finally {
     await browser.close();
   }

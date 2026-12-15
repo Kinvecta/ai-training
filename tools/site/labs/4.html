@@ -1,8 +1,9 @@
 {% from 'labs/shell.html' import block, jumping, cue with context %}
 <div class="lab-page tx-page">
+{% set experiments = [('lab-start',t('Tokenize','Tokenizar')),('pack',t('Fit the evidence','Elegir evidencia')),('turns',t('Price a chat','Calcular el costo')),('rank',t('Check a ranking','Verificar posiciones'))] %}
 {% if not lesson_inline|default(false) %}
 <h1><em>{{ lesson.label }}</em> · {{ lesson.lab_title }}</h1>
-{{ jumping([('lab-start',t('Tokenize','Tokenizar')),('pack',t('Fit the evidence','Elegir evidencia')),('turns',t('Price a chat','Calcular el costo')),('rank',t('Check a ranking','Verificar posiciones'))]) }}
+{{ jumping(experiments) }}
 {% endif %}
 {% call block('lab-start',4,t('Which line fits in eight tokens?', '¿Qué línea cabe en ocho tokens?'),
  t('A tokenizer divides text into pieces from its vocabulary. Follow the two examples from the recording. How far does the same number of tokens get you?', 'Un tokenizador divide el texto en fragmentos de su vocabulario. Sigue los dos ejemplos del video. ¿Hasta dónde llegas con la misma cantidad de tokens?')) %}
@@ -67,5 +68,7 @@
 </div>
 <p class="lab-next">{{ cue(10) }} <a href="#finders">{{ t('Match six retrieval methods to their sources','Relaciona seis métodos de búsqueda con sus fuentes') }} →</a></p>
 {% endcall %}
+{% else %}
+{% include 'labs/continue.html' %}
 {% endif %}
 </div>

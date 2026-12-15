@@ -1,8 +1,9 @@
 {% from 'labs/shell.html' import block, jumping, cue with context %}
 <div class="lab-page mca">
+{% set experiments = [('lab-start',t('Read a ticket','Leer un ticket')),('ticket-form',t('Confirm a change','Confirmar un cambio')),('ticket-checks',t('Test the build','Probar la versión'))] %}
 {% if not lesson_inline|default(false) %}
-<h1><em>{{ lesson.label }}</em> · {{ t('Inside the ticket server','Dentro del servidor de tickets') }}</h1>
-{{ jumping([('lab-start',t('Read a ticket','Leer un ticket')),('ticket-form',t('Confirm a change','Confirmar un cambio')),('ticket-checks',t('Test the build','Probar la versión'))]) }}
+<h1><em>{{ lesson.label }}</em> · {{ lesson.lab_title }}</h1>
+{{ jumping(experiments) }}
 {% endif %}
 {% call block('lab-start',6,t('Where did the priority come from?','¿De dónde salió la prioridad?'),
 t('A host app connects to the ticket desk through an MCP client. A user can load instructions, the app can attach a resource and the model can propose a tool call. Which replies actually supply a priority?','Una aplicación se conecta a la mesa de ayuda mediante un cliente MCP. La persona puede cargar instrucciones, la aplicación puede adjuntar un recurso y el modelo puede proponer una herramienta. ¿Qué respuestas incluyen la prioridad?')) %}
@@ -74,5 +75,7 @@ t('A host app connects to the ticket desk through an MCP client. A user can load
 <noscript>{{ t('The definition snapshot catches changed wording. Calling get_ticket and checking the returned title catches a swapped record. Counting tools misses both changes.','La comparación de definiciones detecta cambios de redacción. Llamar a get_ticket y revisar el título permite detectar un registro equivocado. Contar herramientas pasa por alto ambos cambios.') }}</noscript>
 <p class="lab-next">{{ cue(22) }} <a href="{{ base }}labs/a/">{{ t('Compare with the Python and TypeScript lab','Compara con el laboratorio de Python y TypeScript en inglés') }}</a> · <a href="{{ lesson.url }}#access">{{ t('Check the shared service’s permissions','Revisa los permisos del servicio compartido') }}</a></p>
 {% endcall %}
+{% else %}
+{% include 'labs/continue.html' %}
 {% endif %}
 </div>

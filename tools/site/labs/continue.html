@@ -1,1 +1,6 @@
-<p class="lab-continue"><a href="{{ lesson.url }}playground/">{{ t("Continue in the playground", "Continúa en el simulador") }} · {{ lesson.lab_title }} →</a></p>
+<nav class="lab-nav lab-continue" aria-label="{{ t('More experiments','Más experimentos') }}">
+  <a href="{{ lesson.url }}playground/">{{ t('Full playground','Simulador completo') }} →</a>
+  {% for anchor, name in experiments[1:] %}
+  <a href="{{ lesson.url }}playground/#{{ anchor }}"><b>{{ loop.index + 1 }}</b> {{ name }}</a>
+  {% endfor %}
+</nav>

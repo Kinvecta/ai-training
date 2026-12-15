@@ -1,8 +1,9 @@
 {% from 'labs/shell.html' import block, jumping, cue with context %}
 <div class="lab-page">
+{% set experiments = [('lab-start',t('Switch','Cambio')),('skill-path',t('Port a skill','Portar una skill')),('score-log',t('Drift','Deriva')),('audit-seven',t('Audit','Auditoría'))] %}
 {% if not lesson_inline|default(false) %}
 <h1><em>{{ lesson.label }}</em> · {{ lesson.lab_title }}</h1>
-{{ jumping([('lab-start',t('Switch','Cambio')),('skill-path',t('Port a skill','Portar una skill')),('score-log',t('Drift','Deriva')),('audit-seven',t('Audit','Auditoría'))]) }}
+{{ jumping(experiments) }}
 {% endif %}
 {% call block('lab-start',9,t('What changed on line two?', '¿Qué cambió en la segunda línea?'),
 t('A portable workflow keeps the request and its tests when the model changes. Switch from A to B, then give both the missing-currency case from the worksheet. Would you approve B?', 'Un flujo portátil conserva la solicitud y las pruebas al cambiar de modelo. Pasa de A a B y prueba ambos con el caso de la moneda faltante de la hoja. ¿Aprobarías B?')) %}
@@ -82,5 +83,7 @@ t('A portable workflow keeps the request and its tests when the model changes. S
  <p class="sw-result" role="status">{{ t('A portable prompt alone cannot recover the list or prove a result. Arrange approved access and save the expected outputs before retirement.', 'El prompt por sí solo no recupera el catálogo ni demuestra un resultado. Obtén acceso autorizado y guarda los resultados esperados antes del retiro.') }}</p>
 </div>
 {% endcall %}
+{% else %}
+{% include 'labs/continue.html' %}
 {% endif %}
 </div>
