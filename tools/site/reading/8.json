@@ -1,0 +1,141 @@
+{
+  "nav": [
+    [
+      "loading",
+      "Skill loading",
+      "Carga de skills"
+    ],
+    [
+      "contract",
+      "Contract review",
+      "Contratos"
+    ],
+    [
+      "agent",
+      "Agent decisions",
+      "Decisiones"
+    ],
+    [
+      "measure",
+      "Pilot results",
+      "Resultados"
+    ]
+  ],
+  "worked": "contract",
+  "en": {
+    "title": "What do six installed skills cost in context?",
+    "steps": [
+      [
+        "Discovery",
+        "6 × 80 = 480 tokens",
+        "The host makes six names and descriptions available before selecting the reporting skill."
+      ],
+      [
+        "Instructions",
+        "480 + 2,000 = 2,480",
+        "The request for a monthly report brings one skill’s steps and checks into context."
+      ],
+      [
+        "Template",
+        "2,480 + 150 = 2,630",
+        "The host loads the report template and leaves unrelated files on disk."
+      ]
+    ],
+    "question": "Should the migration summary skill activate?",
+    "items": [
+      [
+        "Turn this migration memo into a table of deadlines and owners for the program manager.",
+        "Use it",
+        "Skip it",
+        0,
+        "The memo supplies the evidence, and the manager needs a draft of the commitments."
+      ],
+      [
+        "Send the completed migration table to the steering board.",
+        "Use it",
+        "Skip it",
+        1,
+        "The table already exists. Sending it requires a separate operation and review."
+      ],
+      [
+        "List the commitments in this migration memo for the manager. Flag missing owners.",
+        "Use it",
+        "Skip it",
+        0,
+        "A missing owner is a reportable gap. The skill can mark it without guessing."
+      ],
+      [
+        "Using the revised memo, rebuild the manager’s commitments table with a line number for each entry.",
+        "Use it",
+        "Skip it",
+        0,
+        "The same method applies to a revised memo. Check that the citations point to the new version."
+      ],
+      [
+        "Translate the final migration table for the steering board.",
+        "Use it",
+        "Skip it",
+        1,
+        "Translating an existing table is a different task from extracting commitments from the memo."
+      ]
+    ]
+  },
+  "es": {
+    "title": "¿Cuánto contexto ocupan seis skills instaladas?",
+    "steps": [
+      [
+        "Selección",
+        "6 × 80 = 480 tokens",
+        "La aplicación carga seis nombres y descripciones antes de elegir la skill de reportes."
+      ],
+      [
+        "Instrucciones",
+        "480 + 2,000 = 2,480",
+        "La petición de un reporte mensual incorpora al contexto los pasos y verificaciones de una sola skill."
+      ],
+      [
+        "Plantilla",
+        "2,480 + 150 = 2,630",
+        "La aplicación carga la plantilla del reporte y deja los demás archivos en el disco."
+      ]
+    ],
+    "question": "¿Se debe activar la skill de resumen de migración?",
+    "items": [
+      [
+        "Convierte este memorando de migración en una tabla de plazos y responsables para quien dirige el programa.",
+        "Usarla",
+        "Omitirla",
+        0,
+        "El memorando aporta la evidencia y quien dirige el programa necesita un borrador con los compromisos."
+      ],
+      [
+        "Envía al comité directivo la tabla de migración ya terminada.",
+        "Usarla",
+        "Omitirla",
+        1,
+        "La tabla ya existe. El envío requiere otra operación y su propia revisión."
+      ],
+      [
+        "Prepara para la dirección del programa la lista de compromisos de este memorando de migración. Señala dónde falta un responsable.",
+        "Usarla",
+        "Omitirla",
+        0,
+        "Si falta el nombre de la persona responsable, la skill puede señalar ese dato sin inventarlo."
+      ],
+      [
+        "Con el memorando actualizado, vuelve a preparar la tabla de compromisos para la dirección del programa. Cita cada línea de origen.",
+        "Usarla",
+        "Omitirla",
+        0,
+        "El mismo método sirve para el memorando actualizado. Verifica que las citas correspondan a la versión nueva."
+      ],
+      [
+        "Traduce la tabla final de migración para el comité directivo.",
+        "Usarla",
+        "Omitirla",
+        1,
+        "Traducir una tabla existente es una tarea distinta de extraer los compromisos del memorando."
+      ]
+    ]
+  }
+}

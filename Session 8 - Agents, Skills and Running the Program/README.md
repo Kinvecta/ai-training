@@ -7,80 +7,211 @@
 
 **Length:** 7:14 · **For:** Automators and leaders · **Classroom version:** 90 minutes
 
-A scheduling agent leaves a shift unfilled. Did it fail? Use a reusable set of instructions called a skill to define when to stop, then check the evidence before expanding a pilot.
+A skill gives an AI application a reusable method. An agent can choose how to apply that method as new evidence arrives. To decide whether the combination helps, measure the work through final review.
 
 ## What you'll learn
 
-- Decide when a skill should activate and when it should stay out of the way.
-- Separate instructions from permissions to take action.
-- Compare a pilot with the original process using the same measures.
+- Calculate how much context a skill uses and test when it should activate.
+- Trace a contract review through the model, tools and a human decision.
+- Choose a training stage for each role and compare a pilot with the original process.
+
+## Why a good prompt can disappear
+
+<!-- chapter 3 adoption -->
+
+The analyst who wrote the best monthly report leaves. The team still has last month’s document, but the instructions, checks and exceptions live in a private chat. What would a replacement need to reproduce the work?
+
+The recording identifies three ways a program stalls. A method stays with one person, someone installs an unreviewed replacement, or the team counts course completions without checking whether the work improved. A shared library can preserve a method. Review and testing establish what it does. A baseline gives the team something to compare against.
+
+## How a skill uses the context window
+
+<!-- chapter 4 loading -->
+
+In the [Agent Skills format](https://agentskills.io/specification), a **skill** is a directory containing a `SKILL.md` file. Its header gives the name and description. Its body explains the procedure. The directory may also contain templates, reference material and scripts.
+
+A host can load these in stages, a technique called **progressive disclosure**. It first makes the names and descriptions available. When a task matches, the host supplies the instructions. It can then retrieve individual files as the work requires.
+
+In the recording, six skills are available. One request arrives for this month’s status report. Which files occupy the context window by the time the model starts writing?
+
+<!-- figure trace -->
+
+[Add up the three layers of the reporting skill](https://kinvecta.github.io/ai-training/sessions/8/#trace)
+
+The example uses 6 × 80 tokens for names and descriptions, 2,000 tokens for the selected instructions and 150 for one template. **2,630 ÷ 200,000 ≈ 1.32%** of the illustrated window. The other five sets of instructions stay unloaded. Source documents, tool results, the request and the reply use additional space. Actual counts depend on the files, host and tokenizer.
+
+A description like “Helps with reports” could match a monthly draft, a request to translate a report or a question about reporting policy. Specify which inputs the skill needs and which result it produces. Test selection separately from the quality of the resulting draft.
+
+### Why inspect a skill before installing it?
+
+<!-- chapter 5 inspection -->
+
+Even a text-only instruction can change which tools a model asks to use. A script can also act with the permissions of its environment. In February 2026, [Snyk reported](https://snyk.io/blog/toxicskills-malicious-ai-agent-skills-clawhub/) at least one security finding in 1,467 of 3,984 skills scanned. Findings varied in severity. That sample cannot establish the risk of a particular skill today.
+
+The course recommends a restricted internal registry. Identify who may install skills. Read every file, review dependencies, scan the package and **pin** the approved version so a later edit requires another review. Run scripts in a container with explicit limits on files, network access and credentials. If an agent proposes edits to its own instructions, have a person review and test them before use.
+
+## Which part of a contract review can you verify?
+
+<!-- chapter 6 contract -->
+
+A **skill** supplies a method. **Tools** retrieve specific records or perform checks. The **model** can decide which clauses deserve attention and draft an explanation. The **harness** sets the permissions and holds proposed changes for review.
+
+The recording asks for a vendor contract review. The skill supplies a checklist, a template and one rule. Every dollar amount in the report must come from the contracts system.
+
+| Question | Evidence in the recording | Check before sign-off |
+|---|---|---|
+| What is the contract value? | The contracts MCP server returns $1.2 million. | Match the contract ID and compare the report total with the record. |
+| Which terms matter? | A PDF reader identifies two clauses. | Open each cited passage and check whether an exception changes its meaning. |
+| Are the dates consistent? | A script checks the dates it received. | Verify that the inputs came from the correct version of the contract. |
+
+Now change one fact. An unsigned draft shows **$1.02 million**. The difference is $180,000. Keep the system value in the report, cite the discrepancy and stop before changing the record. The calculation detects a conflict. It cannot determine which version the parties signed.
+
+## When an agent should stop
+
+<!-- chapter 7 agent -->
+
+An **agent** can choose a next step based on the result of the previous one. The harness limits tools, attempts and cost. It records the operations and outcomes needed for review while keeping private material out of routine logs.
+
+In the recording, an agent prepares a reminder. Notice the moment when the next step depends on what it has found.
+
+1. **Plan.** Find overdue items.
+2. **Read.** Open the approved tracker, `tracker.csv`.
+3. **Check.** Four rows meet the definition of overdue.
+4. **Revise the plan.** Draft a reminder for the people responsible for those rows.
+5. **Pause.** Show a reviewer the four rows, dates, recipients and proposed email. Under this policy an authorized person must confirm the exact send.
+6. **Record the outcome.** In the video the reviewer approves and the mail service reports a send. If the reviewer declines, stop. If the service times out, verify the result before trying again.
+
+A reviewer who sees only the final paragraph cannot tell whether those four rows were still open. A record of approval alone cannot prove the message went out.
+
+### Can an incomplete shortlist be correct?
+
+A volunteer coordinator needs two people for a Saturday shift from 9 to 11. A skill called `shift-shortlist` describes how to draft a list based on confirmed availability. The application can read the roster and a file of last-minute changes. It cannot contact volunteers or assign shifts.
+
+| Volunteer | Evidence | Covers both hours? |
+|---|---|---|
+| Ari | Roster shows 8 to 12. | Yes. |
+| Sol | Roster shows 10 to 12. | No. The first hour is uncovered. |
+| Luz | Missing from the roster. The changes file says “Saturday morning, time pending.” | Unknown. |
+
+**A useful stopping point.** “Ari covers the full shift. One place remains open. Please confirm whether Luz can work from 9 to 11.” Count a second name without supporting evidence as a failed test.
+
+If checking the same two files always settles the question, a fixed workflow can check both. Model-directed choices become useful when the evidence determines which of several approved sources to consult next.
+
+## From a saved prompt to the team library
+
+<!-- chapter 8 library -->
+
+Return to the briefing prompt from Session 3. Its header becomes the skill’s name and description. Its body becomes a sequence of steps. Give the reviewer the output template, two routine tests with expected answers and one difficult case.
+
+For the migration memo, a routine test could change Friday’s reporting deadline to Thursday. The report should change the day and keep the recipient. A harder test removes the recipient entirely. The report should identify the gap. Copying the old recipient would be a failure.
+
+Have a second person inspect the files and results. Record an owner and version in one shared library. Chat applications, scripts and agents can reuse that approved version if their hosts support it. Test each host’s file paths, available tools and permissions.
+
+### Where should each role stop?
+
+<!-- chapter 9 stages -->
+
+This is the training plan in the recording. Everyone completes Stage 1. Leaders also see a demonstration of the remaining stages. Analysts who design workflows continue through Stage 3. Technical staff responsible for the agent can go through Stage 5. Grant production access separately according to actual duties.
+
+| Stage | Risk to examine | Test before proceeding |
+|---|---|---|
+| 1 · Chat | Data goes to an unapproved app. | Identify the approved account for the material. |
+| 2 · API in a container | A key appears in code or logs. | Inspect how the program receives and records credentials. |
+| 3 · Fixed workflow | A bad result reaches the next step. | Supply a missing date and check that processing stops for review. |
+| 4 · Tools | An unauthorized action runs. | Decline the send and verify zero mail calls. |
+| 5 · Agent with skills | A changed skill alters the task. | Test the reviewed version on routine and ambiguous requests. |
+
+## Did the pilot improve the work?
+
+<!-- chapter 10 measure -->
+
+A **baseline** measures the original process before training. Use comparable cases and identical definitions after the pilot. Count review and corrections when measuring time. The recording illustrates four different measures with fictional numbers.
+
+| Measure | Before | After |
+|---|---|---|
+| Hours per report | 6 | 2 |
+| Corrections per report | 9 | 3 |
+| Teams reusing the library | 0 | 4 |
+| Workflows in production | 0 | 2 |
+
+The first two measures describe effort and quality. The last two describe adoption. Four fewer hours per report looks encouraging. Check whether the reports were shorter, the reviewer changed or an unrecorded verification step moved to another team. Track security findings alongside these measures. Repeat the tests after each change.
+
+### Could a different assignment reverse the result?
+
+A [study of customer support staff](https://academic.oup.com/qje/article/140/2/889/7990658) found that the effect of AI assistance varied with experience. The simulation below uses **fictional times** to test a different scenario. Assume quality stays constant and experienced staff need extra review time. Change only who handles the next 40 replies.
+
+<!-- figure diagram -->
+
+[Compare the same skill under two staffing plans](https://kinvecta.github.io/ai-training/sessions/8/#diagram)
+
+Let **n** be the number of replies assigned to new hires. Each saves three minutes. Each of the other 40 − n replies costs one additional minute. The total saved is **3n − (40 − n) = 4n − 40 minutes**. At ten replies the team breaks even. Twenty save 40 minutes, while five cost 20 minutes. Setup costs would raise the break-even point.
 
 ## Rule of thumb
 
+<!-- chapter 11 rule -->
+
 > **Write it once, as a skill. Gate what leaves. Measure what changes.**
 
-A skill can explain the procedure. The application and the service must enforce permissions, even when a skill asks for broader access.
+Use the same test cases whenever the skill, model or host changes. A faster average can hide extra work for the people who handle the hardest cases.
 
-## Key ideas
+## Exercise from the recording
 
-- In the Agent Skills format, a folder contains a `SKILL.md` file with a name, description and instructions. Scripts, references and templates are optional. A host can load the metadata first and retrieve instructions and files as needed. Token use varies with the content and host.
-- A description helps the host select a skill. State the task, required inputs and exclusions. Test whether the right skill activates and, separately, whether its output meets your criteria.
-- Review every file and dependency before allowing a skill into a shared library. Record its source, approved version, owner and test results. Limit who can install or update it. Isolate scripts and grant only the permissions required for the job.
-- An agent chooses steps while working. Set limits on tools, cost and attempts. Log decisions without copying sensitive content. Under this course policy, an authorized person confirms the exact action before a message goes out or a record changes.
-- The course moves from everyday chat to API calls in a container, fixed workflows, tool calls and agents with skills. Choose a stopping point by role. Completing a stage does not grant production access.
-- Measure time, quality and unwanted actions on comparable cases. Track reuse separately. A small pilot can flag tradeoffs, but it cannot establish that training alone caused a change.
+<!-- chapter 12 exercise -->
 
-### When should a scheduling agent stop?
+### A · Package the prompt
 
-A volunteer coordinator needs two people for a Saturday shift from 9 to 11. A skill called `shift-shortlist` describes how to draft a list from fictional availability records. The agent can read the roster and a separate file of last-minute updates. It cannot contact volunteers or assign shifts.
+Name your Session 3 prompt and write a description. Give a partner only that description and five requests. Three should activate the skill and two should leave it unused. Revise the description until your partner can distinguish all five. Then try new cases in the actual application.
 
-1. **Read the roster.** Ari is available from 8 to 12. Sol is available from 10 to 12. Luz has no entry. Only Ari covers both hours.
-2. **Choose the next step.** The agent checks the changes file for Luz. It finds “Saturday morning, time pending.” The word “morning” gives no start or end time.
-3. **Stop and report.** “Ari covers the full shift. One place remains open. Please confirm whether Luz can work from 9 to 11.” A full list of two names would be a worse result than this incomplete one.
+Practice with this description for `migration-summary`. “Use the supplied migration memo to prepare a table of commitments for the program manager. Cite each source line and mark missing details. The task ends with the draft.”
 
-**Does the job need an agent?** If the same two files always settle the question, a fixed workflow can check both. An agent becomes useful when the evidence determines which of several approved sources to consult next. In either design, count an unsupported assignment as a failed test.
+<!-- figure tasks -->
 
-## What loads when a skill matches?
+[Decide which of five requests fit the skill](https://kinvecta.github.io/ai-training/sessions/8/#tasks)
 
-A request for a monthly status report arrives. The recording shows six installed skills. The application reads their names and descriptions, selects the reporting skill, loads its instructions and retrieves the template it needs. The example uses the following estimates.
+Add the output template and three tests. Include one case in which a requested field is absent. How will you distinguish choosing the wrong skill from choosing the right skill and writing an incorrect result?
 
-| Material | Tokens |
-|---|---|
-| Six descriptions with names | 6 × 80 = 480 |
-| Instructions in `SKILL.md` | 2,000 |
-| One template | 150 |
-| **Total** | **2,630** |
+<details><summary>Compare the two tests</summary>
 
-That is about 1.3% of the illustrated 200,000-token window. The user’s request, source documents, tool results and response need additional space. Measure your own files with the target model’s tokenizer before estimating cost.
+First check which skill the host selected. Then compare each field with the memo. A correct selection followed by an invented deadline fails the second test. A request to send an existing report should leave the drafting skill unused.
 
-## Turn a saved prompt into a shared skill
+</details>
 
-1. Use the Session 3 prompt’s header to name the skill and describe when to use it. For example, `ops-status-report` drafts a monthly report from approved operations notes.
-2. Turn the body into steps and checks. Attach a template, two routine tests and a difficult case such as a missing date. State what to leave blank or flag.
-3. Give a colleague just the description and five requests, three in scope and two outside it. Compare their choices with yours, clarify ambiguous wording and test again in the actual app.
-4. Have a second person inspect the files, dependencies and results. Publish an approved version in the team library. Restrict installation, isolate scripts and put proposed edits from an agent through the same review.
+### B · Design a pilot
 
-**About the audit in the recording.** In February 2026, [Snyk reported](https://snyk.io/blog/toxicskills-malicious-ai-agent-skills-clawhub/) at least one security finding in 1,467 of 3,984 skills it scanned. Findings varied in severity. That sample cannot tell you the current risk of a particular skill.
+Choose one workflow, the stage each role needs, three measures with their baselines and a review date. Replace course attendance with a measure of the work. Decide who will review the results and what would make them pause the rollout.
 
-## Review the steps behind an agent’s answer
+<details><summary>Compare a pilot plan</summary>
 
-**Contract review.** The skill supplies the checklist and template. Only the contracts system can supply the dollar amount. In the fictional example, the MCP tool returns $1.2 million, a PDF reader locates two clauses and a script checks dates. Compare the draft total with the system record and cite the clauses. If the sources disagree, flag the discrepancy for the reviewer before updating any record.
+Operations will test a monthly report. Everyone completes Stage 1, two analysts continue through Stage 3 and one engineer through Stage 5. The starting values are six hours per report, nine corrections per report and zero other teams reusing the library. The program lead and team lead schedule a review 60 days after launch. They will pause expansion if errors rise or an unauthorized action occurs, even if drafting time falls.
 
-**Overdue items.** The agent plans a search, reads `tracker.csv`, finds four matching rows and drafts a reminder. Before approving the send, check those rows, the definition of “late” and the recipients. An approval and a successful send are two separate events in the log.
+</details>
 
-## Choose a pilot and a review date
+## Check your understanding
 
-The course suggests starting everyone at Stage 1 and showing leaders the remaining stages. Analysts who build workflows can continue through Stage 3. Technical teams responsible for tools and agents can go through Stage 5. Match the training to actual duties.
+<!-- chapter 13 check -->
 
-| Stage | A risk to check before advancing |
-|---|---|
-| 1 · Chat | Sending data to an unapproved app |
-| 2 · API | Exposing a key in code or logs |
-| 3 · Workflow | Passing an incorrect result to the next step |
-| 4 · Tools | Performing an action without permission |
-| 5 · Agents and skills | Installing untested instructions or scripts |
+1. What loads before any skill matches in the recording?
+   <details><summary>Answer</summary>The six names and descriptions. The full instructions and files load as needed.</details>
 
-Choose one workflow, its owner and three measures. Take a baseline before training and book a review date. In the recording’s **illustrative** results, time per report falls from six hours to two and corrections from nine to three. Four teams now reuse the library and two workflows run in production, both up from zero. Check comparable workloads, review effort and security findings before expanding.
+2. Where do the team and the analysts start and stop?
+   <details><summary>Answer</summary>Everyone starts with Stage 1. Analysts who build fixed workflows continue through Stage 3 in this plan.</details>
+
+3. Which component supplies the contract amount?
+   <details><summary>Answer</summary>The tool retrieves it from the contracts system. The skill defines the source and the model drafts the explanation.</details>
+
+4. Where must the reviewer intervene in the reminder example?
+   <details><summary>Answer</summary>Before the mail call. Check the records, recipients and exact message. Verify the service result separately.</details>
+
+5. What makes a prompt ready for the shared library?
+   <details><summary>Answer</summary>A clear scope, owner, version, reviewed instructions and supporting files, with passing tests for selection and output.</details>
+
+6. Which two measures could reveal a tradeoff?
+   <details><summary>Answer</summary>Time per completed report and corrections per report. A shorter first draft may still require more rework.</details>
+
+## One pilot after eight sessions
+
+<!-- chapter 14 bridge -->
+
+Choose a workflow and take its baseline before changing it. Put the reviewed method and tests in the shared library, start the team at Stage 1 and book the review date. At that meeting, bring one successful case and one failure. Identify the evidence that would justify continuing, revising or stopping the pilot.
 
 ## Key terms
 
@@ -129,32 +260,6 @@ Which pilot drafts fastest? Which meets all three requirements? Now suppose the 
 - **Revised B.** 170 minutes means 17 per report, only 15% less than manual. Hold both pilots and include citation checks in the next timing sheet.
 
 </details>
-
-## Check your understanding
-
-1. Which metadata helps a host select a skill?
-
-   <details><summary>Answer</summary>The name and description. Their token count depends on the text and tokenizer.</details>
-
-2. Which stages fit analysts in the course example?
-
-   <details><summary>Answer</summary>Everyone starts at Stage 1. Analysts who design fixed workflows can stop at Stage 3.</details>
-
-3. What do the skill, tool and model contribute?
-
-   <details><summary>Answer</summary>The skill describes a method, the tool performs a specific operation and the model can propose steps or draft content.</details>
-
-4. Can a drafting skill authorize sending?
-
-   <details><summary>Answer</summary>No. The service checks permissions and this policy also requires confirmation of the exact message and recipient.</details>
-
-5. How do you test the scope of a skill?
-
-   <details><summary>Answer</summary>Include examples where it should activate and similar cases where it should stay inactive.</details>
-
-6. Why measure corrections alongside speed?
-
-   <details><summary>Answer</summary>Faster drafting may create more review work or reduce accuracy.</details>
 
 ## Further reading
 
