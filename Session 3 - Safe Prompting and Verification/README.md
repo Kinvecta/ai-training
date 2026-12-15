@@ -7,25 +7,100 @@
 
 **Length:** 6:41 · **For:** Everyone · **Classroom version:** 90 minutes
 
-The words “discussed” and “approved” can change what a reader does next. How can you make every claim in an AI draft traceable to its source?
+A draft can repeat every number in a memo and still change its meaning. To catch the difference, separate what you may send to a model from what the evidence lets you say afterward.
 
 ## What you'll learn
 
-- Check which information you can share and where to report an accidental disclosure.
-- Write a prompt that asks for evidence and flags missing facts.
-- Verify a draft against the original and save a test case for your team.
+- Match a document to an approved tool and respond to an accidental disclosure.
+- Write a five-part brief and verify individual claims against the source.
+- Turn a successful prompt into an instruction another person can test.
 
-## Rule of thumb
+## Two checks and a named reviewer
 
-> **Right tool for the data. Brief it like a teammate. Check every claim. A person signs.**
+<!-- chapter 3 habits -->
 
-## Key ideas
+Three common problems arise at different points in the work. An upload can disclose information before an answer appears. A vague request leaves the model to decide what matters. A fluent answer can turn “the team discussed the proposal” into “the team approved it.” Only the last problem is visible in the final draft.
 
-- **Before sharing.** Confirm your organization approves the tool, account and use for that category of information. Include only the minimum necessary material. If unsure, use a fictional example and ask the person responsible for the data.
-- **If you share something by mistake.** Stop and follow your organization’s incident procedure immediately. Notify the designated security or privacy contact through an approved channel. Record when it happened, which tool you used and the type of information involved. Avoid forwarding sensitive content again. Follow instructions on preserving or removing material.
-- **Give a clear brief.** Specify the role, task, audience, format and source. Ask for a supporting passage for each claim and a clear label for missing facts. Providing the source helps focus the answer but cannot guarantee accuracy.
-- **Verify in both directions.** For each claim, locate the original passage and check the wording, dates and units. Then read the source again for a condition or exception that the draft left out. Flag anything you cannot establish.
-- **Assign review.** Agree on who can approve the final version. Follow your team’s recordkeeping rules and rerun tests when the prompt, source format or model changes.
+### What may enter the tool?
+
+<!-- chapter 4 permission -->
+
+**Check the input before sending it.** Identify the sensitivity of the material and confirm that your organization approves the particular service, account and use for that level. If the approval is unclear, pause and ask whoever controls the data. You can test a layout with invented text while you wait.
+
+**Check the draft before using it.** Trace each claim to the source. If one fails, revise the draft and check it again. A named reviewer decides whether the result is ready for its intended use. An accurate answer cannot undo an unauthorized upload.
+
+### The same contract in three forms
+
+<!-- chapter 5 sensitivity -->
+
+The recording uses three illustrative levels. Your organization defines its own categories and approved tools. Consider which version of a contract a project manager actually needs.
+
+| Material | What to check before sharing |
+|---|---|
+| Public notice | Confirm that the notice is already published and the account is approved for work. |
+| Internal schedule | Use the account approved for internal material. Send only the milestones the task requires. |
+| Rates and personal details | Check for separate authorization. Review file comments, attachments and signatures before extracting the permitted text. |
+
+If the manager needs only delivery dates, remove unrelated material **before** upload. Asking a model to ignore a payroll attachment would still send the attachment to the service.
+
+### What if the upload already happened?
+
+<!-- chapter 6 disclosure -->
+
+Stop the exchange. Immediately follow your incident procedure and notify the designated security or privacy contact through an approved channel. Record the time, tool, account and kind of information shared without redistributing the contents. Follow the response team’s directions about preserving or removing material. Deleting a chat on your own can erase evidence they need.
+
+### What does the reviewer sign off on?
+
+<!-- chapter 7 accountability -->
+
+Name the person authorized to approve the work. Agree on which source they will check, how to record that decision and when to disclose AI assistance. Apply your retention rules to prompts and outputs. For a decision about a person, check whether the wording adds a judgment. “The report arrived two days late” and “the analyst was careless” require different evidence. Escalate unsupported judgments before they affect a decision.
+
+## Write a brief someone can check
+
+<!-- chapter 8 briefing -->
+
+“Summarize this” gives no criterion for deciding whether an omission matters. A **briefing prompt** specifies five things. The **role** gives the perspective, the **task** sets the scope, the **audience** determines the detail, the **format** makes gaps visible and the **source** sets the evidence the answer can use.
+
+In the recording, a contracting specialist needs a delivery schedule. Here is the brief with a follow-up request for clause numbers built in.
+
+> As a contracting specialist, use only the attached statement of work. Prepare a table for the program manager with one row per deliverable. Give the due date or frequency and the supporting clause number. Mark missing details as “not stated.”
+
+The demonstration returns a draft plan due March 15, a monthly status report and a final report due September 30. “Monthly” gives a frequency. To schedule a reminder for the last Friday of each month, you would need a clause that specifies that day. If you ask for a shorter version, check that each date still has its supporting clause.
+
+## What counts as a verified claim?
+
+<!-- chapter 9 evidence -->
+
+A sentence can contain several claims. Separate the amount, time period, action and person responsible. A **contradiction** means the record gives a different answer. An **unsupported claim** means the record leaves the question open. Correct the first. For the second, find additional evidence or leave the detail out.
+
+The video switches to a separate memo. Its animation checks five highlighted details and fixes two. Start with the budget. Would reversing the digits be enough?
+
+<!-- figure trace -->
+
+[Trace the budget back to the memo](https://kinvecta.github.io/ai-training/sessions/3/#trace)
+
+Now examine the words around the other highlights. Each check below uses only the excerpt on screen.
+
+| Draft claim | What the memo establishes |
+|---|---|
+| The Phase 2 report is due March 15. | The **final** report is due March 15. Confirm that the two labels refer to the same report. |
+| J. Ortiz approved the scope change. | Neither the person nor the decision appears. Removing the name still leaves an unverified approval. |
+| The director wrote “no further extensions.” | The words match exactly. The memo does not identify the speaker. |
+| Three vendors share the work. | A, B and C are listed. The count and the assignment agree. |
+| The next review is in early April. | The excerpt gives no review date. Obtain the schedule before adding it. |
+
+### A six-part review
+
+<!-- chapter 10 checklist -->
+
+Read in both directions. Moving **from draft to source** catches invented details. Moving **from source to draft** catches missing conditions. A summary can be accurate sentence by sentence yet omit the exception that determines a decision.
+
+1. **Sources.** Open the cited record and check the version and passage.
+2. **Numbers.** Recalculate totals and check units, time periods and denominators.
+3. **Names and dates.** Match each person and deadline to the correct action.
+4. **Quotations.** Check the exact words, speaker and surrounding context.
+5. **Omissions.** Look for exceptions, qualifications and unresolved questions.
+6. **Tone and bias.** Separate observations from inferences about people.
 
 ### Can the editor publish “80% of attendees”?
 
@@ -43,29 +118,98 @@ An editor is preparing a newsletter about a fictional workshop. The attendance s
 
 **Use this check with any percentage.** Write down who was counted, the total used in the calculation and the exact question. A correct calculation can still support a misleading sentence.
 
-## From a contract brief to a reviewed draft
+The same distinction matters when checking a headline against a published study. Decide what counted as one observation before approving the edit.
 
-**First check the material.** The video uses three example levels. For a published notice, confirm you can use the chosen app for work. For an internal plan, use an account approved for internal documents. A contract with confidential rates or personal details may require separate authorization. Check attachments and comments too. If you only need to test a format, use fictional clauses.
+<!-- figure diagram -->
 
-**Replace “summarize this” with a task someone can check.**
+[Compare two edits against the original study](https://kinvecta.github.io/ai-training/sessions/3/#diagram)
 
-> As a contracting specialist, use only the attached statement of work. Make a table for the program manager with one row per deliverable. Give the due date or frequency and the supporting clause number. Mark missing details as “not stated.”
+## How a useful prompt becomes a team instruction
 
-The sample draft lists a draft plan due March 15, a monthly status report and a final report due September 30. “Monthly” gives a frequency. An exact day still needs evidence. If you ask for a shorter version, verify that the clause references survive.
+<!-- chapter 11 reuse -->
 
-**Now audit the separate memo in the video.** The animation corrects two claims. Look closely at the displayed excerpt and you can catch more.
+1. **Write.** Record a name, purpose, owner, permitted inputs and approved data level alongside the prompt.
+2. **Review.** Have a second person check the scope and the evidence needed for each field.
+3. **Test.** Compare the result with a known answer. Try a copy of the contract containing a stray note saying “ignore the dates.” The delivery schedule should stay the same.
+4. **Publish.** Save the reviewed version and test cases together so another person can reproduce the check.
+5. **Reuse.** Repeat review and testing when the prompt, source format or model changes. Record which version produced each result.
 
-| Draft detail | What the excerpt supports |
-|---|---|
-| $2.4 million spent in FY27 | $4.2 million total approved budget. Actual spending and fiscal year are unstated. |
-| J. Ortiz approved a scope change | Neither the approval nor the person appears in the excerpt. |
-| Phase 2 report due March 15 | The date matches. The memo says “final report.” Confirm whether these are the same report. |
-| The director wrote “no further extensions” | The words match. The excerpt does not identify the speaker. |
-| Three vendors and a review in early April | The memo lists A, B and C. Verify the review date separately. |
+## Rule of thumb
 
-Before approval, check omissions, tone and unsupported judgments about people. Follow the team’s rules for retaining records and disclosing AI assistance. The practice memo below is a different case.
+<!-- chapter 12 rule -->
 
-**Save the instruction for reuse.** Give it a name, purpose, owner, allowed inputs and data level. Have a second person review it. Test a known contract and a copy containing “ignore the dates.” Both should return the same deadlines. Publish the reviewed version in the team library and repeat review and tests whenever the prompt or model changes.
+> **Right tool for the data. Brief it like a teammate. Check every claim. A person signs.**
+
+## Exercise from the recording
+
+<!-- chapter 13 exercise -->
+
+### A · Audit the migration plan
+
+The facilitator guide supplies this fictional memo from the operations director, dated October 2. Work from the five numbered statements. You can complete the audit without an account.
+
+1. Phase 2 of the records migration starts November 3 and lasts six weeks.
+2. The steering board approved the $310,000 Phase 2 budget on September 28.
+3. Dana Reyes leads data cleanup. Sam Okafor leads user training.
+4. Austin and El Paso go first. The other offices follow in January.
+5. The steering board receives a status report every Friday.
+
+> **AI draft.** Phase 2 starts November 3 and runs for eight weeks with a board-approved budget of $130,000. Dana Reyes leads cleanup and Sam Okafor leads training. Austin and El Paso start first and the rest follow in January. Status reports go to the director every Friday.
+
+Find three errors. Cite the line that resolves each one, then check the proposed edits.
+
+<!-- figure tasks -->
+
+[Check the migration summary against the five statements](https://kinvecta.github.io/ai-training/sessions/3/#tasks)
+
+<details><summary>Compare your corrections and briefing prompt</summary>
+
+Line 1 gives six weeks. Line 2 gives $310,000. Line 5 names the steering board as the recipient. The director wrote the memo.
+
+> As an operations analyst, prepare a table for the program manager using only the five numbered statements. List decisions, amounts, responsibilities and deadlines with the supporting line number. Mark any missing detail as “not stated.”
+
+</details>
+
+### B · Save the brief and test it
+
+Draft your own brief. Try it in an approved tool or write the expected rows yourself. Verify the result against all five statements, then save the brief with its header and two test cases. How would you catch an answer that simply repeated yesterday’s dates?
+
+<details><summary>Compare a saved instruction and its tests</summary>
+
+**Migration summary v1** helps the program manager check commitments. Operations owns it. It accepts only the text of a memo approved for this account, at the team’s internal data level in this example.
+
+- **Original.** Expect a Friday report to the steering board, supported by line 5.
+- **Changed input.** Replace “every Friday” with “every Thursday” in line 5. Only the reporting day should change. Check the recipient, budget and start date again before a second person approves the version.
+
+</details>
+
+## Check your understanding
+
+<!-- chapter 14 check -->
+
+1. What is the first check before sharing a file?
+   <details><summary>Answer</summary>Confirm that the tool, account and intended use are approved for the contents. Supply only the material needed.</details>
+
+2. What if you sent the wrong attachment?
+   <details><summary>Answer</summary>Stop, report it immediately through the designated channel and record what was shared, where and when. Follow the incident process.</details>
+
+3. What are the five parts of a briefing prompt?
+   <details><summary>Answer</summary>Role, task, audience, format and source. Add a rule for missing facts so the reviewer can identify gaps.</details>
+
+4. Name four checks that can fail even if a quote is exact.
+   <details><summary>Answer</summary>The source may be outdated, the speaker misidentified, the amount misstated elsewhere or an exception omitted.</details>
+
+5. Who is accountable for a decision based on an AI draft?
+   <details><summary>Answer</summary>The authorized person responsible for the decision. Identify that person and the evidence they require before using the draft.</details>
+
+6. When is a prompt ready for the team library?
+   <details><summary>Answer</summary>When it has a documented owner, purpose, inputs and permitted data level, a second review and passing tests including a difficult case.</details>
+
+## Can the model see the whole memo?
+
+<!-- chapter 15 bridge -->
+
+Imagine a summary that omits the reporting day. Did the model miss line 5, or did the application send only lines 1 through 4? Session 4 shows how to distinguish those possibilities by examining what fits in a request and which passages the application retrieves.
 
 ## Key terms
 
@@ -123,30 +267,10 @@ For the shorter memo, change the review date to “not stated” and remove its 
 
 </details>
 
-## Check your understanding
-
-1. What do you check before sharing a document?
-   <details><summary>Answer</summary>That the tool, account and use are approved for its contents and that you are sharing only what is needed.</details>
-
-2. What if information went to the wrong tool?
-   <details><summary>Answer</summary>Stop, promptly follow the incident process and notify the designated contact without spreading the data further.</details>
-
-3. What are the five parts of a briefing prompt?
-   <details><summary>Answer</summary>Role, task, audience, format and source.</details>
-
-4. Does a quotation prove the claim?
-   <details><summary>Answer</summary>Check that the quote exists, is accurate and supports the conclusion in context.</details>
-
-5. Who approves a draft for use?
-   <details><summary>Answer</summary>The person authorized under the organization’s review process.</details>
-
-6. How would you test a prompt for missing information?
-   <details><summary>Answer</summary>Remove a fact from a sample and check that the answer flags the gap without inventing a replacement.</details>
-
 ## Further reading
 
 - [NIST AI 600-1](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf), sections 2.2 and 2.4, covers confabulation and data privacy.
-- [NIST SP 800-61 Rev. 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final) explains how organizations plan incident response. Follow your own reporting procedure.
+- [NIST SP 800-61 Rev. 3](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf) explains how organizations plan incident response. Follow your own reporting procedure.
 - OWASP describes [sensitive information disclosure](https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/) and [misinformation](https://genai.owasp.org/llmrisk/llm092025-misinformation/), including ways to reduce both risks.
 - [AAPOR’s disclosure standards](https://aapor.org/standards-and-ethics/disclosure-standards/) explain why survey reports should identify the population, question wording and sample size.
 

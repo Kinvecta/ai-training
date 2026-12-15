@@ -1,0 +1,151 @@
+{
+  "nav": [
+    [
+      "permission",
+      "Data approval",
+      "Datos autorizados"
+    ],
+    [
+      "briefing",
+      "The brief",
+      "El prompt"
+    ],
+    [
+      "evidence",
+      "Verify claims",
+      "Verificación"
+    ],
+    [
+      "reuse",
+      "Team library",
+      "Biblioteca"
+    ]
+  ],
+  "worked": "evidence",
+  "en": {
+    "title": "Can you report the $2.4 million as spending?",
+    "steps": [
+      [
+        "Draft",
+        "$2.4M spent in FY27",
+        "The draft mixes a budget figure with an assertion about spending in a particular fiscal year."
+      ],
+      [
+        "Memo",
+        "$4.2M approved in total",
+        "The digits are reversed, and the source measures the approved budget."
+      ],
+      [
+        "Check",
+        "Spending and year unknown",
+        "Even a corrected amount cannot establish actual spending or the year it occurred."
+      ],
+      [
+        "Revision",
+        "Approved budget of $4.2M",
+        "Keep the total and its status, then request a dated expenditure report if actual spending matters."
+      ]
+    ],
+    "question": "Which wording can you defend from the migration memo?",
+    "items": [
+      [
+        "The project calendar needs a duration from November 3.",
+        "Eight weeks",
+        "Six weeks",
+        1,
+        "Line 1 fixes both the start and duration. A correct start date can conceal a wrong end date."
+      ],
+      [
+        "The budget note must distinguish approval from payment.",
+        "$310,000 spent",
+        "$310,000 approved",
+        1,
+        "Line 2 says what the board approved on September 28. The $130,000 in the draft also reverses the first two digits."
+      ],
+      [
+        "The coordinator is addressing the Friday report.",
+        "To the steering board",
+        "To the operations director",
+        0,
+        "Line 5 names the board. The director sent the original memo and has a different role."
+      ],
+      [
+        "The expansion calendar needs a date for the remaining offices.",
+        "In January",
+        "On January 1",
+        0,
+        "Line 4 supplies only a month. Ask for the rollout schedule before setting a specific day."
+      ],
+      [
+        "The training invitation needs an owner.",
+        "Sam Okafor",
+        "Dana Reyes",
+        0,
+        "Line 3 assigns training to Sam and cleanup to Dana. This part of the original draft can stay."
+      ]
+    ]
+  },
+  "es": {
+    "title": "¿Se pueden reportar los $2.4 millones como gasto?",
+    "steps": [
+      [
+        "Borrador",
+        "$2.4 millones para 2027",
+        "El borrador asigna el presupuesto a un ejercicio fiscal concreto."
+      ],
+      [
+        "Memorando",
+        "$4.2 millones aprobados en total",
+        "Las cifras están invertidas y la fuente solo indica el presupuesto aprobado."
+      ],
+      [
+        "Revisión",
+        "Gasto y ejercicio desconocidos",
+        "Aun con el monto corregido, faltan datos sobre cuánto se gastó y en qué ejercicio."
+      ],
+      [
+        "Corrección",
+        "Monto aprobado de $4.2 millones",
+        "Conserva el total y su estado, y pide un informe de gastos con fechas si necesitas el gasto real."
+      ]
+    ],
+    "question": "¿Qué redacción puedes respaldar con el memorando de migración?",
+    "items": [
+      [
+        "El calendario requiere la duración a partir del 3 de noviembre.",
+        "Ocho semanas",
+        "Seis semanas",
+        1,
+        "El punto 1 fija el inicio y la duración. Aunque la fecha de inicio sea correcta, la fecha de término podría estar mal."
+      ],
+      [
+        "La nota presupuestal debe distinguir la aprobación del pago.",
+        "$310,000 gastados",
+        "$310,000 aprobados",
+        1,
+        "El punto 2 indica qué aprobó el comité el 28 de septiembre. Además, el monto de $130,000 del borrador invierte los dos primeros dígitos."
+      ],
+      [
+        "La coordinadora prepara el envío del reporte del viernes.",
+        "Al comité directivo",
+        "A la Dirección de Operaciones",
+        0,
+        "El punto 5 identifica al comité. La dirección envió el memorando original y tiene otra función."
+      ],
+      [
+        "El calendario requiere una fecha para las oficinas restantes.",
+        "En enero",
+        "El 1 de enero",
+        0,
+        "El punto 4 da solo el mes. Pide el calendario de implementación antes de fijar un día."
+      ],
+      [
+        "La invitación debe indicar quién dirige la capacitación.",
+        "Sam Okafor",
+        "Dana Reyes",
+        0,
+        "El punto 3 asigna la capacitación a Sam y la limpieza a Dana. Esta parte del borrador se puede conservar."
+      ]
+    ]
+  }
+}

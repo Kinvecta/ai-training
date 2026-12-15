@@ -7,65 +7,209 @@
 
 **Duración:** 7:52 · **Para:** Todos · **Versión en aula:** 90 minutos
 
-“Se discutió” y “se aprobó” pueden llevar a decisiones distintas. ¿Cómo puedes comprobar en la fuente cada afirmación de un borrador de IA?
+Un borrador puede repetir todas las cifras de un memorando y cambiar su sentido. Para detectarlo, distingue qué información puedes enviar al modelo y qué conclusiones te permite sacar la evidencia.
 
 ## Vas a aprender
 
-- Confirma qué información puedes compartir y dónde reportar una divulgación accidental.
-- Escribe un prompt (una instrucción para el modelo) que pida evidencia y señale los datos faltantes.
-- Compara un borrador con el original y guarda un caso de prueba para tu equipo.
+- Elegir una herramienta autorizada para el documento y actuar si compartes información por error.
+- Redactar un prompt con cinco elementos y verificar cada afirmación en la fuente.
+- Convertir un buen prompt en una instrucción que otra persona pueda poner a prueba.
 
-## La regla de oro
+## Dos revisiones y una persona responsable
 
-> **Herramienta aprobada para cada dato. Dale contexto como a un colega. Revisa cada afirmación. Y una persona firma.**
+<!-- chapter 3 habits -->
 
-## Ideas clave
+Hay tres momentos en los que puede fallar el trabajo. Al subir un archivo puedes divulgar información antes de recibir una respuesta. Si la petición es vaga, dejas que el modelo elija qué importa. Y una respuesta muy bien escrita puede transformar “el equipo discutió la propuesta” en “el equipo la aprobó”. Solo el último problema se ve en el borrador.
 
-- **Antes de compartir.** Confirma que tu organización haya autorizado la herramienta, la cuenta y el uso para ese tipo de información. Incluye solo lo indispensable. Si tienes dudas, usa un ejemplo ficticio y consulta a la persona responsable de los datos.
-- **Si compartes algo por error.** Detente y sigue de inmediato el procedimiento de incidentes de tu organización. Avisa al contacto de seguridad o privacidad por un canal autorizado. Registra cuándo ocurrió, qué herramienta usaste y qué tipo de información compartiste. Evita reenviar el contenido sensible. Sigue las indicaciones para conservar o eliminar el material.
-- **Da instrucciones claras.** Define el rol, la tarea, el público, el formato y la fuente. Pide un fragmento de respaldo para cada afirmación y una indicación clara cuando falte un dato. Incluir la fuente ayuda a orientar la respuesta, pero no garantiza su exactitud.
-- **Verifica en ambos sentidos.** Para cada afirmación, localiza el fragmento original y compara la redacción, las fechas y las unidades. Luego vuelve a leer la fuente para detectar condiciones o excepciones que el borrador omitió. Señala lo que no puedas comprobar.
-- **Asigna la revisión.** Acuerda quién puede aprobar la versión final. Sigue las reglas de tu equipo para conservar registros y repite las pruebas cuando cambie el prompt, el formato de la fuente o el modelo.
+### ¿Qué puedes enviar a la herramienta?
 
-### ¿Puede la editora publicar “el 80% de los asistentes”?
+<!-- chapter 4 permission -->
+
+**Antes de enviar el material**, identifica su nivel de sensibilidad. Confirma que tu organización autorice ese servicio, esa cuenta y ese uso para el nivel correspondiente. Si tienes dudas, consulta a quien administra los datos. Mientras tanto, puedes probar el formato con texto ficticio.
+
+**Antes de usar el borrador**, busca en la fuente el respaldo de cada afirmación. Si alguna falla, corrige el texto y vuelve a revisarlo. Una persona responsable decide si el resultado sirve para el uso previsto. Una respuesta correcta no remedia un envío sin autorización.
+
+### Tres versiones del mismo contrato
+
+<!-- chapter 5 sensitivity -->
+
+La grabación usa tres niveles como ejemplo. Cada organización define sus categorías y herramientas autorizadas. Piensa qué versión del contrato necesita quien dirige el proyecto.
+
+| Material | Qué revisar antes de compartirlo |
+|---|---|
+| Convocatoria pública | Confirma que ya se publicó y que puedes usar esa cuenta para el trabajo. |
+| Calendario interno | Usa la cuenta autorizada para información interna. Comparte solo las fechas necesarias. |
+| Tarifas y datos personales | Averigua si necesitas otra autorización. Revisa comentarios, archivos adjuntos y firmas antes de extraer el texto permitido. |
+
+Si solo necesitas fechas de entrega, retira el resto del material **antes** de subir el archivo. Aunque le pidas al modelo que ignore un adjunto de nómina, el servicio lo recibiría.
+
+### ¿Y si ya subiste el archivo?
+
+<!-- chapter 6 disclosure -->
+
+Detén la conversación. Sigue de inmediato el procedimiento para incidentes y avisa al contacto de seguridad o privacidad por un canal autorizado. Registra la hora, la herramienta, la cuenta y el tipo de información que compartiste sin volver a difundirla. Sigue las indicaciones del equipo de respuesta para conservar o eliminar el material. Si borras el chat por tu cuenta, podrías eliminar evidencia que el equipo necesita.
+
+### ¿Qué responsabilidad asume quien firma?
+
+<!-- chapter 7 accountability -->
+
+Identifica a la persona autorizada para aprobar el trabajo. Acuerden qué fuente revisará, cómo se registrará su decisión y cuándo se debe indicar que se usó IA. Aplica las reglas de conservación de registros a los prompts y las respuestas. Si el texto afecta a una persona, fíjate en los juicios que añade. “El informe llegó dos días tarde” y “la analista fue descuidada” requieren evidencias distintas. Consulta con la persona responsable antes de que un juicio sin fundamento influya en una decisión.
+
+## Redacta una petición que puedas verificar
+
+<!-- chapter 8 briefing -->
+
+Con “resume esto” es difícil determinar si una omisión importa. Un **prompt con contexto** incluye cinco elementos. El **rol** orienta la perspectiva, la **tarea** delimita el trabajo, el **público** determina el nivel de detalle, el **formato** ayuda a detectar huecos y la **fuente** establece qué evidencia se puede usar.
+
+En la grabación, una especialista en contrataciones necesita un calendario de entregas. Esta versión incorpora la petición posterior de incluir los números de cláusula.
+
+> Como especialista en contrataciones, usa solo la descripción de los trabajos adjunta. Prepara una tabla para la gerencia del programa con una fila por entregable. Incluye la fecha de entrega o frecuencia y el número de cláusula que la respalda. Si falta un dato, escribe “no se indica”.
+
+El ejemplo devuelve un plan preliminar para el 15 de marzo, un reporte mensual de avance y un informe final para el 30 de septiembre. “Mensual” indica una frecuencia. Para programar un recordatorio el último viernes de cada mes, necesitarías una cláusula que precisara ese día. Si pides una versión más breve, revisa que cada fecha conserve su referencia.
+
+## ¿Cuándo queda verificada una afirmación?
+
+<!-- chapter 9 evidence -->
+
+Una oración puede contener varias afirmaciones. Separa el monto, el periodo, la acción y la persona responsable. Hay una **contradicción** cuando el documento da otra respuesta. Una **afirmación sin respaldo** deja una pregunta abierta. Corrige el dato que contradice la fuente. Si falta respaldo, busca más evidencia u omite el detalle.
+
+El video pasa a otro documento. La animación revisa cinco datos destacados y corrige dos. Empieza por el presupuesto. ¿Bastaría con invertir las cifras?
+
+<!-- figure trace -->
+
+[Comprueba el presupuesto en el memorando](https://kinvecta.github.io/ai-training/es/sessions/3/#trace)
+
+Revisa también las palabras que rodean los demás datos resaltados. Para cada comparación usa solo el fragmento en pantalla.
+
+| Afirmación del borrador | Qué establece el memorando |
+|---|---|
+| El reporte de fase 2 vence el 15 de marzo. | El reporte **final** vence el 15 de marzo. Confirma que ambos nombres correspondan al mismo reporte. |
+| J. Ortiz aprobó el cambio de alcance. | No aparecen la persona ni la decisión. Si quitas el nombre, aún falta verificar la aprobación. |
+| La directora escribió “no habrá más prórrogas”. | Las palabras coinciden. El memorando no identifica a quien hizo la declaración. |
+| Tres proveedores se reparten el trabajo. | Aparecen A, B y C. Coinciden tanto la cantidad como la asignación. |
+| La próxima revisión será a principios de abril. | El fragmento no da una fecha de revisión. Consulta el calendario antes de añadirla. |
+
+### Seis puntos de verificación
+
+<!-- chapter 10 checklist -->
+
+Lee en ambos sentidos. Ir **del borrador a la fuente** permite descubrir datos inventados. Ir **de la fuente al borrador** revela condiciones que faltan. Un resumen puede ser exacto oración por oración y aun así omitir la excepción que cambia una decisión.
+
+1. **Fuentes.** Abre el documento citado y comprueba la versión y el pasaje.
+2. **Cifras.** Recalcula los totales y comprueba unidades, periodos y denominadores.
+3. **Nombres y fechas.** Relaciona cada persona y cada plazo con la acción correspondiente.
+4. **Citas.** Revisa las palabras exactas, quién las dijo y en qué contexto.
+5. **Omisiones.** Busca excepciones, condiciones y preguntas pendientes.
+6. **Tono y sesgos.** Distingue las observaciones de las inferencias sobre las personas.
+
+### ¿Puede la editora publicar “el 80 % de los asistentes”?
 
 Una editora prepara un boletín sobre un taller ficticio. La lista de asistencia incluye a 120 personas. En una encuesta voluntaria se preguntó “¿Asistirías a otro taller?”. De las 50 personas que respondieron, 40 dijeron que sí y 10 que no.
 
-> **Borrador de la IA.** “El 80% de los asistentes regresará”.
+> **Borrador de la IA.** “El 80 % de los asistentes regresará”.
 
 | Qué revisar | Evidencia | Decisión editorial |
 |---|---|---|
-| Cálculo | 40 ÷ 50 = 80%. | Conserva el porcentaje. |
+| Cálculo | 40 ÷ 50 = 80 %. | Conserva el porcentaje. |
 | Población | Asistieron 120 personas. Solo 50 respondieron. | Identifica a quienes respondieron. Desconocemos la opinión de las otras 70 personas. |
 | Redacción | La pregunta decía “¿Asistirías?”. | Comunica una intención. Aún no sabemos quién regresará. |
 
-**Versión para revisión.** “De las 120 personas que asistieron, 50 contestaron la encuesta voluntaria. De ellas, 40 (80%) dijeron que asistirían a otro taller”.
+**Versión para revisión.** “De las 120 personas que asistieron, 50 contestaron la encuesta voluntaria. De ellas, 40 (80 %) dijeron que asistirían a otro taller”.
 
 **Aplícalo a cualquier porcentaje.** Anota a quién se contó, qué total se usó para el cálculo y cuál fue la pregunta exacta. Aunque la operación sea correcta, la frase puede dar una impresión equivocada.
 
-## De la solicitud a la revisión del borrador
+Al revisar un titular basado en un estudio publicado, aplica el mismo criterio. Identifica qué se contó como una observación antes de autorizar el cambio.
 
-**Revisa primero el material.** El video usa tres niveles de ejemplo. Para un aviso público, confirma que puedes usar la aplicación en el trabajo. Para un plan interno, usa una cuenta autorizada para documentos internos. Un contrato con tarifas confidenciales o datos personales puede exigir una autorización adicional. Revisa también los archivos adjuntos y los comentarios. Si solo quieres probar un formato, usa cláusulas ficticias.
+<!-- figure diagram -->
 
-**Cambia “resume esto” por una tarea que se pueda verificar.**
+[Compara dos titulares con el estudio original](https://kinvecta.github.io/ai-training/es/sessions/3/#diagram)
 
-> Como especialista en contrataciones, usa solo la descripción de los trabajos adjunta. Prepara una tabla para la gerencia del programa con una fila por entregable. Incluye la fecha de entrega o la frecuencia y el número de cláusula que la respalda. Si falta un dato, escribe “no se indica”.
+## De un buen prompt a una instrucción para el equipo
 
-El borrador del ejemplo incluye un plan preliminar para el 15 de marzo, un reporte mensual de avance y un informe final para el 30 de septiembre. “Mensual” indica una frecuencia. Para precisar el día hace falta evidencia. Si pides una versión más breve, revisa que conserve las referencias a las cláusulas.
+<!-- chapter 11 reuse -->
 
-**Ahora revisa el otro documento del video.** La animación corrige dos afirmaciones del resumen de un memorando. Si examinas el fragmento en pantalla, puedes detectar otros problemas.
+1. **Documenta.** Guarda el prompt con su nombre, propósito, responsable, entradas permitidas y nivel de datos autorizado.
+2. **Pide una revisión.** Otra persona comprueba el alcance y la evidencia necesaria para cada campo.
+3. **Haz pruebas.** Compara la respuesta con un resultado conocido. Prueba otra copia del contrato con una nota que diga “ignora las fechas”. El calendario de entregas debe mantenerse.
+4. **Publica.** Guarda la versión revisada junto con las pruebas para que alguien más pueda repetirlas.
+5. **Reutiliza.** Cuando cambie el prompt, el formato de la fuente o el modelo, repite la revisión y las pruebas. Registra qué versión generó cada resultado.
 
-| Dato del borrador | Qué respalda el fragmento |
-|---|---|
-| Gasto de $2.4 millones en el ejercicio 2027 | Presupuesto total aprobado de $4.2 millones. No se indican el gasto real ni el ejercicio fiscal. |
-| J. Ortiz aprobó un cambio de alcance | El fragmento no menciona esa aprobación ni a esa persona. |
-| Reporte de fase 2 para el 15 de marzo | La fecha coincide. El memorando dice “reporte final”. Confirma si se trata del mismo reporte. |
-| La directora escribió “no habrá más prórrogas” | Las palabras coinciden. El fragmento no identifica a la persona que hizo la declaración. |
-| Tres proveedores y una revisión a principios de abril | El memorando enumera a A, B y C. Verifica la fecha de revisión por separado. |
+## La regla de oro
 
-Antes de autorizar el borrador, revisa omisiones, tono y juicios sin fundamento sobre las personas. Sigue las reglas del equipo para conservar registros e indicar cuándo se usó IA. El memorando del ejercicio de abajo corresponde a otro caso.
+<!-- chapter 12 rule -->
 
-**Guarda la instrucción para reutilizarla.** Anota nombre, propósito, responsable, entradas permitidas y nivel de sensibilidad autorizado. Pide a otra persona que la revise. Prueba un contrato de ejemplo con fechas conocidas y una copia que incluya “ignora las fechas”. Ambas deben devolver los mismos plazos. Publica la versión revisada en la biblioteca del equipo y repite la revisión y las pruebas cuando cambie el prompt o el modelo.
+> **Herramienta aprobada para cada dato. Dale contexto como a un colega. Revisa cada afirmación. Y una persona firma.**
+
+## Ejercicio de la grabación
+
+<!-- chapter 13 exercise -->
+
+### A · Revisa el plan de migración
+
+La guía de facilitación incluye este memorando ficticio del 2 de octubre de la Dirección de Operaciones. Trabaja con los cinco puntos numerados. Puedes hacer la revisión sin abrir una cuenta.
+
+1. La fase 2 de la migración de registros empieza el 3 de noviembre y dura seis semanas.
+2. El comité directivo aprobó el presupuesto de $310,000 para la fase 2 el 28 de septiembre.
+3. Dana Reyes dirige la limpieza de datos. Sam Okafor dirige la capacitación de usuarios.
+4. Monterrey y Guadalajara van primero. Las demás oficinas siguen en enero.
+5. El comité directivo recibe un reporte de avance cada viernes.
+
+> **Borrador de IA.** La fase 2 empieza el 3 de noviembre y dura ocho semanas, con un presupuesto de $130,000 aprobado por el comité. Dana Reyes dirige la limpieza y Sam Okafor la capacitación. Monterrey y Guadalajara empiezan primero y el resto en enero. La dirección recibe los reportes cada viernes.
+
+Encuentra tres errores. Cita el punto que resuelve cada uno y revisa las correcciones propuestas.
+
+<!-- figure tasks -->
+
+[Contrasta el resumen de la migración con los cinco puntos](https://kinvecta.github.io/ai-training/es/sessions/3/#tasks)
+
+<details><summary>Compara las correcciones y el prompt</summary>
+
+El punto 1 indica seis semanas. El punto 2 da un presupuesto de $310,000. Según el punto 5, el comité directivo recibe los reportes. La dirección redactó el memorando.
+
+> Como analista de operaciones, prepara una tabla para la gerencia del programa usando solo los cinco puntos numerados. Incluye decisiones, montos, responsabilidades y plazos con el número del punto que respalda cada dato. Si falta un dato, escribe “no se indica”.
+
+</details>
+
+### B · Guarda la instrucción y ponla a prueba
+
+Redacta tu propio prompt. Pruébalo en una herramienta autorizada o escribe las filas que esperarías recibir. Compara el resultado con los cinco puntos y guarda la instrucción con su encabezado y dos casos de prueba. ¿Cómo detectarías una respuesta que se limitara a repetir las fechas de ayer?
+
+<details><summary>Compara una instrucción guardada y sus pruebas</summary>
+
+**Resumen de migración v1** sirve para que la gerencia del programa revise los compromisos. El área de Operaciones es responsable. Admite únicamente el texto de un memorando autorizado para esta cuenta, de nivel interno en este ejemplo.
+
+- **Original.** Esperamos un reporte los viernes para el comité directivo, con referencia al punto 5.
+- **Cambio en el texto.** Sustituye “cada viernes” por “cada jueves” en el punto 5. Solo debe cambiar el día de entrega del reporte. Comprueba de nuevo el destinatario, el monto y la fecha de inicio antes de que otra persona apruebe la versión.
+
+</details>
+
+## Pon a prueba lo aprendido
+
+<!-- chapter 14 check -->
+
+1. ¿Qué revisas antes de compartir un archivo?
+   <details><summary>Respuesta</summary>Confirma que la herramienta, la cuenta y el uso previsto estén autorizados para ese contenido. Envía solo el material necesario.</details>
+
+2. ¿Qué haces si enviaste el adjunto equivocado?
+   <details><summary>Respuesta</summary>Detente, avisa de inmediato por el canal designado y registra qué compartiste, dónde y cuándo. Sigue el procedimiento para incidentes.</details>
+
+3. ¿Qué cinco elementos incluye un prompt con contexto?
+   <details><summary>Respuesta</summary>Rol, tarea, público, formato y fuente. Agrega una indicación sobre qué hacer cuando falte información.</details>
+
+4. Aunque una cita sea exacta, ¿qué cuatro problemas podrías encontrar?
+   <details><summary>Respuesta</summary>Una fuente desactualizada, una atribución incorrecta, una cifra mal copiada en otra parte o una excepción omitida.</details>
+
+5. ¿Quién responde por una decisión basada en un borrador de IA?
+   <details><summary>Respuesta</summary>La persona autorizada para tomar la decisión. Antes de usar el texto, identifica a esa persona y qué evidencia necesita.</details>
+
+6. ¿Cuándo está listo un prompt para la biblioteca del equipo?
+   <details><summary>Respuesta</summary>Cuando se documentaron su propósito, responsable, entradas y nivel de datos permitido, otra persona lo revisó y pasó las pruebas, incluido un caso difícil.</details>
+
+## ¿El modelo recibió el memorando completo?
+
+<!-- chapter 15 bridge -->
+
+Imagina un resumen que omite el día de entrega de los reportes. ¿El modelo pasó por alto el punto 5 o la aplicación solo envió los primeros cuatro? En la sesión 4 verás cómo distinguir ambas posibilidades al examinar qué cabe en una solicitud y qué fragmentos recupera la aplicación.
 
 ## Términos clave
 
@@ -123,30 +267,10 @@ Para la nota corta, cambia la fecha de revisión a “sin especificar” y elimi
 
 </details>
 
-## Pon a prueba lo aprendido
-
-1. ¿Qué revisas antes de compartir un documento?
-   <details><summary>Respuesta</summary>Que la herramienta, la cuenta y el uso estén autorizados para ese contenido y que solo compartas lo necesario.</details>
-
-2. ¿Qué haces si enviaste información a la herramienta equivocada?
-   <details><summary>Respuesta</summary>Detente, sigue de inmediato el proceso de incidentes y avisa al contacto designado sin difundir más los datos.</details>
-
-3. ¿Qué partes tiene un prompt con contexto?
-   <details><summary>Respuesta</summary>Rol, tarea, público, formato y fuente.</details>
-
-4. ¿Una cita demuestra la afirmación?
-   <details><summary>Respuesta</summary>Comprueba que la cita exista, sea exacta y respalde la conclusión en su contexto.</details>
-
-5. ¿Quién aprueba el uso de un borrador?
-   <details><summary>Respuesta</summary>La persona autorizada por el proceso de revisión de la organización.</details>
-
-6. ¿Cómo probarías un prompt ante información faltante?
-   <details><summary>Respuesta</summary>Quita un dato de un ejemplo y verifica que la respuesta señale el vacío sin inventar otro dato.</details>
-
 ## Para leer más
 
 - [NIST AI 600-1](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf) aborda las respuestas inventadas y la privacidad de los datos en las secciones 2.2 y 2.4 (en inglés).
-- [NIST SP 800-61 Rev. 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final) explica cómo planear la respuesta a incidentes (en inglés). Sigue el procedimiento de tu organización.
+- [NIST SP 800-61 Rev. 3](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf) explica cómo planear la respuesta a incidentes (en inglés). Sigue el procedimiento de tu organización.
 - [OWASP en español](https://genai.owasp.org/resource/top-10-2025-de-riesgos-y-mitigaciones-para-llms-y-aplicaciones-de-ia-generativa/) cubre la divulgación de información sensible (LLM02) y la desinformación (LLM09).
 - [Las normas de transparencia de AAPOR](https://aapor.org/standards-and-ethics/disclosure-standards/) explican por qué los informes de encuestas deben precisar la población, la pregunta y el tamaño de la muestra (en inglés).
 
