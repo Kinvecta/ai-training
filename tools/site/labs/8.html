@@ -1,0 +1,119 @@
+{% from 'labs/shell.html' import block, jumping, cue with context %}
+<div class="lab-page sk8">
+{% if not lesson_inline|default(false) %}
+<h1><em>{{ lesson.label }}</em> · {{ lesson.lab_title }}</h1>
+{{ jumping([('lab-start',t('Load a skill','Cargar una skill')),('contract-record',t('Audit a contract','Revisar un contrato')),('agent-mail',t('Approve a send','Autorizar el envío')),('pilot-review',t('Assess the pilot','Evaluar el piloto'))]) }}
+{% endif %}
+{% call block('lab-start',4,t('How much of a skill enters context?','¿Qué parte de una skill entra en el contexto?'),t('The host knows six skill names and descriptions. A matching request can load one set of instructions, followed by individual files. Build the monthly report from the video, then test the worksheet’s 3,000-token allowance for skill material.','La aplicación conoce los nombres y descripciones de seis skills. Una solicitud pertinente puede activar unas instrucciones y después archivos específicos. Arma el reporte mensual del video y prueba el límite de 3,000 tokens de la hoja de ejercicios para este material.')) %}
+<div class="sk8-card sk8-loading" hidden>
+ <div class="sk8-row">
+   <label>{{ t('Request','Solicitud') }}
+     <select data-sk8-task>
+       <option value="none">{{ t('No request yet','Sin solicitud') }}</option>
+       <option value="draft">{{ t('Draft this month’s report','Redactar el reporte mensual') }}</option>
+       <option value="translate">{{ t('Translate an existing report','Traducir un reporte') }}</option>
+     </select>
+   </label>
+   <span class="sk8-names">6 × 80 = 480</span>
+ </div>
+ <div class="sk8-shelf">
+  {% for name in ['status-report','contract-review','meeting-notes','procurement-memo','incident-log','travel-request'] %}<span>{{ name }}</span>{% endfor %}
+ </div>
+ <div class="sk8-files">
+   <span>status-report/SKILL.md <b>+2,000</b></span>
+   <label><input type="checkbox" data-sk8-file="150">template.md <b>+150</b></label>
+   <label><input type="checkbox" data-sk8-file="420">extra.md <b>+420</b></label>
+ </div>
+ <div class="sk8-scale"><b data-sk8-usage></b><span>{{ t('Limit','Límite') }} 3,000</span></div>
+ <div class="sk8-budget" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+ <div class="sk8-row"><b data-sk8-balance></b><span data-sk8-share></span></div>
+ <p role="status"></p>
+</div>
+<noscript>{{ t('Six descriptions cost 480 tokens. A report request adds 2,000 tokens of instructions and a 150-token template. That leaves 370 tokens. Loading another 420 tokens would exceed the allowance by 50.', 'Las seis descripciones ocupan 480 tokens. La solicitud de un reporte agrega 2,000 de instrucciones y 150 de plantilla. Quedan 370. Cargar 420 más rebasaría el límite por 50.') }}</noscript>
+<small class="lab-note">{{ t('The recording illustrates a 200,000-token window. The smaller allowance applies only to skill material. The request, source documents, tool results and reply need separate space.', 'El video ilustra una ventana de 200,000 tokens. El límite menor solo aplica al material de las skills. La solicitud, los documentos, los resultados de herramientas y la respuesta requieren espacio adicional.') }}</small>
+{% endcall %}
+{% if not lesson_inline|default(false) %}
+{% call block('contract-record',6,t('Which amount belongs in the report?','¿Qué monto debe aparecer en el reporte?'),t('The contract-review skill requires every dollar figure to come from the contracts system. Retrieve the evidence for contract C-17. Check what the model can cite and what a reviewer must resolve.','La skill de revisión exige que los montos provengan del sistema de contratos. Consulta la evidencia del contrato C-17. Comprueba qué puede citar el modelo y qué debe resolver una persona.')) %}
+<div class="sk8-card sk8-contract" hidden>
+ <div class="sk8-row">
+  <strong>contract-review · C-17</strong>
+  <label><input type="checkbox" data-sk8-mismatch>{{ t('Use the unsigned draft from the worksheet','Usar el borrador sin firma de la hoja') }}</label>
+ </div>
+ <div class="sk8-sources">
+   {% for name,task in [('Contracts MCP',t('Get the amount','Consultar el monto')),(t('PDF reader','Lector de PDF'),t('Read two clauses','Leer dos cláusulas')),(t('Code runner','Ejecución de código'),t('Check the dates','Revisar las fechas'))] %}
+   <button type="button" data-sk8-tool="{{ loop.index0 }}"><span>{{ name }}</span><b>{{ task }} →</b></button>
+   {% endfor %}
+ </div>
+ <div class="sk8-report">
+   <span>{{ t('Draft report','Borrador del reporte') }}</span>
+   <strong data-sk8-cite>—</strong>
+   </div>
+ <div class="sk8-delta" data-sk8-gap></div>
+ <div class="sk8-row">
+   <button type="button" data-sk8-join class="lab-go">{{ t('Reconcile the records','Comparar los registros') }}</button>
+   <button type="button" data-sk8-reset>{{ t('Reset','Reiniciar') }}</button>
+ </div>
+ <p role="status"></p>
+</div>
+<noscript>{{ t('The contracts system returns $1,200,000. An unsigned draft showing $1,020,000 creates a $180,000 discrepancy. Cite the system and ask a reviewer to find the signed version before any change.', 'El sistema devuelve $1,200,000. Un borrador sin firma de $1,020,000 crea una diferencia de $180,000. Cita el sistema y pide revisar la versión firmada antes de cualquier cambio.') }}</noscript>
+{% endcall %}
+{% call block('agent-mail',7,t('Does the approval still cover this email?','¿La autorización aún cubre este correo?'),t('A simulated agent finds overdue tasks and drafts a reminder. Approve the exact message, then close one row before sending. The policy requires a fresh approval if the recipients change.', 'Un agente simulado encuentra tareas vencidas y redacta un recordatorio. Autoriza el mensaje exacto y después cierra una fila antes del envío. La política requiere otra autorización si cambian los destinatarios.')) %}
+<div class="sk8-card sk8-agent" hidden>
+ <div class="sk8-row">
+   <strong>tracker.csv · {{ t('As of May 8','Al 8 de mayo') }}</strong>
+   <span data-sk8-count></span>
+ </div>
+ <div class="sk8-tracker">
+   {% for who,day in [('Ana',2),('Leo',3),('Luz',4),('Max',5)] %}
+   <span><b>{{ who }}</b> {{ t('May ','') }}{{ day }}{{ t('',' de mayo') }}</span>
+   {% endfor %}
+ </div>
+ <div class="sk8-letter">
+   <b data-sk8-to></b>
+   <span>{{ t('Please update your overdue item in the tracker today.','Actualiza hoy tu pendiente vencido en el archivo de seguimiento.') }}</span>
+ </div>
+ <div class="sk8-row sk8-controls">
+   <button type="button" data-sk8-act="approve" class="lab-go">{{ t('Approve','Aprobar') }}</button>
+   <button type="button" data-sk8-act="decline">{{ t('Decline','Rechazar') }}</button>
+   <button type="button" data-sk8-act="close">{{ t('Close Max’s row','Cerrar la fila de Max') }}</button>
+   <button type="button" data-sk8-act="send" class="lab-go">{{ t('Simulate send','Simular envío') }}</button>
+   <button type="button" data-sk8-act="inspect">{{ t('Check provider log','Consultar bitácora') }}</button>
+ </div>
+ <div class="sk8-row">
+   <label><input type="checkbox" data-sk8-lost>{{ t('Simulate a timeout','Simular que se agota el tiempo de espera') }}</label>
+   <button type="button" data-sk8-act="reset">{{ t('Reset','Reiniciar') }}</button>
+ </div>
+ <div class="sk8-row sk8-record">
+   <b>{{ t('Review the log','Revisa la bitácora') }}</b>
+   <small>{{ t('Select any step to inspect it','Elige un paso para revisarlo') }}</small>
+ </div>
+ <div class="sk8-log" data-sk8-log role="group" aria-label="{{ t('Agent history','Historial del agente') }}"></div>
+ <p role="status"></p>
+</div>
+<noscript>{{ t('Approval for four recipients expires when the list changes. Show the revised three-person draft again. A refusal ends the run with zero mail requests. A timeout requires a check of the provider’s records before retrying.', 'La autorización para cuatro destinatarios deja de ser válida si cambia la lista. Presenta otra vez el borrador para tres personas. Un rechazo termina la prueba con cero solicitudes de envío. Tras una espera agotada, revisa los registros del proveedor antes de reintentar.') }}</noscript>
+{% endcall %}
+{% call block('pilot-review',10,t('What changed besides the skill?','¿Qué cambió además de la skill?'),t('The recording shows four fictional measures of a reporting pilot. Compare before and after, then audit the comparison. Could shorter reports or a different reviewer explain some of the improvement?', 'El video presenta cuatro medidas ficticias de un piloto de reportes. Compara el antes y el después y revisa las condiciones. ¿Los reportes más cortos o un cambio de revisor podrían explicar parte de la mejora?')) %}
+<div class="sk8-card sk8-pilot" hidden>
+ <div class="sk8-row">
+   <button type="button" class="lab-go" data-sk8-after></button>
+   <span class="sk8-legend">{{ t('Baseline','Línea base') }} / <b>{{ t('Pilot','Piloto') }}</b></span>
+ </div>
+ <div class="sk8-chart">
+   {% for name,prior,next in [(t('Hours per report','Horas por reporte'),6,2),(t('Corrections per report','Correcciones por reporte'),9,3),(t('Teams reusing the library','Equipos que reutilizan la biblioteca'),0,4),(t('Workflows in production','Flujos en producción'),0,2)] %}
+   <div><span>{{ name }}</span>
+    <div><div><i style="width:{{ prior*10 }}%"></i></div><div><i style="--after:{{ next*10 }}%"></i></div></div>
+    <b>{{ prior }} <span>→ {{ next }}</span></b>
+   </div>
+   {% endfor %}
+ </div>
+ <div class="sk8-row">
+   <label><input type="checkbox" data-sk8-easier checked>{{ t('Pilot reports were shorter','Los reportes del piloto eran más cortos') }}</label>
+   <label><input type="checkbox" data-sk8-reviewer checked>{{ t('The reviewer changed','Cambió la persona que revisó') }}</label>
+ </div>
+ <p role="status"></p>
+</div>
+<noscript>{{ t('Time fell from six hours to two, and corrections from nine to three. Four teams now reuse the library and two workflows run in production. Match difficulty and review standards before attributing the change to the skill.', 'El tiempo bajó de seis horas a dos y las correcciones de nueve a tres. Cuatro equipos reutilizan la biblioteca y dos flujos están en producción. Compara tareas de dificultad similar bajo los mismos criterios antes de atribuir el cambio a la skill.') }}</noscript>
+<p class="lab-next">{{ cue(9) }} <a href="{{ lesson.url }}#stages">{{ t('Choose a training stage for each role','Elige una etapa de capacitación por función') }}</a> · {{ cue(12) }} <a href="{{ lesson.url }}#exercise">{{ t('Test the skill on five requests','Prueba la skill con cinco solicitudes') }}</a> · <a href="#compare">{{ t('Include review time','Incluye el tiempo de revisión') }}</a></p>
+{% endcall %}
+{% endif %}
+</div>
