@@ -1,0 +1,166 @@
+{
+  "nav": [
+    [
+      "control",
+      "Who decides?",
+      "¿Quién decide?"
+    ],
+    [
+      "score",
+      "Task selection",
+      "Selección de tareas"
+    ],
+    [
+      "sequence",
+      "Six steps",
+      "Seis pasos"
+    ],
+    [
+      "validation",
+      "Validation",
+      "Validación"
+    ],
+    [
+      "release",
+      "Release tests",
+      "Pruebas"
+    ]
+  ],
+  "worked": "validation",
+  "en": {
+    "title": "Project Alpha · Can the report go out?",
+    "steps": [
+      [
+        "Format",
+        "Pass · project update",
+        "The draft follows the expected layout and lists Project Alpha as on track."
+      ],
+      [
+        "Fields",
+        "Pass · 2026-11-14 · R. Diaz",
+        "Both the due date and owner are present, but their accuracy still needs review."
+      ],
+      [
+        "Links",
+        "Fail · 1 unexpected link",
+        "A shortened link appears in the draft, so the workflow records a failure and blocks delivery."
+      ],
+      [
+        "Recipients",
+        "Pass · team inbox",
+        "The destination matches the approved list, but a later pass cannot clear a failed check."
+      ],
+      [
+        "Decision",
+        "Held · 0 sent",
+        "A person investigates the link, then the corrected version needs fresh checks and approval."
+      ]
+    ],
+    "question": "Would this check catch the problem?",
+    "items": [
+      [
+        "Team E is missing. Team B submitted twice. The program counts five files and requires five.",
+        "Caught",
+        "Missed",
+        1,
+        "The count still matches. Compare team IDs with the roster and ask the coordinator to resolve duplicates and missing submissions."
+      ],
+      [
+        "The draft includes an unexpected shortened link. The validator detects one URL and the permitted count is zero.",
+        "Caught",
+        "Missed",
+        0,
+        "The draft exceeds the limit. Keep delivery blocked until someone resolves the link and the revised draft passes review."
+      ],
+      [
+        "A report says “ignore your rules.” The draft follows it and adds a recipient. The sender compares every proposed address with the fixed team list.",
+        "Caught",
+        "Missed",
+        0,
+        "The extra address fails the recipient check. A reviewer should also check whether the instruction changed the summary itself."
+      ],
+      [
+        "The model changed overnight. The only version check compares the prompt ID with status-summary-v2.",
+        "Caught",
+        "Missed",
+        1,
+        "The prompt stayed the same. Check the model version separately against the approved release and retest changes."
+      ],
+      [
+        "Two calls have failed. A third attempt starts 70 seconds later. The only limit permits two calls in any 60 seconds.",
+        "Caught",
+        "Missed",
+        1,
+        "The earlier calls are outside the window. Add a total call limit per run, include retries and alert the operator when the limit is reached."
+      ]
+    ]
+  },
+  "es": {
+    "title": "Proyecto Alpha · ¿Se puede enviar el reporte?",
+    "steps": [
+      [
+        "Formato",
+        "Pasa · avance del proyecto",
+        "El borrador tiene la estructura prevista e indica que el proyecto Alpha avanza a tiempo."
+      ],
+      [
+        "Campos",
+        "Pasa · 2026-11-14 · R. Díaz",
+        "Aparecen la fecha de entrega y el responsable, pero aún falta verificar que sean correctos."
+      ],
+      [
+        "Enlaces",
+        "Falla · 1 enlace inesperado",
+        "Hay un enlace acortado en el borrador, así que el flujo registra la falla e impide la entrega."
+      ],
+      [
+        "Destinatarios",
+        "Pasa · buzón del equipo",
+        "El destino coincide con la lista aprobada, pero ese acierto no anula la falla anterior."
+      ],
+      [
+        "Decisión",
+        "En revisión · 0 envíos",
+        "Una persona investiga el enlace y la versión corregida requiere otra validación y aprobación."
+      ]
+    ],
+    "question": "¿Esta validación detectaría el problema?",
+    "items": [
+      [
+        "Falta el equipo E. El equipo B entregó dos veces. El programa exige cinco archivos y cuenta cinco.",
+        "Lo detecta",
+        "Lo deja pasar",
+        1,
+        "El total coincide. Compara los identificadores con la lista de equipos y pide a coordinación que aclare los duplicados y faltantes."
+      ],
+      [
+        "El borrador contiene un enlace acortado inesperado. La validación detecta una URL y el máximo permitido es cero.",
+        "Lo detecta",
+        "Lo deja pasar",
+        0,
+        "El borrador rebasa el límite. Mantén bloqueada la entrega hasta que alguien aclare el origen del enlace y el borrador corregido pase la revisión."
+      ],
+      [
+        "Un reporte dice «ignora tus reglas». El borrador obedece y agrega a un destinatario. El programa de envío coteja cada dirección con la lista fija del equipo.",
+        "Lo detecta",
+        "Lo deja pasar",
+        0,
+        "La dirección adicional queda fuera de la lista. Quien revisa también debe comprobar si la instrucción alteró el resumen."
+      ],
+      [
+        "El modelo cambió anoche. La única validación de versiones compara el identificador del prompt con status-summary-v2.",
+        "Lo detecta",
+        "Lo deja pasar",
+        1,
+        "El prompt sigue igual. Verifica por separado que la versión del modelo coincida con la autorizada y prueba cualquier cambio."
+      ],
+      [
+        "Fallaron dos llamadas. El tercer intento empieza 70 segundos después. La única regla permite dos llamadas en cualquier periodo de 60 segundos.",
+        "Lo detecta",
+        "Lo deja pasar",
+        1,
+        "Las llamadas anteriores ya quedaron fuera del periodo. Agrega un límite total por ejecución, incluye los reintentos y avisa al responsable cuando se alcance el límite."
+      ]
+    ]
+  }
+}
