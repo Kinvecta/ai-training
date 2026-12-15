@@ -204,7 +204,7 @@ Mark gaps as **unknown**. If you cannot verify approval for the data, identify w
 <!-- chapter 17 check -->
 
 1. In one sentence, what does a text-generating LLM compute?
-   <details><summary>Answer</summary>It estimates a probability distribution over possible next tokens given the context so far. Repeated selections produce text.</details>
+   <details><summary>Answer</summary>Given the context so far, it estimates a probability distribution over the possible next tokens.</details>
 
 2. Why can the same model carry different risks in two apps?
    <details><summary>Answer</summary>One harness might only display a draft. Another can send it to a customer or expose private records to the model. Check the data, tools and approvals.</details>

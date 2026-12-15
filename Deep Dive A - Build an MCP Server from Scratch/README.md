@@ -278,7 +278,7 @@ Both IDs have the required format and reach the handler. Only the first exists. 
 <!-- chapter 23 check -->
 
 1. How does the server learn the protocol version without a startup handshake?
-   <details><summary>Answer</summary>Each July request carries it in metadata along with the client capabilities. Discovery is optional for the client.</details>
+   <details><summary>Answer</summary>Each MCP 2026-07-28 request carries it in metadata along with the client capabilities. Discovery is optional for the client.</details>
 
 2. Why might a stdio server work in the terminal but fail in the host?
    <details><summary>Answer</summary>Check absolute paths, the interpreter, environment variables and any diagnostic text sent to standard output.</details>

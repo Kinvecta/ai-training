@@ -282,7 +282,7 @@ A cumple las tres reglas, pero cuenta una sola vez. B tiene solución y gravedad
    <details><summary>Respuesta</summary>El escaneo informa sobre los problemas que puede detectar. La firma permite comprobar quién firmó y qué artefacto firmó. Coteja ambas evidencias con la misma entrega.</details>
 
 5. ¿Por qué podría seguir accesible un puerto publicado con Docker pese a ufw? Propón dos soluciones.
-   <details><summary>Respuesta</summary>Docker puede dirigir el tráfico antes de que ufw aplique sus reglas. Publica el puerto solo en la dirección local para uso en el mismo equipo o limita el reenvío con el firewall correspondiente.</details>
+   <details><summary>Respuesta</summary>Docker puede dirigir el tráfico antes de que ufw aplique sus reglas. Para uso en el mismo equipo, publica el puerto solo en la dirección de bucle local (127.0.0.1) o limita el reenvío con el firewall correspondiente.</details>
 
 6. ¿Qué limita el daño si cambia inesperadamente la acción de un escáner?
    <details><summary>Respuesta</summary>Fija la acción a un commit revisado y otorga los permisos mínimos durante un plazo breve. Revisa sus dependencias y sustituye las credenciales expuestas.</details>

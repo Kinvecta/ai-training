@@ -253,7 +253,7 @@ flowchart LR
 
 ## the ten rules of thumb
 
-The recordings use one shorthand reminder per topic. Read each with its lesson. “Read tools run freely” assumes the user is authorized for that specific record. Container packaging alone does not restrict network access. The course recommends human review for actions that affect others.
+Use this one-page checklist to connect each recording to a decision at work. Each topic in the PDF links to the corresponding lesson.
 
 <p align="center">
   <a href="docs/kinvecta-ai-training-cheat-sheet.pdf"><img src="docs/assets/cheat-sheet.png" width="100%" alt="Cheat sheet: ten rules of thumb for using generative AI at work, one per session, from Session 1 to Deep Dive B"></a>
@@ -265,16 +265,16 @@ The recordings use one shorthand reminder per topic. Read each with its lesson. 
 
 | # | Session | Rule of thumb |
 |:--:|---|---|
-| 1 | What an LLM is | The model thinks. Skills teach it how. Tools let it act. The harness decides which of those it gets. |
-| 2 | AI resilience | Rent the model. Own the connections. Own the know-how. Own the proof. |
-| 3 | Safe prompting and verification | Right tool for the data. Brief it like a teammate. Check every claim. A person signs. |
-| 4 | Tokens, context and finders | Send less. Cache what's stable. Fetch with the finder that fits. |
-| 5 | APIs, endpoints and containers | Call it from code. Keep the endpoint in config. Seal it in a container. |
-| 6 | Building workflows | Fix the path. Check every output. A person approves before it ships. |
-| 7 | Tools, MCP and prompt injection | Read tools run freely, from approved sources. Action tools wait for a person. Everything returned is data. |
-| 8 | Agents, skills and the program | Write it once, as a skill. Gate what leaves. Measure what changes. |
-| A | Build an MCP server | Few tools, tight schemas. A person confirms every action. Validate your own token. Never pass it on. |
-| B | DevSecOps: containers and CI/CD | Pin everything. Scan before it ships. Sign it, and ship the same digest. |
+| 1 | What an LLM is | Trace the input, the choice of action and the service record before claiming a task is complete. |
+| 2 | AI resilience | Rehearse the switch on saved inputs. Define which errors block release before scoring either system. |
+| 3 | Safe prompting and verification | Check permission before upload. Trace claims to passages and have a named reviewer check for omissions. |
+| 4 | Tokens, context and finders | Budget for the answer. Retrieve authorized evidence, verify what arrived and count each billed unit once. |
+| 5 | APIs, endpoints and containers | Check the files a program can read, the fields it sends and the destinations it can reach separately. |
+| 6 | Building workflows | Tie approval to the exact draft and destination. Record the service’s response separately. |
+| 7 | Tools, MCP and prompt injection | Check the user, record and purpose even for reads. Confirm each authorized send, update or deletion. |
+| 8 | Agents, skills and the program | Test skill selection and output separately. Compare the cost of finished work, including review. |
+| A | Build an MCP server | Validate the request, check access to that record and read it again after the decision. |
+| B | DevSecOps: containers and CI/CD | Match the scan, signature and tests to the target image and platform. Promote the tested digest. |
 
 </details>
 
@@ -420,7 +420,7 @@ The schema rejects a malformed ID before the tool handler runs. The example clie
 
 ## teach it
 
-Try a 25-minute workshop. Give everyone the [verification worksheet](https://kinvecta.github.io/ai-training/sessions/3/worksheet.pdf) without its answer page. Allow five minutes to mark each claim, ten to compare decisions in pairs and five to run the [simulator](https://kinvecta.github.io/ai-training/sessions/3/playground/). Spend the last five minutes asking which evidence would change their answer. Keep customer records out of the exercise.
+Try a 25-minute workshop. Give everyone the [verification worksheet](https://kinvecta.github.io/ai-training/sessions/3/worksheet.pdf) without the two answer pages. Allow five minutes to mark each claim, ten to compare decisions in pairs and five to run the [simulator](https://kinvecta.github.io/ai-training/sessions/3/playground/). Spend the last five minutes asking which evidence would change their answer. Keep customer records out of the exercise.
 
 The series was built as a train-the-trainer course. To run a session with your team:
 

@@ -71,7 +71,19 @@ node tools/test_video.cjs
 
 Set COURSE_URL to a URL ending in a slash to run the same tests against a deployed site.
 
-[The handout generator](handouts.py) produces two PDFs per session and a workbook per language. Edit the bilingual practice problems, hints, rules and solutions in [handouts.json](site/handouts.json). Each workbook starts with a linked index. Summaries occupy pages 2–11, practice 12–51, and worked answers 52–71. The original slide decks, transcripts and guides remain available as companions to the recordings.
+## Printed course materials
+
+The site build generates 23 companion PDFs per language. [Bilingual lesson files](print-assets/lessons/) supply the concepts, worked case, six problems, hints, answers and checklist entry. Problem 7 uses the corresponding [analysis exercise](site/analysis/). The [diagrams](lesson_plots.py) appear in the summary, worksheet and teaching guide. The classroom workbook groups summaries on pages 2–11, practice on 12–51 and answers on 52–71. The original slide decks and transcripts stay unchanged.
+
+[Teaching guides](guides.py) use the actual chapter times, video IDs and six review questions from each language’s lesson README. After editing print content or review questions, regenerate the four repository copies linked by the READMEs and check the result.
+
+~~~sh
+python tools/build_site.py --base /ai-training/ --site-url https://kinvecta.github.io/ai-training/ --refresh-guides
+pdftoppm -singlefile -scale-to 1440 -png _site/quick-reference.pdf docs/assets/cheat-sheet
+python tools/test_print.py
+~~~
+
+Open both workbooks to check page breaks, charts and writing space. The online practice cases still use [handouts.json](site/handouts.json).
 
 The container CI check resolves the Python base digest for each run, builds the lab image, and checks its local listener and numeric user with a read-only filesystem and no external network. It never publishes or signs an image.
 

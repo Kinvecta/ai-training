@@ -33,8 +33,8 @@
 <section class="sec" data-replay="4" hidden></section>
 <p class="linkrow" align="center"><a href="{{ lessons[3].url }}playground/#compare">{{ t('Try the context budget','Prueba la ventana de contexto') }}</a><a href="{{ lessons[1].url }}playground/#compare">{{ t('Compare models','Compara modelos') }}</a><a href="{{ lessons[7].url }}playground/#compare">{{ t('Measure review time','Mide el tiempo de revisión') }}</a></p>
 <h2 id="resources">{{ t('Teach or study on your own','Imparte el curso o estudia a tu ritmo') }}</h2>
-<p>{{ t('Use the master guide to plan a workshop. The quick reference collects the ten rules of thumb on one page.','Usa la guía maestra para preparar un taller. La guía rápida reúne las diez reglas de oro en una página.') }}</p>
-<p class="linkrow"><a href="https://www.youtube.com/playlist?list={{ t('PLQqgikRVyDAM','PLPYZqM8a_06M') }}">{{ t('YouTube playlist','Lista de YouTube') }}</a><a href="{{ home }}workbook.pdf">{{ t('Workbook','Cuaderno de prácticas') }} (PDF)</a><a href="{{ home }}master-guide.pdf">{{ t('Original guide','Guía original') }} (PDF)</a><a href="{{ home }}quick-reference.pdf">{{ t('Quick reference','Guía rápida') }} (PDF)</a><a href="{{ home }}glossary/">{{ menu.glossary }}</a><a href="{{ home }}course/#stages">{{ t('Five stages of AI use','Cinco etapas del uso de IA') }}</a><a href="{{ home }}course/#rules">{{ t('All ten rules','Las diez reglas') }}</a><a href="{{ home }}sources/">{{ t('Sources','Fuentes') }}</a></p>
+<p>{{ t('Use the teaching guide to jump to a video chapter or lead a discussion. The workbook has seven problems per lesson and a separate answer key. Keep the one-page checklist handy as you work.','Usa la guía maestra para ir a un capítulo del video o dirigir una discusión. El cuaderno incluye siete ejercicios por lección y las respuestas al final. Ten a mano la guía rápida de una página.') }}</p>
+<p class="linkrow"><a href="https://www.youtube.com/playlist?list={{ t('PLQqgikRVyDAM','PLPYZqM8a_06M') }}">{{ t('YouTube playlist','Lista de YouTube') }}</a><a href="{{ home }}workbook.pdf">{{ t('Workbook','Cuaderno de prácticas') }} (PDF)</a><a href="{{ home }}master-guide.pdf">{{ t('Teaching guide','Guía maestra') }} (PDF)</a><a href="{{ home }}quick-reference.pdf">{{ t('Quick reference','Guía rápida') }} (PDF)</a><a href="{{ home }}glossary/">{{ menu.glossary }}</a><a href="{{ home }}course/#stages">{{ t('Five stages of AI use','Cinco etapas del uso de IA') }}</a><a href="{{ home }}course/#rules">{{ t('All ten rules','Las diez reglas') }}</a><a href="{{ home }}sources/">{{ t('Sources','Fuentes') }}</a></p>
 {{ body|safe }}
 <h2 id="maintenance">{{ t('Maintenance and security','Mantenimiento y seguridad') }}</h2>
 <blockquote class="alert alert-warning">{{ warning|safe }}</blockquote>
@@ -123,7 +123,7 @@
 <div class="links"><a href="{{ item.url }}summary/">{{ t('Summary','Resumen') }}</a> · <a href="{{ item.url }}playground/">{{ t('Playground','Simulador') }}</a> · <a href="{{ item.url }}practice/#review">{{ t('Review questions','Preguntas de repaso') }}</a></div></li>{% endfor %}</ul>
 {% elif page == 'exercise' %}
 <h1>{{ title }}</h1>
-<p class="linkrow"><a class="primary" href="{{ lesson.url }}worksheet.pdf">{{ t('Print all seven problems and answers','Imprime los siete ejercicios y sus respuestas') }} (PDF)</a><a href="#missions">{{ t('Write your answers here','Escribe tus respuestas aquí') }}</a><a href="#project">{{ t('Take it to work','Aplícalo en tu trabajo') }}</a></p>
+<p class="linkrow"><a class="primary" href="{{ lesson.url }}worksheet.pdf">{{ t('Seven print exercises and solutions','Siete ejercicios para imprimir y sus soluciones') }} (PDF)</a><a href="#missions">{{ t('Write your answers here','Escribe tus respuestas aquí') }}</a><a href="#project">{{ t('Take it to work','Aplícalo en tu trabajo') }}</a></p>
 {{ activity(lesson) }}
 {% include 'missions.html' %}
 <section class="sec"><h2>{{ t('Work it out','Resuelve el caso') }}</h2><p>{{ lesson.case.scenario }}</p><p><b>{{ lesson.case.task }}</b></p>
@@ -148,7 +148,7 @@
 <h1>{{ title }}</h1><p>{{ description }}</p>
 {% include 'paths.html' %}
 <h2>{{ t('Teaching materials','Materiales para impartir el curso') }}</h2>
-<p class="linkrow"><a href="https://www.youtube.com/playlist?list={{ t('PLQqgikRVyDAM','PLPYZqM8a_06M') }}">{{ t('YouTube playlist','Lista de YouTube') }}</a><a href="{{ home }}workbook.pdf">{{ t('Workbook','Cuaderno de prácticas') }} (PDF)</a><a href="{{ home }}master-guide.pdf">{{ t('Original guide','Guía original') }} (PDF)</a><a href="{{ home }}quick-reference.pdf">{{ t('Quick reference','Guía rápida') }} (PDF)</a></p>
+<p class="linkrow"><a href="https://www.youtube.com/playlist?list={{ t('PLQqgikRVyDAM','PLPYZqM8a_06M') }}">{{ t('YouTube playlist','Lista de YouTube') }}</a><a href="{{ home }}workbook.pdf">{{ t('Workbook','Cuaderno de prácticas') }} (PDF)</a><a href="{{ home }}master-guide.pdf">{{ t('Teaching guide','Guía maestra') }} (PDF)</a><a href="{{ home }}quick-reference.pdf">{{ t('Quick reference','Guía rápida') }} (PDF)</a></p>
 {% elif page == 'notfound' %}
 <h1>Page not found · Página no encontrada</h1><p><a href="{{ base }}">AI Training</a> · <a href="{{ base }}es/">Capacitación en IA</a></p>
 {% else %}

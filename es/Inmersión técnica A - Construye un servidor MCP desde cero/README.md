@@ -278,7 +278,7 @@ Ambos identificadores tienen el formato requerido y llegan a la función. Solo e
 <!-- chapter 23 check -->
 
 1. ¿Cómo conoce el servidor la versión del protocolo sin el saludo inicial?
-   <details><summary>Respuesta</summary>Cada solicitud de la revisión de julio la incluye en los metadatos junto con las funciones del cliente. El cliente puede elegir si consulta las versiones disponibles al inicio.</details>
+   <details><summary>Respuesta</summary>Cada solicitud de MCP 2026-07-28 la incluye en los metadatos junto con las funciones del cliente. El cliente puede elegir si consulta las versiones disponibles al inicio.</details>
 
 2. ¿Por qué puede funcionar un servidor stdio en la terminal y fallar desde la aplicación?
    <details><summary>Respuesta</summary>Revisa las rutas absolutas, el intérprete, las variables de entorno y cualquier diagnóstico que se haya enviado a la salida estándar.</details>

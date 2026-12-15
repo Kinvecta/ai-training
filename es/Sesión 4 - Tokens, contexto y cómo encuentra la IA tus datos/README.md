@@ -193,14 +193,14 @@ Incluye el informe completo, pide la recomendación y sus condiciones con refere
 2. ¿Por qué puede costar más un turno posterior del chat?
    <details><summary>Respuesta</summary>Las preguntas y respuestas previas pueden volver a enviarse como entrada. El costo depende del historial conservado, la extensión de la respuesta y los descuentos aplicados.</details>
 
-3. ¿Qué comparte la ventana de contexto combinada?
+3. ¿Qué elementos comparten la ventana de contexto combinada?
    <details><summary>Respuesta</summary>Las instrucciones, las definiciones de herramientas, el historial, los documentos, la pregunta nueva y la salida generada ocupan espacio.</details>
 
 4. ¿Qué cambia al reutilizar una entrada en caché?
    <details><summary>Respuesta</summary>Puede bajar el costo de procesar un prefijo repetido. El prefijo sigue ocupando espacio en el contexto.</details>
 
 5. ¿Qué métodos usarías en una auditoría de facturas?
-   <details><summary>Respuesta</summary>Usa identificadores exactos para localizar las facturas, una consulta estructurada para sumar pagos por moneda y búsqueda semántica para localizar la política de excepciones.</details>
+   <details><summary>Respuesta</summary>Usa identificadores exactos para localizar las facturas, una consulta estructurada para sumar pagos elegibles por moneda y búsqueda semántica para localizar la política de excepciones.</details>
 
 6. ¿Por qué probar un índice después de retirar el acceso de una persona?
    <details><summary>Respuesta</summary>El material indexado puede persistir después del cambio de permisos en la fuente. Verifica que la aplicación lo excluya de los resultados de esa persona.</details>

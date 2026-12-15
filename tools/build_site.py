@@ -18,6 +18,7 @@ from markdown_it import MarkdownIt
 from PIL import Image
 from figures import figure
 from reading import illustrate, reading_data
+from guides import write_guides
 from handouts import TEXT as GUIDES, worked_pair, write_handouts, write_workbook
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -838,6 +839,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--base", default="/")
     parser.add_argument("--site-url", default="")
+    parser.add_argument("--refresh-guides", action="store_true",
+                        help="Also update the four repository PDFs linked by the READMEs.")
     args = parser.parse_args()
     base, site = args.base, args.site_url
     if (
@@ -858,8 +861,11 @@ def main():
         ROOT / "docs/glossary.md": base + "glossary/",
         ROOT / "course": base + "course/",
     }
+    courses = []
     for es in range(2):
         folder = ROOT / PREFIX[es]
+        courses.append(load_lessons(es, routes, base))
+        write_guides(OUT / PREFIX[es], courses[-1], es)
         routes[folder] = routes[folder / "README.md"] = base + PREFIX[es]
         for src, name in [
             (
@@ -876,9 +882,9 @@ def main():
                 "quick-reference.pdf",
             ),
         ]:
-            copy(src, PREFIX[es] + name)
+            if args.refresh_guides:
+                shutil.copyfile(OUT / PREFIX[es] / name, src)
             routes[src] = base + PREFIX[es] + name
-    courses = [load_lessons(es, routes, base) for es in range(2)]
     a, b = [item["source"].parent for item in courses[0][8:]]
     labs = {
         a / "lab/README.md": "labs/a/",

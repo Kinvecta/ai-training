@@ -184,7 +184,7 @@ Si nadie puede reproducir la calificación del mes pasado, pide ahora a alguien 
    <details><summary>Respuesta</summary>Prueba ambas versiones con las mismas entradas guardadas. Después compara los casos anteriores con los recientes usando una sola versión. Ambos cambios pueden coincidir.</details>
 
 5. ¿Dónde guardas la versión del modelo y el endpoint?
-   <details><summary>Respuesta</summary>En una configuración revisada que permita reproducir cada ejecución. Guarda las credenciales por separado.</details>
+   <details><summary>Respuesta</summary>En una configuración revisada que permita recuperar los ajustes de cada ejecución. Guarda las credenciales por separado.</details>
 
 6. ¿Por qué probar una skill en cada arnés?
    <details><summary>Respuesta</summary>Aunque el formato sea común, las rutas, los permisos y las herramientas disponibles pueden variar.</details>

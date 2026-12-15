@@ -204,7 +204,7 @@ Marca cada dato que te falte como **desconocido**. Si tienes dudas sobre la auto
 <!-- chapter 17 check -->
 
 1. Explica en una oración qué calcula un LLM que genera texto.
-   <details><summary>Respuesta</summary>A partir del contexto disponible, estima una distribución de probabilidad para el siguiente token. El sistema elige un token en cada paso y así construye el texto.</details>
+   <details><summary>Respuesta</summary>A partir del contexto disponible, estima una distribución de probabilidad para el siguiente token.</details>
 
 2. ¿Por qué el mismo modelo puede presentar riesgos distintos en dos aplicaciones?
    <details><summary>Respuesta</summary>Un arnés puede limitarse a mostrar un borrador. Otro puede enviárselo a un cliente o darle al modelo acceso a registros privados. Revisa los datos, las herramientas y las autorizaciones.</details>
