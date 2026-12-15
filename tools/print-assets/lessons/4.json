@@ -1,0 +1,130 @@
+{
+  "en": {
+    "title": "How much evidence reaches the model?",
+    "takeaway": "A model works with the request the application assembles. Count tokens to test what fits, inspect the sources to see what arrived and total all calls to estimate cost.",
+    "concepts": [
+      [
+        "Tokenization",
+        "A tokenizer maps text to units such as word fragments or punctuation. Count the exact request with the target model’s tokenizer, especially for codes and numbers."
+      ],
+      [
+        "Context and cost",
+        "In a combined window, input and generated output share a limit. Earlier turns may return as input. A discount on repeated text can cut cost while its token count stays the same."
+      ],
+      [
+        "Retrieval",
+        "An app can supply a full document, search by meaning or keyword, query a table, retrieve an image or let a model choose follow-up searches. Check access for each result."
+      ]
+    ],
+    "worked": [
+      "Eight excerpts and a reply",
+      "A combined window holds 4,000 tokens. Instructions and the question use 600. Set aside 1,000 for the answer. How long can each of eight equal excerpts be if every excerpt must include a citation?",
+      "After subtracting 600 and 1,000, divide the remaining 2,400 by eight. Each excerpt can take 300 tokens including its citation. At 350 each, the request and reply need 4,400 tokens. Shorten the excerpts and check that key exceptions survive."
+    ],
+    "caution": "A full document can appear in the chat while only a few passages reach the model. Inspect the request before attributing a missing fact to the model.",
+    "rule": "Budget for the answer. Retrieve authorized evidence, verify what arrived and count each billed unit once.",
+    "problems": [
+      [
+        "Challenge a token estimate",
+        "A sentence takes eight tokens with one tokenizer and nine with another. A shorter order code with a price takes 14 with the first. An analyst budgets eight tokens per line for 500 such codes. Estimate the shortfall if each takes 14 and explain how to verify it.",
+        "Assume the codes are counted separately for this estimate. What else enters the actual request?",
+        "The estimate allows 4,000 tokens. At 14 each, the codes need 7,000, a shortfall of 3,000 before separators and instructions. Count the assembled request with the target tokenizer since boundaries can change. Compare the count with reported input usage."
+      ],
+      [
+        "Find the missing condition",
+        "An approved three-page brief fits in full. A chat displays all pages. Its summary repeats the recommendation on page 1 but omits the exception on page 3. Design a test to distinguish missing input from an error in using available evidence.",
+        "Check the exact text that reached the model, including page boundaries and source labels.",
+        "Inspect the request. If page 3 was absent, resend the full brief with the same instructions. If the exception arrived intact, the omission occurred despite its presence. Ask for the rule and its conditions with page references, then verify both against the brief."
+      ],
+      [
+        "Reconcile the cache discount",
+        "With a 6,000-token window, a chat uses 1,200, 2,600 and 4,100 input tokens plus 300 output per turn. Of all input, 3,800 tokens are cached. Assume $2 per million regular input, $0.50 cached and $8 output, with no fees. Price 1,000 chats with and without the discount. What would you verify?",
+        "Separate the cached subset from total input. Convert totals to millions before pricing.",
+        "Each chat uses 7,900 input and 900 output. Across 1,000 chats, 4.1 million regular input cost $8.20, 3.8 million cached cost $1.90 and output costs $7.20. Total $17.30 versus $23.00 at full price. Verify reported cache hits before budgeting the $5.70 saving."
+      ],
+      [
+        "Keep the exception in context",
+        "A visitor claims a $95 train fare. Of 2,000 tokens, 600 cover instructions and question, 300 the reply. Section 2 (700 tokens) allows up to $100 subject to section 5. Section 5 (350) requires written approval before booking. Last year’s cap was $80 (300). What fits and what can you conclude?",
+        "Treat the listed passage counts as including citations. Which two passages govern this claim?",
+        "The available 1,100 tokens fit both current sections with 50 left. All three need 250 more than available. The $95 is within the current cap. Ask for dated written approval before confirming eligibility. If search returns only section 2 and the old cap, follow the link to current section 5."
+      ],
+      [
+        "Test a ranking claim",
+        "A memo describes an incident involving Vendor C. A scanned chart shows C at 2.1 out of 5. Three score rows list A at 3.2, B at 2.7 and C at 2.1. Four vendors were eligible last quarter. How would you test the claim that C ranked lowest?",
+        "Which source establishes the comparison group? Which can confirm the chart’s scale?",
+        "C is lowest among the three rows shown. Match exact vendor IDs to the eligible register and query the full quarter’s scores. Check the chart labels and scale. A fourth score below 2.1 would reverse the claim, and 2.1 would create a tie. Report missing data if the fourth score is unavailable."
+      ],
+      [
+        "Design an access test",
+        "A university removes a reader’s access to a memo, but its passages remain in a search index. Design a test with fictional records and two accounts. How would you distinguish correct filtering from a search service that simply returns nothing?",
+        "Use both a restricted memo and a public document that should be found by the same query.",
+        "Give both test accounts initial access to a synthetic memo and a public control. Revoke memo access for one. In fresh searches, both should find the control. Only the authorized account should see the memo’s unique detail in retrieved text, snippets, citations or answers. A blank result proves little."
+      ]
+    ],
+    "method": "For a single call, check that input plus reserved output fits. For the bill, sum all calls by token type. The chart uses a larger window than the separate 4,000-token example below."
+  },
+  "es": {
+    "title": "¿Cuánta evidencia recibe el modelo?",
+    "takeaway": "El modelo trabaja con la solicitud que arma la aplicación. Cuenta los tokens para saber qué cabe, revisa qué fuentes llegaron y suma todas las llamadas para estimar el costo.",
+    "concepts": [
+      [
+        "Tokenización",
+        "Un tokenizador divide el texto en unidades como partes de palabras o signos. Mide la solicitud exacta con el tokenizador del modelo elegido, sobre todo si incluye claves y cifras."
+      ],
+      [
+        "Contexto y costo",
+        "En una ventana combinada, entrada y salida comparten el límite. Los turnos previos pueden volver como entrada. Con descuento por caché, el texto cuesta menos y ocupa lo mismo."
+      ],
+      [
+        "Recuperación",
+        "La aplicación puede incluir un texto, buscar por significado o términos, consultar tablas, traer imágenes o delegar búsquedas al modelo. Revisa los permisos de cada resultado."
+      ]
+    ],
+    "worked": [
+      "Ocho fragmentos y una respuesta",
+      "Una ventana combinada admite 4,000 tokens. Las instrucciones y la pregunta ocupan 600. Reserva 1,000 para la respuesta. ¿Cuánto puede medir cada uno de ocho fragmentos iguales con su referencia?",
+      "Resta 600 y 1,000 y divide los 2,400 restantes entre ocho. Caben 300 tokens por fragmento con su referencia. Con 350 por fragmento, la solicitud y la respuesta requieren 4,400. Acorta los fragmentos y comprueba que conserven las excepciones."
+    ],
+    "caution": "Aunque el chat muestre un documento completo, quizá solo lleguen algunos fragmentos al modelo. Revisa la solicitud antes de atribuirle una omisión.",
+    "rule": "Reserva espacio para responder. Recupera evidencia autorizada, verifica qué llegó y cuenta cada token una vez.",
+    "problems": [
+      [
+        "Revisa un cálculo de tokens",
+        "Una oración ocupa ocho tokens con un tokenizador y nueve con otro. Una clave de pedido con precio es más corta pero ocupa 14 con el primero. Se presupuestan ocho por renglón para 500 claves así. Si cada una ocupa 14, ¿cuántos tokens faltan y cómo lo verificarías?",
+        "Para el cálculo cuenta las claves por separado. ¿Qué más se incluye en la solicitud real?",
+        "Se prevén 4,000 tokens. A 14 por clave se necesitan 7,000. Faltan 3,000 antes de añadir separadores e instrucciones. Al juntar el texto puede cambiar la división en tokens. Mide la solicitud completa con el tokenizador elegido y compara con el consumo de entrada registrado."
+      ],
+      [
+        "Ubica la condición omitida",
+        "Un informe autorizado de tres páginas cabe completo. El chat muestra las tres. El resumen repite la recomendación de la página 1 y omite la excepción de la 3. Diseña una prueba para distinguir si faltó información en la entrada o si el modelo no aprovechó la evidencia disponible.",
+        "Revisa el texto exacto que recibió el modelo, incluidos los saltos de página y las referencias.",
+        "Revisa la solicitud. Si faltó la página 3, reenvía el informe completo con las mismas instrucciones. Si la excepción llegó íntegra, la omisión ocurrió pese a tener el texto. Pide la regla y sus condiciones con números de página y coteja ambas con el informe."
+      ],
+      [
+        "Comprueba el ahorro por caché",
+        "Con una ventana de 6,000, un chat usa 1,200, 2,600 y 4,100 tokens de entrada y 300 de salida por turno. De la entrada total, 3,800 están en caché. Supón tarifas por millón de $2 en entrada normal, $0.50 en caché y $8 en salida, sin otros cargos. Calcula el costo de 1,000 chats con y sin descuento. ¿Qué verificarías?",
+        "Resta la parte en caché del total de entrada. Usa millones de tokens al aplicar las tarifas.",
+        "Cada chat usa 7,900 de entrada y 900 de salida. En 1,000 chats, 4.1 millones de entrada normal cuestan $8.20, 3.8 millones en caché cuestan $1.90 y la salida cuesta $7.20. En total son $17.30 frente a $23.00 sin descuento. Confirma el uso de caché antes de contar con el ahorro de $5.70."
+      ],
+      [
+        "Incluye la excepción",
+        "Una visitante pide $95 por un boleto de tren. De 2,000 tokens, usa 600 para instrucciones y pregunta y 300 para responder. La sección 2 (700 tokens) permite hasta $100 según la 5. La 5 (350) exige permiso escrito antes de reservar. El tope anterior era $80 (300). ¿Qué cabe y qué puedes concluir?",
+        "Los tamaños incluyen las referencias. ¿Qué dos fragmentos rigen este caso?",
+        "De los 1,100 tokens libres, las dos secciones vigentes dejan 50. Los tres textos rebasan el límite por 250. Los $95 caben en el tope vigente. Pide el permiso escrito con fecha antes de confirmar el reembolso. Si solo aparecen la sección 2 y el límite anterior, busca la sección 5 vigente."
+      ],
+      [
+        "Comprueba una clasificación",
+        "Un memorando describe un incidente del proveedor C. Una gráfica escaneada le da 2.1 de 5. Tres filas de calificaciones indican 3.2 para A, 2.7 para B y 2.1 para C. El trimestre pasado correspondía evaluar a cuatro proveedores. ¿Cómo verificarías que C obtuvo la calificación más baja?",
+        "¿Qué fuente delimita el grupo de comparación? ¿Dónde verificas la escala de la gráfica?",
+        "C tiene el mínimo de esas tres filas. Coteja las claves con el padrón y consulta los puntajes del trimestre completo. Verifica etiquetas y escala de la gráfica. Si el cuarto tiene menos de 2.1, cambia el mínimo. Con 2.1 habría empate. Si falta el cuarto puntaje, declara la limitación."
+      ],
+      [
+        "Diseña una prueba de permisos",
+        "Una universidad retira a una persona el acceso a una nota. El índice de búsqueda aún guarda fragmentos. Diseña una prueba con datos ficticios y dos cuentas. ¿Cómo distinguirías un filtro correcto de un buscador que dejó de devolver resultados?",
+        "Usa una nota restringida y un documento público que se puedan localizar con la misma consulta.",
+        "Da a ambas cuentas acceso a una nota ficticia y a un documento público de control. Retira a una el acceso a la nota. En consultas nuevas, ambas deben encontrar el control. Solo la cuenta autorizada debe ver el dato exclusivo de la nota en el texto recuperado, los fragmentos, las citas o la respuesta."
+      ]
+    ],
+    "method": "Para una llamada, suma entrada y salida reservada. Para calcular el costo, suma todas las llamadas por tipo de token. La gráfica usa una ventana mayor que el ejemplo de 4,000 tokens."
+  }
+}
