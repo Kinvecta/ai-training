@@ -1,0 +1,78 @@
+{% from 'labs/shell.html' import block, jumping, cue with context %}
+<div class="lab-page mca">
+{% if not lesson_inline|default(false) %}
+<h1><em>{{ lesson.label }}</em> · {{ t('Inside the ticket server','Dentro del servidor de tickets') }}</h1>
+{{ jumping([('lab-start',t('Read a ticket','Leer un ticket')),('ticket-form',t('Confirm a change','Confirmar un cambio')),('ticket-checks',t('Test the build','Probar la versión'))]) }}
+{% endif %}
+{% call block('lab-start',6,t('Where did the priority come from?','¿De dónde salió la prioridad?'),
+t('A host app connects to the ticket desk through an MCP client. A user can load instructions, the app can attach a resource and the model can propose a tool call. Which replies actually supply a priority?','Una aplicación se conecta a la mesa de ayuda mediante un cliente MCP. La persona puede cargar instrucciones, la aplicación puede adjuntar un recurso y el modelo puede proponer una herramienta. ¿Qué respuestas incluyen la prioridad?')) %}
+<div class="mca-panel mca-wire" hidden>
+  <div class="mca-line">
+    <label>Ticket <select data-ma-ticket><option>TCK-1001</option><option>TCK-1002</option><option>TCK-9999</option></select></label>
+    <span>MCP · 2026-07-28</span>
+  </div>
+  <div class="mca-options" role="group" aria-label="{{ t('Request type','Tipo de solicitud') }}">
+    {% for title,sub in [(t('Prompt','Plantilla'),'triage_ticket'),(t('Tool list','Lista de herramientas'),'tools/list'),(t('Resource','Recurso'),'tickets://…'),(t('Tool','Herramienta'),'get_ticket')] %}
+    <button type="button" data-ma-op="{{ loop.index0 }}"><b>{{ title }}</b><span>{{ sub }}</span></button>
+    {% endfor %}
+  </div>
+  <div class="mca-bridge">
+    <div class="mca-ends"><strong>{{ t('Host · MCP client','Aplicación · Cliente MCP') }}</strong><strong>ticket-desk</strong></div>
+    <div class="mca-ray"><code data-ma-request></code></div>
+    <div class="mca-ray mca-return"><code data-ma-reply></code></div>
+  </div>
+  <div class="mca-line mca-bottom">
+    <button type="button" class="lab-go" data-ma-send>{{ t('Send request','Enviar solicitud') }} →</button>
+    <span>{{ t('Verified priority','Prioridad verificada') }} <b data-ma-priority>—</b></span>
+  </div>
+  <p role="status"></p>
+</div>
+<noscript>{{ t('Loading triage_ticket gives instructions. Listing tools gives their definitions. Reading the ticket resource or calling get_ticket supplies the priority field. TCK-1001 is high and TCK-1002 is low.','Al cargar triage_ticket se obtienen instrucciones. La lista de herramientas presenta sus definiciones. Leer el recurso o llamar a get_ticket permite consultar la prioridad. La de TCK-1001 es alta y la de TCK-1002 es baja.') }}</noscript>
+<small class="lab-note">{{ t('Simulated exchanges from the local lab. The arrows show selected fields. Each change starts a fresh trace.','Intercambios simulados con los datos del laboratorio local. Las flechas muestran algunos campos. Cada cambio inicia un intercambio nuevo.') }} {{ cue(8) }} {{ t('See the full exchange','Ver el intercambio completo') }}</small>
+{% endcall %}
+{% if not lesson_inline|default(false) %}
+{% call block('ticket-form',12,t('Can one decision trigger two forms?','¿Una decisión puede generar dos formularios?'),t('The printer has new toner but still needs a test page. The server checks the arguments and the record before requesting confirmation. Try declining, then reproduce the TypeScript bug by changing how the server reads the reply.','La impresora tiene tóner nuevo, pero falta una página de prueba. El servidor verifica los argumentos y el registro antes de pedir confirmación. Rechaza la solicitud y reproduce el error de TypeScript al cambiar cómo se lee la respuesta.')) %}
+<div class="mca-panel mca-test" hidden>
+  <div class="mca-line mca-inputs">
+    <label>ticket_id<select data-ma-id><option>TCK-1002</option><option>TCK-102</option><option>TCK-9999</option></select></label>
+    <label>{{ t('Resolution (5–500 characters)','Resolución (5–500 caracteres)') }} <input type="text" data-ma-note value="Replaced toner." spellcheck="false" autocapitalize="off" autocomplete="off"></label>
+    <label>{{ t('Handler','Función') }}<select data-ma-handler><option value="fixed">{{ t('Read decision first','Leer primero la decisión') }}</option><option value="bug">{{ t('Bug · acceptedContent only','Error · solo acceptedContent') }}</option></select></label>
+  </div>
+  <div class="mca-line"><button type="button" class="lab-go" data-ma-call>close_ticket →</button><span data-ma-length></span><button type="button" data-ma-reset>{{ t('Reset','Reiniciar') }}</button></div>
+  <ol class="mca-stages">{% for title in t(['Schema','Record','Form','Result'],['Esquema','Registro','Formulario','Resultado']) %}<li>{{ title }}</li>{% endfor %}</ol>
+  <div class="mca-log" data-ma-log></div>
+  <div class="mca-form" hidden>
+    <b>{{ t('Close TCK-1002?','¿Cerrar TCK-1002?') }}</b>
+    <label><input type="checkbox" data-ma-box>{{ t('Yes, close this ticket','Sí, cerrar este ticket') }}</label>
+    <div class="mca-line">{% for key,name in [('decline',t('Decline','Rechazar')),('cancel',t('Cancel','Cancelar')),('accept',t('Submit form','Enviar formulario'))] %}<button type="button" data-ma-replytype="{{ key }}">{{ name }}</button>{% endfor %}</div>
+  </div>
+  <div class="mca-reads">
+    <span>{{ t('Forms','Formularios') }} <b data-ma-forms>0</b></span>
+    <span>get_ticket <b data-ma-saved>open</b></span>
+    <span>tickets://TCK-1002 <b data-ma-resource>open</b></span>
+  </div>
+  <p role="status"></p>
+</div>
+<noscript>{{ t('TCK-102 fails validation. TCK-9999 is absent. An existing ticket with a valid note produces one form. Check the action first so that decline and cancel end the call. Only a checked, submitted form closes this ticket.','TCK-102 tiene un formato incorrecto. TCK-9999 no existe. Un ticket válido con una nota válida genera un formulario. Revisa primero la acción para terminar la llamada al rechazar o cancelar. Solo se cierra el ticket al enviar el formulario con la casilla marcada.') }}</noscript>
+<small class="lab-note">{{ t('Each run starts with the printer ticket open. Read both views in the same process. A retry keeps the original arguments and echoes requestState unchanged if supplied.','Cada prueba inicia con el ticket de la impresora abierto. Consulta ambas vistas en el mismo proceso. Al repetir la llamada, conserva los argumentos y devuelve requestState sin cambios si lo recibiste.') }} {{ cue(13) }} {{ t('TypeScript fix','Corrección en TypeScript') }}</small>
+{% endcall %}
+{% call block('ticket-checks',16,t('What did the release test miss?','¿Qué pasó por alto la prueba de la versión?'),t('The candidate still lists two tools. Introduce one change at a time. Predict which test should detect it, then compare the candidate to the approved version.','La versión candidata aún incluye dos herramientas. Introduce un cambio a la vez. Predice qué prueba debería detectarlo y compara el resultado con la versión aprobada.')) %}
+<div class="mca-panel mca-audit" hidden>
+  <div class="mca-line">
+    <label><input type="checkbox" data-ma-meta checked>{{ t('Edit tool description','Editar descripción') }}</label>
+    <label><input type="checkbox" data-ma-data>{{ t('Return the printer title for TCK-1001','Devolver el título de la impresora para TCK-1001') }}</label>
+  </div>
+  <div class="mca-diff">
+    <div><span>{{ t('Test','Prueba') }}</span><span>{{ t('Approved','Aprobada') }}</span><span>{{ t('Candidate','Candidata') }}</span></div>
+    {% for term,value in [(t('Names','Nombres'),'get_ticket · close_ticket'),(t('Definition','Definición'),'Return one help-desk ticket by ID. Read-only.'),(t('Lookup title','Título devuelto'),'VPN drops every 30 min')] %}
+    <div data-ma-row><b>{{ term }}<small></small></b><code>{{ value }}</code><code></code></div>
+    {% endfor %}
+  </div>
+  <div class="mca-line"><button class="lab-go" type="button" data-ma-run>{{ t('Run all three tests','Ejecutar las tres pruebas') }}</button><button type="button" data-ma-restore>{{ t('Restore build','Restaurar versión') }}</button></div>
+  <p role="status"></p>
+</div>
+<noscript>{{ t('The definition snapshot catches changed wording. Calling get_ticket and checking the returned title catches a swapped record. Counting tools misses both changes.','La comparación de definiciones detecta cambios de redacción. Llamar a get_ticket y revisar el título permite detectar un registro equivocado. Contar herramientas pasa por alto ambos cambios.') }}</noscript>
+<p class="lab-next">{{ cue(22) }} <a href="{{ base }}labs/a/">{{ t('Compare with the Python and TypeScript lab','Compara con el laboratorio de Python y TypeScript en inglés') }}</a> · <a href="{{ lesson.url }}#access">{{ t('Check the shared service’s permissions','Revisa los permisos del servicio compartido') }}</a></p>
+{% endcall %}
+{% endif %}
+</div>

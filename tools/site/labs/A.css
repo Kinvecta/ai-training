@@ -1,0 +1,375 @@
+.mca .mca-panel {
+  padding: 16px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #102843, #071629 77%);
+  border: 1px solid #335374;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.mca .mca-panel p {
+  margin: 12px 0 0;
+  color: #cee1fa;
+  font-size: 0.91rem;
+  min-height: 2.9em;
+}
+.mca .lab-note {
+  display: block;
+  margin-top: 10px;
+}
+.mca .mca-line,
+.mca .mca-ends,
+.mca .mca-reads {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+.mca .mca-line label,
+.mca .mca-form label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-weight: 550;
+  font-size: 0.88rem;
+  max-width: 100%;
+}
+.mca .mca-line > span,
+.mca .mca-reads {
+  font: 500 0.81rem/1.45 var(--mono);
+  color: #b9d4f7;
+}
+.mca .mca-line b,
+.mca .mca-reads b {
+  color: var(--mint);
+}
+.mca .mca-panel code {
+  font: 500 0.86rem/1.45 var(--mono);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+}
+.mca .mca-options,
+.mca .mca-stages {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  padding: 0;
+  margin: 14px 0;
+  list-style: none;
+}
+.mca .mca-options button {
+  font-size: 0.87rem;
+  text-align: left;
+  padding: 10px 12px;
+}
+.mca .mca-options button span {
+  display: block;
+  color: #b4cce9;
+  font: 500 0.84rem/1.5 var(--mono);
+  margin-top: 4px;
+}
+.mca .mca-options button[aria-pressed="true"] {
+  background: #282c2d;
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.mca .mca-bridge {
+  padding: 12px 16px 18px;
+  background:
+    radial-gradient(#2d4765 1px, transparent 1px) 0 0 / 13px 13px,
+    #071324;
+  border-radius: 8px;
+}
+.mca .mca-ends strong {
+  color: var(--steel);
+  background: #071324;
+  font: 700 0.88rem var(--mono);
+}
+.mca .mca-ends strong:last-child {
+  color: var(--mint);
+}
+.mca .mca-ray {
+  --dir: 1;
+  --tint: var(--steel);
+  position: relative;
+  text-align: center;
+  color: var(--tint);
+  padding: 8px 10px 5px;
+  border-bottom: 1px solid var(--tint);
+}
+.mca .mca-ray code {
+  background: #071324;
+  padding: 1px 5px;
+}
+.mca .mca-ray::before {
+  content: "";
+  position: absolute;
+  right: -2px;
+  bottom: -4px;
+  border-left: 8px solid var(--tint);
+  border-block: 4px solid transparent;
+  transform: scaleX(var(--dir));
+}
+.mca .mca-ray::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  background: var(--tint);
+  box-shadow: 0 0 10px var(--tint);
+  opacity: 0;
+  transform-origin: left;
+}
+.mca .mca-return {
+  --dir: -1;
+  --tint: var(--mint);
+  padding-top: 15px;
+}
+.mca .mca-return::before {
+  left: -2px;
+  right: auto;
+}
+.mca .mca-return::after {
+  transform-origin: right;
+}
+.mca .mca-wire:not([data-sent]) .mca-return {
+  --tint: #9cb3d0;
+}
+.mca .mca-bottom,
+.mca .mca-reads {
+  margin-top: 14px;
+}
+.mca .mca-bottom b {
+  font-size: 1rem;
+}
+.mca .mca-panel input[type="text"] {
+  border: 1px solid #486887;
+  border-radius: 7px;
+  background: #061725;
+  color: white;
+  font: 500 0.91rem var(--mono);
+  padding: 9px;
+}
+.mca .mca-inputs {
+  align-items: end;
+  margin-bottom: 12px;
+}
+.mca .mca-inputs label {
+  display: grid;
+  gap: 5px;
+  font: 600 0.8rem var(--sans);
+}
+.mca .mca-inputs label:nth-child(2) {
+  flex: 1 1 205px;
+}
+.mca .mca-inputs input,
+.mca .mca-inputs select {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 40px;
+}
+.mca .mca-stages li {
+  margin: 0;
+  padding: 8px 1px;
+  border-top: 3px solid;
+  text-align: center;
+  font-size: 0.83rem;
+  font-weight: 650;
+  color: #a5bbd4;
+}
+.mca .mca-stages li[data-status="ok"],
+.mca .mca-diff [data-status="ok"] small {
+  color: var(--mint);
+}
+.mca .mca-stages li[data-status="stop"],
+.mca .mca-diff [data-status="stop"] small {
+  color: #ff9987;
+}
+.mca .mca-stages li[data-status="ok"]::before {
+  content: "✓ ";
+}
+.mca .mca-stages li[data-status="stop"]::before {
+  content: "× ";
+}
+.mca .mca-log > div {
+  display: grid;
+  gap: 3px;
+  padding: 8px 12px;
+  border-left: 2px solid var(--steel);
+  background: #061326;
+  color: #bcdcff;
+}
+.mca .mca-log code + code {
+  color: var(--gold);
+}
+.mca .mca-form {
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #506a87;
+  margin: 10px 0;
+  background: #142f4d;
+}
+.mca .mca-form label {
+  margin: 8px 0 12px;
+}
+.mca .mca-form .mca-line {
+  justify-content: flex-start;
+}
+.mca .mca-form button {
+  background: #071d34;
+  border-color: #55789c;
+}
+.mca input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--gold);
+  margin: 0;
+}
+.mca .mca-line label:has(input[type="checkbox"]) {
+  flex-wrap: nowrap;
+}
+.mca .mca-diff {
+  margin: 15px 0;
+}
+.mca .mca-diff > div {
+  display: grid;
+  grid-template-columns: 1fr 2fr 2fr;
+  gap: 8px;
+  align-items: start;
+  padding: 10px;
+  border-top: 1px solid #36506e;
+  font-size: 0.86rem;
+}
+.mca .mca-diff > div:first-child {
+  background: #06172c;
+  color: #bcd7fa;
+}
+.mca .mca-diff code {
+  font-size: 0.8rem;
+}
+.mca .mca-diff small {
+  display: block;
+  font-size: 0.79rem;
+}
+.mca .mca-diff [data-status="stop"] code:last-child {
+  color: #ffb49c;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mca [data-sent] .mca-ray::after {
+    animation: ma-flow 0.47s ease-out;
+  }
+  .mca [data-sent] .mca-return::after {
+    animation-delay: 0.48s;
+  }
+  .mca [data-sent] .mca-return code,
+  .mca [data-sent] .mca-bottom b,
+  .mca [data-sent] p {
+    animation: ma-reveal 0.25s 0.63s both;
+  }
+  .mca .mca-log > div,
+  .mca .mca-form {
+    animation: ma-reveal 0.25s both;
+  }
+  .mca .mca-diff [data-status] small:not(:empty),
+  .mca .mca-stages li:not([data-status="pending"]) {
+    animation: ma-reveal 0.25s both;
+  }
+  .mca .mca-diff [data-status]:nth-child(3) small,
+  .mca .mca-stages li:nth-child(2) {
+    animation-delay: 0.13s;
+  }
+  .mca .mca-diff [data-status]:nth-child(4) small,
+  .mca .mca-stages li:nth-child(3) {
+    animation-delay: 0.26s;
+  }
+  @keyframes ma-flow {
+    0% {
+      transform: scaleX(0);
+      opacity: 1;
+    }
+    78% {
+      transform: scaleX(1);
+      opacity: 1;
+    }
+    100% {
+      transform: scaleX(1);
+      opacity: 0;
+    }
+  }
+  @keyframes ma-reveal {
+    from {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+@container (max-width:630px) {
+  .mca .mca-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mca .mca-panel {
+    padding: 11px;
+  }
+  .mca .mca-options button {
+    padding: 7px;
+    font-size: 0.83rem;
+  }
+  .mca .mca-line {
+    gap: 8px;
+  }
+  .mca .mca-bridge {
+    padding: 10px 8px 15px;
+  }
+  .mca .mca-ends strong,
+  .mca .mca-ray code {
+    font-size: 0.79rem;
+  }
+  .mca .mca-stages li {
+    font-size: 0.78rem;
+  }
+  .mca .mca-inputs label {
+    width: 100%;
+  }
+  .mca .mca-inputs label:nth-child(2) {
+    flex: 1 1 100%;
+  }
+  .mca .mca-diff > div {
+    padding: 8px 0;
+    grid-template-columns: 1fr 1fr;
+  }
+  .mca .mca-diff > div > b,
+  .mca .mca-diff > div > span:first-child {
+    grid-column: 1/-1;
+  }
+  .mca .mca-diff > div > span:first-child {
+    display: none;
+  }
+  .mca .mca-diff small {
+    display: inline-block;
+    margin-left: 8px;
+  }
+}
+@container (max-width: 385px) {
+  .mca .mca-stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 10px 0;
+  }
+  .mca .mca-stages li {
+    padding: 4px 0;
+  }
+  .mca .mca-log code {
+    font-size: 0.78rem;
+  }
+}
