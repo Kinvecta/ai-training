@@ -157,7 +157,7 @@ for (const figure of document.querySelectorAll(".viz")) {
     const label = figure.querySelector("figcaption > span");
     label.textContent = images[index].alt;
     if (figure.dataset.mode === "gallery") {
-      for (const link of figure.closest("li").querySelectorAll(".enter")) {
+      for (const link of figure.closest("li").querySelectorAll(".game-head a, .enter")) {
         link.hash = "run-" + index;
       }
     }
@@ -182,8 +182,17 @@ for (const figure of document.querySelectorAll(".viz")) {
     const sync = () => show(2 * Number(form.elements["setting-0"].value)
       + Number(form.elements["setting-1"].value));
     sync();
-    form.addEventListener("change", sync);
-    form.addEventListener("reset", () => show(0));
+    function shareRun(index) {
+      document.dispatchEvent(new CustomEvent("kin-topic", { detail: "run-" + index }));
+    }
+    form.addEventListener("change", () => {
+      sync();
+      shareRun(images.findIndex(image => !image.hidden));
+    });
+    form.addEventListener("reset", () => {
+      show(0);
+      shareRun(0);
+    });
     window.addEventListener("pageshow", sync);
   }
 }

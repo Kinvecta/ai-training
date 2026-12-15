@@ -15,6 +15,7 @@
     if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey ||
         event.shiftKey || !/^[\w-]{11}$/.test(video)) return;
     event.preventDefault();
+    document.dispatchEvent(new CustomEvent("kin-play", { detail: player }));
     const frame = document.createElement("iframe");
     frame.title = document.querySelector("h1").textContent.trim();
     frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";

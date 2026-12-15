@@ -208,6 +208,9 @@
   border-top: 1px dashed #527296;
   padding: 10px 0 0;
 }
+.activity-hits {display:grid;border-top:1px dashed #527296;margin-top:7px;padding:10px 0 0;line-height:1.4}
+.activity-hits strong {color:var(--mint);font-size:.85rem}
+.activity-hits a {display:flex;align-items:center;min-height:40px;font-size:.92rem;padding:6px 0}
 .chapter-hits b {
   color: var(--gold);
   font-family: var(--mono);

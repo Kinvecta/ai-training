@@ -69,6 +69,7 @@
       tabs[i].setAttribute("aria-selected", String(i === index));
     });
     if (focus) {
+      document.dispatchEvent(new CustomEvent("kin-topic", { detail: tasks[index].id }));
       tabs[index].focus({preventScroll:true});
       const bounds = tabs[index].getBoundingClientRect();
       if (bounds.top < 75 || bounds.bottom > innerHeight - 120) {

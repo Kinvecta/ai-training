@@ -165,8 +165,13 @@
               ? ["▶", t("Play", "Iniciar")]
               : ["▶", t("Resume", "Seguir")];
       play.textContent = icon + " " + label;
-      play.setAttribute("aria-label", label);
-      if (chapters.length) one("[data-end]").setAttribute("aria-label", route===-1 ? t("Skip to the decision","Ir a la decisión") : t("Show result","Ver resultado"));
+      play.setAttribute("aria-label", (play.title = label));
+      if (chapters.length) {
+        const end = one("[data-end]");
+        end.title = route === -1 ? t("Skip to the decision", "Ir a la decisión")
+          : t("Show result", "Ver resultado");
+        end.setAttribute("aria-label", end.title);
+      }
       one("[data-prev]").disabled = time <= 0;
       one("[data-next]").disabled = one("[data-end]").disabled = time === max;
       if (

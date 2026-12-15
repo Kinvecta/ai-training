@@ -377,6 +377,24 @@ def build_language(es, courses, routes, labs, base, site):
         if item["has_lab"]:
             item["lab_title"] = PLAYGROUNDS[key][es]
             item["inline_lab"] = PLAYGROUNDS[key][2]
+            # Index the rendered prompts so search and navigation cannot drift
+            # from the actual activities in either edition.
+            template = TEMPLATE.environment.get_template(f"labs/{key}.html")
+            item["lab_html"] = template.render(lesson=item, t=t, es=es, base=base, home=home)
+            doc = BeautifulSoup(item["lab_html"], "html.parser")
+            sections = doc.select(".course-lab")
+            links = doc.select(".lab-nav a:has(b)")
+            if not sections or [s["id"] for s in sections] != [a["href"][1:] for a in links]:
+                raise ValueError(f"Check playground navigation in {key}")
+            item["experiments"] = []
+            for section, link in zip(sections, links):
+                link.b.decompose()
+                item["experiments"].append(dict(
+                    anchor=section["id"],
+                    label=link.get_text(strip=True),
+                    prompt=section.header.h2.get_text(" ", strip=True),
+                    intro=section.p.get_text(" ", strip=True),
+                ))
         item["analysis"] = {}
         for anchor, suffix in [("diagram", "")] + ([("decisions", "b")] if key == "1" else []):
             task = json.loads(read(THEME / f"analysis/{key}{suffix}.json"))
@@ -465,7 +483,9 @@ def build_language(es, courses, routes, labs, base, site):
                 return ""
             files = []
             if page == "lesson":
-                files = ["reading/lesson", "reading/tasks"]
+                if extension == "css":
+                    files.append("reading/lesson")
+                files.append("reading/tasks")
                 if lesson["key"] == "1":
                     files += ["lesson1/tokens", "lesson1/proposals", "lesson1/inside"]
                 else:

@@ -75,8 +75,10 @@
   .film .seq-switch {gap:6px}
   .film .film-index {letter-spacing:0;font-size:.66rem}
 }
-@container (max-width:306px) {
-  .film-tools [data-end] {display:none}
+@container (max-width:366px) {
+  .film-tools {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+  .film-tools [data-play] {grid-column:span 2}
+  .film-tools [data-speed] {grid-column:span 3;text-align:center}
 }
 @media print {.film .film-table {display:none}}
 
@@ -187,12 +189,19 @@
 .film .film-chapters [aria-current=step]{color:#ffdb69;border-color:var(--gold);background:#ffc40010}
 .film .film-chapters [aria-current=step] b{color:var(--gold)}
 @container(max-width:650px){
- .film .film-chapters button{min-height:36px}
- .film .film-chapters button:not([aria-current]) span{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%)}
- .film .film-chapters button[aria-current]{flex:4}
+ /* Keep every seek target still. The live note repeats the full step title. */
+ .film-chapters{gap:3px;padding-inline:6px}
+ .film .film-chapters button{min-height:42px;min-width:0}
+ .film .film-chapters button span{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%)}
+ .film-chapters b{font-size:.92rem}
 }
 .experiment-index {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin:20px 0 32px}
-.content .experiment-index a {display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--head);min-height:54px;padding:8px 3px;border-bottom:1px solid var(--line);font-size:.98rem;font-weight:620;line-height:1.32}
+.experiment-group {border-bottom:1px solid var(--line);padding:9px 0 12px}
+.content .experiment-title {display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--head);min-height:40px;font-size:1rem;font-weight:620;line-height:1.32}
+.experiment-links {display:flex;flex-wrap:wrap;gap:0 16px;margin-left:40px}
+.experiment-links a {display:inline-flex;align-items:center;min-height:34px;text-decoration:none;font-size:.9rem;line-height:1.35}
+.experiment-links a:hover {text-decoration:underline}
+@media(max-width:680px){.experiment-links a{min-height:40px}}
 .experiment-index a b {flex:none;display:grid;place-items:center;width:29px;height:29px;border-radius:8px;border:1px solid #425776;background:#102842;color:var(--gold);font:700 .87rem var(--mono)}
 .experiment-index a span {margin-left:auto;color:var(--steel)}
 .content .experiment-index a:hover {color:var(--gold)}

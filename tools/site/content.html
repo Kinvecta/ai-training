@@ -55,7 +55,14 @@
 <h1>{{ title }}</h1><p>{{ description }}</p>
 <nav class="experiment-index" aria-label="{{ t('Recording experiments','Experimentos de los videos') }}">
 {% for item in lessons if item.has_lab %}
-<a href="{{ item.url }}playground/"><b>{{ item.key }}</b>{{ item.lab_title }}<span aria-hidden="true">→</span></a>
+<div class="experiment-group">
+  <a class="experiment-title" href="{{ item.url }}playground/"><b>{{ item.key }}</b>{{ item.lab_title }}<span aria-hidden="true">→</span></a>
+  <div class="experiment-links">
+  {% for activity in item.experiments %}
+    <a href="{{ item.url }}playground/#{{ activity.anchor }}" aria-label="{{ activity.label }} · {{ activity.prompt }}" title="{{ activity.prompt }}">{{ activity.label }}</a>
+  {% endfor %}
+  </div>
+</div>
 {% endfor %}
 </nav>
 <h2>{{ t('Applied cases','Casos prácticos') }}</h2>
@@ -69,7 +76,7 @@
 <p>{{ t('Use the same fictional records across ten experiments. No API key or installation is required.', 'Usa los mismos registros ficticios en diez experimentos. No necesitas clave de API ni instalar software.') }}</p>
 <p class="demo-hint">{{ t('Select Change to preview another setup. Test it in the playground or start with the interactive diagram.', 'Usa Cambiar para comparar opciones. Abre el simulador para hacer una predicción y comprobarla.') }}</p>
 <ul class="gallery">{% for item in lessons %}<li>
-<div class="game-head"><span>{{ item.label }}</span><h2><a href="{{ item.url }}playground/">{{ item.case.title }}</a></h2></div>
+<div class="game-head"><span>{{ item.label }}</span><h2><a href="{{ item.url }}playground/#predict">{{ item.case.title }}</a></h2></div>
 {{ diagram(item, 'gallery') }}
 <p>{{ item.case.question }}</p>
 <div class="gallery-links"><a class="enter" href="{{ item.url }}playground/{% if item.has_lab %}#predict{% endif %}">{{ t('Test these settings','Probar estas opciones') }} <span aria-hidden="true">→</span></a>
@@ -77,7 +84,7 @@
 </li>{% endfor %}</ul>
 {% elif page == 'playground' %}
 {% if lesson.has_lab %}
-{% include 'labs/' ~ lesson.key ~ '.html' %}
+{{ lesson.lab_html | safe }}
 <h2>{{ t("Apply it to a new case","Aplica lo aprendido a otro caso") }}</h2>
 {% else %}
 <h1><em>{{ lesson.label }}</em> · {{ lesson.nav }}</h1>
@@ -121,7 +128,7 @@
 {% endfor %}
 </section>
 <blockquote class="plain"><strong>{{ t('What to check','Qué revisar') }}</strong>{{ c.lesson }}</blockquote>
-{{ reference(lesson) }}<p class="linkrow"><a href="{{ lesson.url }}playground/">{{ t('Test another combination','Prueba otra combinación') }}</a></p>
+{{ reference(lesson) }}<p class="linkrow"><a href="{{ lesson.url }}playground/#predict">{{ t('Test another combination','Prueba otra combinación') }}</a></p>
 {% elif page == 'practice' %}
 <h1>{{ title }}</h1><p>{{ description }}</p>
 <section class="sec"><h2>{{ t('Try ten decisions','Toma diez decisiones') }}</h2>
@@ -139,14 +146,18 @@
 {% include 'missions.html' %}
 <section class="sec"><h2>{{ t('Work it out','Resuelve el caso') }}</h2><p>{{ lesson.case.scenario }}</p><p><b>{{ lesson.case.task }}</b></p>
 <details><summary>{{ t('Compare your answer','Compara tu respuesta') }}</summary><p>{{ lesson.case.answer }}</p></details>
-<a href="{{ lesson.url }}playground/">{{ t('Test the settings','Prueba las opciones') }}</a></section>
+<a href="{{ lesson.url }}playground/#predict">{{ t('Test the settings','Prueba las opciones') }}</a></section>
 {{ body|safe }}
 {% elif page == 'labs' %}
 <h1>{{ title }}</h1><p>{{ description }}</p>
 <h2>{{ t('Try it in your browser','Prueba desde el navegador') }}</h2>
 <p>{{ t('See what a declined ticket closure looks like or check which image a tag selects. You can do both before installing any tools.', 'Observa qué pasa al rechazar el cierre de un ticket o revisa qué imagen selecciona una etiqueta. Puedes probar ambos casos sin instalar herramientas.') }}</p>
-<p class="linkrow">{% for item in lessons[8:] %}<a href="{{ item.url }}playground/">{{ item.case.title }}</a>{% endfor %}</p>
+<p class="linkrow"><a href="{{ lessons[8].url }}playground/#ticket-form">{{ t('Review a ticket closure','Revisa el cierre de un ticket') }}</a>
+<a href="{{ lessons[9].url }}playground/#lab-start">{{ t('Follow an image tag','Sigue una etiqueta de imagen') }}</a></p>
 <h2>{{ t('Run the code','Ejecuta el código') }}</h2>
+<p>{{ t('Start in the root of a Git checkout so the build can identify its commit. If you need a copy, run these commands once, then follow the instructions for your lab.', 'Empieza en la raíz del repositorio de Git para que la compilación pueda identificar el commit. Si necesitas una copia, ejecuta estos comandos una vez y sigue las instrucciones del laboratorio que elijas.') }}</p>
+<pre><code class="language-bash">git clone https://github.com/Kinvecta/ai-training.git
+cd ai-training</code></pre>
 <blockquote class="alert alert-warning">{{ warning|safe }}</blockquote>
 {% for item in lessons[8:] %}
 <section class="sec" id="{{ item.key }}"><h2>{{ item.short }}</h2>

@@ -37,7 +37,7 @@
   }
 
   // Keep controls outside pre so selection and copying preserve indentation.
-  for (const code of document.querySelectorAll(".page-lab article pre > code[class^=language-]")) {
+  for (const code of document.querySelectorAll(":is(.page-lab,.page-labs) article pre > code[class^=language-]")) {
     const pre = code.parentElement;
     const language = code.className.slice("language-".length);
     const toolbar = document.createElement("div");

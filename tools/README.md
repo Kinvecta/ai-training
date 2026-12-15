@@ -67,6 +67,7 @@ node tools/test_playgrounds.cjs
 node tools/test_scenes.cjs
 node tools/test_missions.cjs
 node tools/test_library.cjs
+node tools/test_navigation.cjs
 node tools/test_paths.cjs
 node tools/test_examples.cjs
 node tools/test_practice.cjs
@@ -111,6 +112,7 @@ node tools/test_playgrounds.cjs
 node tools/test_scenes.cjs
 node tools/test_missions.cjs
 node tools/test_library.cjs
+node tools/test_navigation.cjs
 node tools/test_paths.cjs
 node tools/test_examples.cjs
 node tools/test_practice.cjs

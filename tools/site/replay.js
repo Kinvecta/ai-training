@@ -193,7 +193,7 @@ for (const host of document.querySelectorAll("[data-replay]")) {
         ${button("back", "←", t("Back one step", "Retroceder un paso"))}
         <button class="play" data-action="play"></button>
         ${button("step", t("Step →", "Paso →"), t("Forward one step", "Avanzar un paso"))}
-        ${button("end", t("End", "Fin"), t("Skip to end", "Ir al final"))}
+        ${button("end", t("End", "Fin"), t("Skip to end", "Fin · Ir al final"))}
         ${button("reset", "↺", t("Reset settings", "Reiniciar ajustes"))}
         <select aria-label="${t("Playback speed", "Velocidad de reproducción")}"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
       </div>

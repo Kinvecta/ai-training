@@ -48,6 +48,7 @@
         route: Number.isInteger(item?.route) && item.route >= 1 && item.route <= 5 ? item.route : 0,
         view: Object.hasOwn(resources, item?.view) ? item.view : "lesson",
         clip: Number.isInteger(item?.clip) && item.clip > 0 ? item.clip : 0,
+        activity: typeof item?.activity === "string" ? item.activity : "",
       };
     } catch {
       /* Storage is optional. */
@@ -80,15 +81,43 @@
   const finish = document.querySelector("[data-finish]");
   if (finish) finish.onclick = () => track.querySelector("input").click();
   const checks = document.querySelectorAll("[data-complete]");
+  // Remember only a known activity ID. Answers and typed drafts stay on the page.
+  let activeLab = "";
+  let currentActivity = "";
+  document.addEventListener("kin-topic", event => {
+    if (!document.getElementById(event.detail)) return;
+    currentActivity = event.detail;
+    languageLinks();
+  });
   if (track) {
     track.hidden = false;
     const remember = () => {
       const clip = location.hash.match(/^#clip-(\d+)$/);
-      save({ ...load(), last: track.dataset.last, view: track.dataset.view, clip: clip ? +clip[1] : 0 });
+      const target = document.getElementById(location.hash.slice(1));
+      currentActivity = "";
+      activeLab = target?.matches(".course-lab") ? target.id : "";
+      save({ ...load(), last: track.dataset.last, view: track.dataset.view,
+        clip: clip ? +clip[1] : 0, activity: activeLab });
     };
     remember();
     window.addEventListener("hashchange", remember);
-    window.addEventListener("pageshow", e => { if (e.persisted) remember(); });
+    window.addEventListener("pageshow", e => {
+      if (!e.persisted) return;
+      if (activeLab) save({ ...load(), last: track.dataset.last,
+        view: track.dataset.view, clip: 0, activity: activeLab });
+      else remember();
+    });
+    function trackActivity(event) {
+      const lab = event.target.closest(".course-lab");
+      if (!lab || (lab.id === activeLab && !currentActivity)) return;
+      activeLab = lab.id;
+      currentActivity = "";
+      save({ ...load(), last: track.dataset.last, view: track.dataset.view,
+        activity: activeLab, clip: 0 });
+      languageLinks();
+    }
+    document.addEventListener("focusin", trackActivity);
+    document.addEventListener("click", trackActivity);
   }
 
   const sidebar = document.querySelector(".sidebar");
@@ -263,9 +292,12 @@
       const selected = entry.querySelector('[data-resource="' + resources[state.view] + '"]');
       const clip = state.view === "transcript" && state.clip
         ? entry.querySelectorAll(".chapter-hits a")[state.clip - 1] : null;
+      const lab = state.activity && [...entry.querySelectorAll(".activity-hits a")]
+        .find(link => link.hash === "#" + state.activity);
       const resumeHere = welcome ? welcome.querySelector("a") : resume;
       resumeHere.href = (clip || selected || last).href;
-      const detail = clip ? clip.querySelector("b").textContent
+      if (lab) resumeHere.hash = lab.hash;
+      const detail = lab ? lab.textContent : clip ? clip.querySelector("b").textContent
         : selected ? selected.textContent : t("Lesson","Lección");
       const id = entry.querySelector(".entry-meta span").textContent;
       resumeHere.textContent = t("Continue","Continuar") + " · " + id + " / " + detail + " →";
@@ -312,6 +344,7 @@
   function filter() {
     const query = norm(shelf.querySelector("input[type=search]").value);
     const mode = shelf.querySelector("select").value;
+    const focused = document.activeElement?.closest(".entry");
     let count = 0;
     for (const group of shelf.querySelectorAll(".collection")) {
       let visible = 0;
@@ -321,6 +354,14 @@
           mode === group.dataset.group ||
           (mode === "short" && Number(entry.dataset.min) < 10) ||
           (mode === "todo" && !entry.querySelector("input").checked);
+        const activities = entry.querySelector(".activity-hits");
+        let experimentFound = false;
+        for (const link of activities.querySelectorAll("a")) {
+          link.hidden = !allowed || !query ||
+            !matches(link.textContent + " " + link.dataset.terms, query);
+          if (!link.hidden) experimentFound = true;
+        }
+        activities.hidden = !experimentFound;
         const hits = entry.querySelector(".chapter-hits");
         const matching = [];
         for (const link of hits.children) {
@@ -349,7 +390,7 @@
           entry.querySelector("h3").textContent,
           entry.querySelector(".example-link").textContent,
         ].join(" ");
-        entry.hidden = !allowed || !(found || matches(body, query));
+        entry.hidden = !allowed || !(found || experimentFound || matches(body, query));
         if (!entry.hidden) visible++;
       }
       group.hidden = !visible;
@@ -359,6 +400,15 @@
       count +
       (count === 1 ? t(" session", " sesión") : t(" sessions", " sesiones"));
     shelf.querySelector(".no-match").hidden = count > 0;
+    // In the unfinished list the just-completed row disappears under the
+    // keyboard user. Continue with the next row, even across sections.
+    if (focused?.hidden) {
+      const entries = [...shelf.querySelectorAll(".entry")];
+      const pos = entries.indexOf(focused);
+      const next = entries.slice(pos + 1).find(e => !e.hidden)
+        || entries.slice(0, pos).reverse().find(e => !e.hidden);
+      (next?.querySelector("[data-complete]") || shelf.querySelector("select")).focus();
+    }
   }
   if (shelf) {
     for (const row of shelf.querySelectorAll(
@@ -399,9 +449,14 @@
   // These anchors refer to the same content in both editions.
   function languageLinks() {
     const hash = location.hash;
-    const shared = /^#(clip-\d+|route-[1-5]|decode|trials|review-score|control-lab|diagram|decisions|stages|finders|project|missions|task-[1-4]|worked|compare|predict|browse|run-[0-3])$/.test(hash);
+    const target = document.getElementById(hash.slice(1));
+    const shared = /^#(clip-\d+|route-[1-5]|stages|finders|project|missions|task-[1-4]|worked|apply|compare|predict|browse|run-[0-3]|desk)$/.test(hash);
+    let destination = target && (shared ||
+      target.matches(".reading-heading, #trace, #tasks, .film, .course-lab")) ? hash : "";
+    if (document.querySelector(".reading") && hash === t("#chapters", "#cap%C3%ADtulos"))
+      destination = t("#capítulos", "#chapters");
     for (const link of document.querySelectorAll(".topbar a[hreflang]"))
-      link.hash = (shared || document.getElementById(hash.slice(1))?.matches(".course-lab")) && document.getElementById(hash.slice(1)) ? hash : "";
+      link.hash = currentActivity || activeLab || destination;
   }
   languageLinks();
   window.addEventListener("hashchange", languageLinks);

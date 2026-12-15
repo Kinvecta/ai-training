@@ -24,7 +24,7 @@ const keys = (process.argv.slice(2).join("") || "2345678ab").toLowerCase();
         assert.equal(
           await p
             .locator(
-              '.experiment-index a[href*="sessions/' + k + '/playground/"]',
+              '.experiment-index .experiment-title[href*="sessions/' + k + '/playground/"]',
             )
             .count(),
           1,
@@ -135,13 +135,28 @@ const keys = (process.argv.slice(2).join("") || "2345678ab").toLowerCase();
             }
           }
           const movie = p.locator("#diagram");
+          const controls = () => movie.evaluate((box) => {
+            const origin = box.getBoundingClientRect();
+            return [...box.querySelectorAll("[data-chapter], [data-play]")].map((el) => {
+              const r = el.getBoundingClientRect();
+              return [Math.round(r.x - origin.x), Math.round(r.y - origin.y), Math.round(r.width)];
+            });
+          });
+          const initialControls = await controls();
+          const skip = movie.locator("[data-end]");
+          assert.ok(await skip.isVisible(), "Skip at 320px on " + url + part);
+          const firstTitle = await skip.getAttribute("title");
+          assert.equal(firstTitle, await skip.getAttribute("aria-label"));
           await movie.locator("[data-chapter]").last().click();
           assert.equal(await movie.getAttribute("data-variant"), "-1");
+          assert.deepEqual(await controls(), initialControls, "Moving playback controls on " + url + part);
           assert.equal(
             await movie.getAttribute("data-step"),
             await movie.getAttribute("data-fork"),
           );
           await movie.locator(".seq-switch button").first().click();
+          assert.notEqual(await skip.getAttribute("title"), firstTitle);
+          assert.equal(await skip.getAttribute("title"), await skip.getAttribute("aria-label"));
           await movie.locator("[data-chapter]").last().click();
           assert.equal(
             await movie.getAttribute("data-step"),
