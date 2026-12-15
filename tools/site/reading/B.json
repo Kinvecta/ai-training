@@ -1,0 +1,166 @@
+{
+  "nav": [
+    [
+      "identity",
+      "Image identity",
+      "Identidad"
+    ],
+    [
+      "dockerfile",
+      "Dockerfile",
+      "Dockerfile"
+    ],
+    [
+      "triage",
+      "Triage",
+      "Triaje"
+    ],
+    [
+      "pipeline",
+      "CI/CD",
+      "CI/CD"
+    ],
+    [
+      "network",
+      "Network",
+      "Red"
+    ]
+  ],
+  "worked": "identity",
+  "en": {
+    "title": "Two builds, one release · Which image reaches production?",
+    "steps": [
+      [
+        "Candidate A",
+        "Critical finding · stop",
+        "An image scan reports a critical flaw with an available fix, so the release stops before publication."
+      ],
+      [
+        "Candidate B",
+        "Patched base · scan passed",
+        "The team builds a new image on the patched base and repeats the tests and scan."
+      ],
+      [
+        "Registry",
+        "Digest R · signed",
+        "The team publishes B, confirms the registry copy matches the scanned image for this platform and signs its digest R."
+      ],
+      [
+        "Staging",
+        "Digest R · tests passed",
+        "Staging verifies the signature and runs the service tests on the image identified by R."
+      ],
+      [
+        "Production",
+        "Digest R · monitored",
+        "Production runs the tested digest without a rebuild and the team continues monitoring and rescanning it."
+      ]
+    ],
+    "question": "Does this change address the stated release risk?",
+    "items": [
+      [
+        "A base tag can move between builds. The team records the old digest in a comment but still builds from the tag alone.",
+        "Resolved",
+        "Still open",
+        1,
+        "A comment preserves a reference for people. Pin the actual base selection to the reviewed digest and plan updates."
+      ],
+      [
+        "The server runs as root by default. The team switches to a smaller image that also defaults to root.",
+        "Resolved",
+        "Still open",
+        1,
+        "A smaller image changes what ships. Set a non-root user explicitly and verify the effective user at launch."
+      ],
+      [
+        "A local .env file reached the first copy step. The team removes it from the build context and rebuilds from a clean source tree after revoking the exposed key.",
+        "Resolved",
+        "Still open",
+        0,
+        "This keeps that file out of the replacement build. Keep the original image out of use and confirm the new contents."
+      ],
+      [
+        "The scanner action follows a moving branch. A reviewer checks the exact commit and pins that full SHA in the workflow.",
+        "Resolved",
+        "Still open",
+        0,
+        "That branch can move without changing the selected action code. Review any additional downloads separately."
+      ],
+      [
+        "The image is published before scanning. The team moves the scan earlier but still converts any failed result to success.",
+        "Resolved",
+        "Still open",
+        1,
+        "The workflow can still publish a rejected image. Require a completed, passing scan before publication and test the failure path."
+      ]
+    ]
+  },
+  "es": {
+    "title": "Dos compilaciones, una entrega · ¿Qué imagen llega a producción?",
+    "steps": [
+      [
+        "Candidata A",
+        "Hallazgo crítico · bloqueo",
+        "El escaneo detecta una falla crítica con solución disponible y la entrega se detiene antes de publicar la imagen."
+      ],
+      [
+        "Candidata B",
+        "Base corregida · escaneo aprobado",
+        "El equipo construye una imagen con la base corregida y repite las pruebas y el escaneo."
+      ],
+      [
+        "Registro",
+        "Digest R · firmado",
+        "El equipo publica B, confirma que la copia del registro coincide con la imagen escaneada para esta plataforma y firma su digest R."
+      ],
+      [
+        "Preproducción",
+        "Digest R · pruebas aprobadas",
+        "En preproducción se verifica la firma y se prueba el servicio con la imagen que identifica R."
+      ],
+      [
+        "Producción",
+        "Digest R · en vigilancia",
+        "El equipo despliega la imagen probada sin reconstruirla y sigue monitoreándola y actualizando sus escaneos."
+      ]
+    ],
+    "question": "¿El cambio resuelve el riesgo descrito?",
+    "items": [
+      [
+        "La etiqueta de la base puede cambiar entre compilaciones. El equipo anota el digest anterior en un comentario, pero sigue usando solo la etiqueta para construir la imagen.",
+        "Resuelto",
+        "Sigue pendiente",
+        1,
+        "El comentario deja una referencia para el equipo. Fija la base mediante el digest revisado y programa las actualizaciones."
+      ],
+      [
+        "El servidor arranca como root de forma predeterminada. El equipo cambia a una imagen más pequeña que también arranca como root.",
+        "Resuelto",
+        "Sigue pendiente",
+        1,
+        "El tamaño de la imagen y los permisos son decisiones distintas. Define un usuario sin privilegios de administrador y comprueba con qué usuario inicia el servicio."
+      ],
+      [
+        "La primera copia incluyó un archivo .env local. El equipo lo excluye del contexto de construcción, revoca la llave expuesta y reconstruye la imagen desde una copia limpia del proyecto.",
+        "Resuelto",
+        "Sigue pendiente",
+        0,
+        "Así se excluye ese archivo de la nueva imagen. Mantén fuera de uso la imagen anterior y comprueba el contenido de la nueva."
+      ],
+      [
+        "La acción del escáner apunta a una rama que puede cambiar. Una persona revisa un commit específico y fija el SHA completo en el flujo.",
+        "Resuelto",
+        "Sigue pendiente",
+        0,
+        "La rama puede cambiar sin alterar el código de la acción seleccionada. Revisa por separado cualquier descarga adicional."
+      ],
+      [
+        "El equipo publicaba la imagen antes del escaneo. Ahora la escanea primero, pero sigue convirtiendo cualquier resultado fallido en éxito.",
+        "Resuelto",
+        "Sigue pendiente",
+        1,
+        "El proceso aún puede publicar una imagen rechazada. Exige un escaneo completo y aprobado antes de publicar y prueba qué ocurre cuando falla."
+      ]
+    ]
+  }
+}
