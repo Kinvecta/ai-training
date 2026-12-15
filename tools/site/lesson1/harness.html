@@ -1,11 +1,17 @@
 <figure class="harness-map">
   <figcaption>{{ t('Inside the harness','Dentro del arnés') }} <span>{{ t('One proposal review','Revisión de una propuesta') }}</span></figcaption>
+  <div class="hm-controls" hidden>
+    <label><input type="checkbox" checked>{{ t('Page 6 allowed','Acceso a la página 6') }}</label>
+    <button type="button"></button>
+    <output aria-live="polite"></output>
+  </div>
   <ol>
     <li><b>{{ t('Context','Contexto') }}</b>{{ t('The app adds a skill requiring a page citation for every score.','La aplicación agrega una skill que exige citar la página de cada puntaje.') }}</li>
     <li><b>{{ t('Model','Modelo') }}</b>{{ t('The model requests page 6 of proposal A.','El modelo solicita la página 6 de la propuesta A.') }}</li>
     <li><b>{{ t('Permission','Permiso') }}</b>{{ t('The app checks that this reviewer can read A.','La aplicación verifica si la persona tiene acceso de lectura a la propuesta A.') }}</li>
-    <li><b>{{ t('Tool','Herramienta') }}</b>{{ t('On approval, the lookup returns the page to the app.','Si tiene permiso, la herramienta devuelve la página a la aplicación.') }}</li>
+    <li><b>{{ t('Tool','Herramienta') }}</b><span>{{ t('On approval, the lookup returns the page to the app.','Si tiene permiso, la herramienta devuelve la página a la aplicación.') }}</span><span hidden>{{ t('Access denied. The lookup never ran.','Acceso denegado. La consulta no se ejecutó.') }}</span></li>
   </ol>
   <p><strong>{{ t('Back to the model','De vuelta al modelo') }}</strong> · {{ t('The app supplies the result. The model drafts a comparison citing page 6. The log records the lookup and its outcome.','La aplicación pasa el resultado al modelo, que redacta la comparación y cita la página 6. La consulta y su resultado quedan en la bitácora.') }}</p>
   <p><strong>{{ t('If access is denied','Si se deniega el acceso') }}</strong> · {{ t('The lookup stops. The reviewer still needs the source to verify the score.','La consulta se detiene. Quien revisa aún necesita la fuente para verificar el puntaje.') }}</p>
 </figure>
+<p class="reading-lab-link"><a href="{{ lesson.url }}playground/#control-lab">{{ t('Try the same model in six apps','Prueba el mismo modelo en seis aplicaciones') }} →</a></p>

@@ -181,3 +181,13 @@
   .sample-study {grid-template-columns:minmax(0,1fr)}
   .course-lead p {font-size:.93rem}
 }
+.film-chapters{display:flex;gap:4px;padding:0 14px 12px}
+.film .film-chapters button{flex:1;gap:6px;border:0;border-bottom:2px solid #3a556f;font-size:.8rem;font-weight:500;border-radius:4px 4px 0 0;background:transparent;padding:7px 4px}
+.film-chapters b{font-family:var(--mono);color:var(--steel)}
+.film .film-chapters [aria-current=step]{color:#ffdb69;border-color:var(--gold);background:#ffc40010}
+.film .film-chapters [aria-current=step] b{color:var(--gold)}
+@container(max-width:650px){
+ .film .film-chapters button{min-height:36px}
+ .film .film-chapters button:not([aria-current]) span{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%)}
+ .film .film-chapters button[aria-current]{flex:4}
+}

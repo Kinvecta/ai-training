@@ -1,0 +1,62 @@
+<div class="s1r-lab">
+  <div class="s1r-settings" data-s1r-ui hidden>
+    <label><input type="checkbox" data-s1r-access autocomplete="off">{{ t('Reviewer has read access', 'Permiso de lectura') }}</label>
+    <label><input type="checkbox" data-s1r-skill checked autocomplete="off">{{ t('Skill requires a citation', 'La skill exige una cita') }}</label>
+    <button type="button" data-s1r-reset>{{ t('Reset', 'Reiniciar') }}</button>
+  </div>
+  <div class="s1r-bench">
+    <div class="s1r-source">
+      <div class="s1r-page">
+        <div class="s1r-mast">
+          <svg width="15" height="17" viewBox="0 0 15 17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4">
+            <path d="M1 1H10L14 5V16H1ZM9 1V6H14M4 9H11M4 12H9"/>
+          </svg>
+          {{ t('Proposal A', 'Propuesta A') }}<span>p. 6</span>
+        </div>
+        <div class="s1r-original">
+          <div>{{ t('Vendor A · Current quarter', 'Proveedor A · Trimestre actual') }}</div>
+          <div class="s1r-row">
+            <span>{{ t('Final score', 'Puntaje final') }}</span>
+            <b data-s1r-original>8.6</b> / 10
+          </div>
+        </div>
+        <div class="s1r-mask" hidden>
+          <svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M5 9V6a5 5 0 0 1 10 0V9M10 13V17"/><rect x="2" y="9" width="16" height="12" rx="3"/>
+          </svg>
+          <span></span>
+        </div>
+      </div>
+      <button type="button" data-s1r-read data-s1r-ui hidden>{{ t('Request page 6', 'Solicitar página 6') }}</button>
+    </div>
+    <div class="s1r-compare">
+      <div class="s1r-math">
+        <span><small data-s1r-label>{{ t('Vision model', 'Visión') }}</small><b data-s1r-current>6.8</b></span>
+        <b>−</b>
+        <span><small>{{ t('Last quarter', 'Trim. anterior') }}</small><b data-s1r-prior>7.4</b></span>
+        <b>=</b>
+        <span><small>{{ t('Change', 'Cambio') }}</small><b data-s1r-change>−0.6</b></span>
+      </div>
+      <div class="s1r-plot" aria-hidden="true">
+        <div class="s1r-axis"><i></i></div>
+        <div class="s1r-scale"><span>−1.5</span><span>0</span><span>+1.5</span></div>
+      </div>
+      <div class="s1r-cite" data-s1r-ui hidden></div>
+      <form class="s1r-entry" data-s1r-ui autocomplete="off" hidden>
+        <label>{{ t('Original score', 'Puntaje original') }}
+          <input type="text" inputmode="decimal" data-s1r-score placeholder="—" maxlength="8" disabled>
+        </label>
+        <button type="submit" data-s1r-apply disabled>{{ t('Verify', 'Verificar') }}</button>
+      </form>
+    </div>
+  </div>
+  <label class="s1r-source-test" hidden>
+    {{ t('Problem 3 · Where did the 7.4 come from?', 'Ejercicio 3 · ¿De dónde salió el 7.4?') }}
+    <select data-s1r-vendor autocomplete="off">
+      <option value="A">{{ t('Vendor A · Last quarter', 'Proveedor A · Trimestre anterior') }}</option>
+      <option value="B">{{ t('Vendor B · Last quarter', 'Proveedor B · Trimestre anterior') }}</option>
+    </select>
+  </label>
+  <div class="s1r-note" role="status" aria-atomic="true">{{ t('The scan shows 8.6. The vision model reversed two digits. Replacing its reading gives 8.6 − 7.4 = +1.2. The citation skill asks for the source. Only the harness can authorize a lookup.', 'El original indica 8.6. El modelo de visión invirtió dos dígitos. Al corregir la lectura, 8.6 − 7.4 = +1.2. La skill pide citar la fuente. El arnés decide si autoriza la consulta.') }}</div>
+  <noscript>{{ t('If the 7.4 belongs to another vendor, the change is unknown. Check the vendor and quarter on both pages.', 'Si el 7.4 corresponde a otro proveedor, se desconoce el cambio. Verifica el proveedor y el trimestre de ambas páginas.') }}</noscript>
+</div>

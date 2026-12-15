@@ -399,7 +399,7 @@
   // These anchors refer to the same content in both editions.
   function languageLinks() {
     const hash = location.hash;
-    const shared = /^#(clip-\d+|route-[1-5]|diagram|decisions|stages|finders|project|missions|task-[1-4]|worked|compare|predict|browse|run-[0-3])$/.test(hash);
+    const shared = /^#(clip-\d+|route-[1-5]|decode|trials|review-score|control-lab|diagram|decisions|stages|finders|project|missions|task-[1-4]|worked|compare|predict|browse|run-[0-3])$/.test(hash);
     for (const link of document.querySelectorAll(".topbar a[hreflang]"))
       link.hash = shared && document.getElementById(hash.slice(1)) ? hash : "";
   }

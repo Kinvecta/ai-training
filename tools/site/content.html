@@ -53,7 +53,7 @@
 {% include 'reading/lesson.html' %}
 {% elif page == 'interactive' %}
 <h1>{{ title }}</h1><p>{{ description }}</p>
-<p class="linkrow"><a href="#desk">{{ t('Jump to the support desk experiments','Ir a los experimentos de la mesa de ayuda') }} ↓</a></p>
+<p class="linkrow">{% if lessons[0].has_lab %}<a class="primary" href="{{ lessons[0].url }}playground/">{{ t('Session 1 · From tokens to actions','Sesión 1 · De los tokens a las acciones') }} →</a>{% endif %}<a href="#desk">{{ t('Jump to the support desk experiments','Ir a los experimentos de la mesa de ayuda') }} ↓</a></p>
 <div class="screenings">
 {% for item in lessons %}
   {% with lesson=item, poster=true %}{% include 'films/' ~ item.key ~ '.html' %}{% endwith %}
@@ -66,12 +66,17 @@
 <div class="game-head"><span>{{ item.label }}</span><h2><a href="{{ item.url }}playground/">{{ item.case.title }}</a></h2></div>
 {{ diagram(item, 'gallery') }}
 <p>{{ item.case.question }}</p>
-<div class="gallery-links"><a class="enter" href="{{ item.url }}playground/">{{ t('Test these settings','Probar estas opciones') }} <span aria-hidden="true">→</span></a>
+<div class="gallery-links"><a class="enter" href="{{ item.url }}playground/{% if item.has_lab %}#predict{% endif %}">{{ t('Test these settings','Probar estas opciones') }} <span aria-hidden="true">→</span></a>
 <a href="{{ item.url }}playground/#diagram">{{ t('Explore diagram','Explorar diagrama') }}</a></div>
 </li>{% endfor %}</ul>
 {% elif page == 'playground' %}
+{% if lesson.has_lab %}
+{% include 'labs/' ~ lesson.key ~ '.html' %}
+<h2>{{ t("Apply it to a new case","Aplica lo aprendido a otro caso") }}</h2>
+{% else %}
 <h1><em>{{ lesson.label }}</em> · {{ lesson.nav }}</h1>
 <p>{{ t('Run the experiment, compare the two outcomes and test your inference under a new assumption.', 'Compara los dos resultados del experimento y comprueba tu razonamiento al cambiar un supuesto.') }}</p>
+{% endif %}
 <p class="linkrow"><a href="#diagram">{{ t('Experiment','Experimento') }}</a>
 {% if lesson.key=="1" %}<a href="#decisions">{{ t("Decision policy","Política de decisión") }}</a>{% endif %}
 {% if lesson.key in ['2','4','8'] %}<a href="#compare">{{ t('Compare scores','Compara resultados') if lesson.key == '2' else t('Test the token limit','Prueba el límite de tokens') if lesson.key == '4' else t('Compare review times','Compara tiempos de revisión') }}</a>{% endif %}

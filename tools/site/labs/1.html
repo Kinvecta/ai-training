@@ -1,0 +1,91 @@
+{% from 'labs/shell.html' import block, jumping, cue with context %}
+{% from 'lesson1/distributions.html' import prefix,picks,rows with context %}
+<div class="lab-page">
+<h1><em>{{ lesson.label }}</em> · {{ t('From tokens to actions','De los tokens a las acciones') }}</h1>
+{{ jumping([('decode',t('Predict','Predecir')),('trials',t('Sample','Muestrear')),('review-score',t('Verify','Verificar')),('control-lab',t('Compare apps','Comparar apps'))]) }}
+{% call block('decode',4,t('What comes after “' ~ prefix ~ '…”?', '¿Qué sigue después de «' ~ prefix ~ '…»?'),
+ t('A token is a piece of text. Here each choice adds one word to the input. Compare taking the highest probability with drawing at random. Watch what happens to the scores after the first pick.',
+ 'Un token es un fragmento de texto. Aquí cada elección agrega una palabra a la entrada. Compara elegir la opción más probable con un sorteo. Observa cómo cambian las probabilidades tras elegir.')) %}
+<div class="decode-grid" data-decode data-rows="{{ rows|tojson|forceescape }}">
+  <div class="decoder">
+    <div class="dc-tools" hidden>
+      <div class="lab-toggle" role="group" aria-label="{{ t('Decoding rule','Regla de selección') }}">
+        <button aria-pressed="true" data-rule="greedy">{{ t('Greedy','Voraz') }}</button>
+        <button aria-pressed="false" data-rule="sample">{{ t('Sample','Muestreo') }}</button>
+        <button aria-pressed="false" data-rule="manual">{{ t('Set draw','Fijar número') }}</button>
+      </div>
+      <span class="dc-count"></span>
+    </div>
+    <div class="dc-context" aria-label="{{ t('Current context','Contexto actual') }}">
+      {% for token in prefix.split() %}<span>{{ token }}</span>{% endfor %}<b hidden></b><b hidden></b>
+    </div>
+    <div class="dc-history" hidden></div>
+    <div class="dc-model"><i></i>{{ t('Model','Modelo') }} <span>· {{ t('fixed weights','pesos fijos') }}</span><i></i></div>
+    <div class="dc-bars">
+    {% for name,n in rows[0]+[(t('Others','Resto'),100-rows[0]|sum(attribute=1))] %}
+      <div class="dc-row"><span>{{ name }}</span><div><i style="width:{{ n }}%"></i></div><b>{{ n }}%</b></div>
+    {% endfor %}</div>
+    <div hidden class="dc-sample">
+      <div class="dc-strip">{% for i in range(4) %}<i></i>{% endfor %}<b></b></div>
+      <span></span>
+      <input data-draw type="range" min="1" max="100" aria-label="{{ t('Choose a draw from 1 to 100','Elige un número del 1 al 100') }}" hidden>
+    </div>
+    <div class="dc-buttons" hidden>
+      <button class="lab-go" data-pick></button>
+      <button data-auto>{{ t('Play both steps','Reproducir ambos pasos') }}</button>
+      <button data-clear>{{ t('Reset','Reiniciar') }}</button>
+    </div>
+    <div class="dc-status" role="status" aria-live="polite">{{ t('Greedy selection picks Friday (62%). Given Friday, morning ranks first (44%).','La selección voraz elige viernes (62 %). Después de viernes, temprano encabeza la lista (44 %).') }}</div>
+  </div>
+  <aside class="dc-mission">
+    <b>{{ t('Check the prediction','Comprueba la predicción') }}</b>
+    <p>{{ t('The model assigns 62% to Friday. Which event does that describe?', 'El modelo asigna 62 % a viernes. ¿A qué evento se refiere?') }}</p>
+    <div class="dc-options" hidden>
+    {% for label in t(['The report is due Friday','A random draw picks Friday','A greedy run picks Friday'],['El plazo vence el viernes','Un sorteo elige viernes','La regla voraz elige viernes']) %}
+      <button aria-pressed="false">{{ label }}</button>
+    {% endfor %}
+    </div>
+    <noscript>{{ t('62% is the probability of sampling Friday. Greedy selection chooses it every time for these scores.', 'El 62 % es la probabilidad de obtener viernes al muestrear. La selección voraz siempre lo elige con estos valores.') }}</noscript>
+    <div class="dc-answer" role="status"></div>
+    <details><summary>{{ t('Check the calendar','Consulta el calendario') }}</summary>
+    {{ t('Project plan v3 says Thursday at noon. This example never gave the model that document. Verifying the date requires another source.','El plan v3 indica el jueves al mediodía. El modelo nunca recibió ese documento. Verificar la fecha requiere otra fuente.') }}</details>
+  </aside>
+</div>
+<small class="lab-note">{{ t('Illustrative probabilities from the recording. “Others” groups the unlisted tokens. Only the Friday branch has a second distribution in this example.','Probabilidades ilustrativas del video. «Resto» agrupa los tokens omitidos. Solo la ruta de viernes tiene una segunda distribución en este ejemplo.') }}</small>
+{% endcall %}
+{% call block('trials',4,t('How often will both tokens appear?', '¿Con qué frecuencia saldrán ambos tokens?'),
+ t('Try problem 1 from the worksheet. Out of 2,500 independent samples, how many would start with “Friday morning”? Set your estimate before running the experiment.',
+ 'Prueba el primer ejercicio de la hoja. En 2,500 muestras independientes, ¿cuántas empezarían con «viernes temprano»? Haz una estimación antes de simular.')) %}
+<div class="lab-sample">
+ <div class="trial-live" hidden>
+  <label>{{ t('Your estimate','Tu estimación') }} <input type="range" min="0" max="2500" value="1250"><output>1,250</output></label>
+  <div class="trial-bars">
+   {% for name in t(['All starts','Friday','Friday morning'],['Intentos','viernes','viernes temprano']) %}
+   <div><span>{{ name }}</span><div><i></i><b></b></div><strong>0</strong></div>
+   {% endfor %}
+  </div>
+  <div class="trial-legend"><span>{{ t('Observed count','Frecuencia observada') }}</span><span>{{ t('Your estimate','Tu estimación') }}</span><span hidden>{{ t('Expected count','Valor esperado') }}</span></div>
+  <div class="dc-buttons">
+  <button class="lab-go" data-sim>{{ t('Sample 2,500','Simular 2,500') }}</button>
+  <button data-step>{{ t('Add 100','Sumar 100') }}</button>
+  <button data-reset>{{ t('Reset','Reiniciar') }}</button>
+  </div>
+  <div role="status" class="trial-feedback"></div>
+ </div>
+ <details class="trial-work"><summary>{{ t('Work out the expectation', 'Calcula el valor esperado') }}</summary>
+  <strong>2,500 × 0.62 × 0.44 = 682</strong>
+  <p>{{ t('The pair has a 27.28% chance on each run. Expect 1,550 Friday starts. Of those, 44% continue with morning on average. The second probability already depends on Friday. Greedy selection would produce the pair all 2,500 times for these fixed scores.', 'La probabilidad del par es de 27.28 % en cada intento. Se esperan 1,550 casos con viernes. De ellos, el 44 % continúa con temprano en promedio. La segunda probabilidad ya depende de viernes. Con estos valores fijos, la selección voraz daría el par las 2,500 veces.') }}</p>
+ </details>
+</div>
+<p class="lab-next">{{ cue(5) }} <a href="{{ lesson.url }}#training">{{ t('Problem 2 · Test whether a new chat receives a saved preference','Ejercicio 2 · Comprueba si un chat nuevo recibe la preferencia guardada') }} →</a></p>
+{% endcall %}
+{% call block('review-score',7,t('Can you trust the score change?', '¿Es confiable el cambio de puntaje?'),
+ t('A vision model extracted 6.8 from a proposal. A skill asks for a citation. Test whether the app can retrieve the page and use it to check the comparison.', 'Un modelo de visión extrajo 6.8 de una propuesta. Una skill pide una cita. Comprueba si la aplicación puede recuperar la página y úsala para verificar la comparación.')) %}
+{% include 'labs/1-review.html' %}
+{% endcall %}
+{% call block('control-lab',10,t('Who chooses the next step?', '¿Quién elige el siguiente paso?'),
+ t('Ask the same model to summarize the most recently modified project file. Change the app and its permissions. Which decisions can it make on its own?', 'Pide al mismo modelo que resuma el archivo del proyecto con la modificación más reciente. Cambia la aplicación y los permisos. ¿Qué decisiones puede tomar por su cuenta?')) %}
+{% include 'labs/1-control.html' %}
+<p class="lab-next">{{ cue(14) }} {{ t('Chat, workflow or agent?', '¿Chat, flujo o agente?') }} · <a href="{{ lesson.url }}#exercise">{{ t('Classify the ten tasks from the video','Clasifica las diez tareas del video') }}</a> · <a href="{{ lesson.url }}#api">{{ t('Compare three API routes','Compara tres opciones de API') }}</a></p>
+{% endcall %}
+</div>

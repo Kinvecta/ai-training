@@ -1,0 +1,68 @@
+<div class="s1c-lab">
+  <div class="s1c-settings" hidden>
+    <label>{{ t('Example setup', 'Ejemplo de arnés') }}
+      <select class="s1c-preset" autocomplete="off">
+        <option value="chat" data-mode="chat" data-access="one">{{ t('Chat assistant', 'Asistente de chat') }}</option>
+        <option value="built-in" data-mode="chat" data-access="all">{{ t('Document assistant', 'Asistente en un editor') }}</option>
+        <option value="gateway" data-mode="flow" data-access="index">{{ t('Internal platform', 'Plataforma interna') }}</option>
+        <option value="coding" data-mode="agent" data-access="all">{{ t('Coding agent', 'Agente de programación') }}</option>
+        <option value="hosted" data-mode="agent" data-access="index">{{ t('Self-hosted agent', 'Agente en servidor propio') }}</option>
+        <option value="script" data-mode="flow" data-access="all" data-ask selected>{{ t('Custom script', 'Script propio') }}</option>
+        <option value="custom" disabled>{{ t('Custom settings', 'Ajustes manuales') }}</option>
+      </select>
+    </label>
+    <label>{{ t('File access', 'Acceso a archivos') }}
+      <select class="s1c-access" autocomplete="off">
+        <option value="one">{{ t('Final.md only', 'Solo Final.md') }}</option>
+        <option value="index">{{ t('Names and times', 'Nombres y horas') }}</option>
+        <option value="all" selected>{{ t('List and read files', 'Listar y leer archivos') }}</option>
+      </select>
+    </label>
+    <label class="s1c-ask"><input type="checkbox" checked autocomplete="off">{{ t('Ask before reading', 'Autorizar cada lectura') }}</label>
+  </div>
+  <div class="s1c-folder">
+    <div class="s1c-title">
+      <svg width="19" height="16" viewBox="0 0 19 16" aria-hidden="true"><path d="M1 3Q1 1 3 1H7L9 4H16Q18 4 18 6V13Q18 15 16 15H3Q1 15 1 13Z M1 6H18" stroke="currentColor" fill="none" stroke-width="1.5"/></svg>
+      {{ t('Project', 'Proyecto') }}
+      <span>{{ t('Modified today', 'Modificados hoy') }}</span>
+    </div>
+    <div class="s1c-files">
+      {% for name, tm, summary in [
+        ('Final.md', '09:14', t('The field test is planned for May 6.', 'La prueba de campo se planea para el 6 de mayo.')),
+        (t('Notes.md', 'Notas.md'), '11:26', t('The field test moved to May 9.', 'La prueba de campo se pasó al 9 de mayo.')),
+        ('Plan.md', '10:30', t('Two teams will run the field test.', 'Dos equipos harán la prueba de campo.'))
+      ] %}
+      <button type="button" disabled data-summary="{{ summary }}">
+        <svg width="18" height="22" viewBox="0 0 18 22" aria-hidden="true"><path d="M2 1H11L16 6V21H2Z M11 1V6H16 M5 11H13M5 15H11" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-width="1.4"/></svg>
+        <b>{{ name }}</b><time>{{ tm }}</time>
+      </button>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="s1c-paths" role="group" aria-label="{{ t('Compare who chooses the next step', 'Compara quién elige el siguiente paso') }}">
+    {% for mode, name, driver, action, result in [
+      ('chat', 'Chat', t('You choose', 'Tú eliges'), t('Which file?', '¿Qué archivo?'), t('Your turn', 'Tu turno')),
+      ('flow', t('Workflow', 'Flujo'), t('Fixed rule', 'Regla fija'), t('Latest time', 'Última hora'), t('Request Notes.md', 'Solicitar Notas.md')),
+      ('agent', t('Agent', 'Agente'), t('Model chooses', 'El modelo elige'), t('Compare dates', 'Comparar fechas'), t('Request Notes.md', 'Solicitar Notas.md'))
+    ] %}
+    <button type="button" class="s1c-path" disabled data-mode="{{ mode }}">
+      <span class="s1c-name"><i aria-hidden="true"></i>{{ name }}</span>
+      <span class="s1c-driver">{{ driver }}</span>
+      <span class="s1c-action">{{ action }}</span>
+      <span class="s1c-result">{{ result }}</span>
+      <i class="s1c-progress" aria-hidden="true"></i>
+    </button>
+    {% endfor %}
+  </div>
+  <div class="s1c-outcome" hidden>
+    <div role="status" aria-live="polite" aria-atomic="true" tabindex="-1"><strong></strong> <span></span></div>
+    <div class="s1c-buttons">
+      <button type="button" class="s1c-allow">{{ t('Approve', 'Aprobar') }}</button>
+      <button type="button" class="s1c-decline">{{ t('Decline', 'Rechazar') }}</button>
+      <button type="button" class="s1c-retry">{{ t('Try again', 'Repetir') }}</button>
+    </div>
+  </div>
+  <noscript>
+    <p>{{ t('Notes.md has the latest time, 11:26. In chat, you select it. The script always selects the largest timestamp. Here the agent compares times and asks to read the file. If access covers only names and times, each can identify the file but needs its contents to summarize it. With read access and mandatory review, a person must approve the read first.', 'Notas.md tiene la hora más reciente, las 11:26. En un chat, tú eliges el archivo. El script siempre elige la hora más reciente. Aquí el agente compara las horas y pide leer el archivo. Si el acceso solo incluye nombres y horas, se puede identificar el archivo, pero hace falta su contenido para resumirlo. Con permiso de lectura y revisión obligatoria, una persona debe aprobar la lectura primero.') }}</p>
+  </noscript>
+</div>

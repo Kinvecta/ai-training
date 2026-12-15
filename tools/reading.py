@@ -48,7 +48,7 @@ def illustrate(html, lesson, env, t, es):
     key = lesson["key"]
     first = key == "1"
     figures = (
-        {"tokens", "proposals", "harness", "diagram", "decisions", "tasks"}
+        {"tokens", "memory", "proposals", "harness", "diagram", "decisions", "tasks"}
         if first
         else {"trace", "diagram", "tasks"}
     )

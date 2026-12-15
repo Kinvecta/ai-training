@@ -119,6 +119,7 @@
     const media = one(".seq-field"),
       notes = all("[data-note]"),
       buttons = all(".seq-switch button");
+    const chapters = all("[data-chapter]");
     const max = notes.length - 1,
       fork = Number(box.dataset.fork);
     const seek = one(".film-seek input"),
@@ -165,6 +166,7 @@
               : ["▶", t("Resume", "Seguir")];
       play.textContent = icon + " " + label;
       play.setAttribute("aria-label", label);
+      if (chapters.length) one("[data-end]").setAttribute("aria-label", route===-1 ? t("Skip to the decision","Ir a la decisión") : t("Show result","Ver resultado"));
       one("[data-prev]").disabled = time <= 0;
       one("[data-next]").disabled = one("[data-end]").disabled = time === max;
       if (
@@ -208,6 +210,10 @@
         );
       }
       box.dataset.step = String(stage);
+      chapters.forEach((button, i) => {
+        if (i === stage) button.setAttribute("aria-current", "step");
+        else button.removeAttribute("aria-current");
+      });
       const current = notes[stage];
       for (const note of notes) note.hidden = note !== current;
       Array.from(current.querySelectorAll("span")).forEach(
@@ -230,6 +236,13 @@
       stop();
       hold = 0;
       time = Math.max(0, Math.min(max, n));
+      if (time > fork && route === -1 && chapters.length) {
+        time = fork;
+        draw();
+        controls();
+        choose();
+        return;
+      }
       if (time > fork && route === -1) select(0);
       draw();
       controls();
@@ -291,6 +304,7 @@
           if (run) start();
         }),
     );
+    chapters.forEach((b, i) => (b.onclick = () => jump(i)));
     one("[data-prev]").onclick = () => jump(Math.ceil(time) - 1);
     one("[data-next]").onclick = () =>
       waiting() ? choose() : jump(Math.floor(time) + 1);

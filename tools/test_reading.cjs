@@ -119,6 +119,15 @@ const topicOrder = [
       for (const film of await page.locator(".film").all()) {
         assert.ok(await film.locator(".seq-field").isVisible());
         await film.locator("[data-end]").click();
+        // A chapter jump must never silently decide for the learner.
+        assert.equal(
+          await film.getAttribute("data-step"),
+          await film.getAttribute("data-fork"),
+        );
+        assert.equal(await film.getAttribute("data-variant"), "-1");
+        await film.locator(".seq-switch button").last().click();
+        await film.locator("[data-end]").click();
+        assert.equal(await film.getAttribute("data-variant"), "1");
         assert.equal(await film.getAttribute("data-step"), "4");
         await film.locator("[data-zoom]").click();
         await film.locator("dialog[open]").waitFor();

@@ -47,6 +47,10 @@ Los **pesos** son los parámetros numéricos que el modelo aprende durante el en
 2. **Posentrenamiento.** Con más ejemplos y retroalimentación, el modelo aprende a seguir instrucciones, solicitar el uso de herramientas y rechazar ciertas peticiones.
 3. **Despliegue.** La aplicación ejecuta el modelo entrenado con datos nuevos. Este cálculo se llama **inferencia**. En una conversación habitual, el contexto cambia y los pesos permanecen fijos.
 
+<!-- figure memory -->
+
+[Prueba una preferencia guardada](https://kinvecta.github.io/ai-training/es/sessions/1/#training)
+
 ### Seis afirmaciones que puedes comprobar
 
 <!-- chapter 6 beliefs -->

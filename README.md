@@ -143,7 +143,7 @@ A support ticket reports that a VPN disconnects every 30 minutes. Compare the dr
 
 | Lesson | Interactive playground | Printable PDFs |
 |---|---|---|
-| [1](https://kinvecta.github.io/ai-training/sessions/1/) | [Who chooses the next step?](https://kinvecta.github.io/ai-training/sessions/1/playground/) | [Summary](https://kinvecta.github.io/ai-training/sessions/1/summary.pdf) · [Worksheet](https://kinvecta.github.io/ai-training/sessions/1/worksheet.pdf) |
+| [1](https://kinvecta.github.io/ai-training/sessions/1/) | [From tokens to actions](https://kinvecta.github.io/ai-training/sessions/1/playground/) | [Summary](https://kinvecta.github.io/ai-training/sessions/1/summary.pdf) · [Worksheet](https://kinvecta.github.io/ai-training/sessions/1/worksheet.pdf) |
 | [2](https://kinvecta.github.io/ai-training/sessions/2/) | [Can the team switch models?](https://kinvecta.github.io/ai-training/sessions/2/playground/) | [Summary](https://kinvecta.github.io/ai-training/sessions/2/summary.pdf) · [Worksheet](https://kinvecta.github.io/ai-training/sessions/2/worksheet.pdf) |
 | [3](https://kinvecta.github.io/ai-training/sessions/3/) | [Catch a confident mistake](https://kinvecta.github.io/ai-training/sessions/3/playground/) | [Summary](https://kinvecta.github.io/ai-training/sessions/3/summary.pdf) · [Worksheet](https://kinvecta.github.io/ai-training/sessions/3/worksheet.pdf) |
 | [4](https://kinvecta.github.io/ai-training/sessions/4/) | [Make room for an answer](https://kinvecta.github.io/ai-training/sessions/4/playground/) | [Summary](https://kinvecta.github.io/ai-training/sessions/4/summary.pdf) · [Worksheet](https://kinvecta.github.io/ai-training/sessions/4/worksheet.pdf) |
@@ -288,8 +288,8 @@ Watch the sessions in order in the [YouTube playlist](https://www.youtube.com/pl
 <td width="60%" valign="top">
 <b><a href="https://youtu.be/b2TARTHX9MI">Session 1 · What an LLM is, and the types of harnesses</a></b><br>
 <sub><b>Length:</b> 11:12 · <b>For:</b> Everyone · <a href="Session%201%20-%20What%20an%20LLM%20Is/">Materials&nbsp;→</a></sub>
-<p>Look at the decisions the software delegates. A model can write every word in a reply while a fixed workflow still controls delivery.</p>
-<p><a href="https://kinvecta.github.io/ai-training/sessions/1/playground/">Who chooses the next step?</a> · <a href="https://kinvecta.github.io/ai-training/sessions/1/practice/">Worksheet and answer key</a></p>
+<p>Predict the next two tokens, simulate 2,500 starts and check a proposal against its source. Then compare six apps that use the same model.</p>
+<p><a href="https://kinvecta.github.io/ai-training/sessions/1/playground/">From tokens to actions</a> · <a href="https://kinvecta.github.io/ai-training/sessions/1/practice/">Worksheet and answer key</a></p>
 </td>
 </tr>
 <tr>

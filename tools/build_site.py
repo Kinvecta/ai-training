@@ -373,6 +373,7 @@ def build_language(es, courses, routes, labs, base, site):
     for item in lessons:
         key = item["key"]
         item.update(reading_data(item, THEME, es))
+        item["has_lab"] = (THEME / f"labs/{key}.html").exists()
         item["analysis"] = {}
         for anchor, suffix in [("diagram", "")] + ([("decisions", "b")] if key == "1" else []):
             task = json.loads(read(THEME / f"analysis/{key}{suffix}.json"))
@@ -457,11 +458,17 @@ def build_language(es, courses, routes, labs, base, site):
         studio = interactive or page in ("home", "interactive")
 
         def reading_assets(extension):
+            if page == "playground" and lesson["has_lab"]:
+                key = lesson["key"]
+                names = [key] + (["1-review", "1-control"] if key == "1" else [])
+                if extension == "css":
+                    names.insert(0, "lab")
+                return "".join("\n" + read(THEME / f"labs/{name}.{extension}") for name in names)
             if page != "lesson":
                 return ""
             files = ["reading/lesson", "reading/tasks"]
             if lesson["key"] == "1":
-                files += ["lesson1/tokens", "lesson1/proposals"]
+                files += ["lesson1/tokens", "lesson1/proposals", "lesson1/inside"]
             else:
                 files.append("reading/trace")
             return "".join(
@@ -641,8 +648,8 @@ def build_language(es, courses, routes, labs, base, site):
             render(
                 path + mode + "/",
                 mode,
-                label + " · " + item["case"]["title"],
-                item["case"]["plain"],
+                label + " · " + (item["title"] if mode == "playground" and item["has_lab"] else item["case"]["title"]),
+                item["intro"] if mode == "playground" and item["has_lab"] else item["case"]["plain"],
                 THEME / "cases.json",
                 index=index,
             )

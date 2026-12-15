@@ -1,0 +1,138 @@
+.lab-page {
+  container-type: inline-size;
+  font-size: 1rem;
+  line-height: 1.52;
+}
+.lab-page h1 {
+  font-size: clamp(1.55rem, 4.7cqw, 2.06rem);
+  margin: 14px 0 16px;
+}
+.lab-nav {
+  display: flex;
+  gap: 6px 17px;
+  flex-wrap: wrap;
+  padding-bottom: 11px;
+  border-bottom: 1px solid var(--line);
+}
+.lab-nav a,
+.lab-cue {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.875rem;
+  gap: 6px;
+  text-decoration: none;
+  min-height: 32px;
+  font-weight: 600;
+}
+.lab-nav b {
+  color: var(--gold);
+  font: 700 0.88rem var(--mono);
+}
+.lab-nav a:hover,
+.lab-cue:hover {
+  color: var(--gold);
+  text-decoration: underline;
+}
+.course-lab {
+  padding: 23px 0 27px;
+  border-bottom: 1px solid var(--line);
+}
+.course-lab header {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.course-lab h2 {
+  margin: 0;
+  font-size: clamp(1.12rem, 3.5cqw, 1.36rem);
+}
+.course-lab > p {
+  margin: 6px 0 14px;
+  max-width: 80ch;
+  color: #d5e1ee;
+}
+.lab-cue {
+  font: 600 0.86rem var(--mono);
+  flex: none;
+  white-space: nowrap;
+}
+.lab-page [hidden] {
+  display: none !important;
+}
+.lab-note {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  margin-top: 10px;
+}
+.lab-next {
+  font-size: 0.92rem;
+  padding-top: 10px;
+}
+.lab-page button,
+.lab-page select {
+  font: 600 0.89rem/1.3 var(--sans);
+  color: var(--head);
+  background: #142e4a;
+  border: 1px solid #35506e;
+  border-radius: 8px;
+  min-height: 39px;
+  cursor: pointer;
+  padding: 8px 12px;
+}
+.lab-page button:disabled {
+  cursor: default;
+  opacity: 0.54;
+}
+.lab-page button.lab-go,
+.lab-toggle button[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--gold);
+  border-color: var(--gold);
+  font-weight: 750;
+}
+.lab-page button:hover:not(:disabled) {
+  border-color: var(--gold);
+  filter: brightness(1.12);
+}
+.lab-toggle {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  border-radius: 10px;
+  background: #061221;
+  padding: 3px;
+}
+.lab-toggle button {
+  background: transparent;
+  min-height: 32px;
+  border: 0;
+  color: var(--muted);
+  padding: 6px 12px;
+}
+@container (max-width:500px) {
+  .lab-nav {
+    gap: 2px 13px;
+  }
+  .lab-nav a {
+    font-size: 0.83rem;
+    min-height: 36px;
+  }
+  .course-lab > p {
+    font-size: 0.94rem;
+  }
+  .course-lab {
+    padding: 17px 0;
+  }
+  .course-lab header {
+    align-items: flex-start;
+  }
+  .lab-cue {
+    min-height: 24px;
+  }
+  .lab-page button {
+    min-height: 42px;
+  }
+}

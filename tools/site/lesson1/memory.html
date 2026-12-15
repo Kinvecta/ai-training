@@ -1,0 +1,18 @@
+<figure class="memory-model">
+ <figcaption>{{ t('What did the assistant remember?', '¿Qué recordó el asistente?') }}</figcaption>
+ <div class="mm-controls" hidden>
+  <label><input type="checkbox" data-save checked>{{ t('Save “use metric units”', 'Guardar «usa el sistema métrico»') }}</label>
+  <label><input type="checkbox" data-add checked>{{ t('Include saved preferences in a new chat', 'Incluir preferencias en otro chat') }}</label>
+ </div>
+ <div class="mm-path">
+  <div><b>{{ t('New request','Nueva solicitud') }}</b>
+    <span>{{ t('How long is a 10 ft cable?', '¿Cuánto mide un cable de 10 pies?') }}</span>
+    <strong data-context>{{ t('Use metric units', 'Usa el sistema métrico') }}</strong></div>
+  <div><b>{{ t('Same weights','Mismos pesos') }}</b>
+    <div class="mm-matrix" aria-hidden="true">{% for j in range(40) %}<i style="opacity:{{ (23*j*j+17*j+13)%71/100+0.28 }}"></i>{% endfor %}</div>
+    <span>{{ t('Model A · fixed','Modelo A · fijo') }}</span></div>
+  <div><b>{{ t('Example reply','Ejemplo de respuesta') }}</b>
+   <strong data-response>3.048 m</strong></div>
+ </div>
+ <p role="status">{{ t('Including the saved preference gives the model an extra instruction. Without it the example reply stays in feet. The model weights stay fixed in both runs.', 'Al incluir la preferencia, el modelo recibe una instrucción adicional. Sin ella, la respuesta del ejemplo se queda en pies. Los pesos son los mismos en ambos casos.') }}</p>
+</figure>

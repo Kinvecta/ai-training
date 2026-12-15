@@ -47,6 +47,10 @@ The date is still unverified. A schedule that says “Thursday at noon” would 
 2. **Post-training.** Further examples and feedback shape how the model follows instructions, requests tools and declines certain requests.
 3. **Deployment.** The app runs the trained model on new inputs. This computation is called **inference**. In ordinary chat, the weights stay fixed while the context changes.
 
+<!-- figure memory -->
+
+[Test a saved preference](https://kinvecta.github.io/ai-training/sessions/1/#training)
+
 ### Six claims you can test
 
 <!-- chapter 6 beliefs -->

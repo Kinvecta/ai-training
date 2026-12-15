@@ -1,0 +1,17 @@
+{% macro cue(n) %}
+  {% set stamp, title=lesson.chapters[n-1] %}
+  {% set m,s=stamp.split(':') %}
+  <a class="lab-cue" href="https://www.youtube.com/watch?v={{ lesson.video }}&amp;t={{ m|int*60+s|int }}" target="_blank" rel="noopener" aria-label="{{ t('Watch','Ver') }} {{ stamp }} · {{ title }}"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1L15 8L3 15Z"/></svg>{{ stamp }} ↗</a>
+{% endmacro %}
+{% macro block(id,chapter,heading,intro) %}
+<section id="{{ id }}" class="course-lab" aria-labelledby="{{ id }}-heading">
+  <header><h2 id="{{ id }}-heading">{{ heading }}</h2>{{ cue(chapter) }}</header>
+  <p>{{ intro }}</p>{{ caller() }}
+</section>
+{% endmacro %}
+{% macro jumping(items) %}
+<nav class="lab-nav" aria-label="{{ t('Experiments','Experimentos') }}">
+  {% for hash, name in items %}<a href="#{{ hash }}"><b>{{ loop.index }}</b> {{ name }}</a>{% endfor %}
+  <a href="#diagram">{{ t('Cases','Casos') }}</a><a href="{{ lesson.url }}worksheet.pdf">{{ t('Worksheet','Ejercicios') }} (PDF)</a>
+</nav>
+{% endmacro %}

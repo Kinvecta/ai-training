@@ -46,7 +46,7 @@ Un cliente reporta que la VPN se desconecta cada 30 minutos. Revisa la respuesta
 
 | Lección | Simulador | Materiales en PDF |
 |---|---|---|
-| [1](https://kinvecta.github.io/ai-training/es/sessions/1/) | [¿Quién elige el siguiente paso?](https://kinvecta.github.io/ai-training/es/sessions/1/playground/) | [Resumen](https://kinvecta.github.io/ai-training/es/sessions/1/summary.pdf) · [Ejercicios](https://kinvecta.github.io/ai-training/es/sessions/1/worksheet.pdf) |
+| [1](https://kinvecta.github.io/ai-training/es/sessions/1/) | [De los tokens a las acciones](https://kinvecta.github.io/ai-training/es/sessions/1/playground/) | [Resumen](https://kinvecta.github.io/ai-training/es/sessions/1/summary.pdf) · [Ejercicios](https://kinvecta.github.io/ai-training/es/sessions/1/worksheet.pdf) |
 | [2](https://kinvecta.github.io/ai-training/es/sessions/2/) | [¿Conviene cambiar de modelo?](https://kinvecta.github.io/ai-training/es/sessions/2/playground/) | [Resumen](https://kinvecta.github.io/ai-training/es/sessions/2/summary.pdf) · [Ejercicios](https://kinvecta.github.io/ai-training/es/sessions/2/worksheet.pdf) |
 | [3](https://kinvecta.github.io/ai-training/es/sessions/3/) | [Detecta un error convincente](https://kinvecta.github.io/ai-training/es/sessions/3/playground/) | [Resumen](https://kinvecta.github.io/ai-training/es/sessions/3/summary.pdf) · [Ejercicios](https://kinvecta.github.io/ai-training/es/sessions/3/worksheet.pdf) |
 | [4](https://kinvecta.github.io/ai-training/es/sessions/4/) | [Deja espacio para la respuesta](https://kinvecta.github.io/ai-training/es/sessions/4/playground/) | [Resumen](https://kinvecta.github.io/ai-training/es/sessions/4/summary.pdf) · [Ejercicios](https://kinvecta.github.io/ai-training/es/sessions/4/worksheet.pdf) |
