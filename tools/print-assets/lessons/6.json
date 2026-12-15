@@ -1,0 +1,130 @@
+{
+  "en": {
+    "title": "When may a workflow send a report?",
+    "takeaway": "A workflow defines the decisions before a run starts. The model can vary its wording each week while the program applies the same checks and waits for a reviewer.",
+    "concepts": [
+      [
+        "Control of the sequence",
+        "In chat, a person chooses the next step. A workflow follows branches its designer specified. An agent can choose among permitted actions as new evidence arrives."
+      ],
+      [
+        "Six steps",
+        "A trigger starts the run. Verify inputs, draft with a saved prompt, validate the output and obtain approval. Deliver the approved version and record the service’s response."
+      ],
+      [
+        "Idempotency",
+        "Repeating a request has the same intended effect as doing it once. Check whether the service guarantees this for an identical retry, which key to reuse and when it expires."
+      ]
+    ],
+    "worked": [
+      "Project Alpha and the shortened link",
+      "Alpha’s report names R. Diaz and a deadline of November 14, 2026. The draft passes format, field and recipient checks. One shortened link violates policy. May it go out?",
+      "Hold the draft because all four checks are required. Investigate the link, then validate the revision. If the date changed to November 24, it could pass a format check. The reviewer must compare it with the source before approval."
+    ],
+    "caution": "A timeout leaves the outcome unknown. Look up the original request before sending another one. A new key could cause a second delivery.",
+    "rule": "Tie approval to the exact draft and destination. Record the service’s response separately.",
+    "problems": [
+      [
+        "Who chose to ask for help?",
+        "Two systems alert the coordinator and pause when a team report is late. In one, the script always alerts the coordinator at the deadline. In the other, the model chooses between a search and an alert. Classify the two designs and explain what an observer might miss.",
+        "Compare the decisions available just before the pause.",
+        "The first is a workflow with a fixed branch. The second delegates the next action to the model, an agent decision. An observer sees the same alert. Inspect the rule or action trace to determine who chose it."
+      ],
+      [
+        "A promising first project",
+        "A lab produces a weekly report from a stable template. It has an approved example, a named reviewer and a timed manual process. Permission to process the data is pending. Score the task out of six and propose a defensible first trial.",
+        "The course suggests four points for a prototype. Which condition controls use of real data?",
+        "It earns five points. The missing point concerns data approval. Use fictional reports with the same structure to test the draft and review steps. Wait for authorization covering the service and purpose before using the lab’s records."
+      ],
+      [
+        "Five files at the deadline",
+        "The roster calls for one report from each team A through E for week 12. The folder contains A12, B12, B12, C11 and D12. Write a rule that exposes every defect. At which step should the run stop, and who can resolve it?",
+        "Count valid submissions by team after checking the week on each report.",
+        "Stop at the input check. Require week 12 and exactly one report per expected team. B has two, C’s file belongs to week 11 and E is absent. Ask the coordinator to resolve B and collect current reports from C and E before drafting."
+      ],
+      [
+        "The newest file wins",
+        "Draft B passed all checks and the lead approved it for the team inbox. An editor added a prohibited link and saved C. The sender picks the newest file. Both model calls are spent and nothing has gone out. How can you finish the run?",
+        "Which part of the process can select an existing file without generating more text?",
+        "Block C because of the link and its missing approval. Retrieve unchanged B by its approved ID, verify the destination and send B once. Record the response. If B cannot be recovered, pause for review. Change the sender to require the approved ID."
+      ],
+      [
+        "Can version 3 replace version 2?",
+        "A team tests prompt v2 for a normal week with one owner and v3 for a short week with two project owners. Only v3 omits one owner. Explain why this trial leaves the cause uncertain. Design a comparison and a release criterion.",
+        "Separate prompt changes from differences in the reports.",
+        "The week and owner count changed with the prompt. Run both versions repeatedly on the same reports using one model version. Include all combinations of week length and owner count. Require every named owner and the correct dates in each trial. Keep v2 available for rollback."
+      ],
+      [
+        "Faster reports, more corrections",
+        "A report took 45 staff minutes by hand. A trial took 8 minutes to prepare, 20 to review and 5 to correct. Reviewers caught twice as many errors as before. Estimate the saving over 12 similar weeks and explain how to test a claim of worse quality.",
+        "Distinguish errors in drafts from errors that reach readers.",
+        "The saving is 45 − (8 + 20 + 5) = 12 minutes a week, or 144 minutes over 12 weeks if these times persist. Extra corrections could reflect closer review. Have independent reviewers score comparable samples of delivered reports from both periods against their sources."
+      ]
+    ],
+    "method": "Treat each required check as a separate condition. Test what happens when one fails, then follow the approved version through the mail service to look for duplicates."
+  },
+  "es": {
+    "title": "¿Cuándo puede el flujo enviar un reporte?",
+    "takeaway": "Un flujo de trabajo fija las reglas antes de cada ejecución. El modelo puede variar la redacción cada semana mientras el programa aplica las mismas validaciones y espera la revisión.",
+    "concepts": [
+      [
+        "¿Quién decide?",
+        "En un chat, una persona elige el paso siguiente. Un flujo aplica las reglas de quien lo diseñó. Un agente elige entre acciones permitidas conforme recibe información."
+      ],
+      [
+        "Seis pasos",
+        "Un disparador inicia la ejecución. Verifica las entradas, redacta con un prompt guardado, valida el texto y pide aprobación. Envía esa versión y registra la respuesta del servicio."
+      ],
+      [
+        "Idempotencia",
+        "Repetir la solicitud tiene el mismo efecto previsto que hacerla una vez. Verifica si el servicio lo garantiza al reintentar sin cambios, qué clave reutilizar y cuándo vence."
+      ]
+    ],
+    "worked": [
+      "El enlace acortado del proyecto Alpha",
+      "El reporte de Alpha indica que R. Díaz debe entregar el 14 de noviembre de 2026. El borrador pasa las pruebas de formato, campos y destinatarios. Un enlace acortado viola la regla. ¿Se envía?",
+      "Detén el envío. Las cuatro pruebas son obligatorias. Investiga el enlace y valida el texto corregido. Si la fecha cambiara al 24 de noviembre, el formato seguiría siendo válido. Quien revisa debe cotejarla con la fuente antes de aprobar."
+    ],
+    "caution": "Si vence el tiempo de espera, el resultado queda pendiente. Consulta la solicitud original antes de repetirla. Una clave nueva podría duplicar el envío.",
+    "rule": "Vincula la aprobación al borrador y al destino exactos. Registra aparte la respuesta del servicio.",
+    "problems": [
+      [
+        "¿Quién decidió pedir ayuda?",
+        "Dos sistemas avisan a coordinación y hacen una pausa si falta un reporte. En uno, el programa siempre avisa a coordinación al vencer el plazo. En el otro, el modelo decide si busca el archivo o avisa. Clasifica los diseños. ¿Qué se le podría escapar a quien observa?",
+        "Compara las opciones que tenía cada sistema justo antes de la pausa.",
+        "El primero es un flujo con una regla fija. El segundo delega la decisión al modelo, que actúa como agente. Quien observa ve el mismo aviso. Para saber quién eligió esa acción, revisa la regla o el registro de decisiones."
+      ],
+      [
+        "Un buen primer proyecto",
+        "Un laboratorio prepara reportes semanales con una plantilla estable. Tiene un ejemplo aprobado, una persona que revisa y tiempos del proceso manual. Falta el permiso para procesar los datos. Califica la tarea sobre seis puntos y justifica una primera prueba.",
+        "El curso sugiere cuatro puntos para un prototipo. ¿Qué determina si se pueden usar datos reales?",
+        "Obtiene cinco puntos. Falta la autorización de los datos. Usa reportes ficticios con la misma estructura para probar la redacción y la revisión. Espera a que se autoricen el servicio y el uso previsto antes de procesar los registros del laboratorio."
+      ],
+      [
+        "Cinco archivos al vencer el plazo",
+        "Se espera un reporte de cada equipo de la A a la E para la semana 12. La carpeta contiene A12, B12, B12, C11 y D12. Escribe una regla que detecte todos los problemas. ¿En qué paso se detiene el flujo y quién puede resolverlos?",
+        "Cuenta las entregas válidas de cada equipo después de verificar la semana de cada reporte.",
+        "Detén el flujo al validar las entradas. Exige la semana 12 y un solo reporte por cada equipo previsto. B entregó dos, el de C es de la semana 11 y falta E. Pide a coordinación que aclare el duplicado de B y consiga los reportes vigentes de C y E antes de redactar."
+      ],
+      [
+        "El archivo más reciente",
+        "B pasó las pruebas y recibió aprobación para el buzón del equipo. Una editora agregó un enlace prohibido y guardó C. El programa elige el archivo más reciente. Ya se usaron ambas llamadas al modelo y aún no se envía nada. ¿Cómo terminarías la ejecución?",
+        "¿En qué paso puedes elegir un archivo existente sin generar más texto?",
+        "Bloquea C por el enlace y la falta de aprobación. Recupera B sin cambios por su identificador aprobado, verifica el destino, envía B una vez y registra la respuesta. Si falta B, pide una revisión. Modifica el programa de envío para exigir el identificador aprobado."
+      ],
+      [
+        "¿Puede la versión 3 sustituir a la 2?",
+        "Un equipo prueba el prompt v2 con una semana normal y una sola responsable y el v3 con una semana corta y dos responsables del proyecto. Solo el v3 omite a una persona. ¿Por qué sigue en duda la causa? Diseña una comparación y fija un criterio para publicar el cambio.",
+        "Aísla el cambio de prompt de las diferencias entre reportes.",
+        "Cambiaron la semana, el número de responsables y el prompt. Prueba varias veces ambos prompts con los mismos reportes y el mismo modelo. Combina cada duración de semana con cada número de responsables. Exige que cada resumen incluya a todos los responsables y las fechas correctas. Conserva v2 como respaldo."
+      ],
+      [
+        "Menos tiempo, más correcciones",
+        "Un reporte tomaba 45 minutos a mano. En una prueba, prepararlo llevó 8 minutos, revisarlo 20 y corregirlo 5. Se detectó el doble de errores que antes. Estima el ahorro en 12 semanas similares. ¿Cómo evaluarías la afirmación de que bajó la calidad?",
+        "Distingue los errores del borrador de los que llegan a quienes leen el reporte.",
+        "El ahorro semanal es de 45 − (8 + 20 + 5) = 12 minutos. En 12 semanas serían 144 minutos si los tiempos se mantienen. Quizá aumentó el rigor de la revisión. Pide a un equipo independiente que coteje con las fuentes muestras comparables de reportes entregados en ambos periodos."
+      ]
+    ],
+    "method": "Revisa por separado cada condición obligatoria. Prueba qué ocurre si una falla y sigue la versión aprobada hasta el servicio de correo para detectar envíos duplicados."
+  }
+}
