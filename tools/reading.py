@@ -148,6 +148,8 @@ def illustrate(html, lesson, env, t, es):
         # also appears in the playground, with a localized video timestamp.
         heading = doc.select(".reading-heading")[seen.index(study["chapter"])]
         following = heading.find_next_sibling(class_="reading-heading")
+        if key == "4":  # The bill is part A. Part B starts a new retrieval exercise.
+            following = heading.find_next_siblings("h3")[1]
         marker = Comment(" figure study ")
         if following:
             following.insert_before(marker)
