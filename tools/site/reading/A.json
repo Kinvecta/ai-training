@@ -1,0 +1,142 @@
+{
+  "nav": [
+    [
+      "roles",
+      "Architecture",
+      "Arquitectura"
+    ],
+    [
+      "wire",
+      "MCP requests",
+      "Solicitudes"
+    ],
+    [
+      "confirm",
+      "Confirmation",
+      "Confirmación"
+    ],
+    [
+      "transport",
+      "Transports",
+      "Transportes"
+    ],
+    [
+      "access",
+      "Authorization",
+      "Autorización"
+    ]
+  ],
+  "worked": "wire",
+  "en": {
+    "title": "What did the client learn about TCK-1001?",
+    "steps": [
+      [
+        "Discover",
+        "server/discover",
+        "The client checks the protocol versions and capabilities the server offers."
+      ],
+      [
+        "List",
+        "tools/list · 2 tools",
+        "The server advertises get_ticket and close_ticket, each with its own input schema."
+      ],
+      [
+        "Request",
+        "tools/call · get_ticket",
+        "The client requests a lookup with TCK-1001 as the ticket ID."
+      ],
+      [
+        "Result",
+        "TCK-1001 · open · high",
+        "The structured result identifies the open VPN ticket and its high priority."
+      ]
+    ],
+    "question": "Which conclusion does this observation support?",
+    "items": [
+      [
+        "A lookup of TCK-9999 returns a readable tool error after validation.",
+        "The record is missing",
+        "The ID is malformed",
+        0,
+        "Four digits satisfy the pattern. The lookup fails because the lab contains only TCK-1001 and TCK-1002."
+      ],
+      [
+        "The client accepts the form for an open ticket but leaves the box unchecked.",
+        "The ticket stays open",
+        "The ticket closes",
+        0,
+        "The lab requires both an accepted form and an affirmative checkbox."
+      ],
+      [
+        "A reviewer declined once. The same attempt showed a second form.",
+        "The reviewer must answer again",
+        "Check the response handling",
+        1,
+        "The client may have omitted the decision or the server may have treated the decline as a missing answer."
+      ],
+      [
+        "After a refusal the tester restarts the server. A lookup now shows an open ticket.",
+        "The refusal test passed",
+        "The result is inconclusive",
+        1,
+        "Restarting restores the original tickets. Verify the state before the process exits."
+      ]
+    ]
+  },
+  "es": {
+    "title": "¿Qué sabe el cliente sobre TCK-1001?",
+    "steps": [
+      [
+        "Descubrir",
+        "server/discover",
+        "El cliente consulta qué versiones del protocolo y funciones ofrece el servidor."
+      ],
+      [
+        "Listar",
+        "tools/list · 2 herramientas",
+        "El servidor anuncia get_ticket y close_ticket, cada una con su propio esquema de entrada."
+      ],
+      [
+        "Solicitar",
+        "tools/call · get_ticket",
+        "El cliente pide consultar el ticket con identificador TCK-1001."
+      ],
+      [
+        "Resultado",
+        "TCK-1001 · abierto · alta",
+        "El resultado estructurado identifica el ticket abierto de la VPN y su prioridad alta."
+      ]
+    ],
+    "question": "¿Qué conclusión respalda cada observación?",
+    "items": [
+      [
+        "La consulta de TCK-9999 pasa la validación y devuelve un error legible de la herramienta.",
+        "Falta el registro",
+        "El formato es incorrecto",
+        0,
+        "Los cuatro dígitos cumplen el patrón. El laboratorio solo contiene TCK-1001 y TCK-1002."
+      ],
+      [
+        "El cliente acepta el formulario de un ticket abierto, pero deja la casilla sin marcar.",
+        "El ticket sigue abierto",
+        "El ticket se cierra",
+        0,
+        "El laboratorio exige aceptar el formulario y marcar la casilla de confirmación."
+      ],
+      [
+        "La persona rechazó el cierre. En el mismo intento apareció un segundo formulario.",
+        "Debe responder de nuevo",
+        "Revisa el manejo de la respuesta",
+        1,
+        "El cliente pudo omitir la decisión o el servidor pudo interpretar el rechazo como una respuesta pendiente."
+      ],
+      [
+        "Tras un rechazo, el equipo reinicia el servidor. La consulta muestra el ticket abierto.",
+        "La prueba pasó",
+        "La evidencia es insuficiente",
+        1,
+        "Reiniciar restaura los tickets originales. Verifica el estado antes de que termine el proceso."
+      ]
+    ]
+  }
+}
