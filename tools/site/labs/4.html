@@ -1,0 +1,71 @@
+{% from 'labs/shell.html' import block, jumping, cue with context %}
+<div class="lab-page tx-page">
+{% if not lesson_inline|default(false) %}
+<h1><em>{{ lesson.label }}</em> · {{ lesson.lab_title }}</h1>
+{{ jumping([('lab-start',t('Tokenize','Tokenizar')),('pack',t('Fit the evidence','Elegir evidencia')),('turns',t('Price a chat','Calcular el costo')),('rank',t('Check a ranking','Verificar posiciones'))]) }}
+{% endif %}
+{% call block('lab-start',4,t('Which line fits in eight tokens?', '¿Qué línea cabe en ocho tokens?'),
+ t('A tokenizer divides text into pieces from its vocabulary. Follow the two examples from the recording. How far does the same number of tokens get you?', 'Un tokenizador divide el texto en fragmentos de su vocabulario. Sigue los dos ejemplos del video. ¿Hasta dónde llegas con la misma cantidad de tokens?')) %}
+<div class="tx-box tx-split">
+ {% set sentence=t(['The','·quarter','ly','·report','·is','·due','·Friday','.'],['El','·cierre','·trim','estral','·es','·el','·viernes','.']) %}
+ {% set order=['PO','-','202','6','-','041','2',':','·$','41',',','250','.','00'] %}
+ {% for pieces in [sentence,order] %}
+ <div class="tx-caption"><span>{{ pieces|join('')|replace('·',' ') }}</span><strong>{{ pieces|length }} tokens</strong></div>
+ <div class="tx-ribbon" aria-hidden="true">{% for piece in pieces %}<span>{{ piece }}</span>{% endfor %}</div>
+ {% endfor %}
+ <div class="tx-rail" hidden>
+  <label>{{ t('Token limit','Límite de tokens') }} <output>8</output><input type="range" min="1" max="14" value="8" aria-label="{{ t('Token limit','Límite de tokens') }}"></label>
+  <button data-token-step>{{ t('Step','Avanzar') }}</button>
+  <button data-token-play class="lab-go">{{ t('Play','Reproducir') }}</button>
+ </div>
+ <div class="tx-answer" role="status">{{ t('The sentence takes eight tokens. The order needs fourteen. For 500 lines like the order, an eight-token estimate falls short by 3,000 tokens.', 'La oración ocupa ocho tokens. La orden requiere catorce. Para 500 líneas como esa orden, el cálculo de ocho por línea se queda corto por 3,000 tokens.') }}</div>
+</div>
+<small class="lab-note">{{ t('A dot at the start of a piece represents a space. These boundaries illustrate tokenizer A. The second tokenizer in the video counts nine pieces for the same sentence. Check the tokenizer for the model you use.', 'Un punto medio al inicio de un fragmento representa un espacio. Estos cortes ilustran el tokenizador A. El segundo tokenizador del video cuenta nueve fragmentos para la misma oración. Comprueba los cortes del modelo que uses.') }}</small>
+{% endcall %}
+{% if not lesson_inline|default(false) %}
+{% call block('pack',6,t('What belongs in the window?', '¿Qué debe entrar en la ventana?'),
+ t('A visitor claims a $95 rail fare. In this 2,000-token example, the question and instructions use 600. Save 300 for the reply. Choose enough evidence to explain whether the claim qualifies.', 'Una visita solicita el reembolso de un boleto de tren de $95. De 2,000 tokens, la pregunta y las instrucciones ocupan 600. Reserva 300 para la respuesta. Elige la evidencia para determinar si procede.')) %}
+<div class="tx-box tx-pack">
+ <div class="tx-checks">{% for tag,n,description in [('` 2',700,t('Current cap of $100, subject to ` 5','Tope vigente de $100, sujeto a ` 5')),('` 5',350,t('Written approval before booking','Autorización escrita antes de reservar')),('2024',300,t('Expired cap of $80','Tope anterior de $80'))] %}
+   <label><input type="checkbox" value="{{ n }}" {{ 'checked' if loop.first }}><b>{{ tag }}</b> <span>{{ description }}</span><strong>{{ n }}</strong></label>
+ {% endfor %}</div>
+ <div class="tx-limit" aria-hidden="true"><div>{% for size in [600,700,0,0,300] %}<i style="width:{{ size/20 }}%"></i>{% endfor %}</div></div>
+ <div class="tx-legend"><span>{{ t('Fixed','Fijo') }}</span><span>{{ t('Evidence','Evidencia') }}</span><span>{{ t('Reply','Respuesta') }}</span><b>1,600 / 2,000</b></div>
+ <div class="tx-answer" role="status">{{ t('Choose sections 2 and 5. The total is 1,950. The fare is under the cap but written approval still needs to be verified.', 'Elige las secciones 2 y 5. El total es de 1,950. La tarifa cumple el tope, pero aún falta comprobar la autorización escrita.') }}</div>
+</div>
+{% endcall %}
+{% call block('turns',7,t('What does the third request cost?', '¿Cuánto cuesta la tercera solicitud?'),
+ t('This app resends the full history. Step through the calls, then apply the worksheet’s cache discount. Each request has a 6,000-token window. The bill covers 1,000 conversations.', 'Esta app reenvía el historial completo. Avanza por las llamadas y aplica el descuento por caché del ejercicio. Cada solicitud tiene una ventana de 6,000 tokens. La factura cubre 1,000 conversaciones.')) %}
+<div class="tx-box tx-turns">
+ <div class="tx-rail" hidden>
+  <div class="lab-toggle" role="group" aria-label="{{ t('Through turn','Hasta el turno') }}">{% for i in range(1,4) %}<button>{{ t('Turn','Turno') }} {{ i }}</button>{% endfor %}</div>
+  <label><input type="checkbox"> {{ t('Discount cached input','Descuento por caché') }}</label>
+ </div>
+ {% for n in [1200,2600,4100] %}
+ <div class="tx-call"><b>{{ loop.index }}</b><div><i></i><i style="width:{{ n/60 }}%"></i><i></i></div><span>{{ n }} + 300</span></div>
+ {% endfor %}
+ <div class="tx-legend"><span>{{ t('Regular','Normal') }}</span><span>{{ t('Cached','Caché') }}</span><span>{{ t('Output','Salida') }}</span></div>
+ <div class="tx-total"><span></span><strong></strong></div>
+ <div class="tx-answer" role="status">{{ t('Three calls use 7,900 input and 900 output tokens. At these rates the bill falls from $23 to $17.30 when 3,800 input tokens per conversation are cached.', 'Tres llamadas usan 7,900 tokens de entrada y 900 de salida. Con estas tarifas el costo baja de $23 a $17.30 al aplicar el descuento a 3,800 tokens por conversación.') }}</div>
+</div>
+<small class="lab-note">{{ t('Fictional prices per million tokens. $2 regular input, $0.50 cached input and $8 output. The discounted example assumes 1,200 cached on turn 2 and 2,600 on turn 3.', 'Tarifas ficticias por millón de tokens. $2 de entrada normal, $0.50 de entrada en caché y $8 de salida. El ejemplo supone 1,200 en caché en el turno 2 y 2,600 en el turno 3.') }}</small>
+{% endcall %}
+{% call block('rank',9,t('Did C really rank last?', '¿De verdad C quedó en último lugar?'),
+ t('Four vendors were eligible for last quarter’s site safety ranking. Turn on the four searches from the video. Which return comparable scores? Which establish that the list is complete?', 'Había cuatro proveedores elegibles para la clasificación de seguridad del trimestre anterior. Activa las cuatro búsquedas del video. ¿Cuáles devuelven puntajes comparables? ¿Cuáles demuestran que la lista está completa?')) %}
+<div class="tx-box tx-rank">
+ <div class="tx-lanes">
+ {% for label,source,record in [
+ (t('Semantic','Semántica'),t('Memo · p. 4','Memo · p. 4'),t('Safety incident involving C','Incidente de seguridad con C')),
+ (t('Keyword','Palabra clave'),t('Register','Registro'),'VND-0412 · C'),
+ (t('Structured','Estructurada'),t('Scores · out of 5','Puntajes sobre 5'),'A 3.2 · B 2.7 · C 2.1'),
+ (t('Multimodal','Multimodal'),t('Scan · p. 7','Escaneo · p. 7'),'C · 2.1 / 5')] %}
+  <div><button type="button" disabled>{{ label }}</button><i aria-hidden="true"></i><div><small>{{ source }}</small><b>{{ record }}</b></div></div>
+ {% endfor %}
+ </div>
+ <div class="tx-rail" hidden><button class="lab-go">{{ t('Run all four','Activar las cuatro') }}</button><label>{{ t('Test a possible fourth score','Probar un cuarto puntaje') }} <select><option value="">{{ t('D unknown','D sin dato') }}</option>{% for x in [1.9,2.1,3.6] %}<option>D · {{ x }}</option>{% endfor %}</select></label></div>
+ <div class="tx-answer" role="status">{{ t('C is lowest among the three returned rows. The fourth score could beat, tie or fall below 2.1. Verify the complete register before ranking all four.', 'C tiene el mínimo de las tres filas. El cuarto puntaje podría superar, igualar o quedar por debajo de 2.1. Verifica el registro completo antes de clasificar a los cuatro.') }}</div>
+</div>
+<p class="lab-next">{{ cue(10) }} <a href="#finders">{{ t('Match six retrieval methods to their sources','Relaciona seis métodos de búsqueda con sus fuentes') }} →</a></p>
+{% endcall %}
+{% endif %}
+</div>
