@@ -1,0 +1,108 @@
+{% from 'labs/shell.html' import block, jumping, cue with context %}
+<div class="lab-page s3-lab">
+{% if not lesson_inline|default(false) %}
+<h1><em>{{ lesson.label }}</em> · {{ t('From brief to sign-off','Del encargo a la aprobación') }}</h1>
+{{ jumping([('lab-start',t('Check the input','Filtrar datos')),('brief-builder',t('Build a brief','Armar el prompt')),('memo-audit',t('Audit a draft','Verificar el borrador'))]) }}
+{% endif %}
+{% call block('lab-start',4,t('What would the tool receive?', '¿Qué recibiría la herramienta?'),
+ t('A manager needs the supplier’s delivery dates. In this example, the work account permits just the internal schedule. Select which parts of the email to send and follow them to the approval check.',
+ 'La gerencia necesita las fechas de entrega. En este ejemplo, la cuenta de trabajo solo admite el calendario interno. Elige qué partes del correo enviar y comprueba si tienen autorización.')) %}
+<div class="s3-gate" hidden>
+ <div class="s3-settings">
+  <label>{{ t('Destination','Destino') }}
+  <select data-s3-account>
+    <option value="work">{{ t('Work account','Cuenta de trabajo') }}</option>
+    <option value="public">{{ t('Public data only','Solo datos públicos') }}</option>
+  </select></label>
+  <button type="button" data-s3-reset>{{ t('Restore email','Restaurar correo') }}</button>
+ </div>
+ <div class="s3-sieve">
+   <div class="s3-files">
+   {% for name, kind in [
+     (t('Delivery schedule','Calendario de entregas'),t('Internal text','Texto interno')),
+     (t('Private rates','Tarifas privadas'), t('Hidden comments','Comentarios ocultos')),
+     (t('Payroll','Nómina'), t('Attachment','Archivo adjunto'))] %}
+     <label><input type="checkbox" checked autocomplete="off"><span><b>{{ name }}</b><small>{{ kind }}</small></span></label>
+   {% endfor %}
+   </div>
+   <div class="s3-lanes" aria-hidden="true">{% for i in range(3) %}<div><i></i><b></b></div>{% endfor %}</div>
+   <div class="s3-inbox">
+     <svg viewBox="0 0 60 45" width="50" height="38" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 13L11 4H49L57 13V41H3ZM3 22H20L24 29H36L40 22H57M16 13H44"/></svg>
+     <strong></strong><small></small>
+   </div>
+ </div>
+ <div class="s3-row"><button type="button" class="lab-go" data-s3-check>{{ t('Check before upload','Revisar antes de subir') }}</button>
+ <button type="button" data-s3-incident>{{ t('What if I already sent it?', '¿Y si ya lo envié?') }}</button></div>
+ <div class="s3-note" role="status"></div>
+</div>
+<noscript>{{ t('Extract the schedule locally. Exclude the rates in comments and the payroll attachment before using the approved account. If the full email was sent, stop and report the incident through your organization’s process.', 'Extrae el calendario antes de usar la cuenta autorizada. Excluye las tarifas de los comentarios y la nómina adjunta. Si ya enviaste el correo completo, detente y sigue el procedimiento para reportar incidentes.') }}</noscript>
+<small class="lab-note">{{ t('Fictional permissions for worksheet problem 1. No files leave this page.', 'Permisos ficticios del ejercicio 1. Ningún archivo sale de esta página.') }} {{ cue(6) }} {{ t('Accidental disclosure','Envío por error') }}</small>
+{% endcall %}
+{% if not lesson_inline|default(false) %}
+{% call block('brief-builder',8,t('Can you schedule the last Friday?', '¿Puedes programar el último viernes?'),
+ t('Replace “Summarize this” with the five parts of the contracting specialist’s brief. Compare the scripted drafts, then request clause numbers to check each deadline.',
+ 'Sustituye «Resume esto» por los cinco elementos del encargo de la especialista en contrataciones. Compara los borradores simulados y pide los números de cláusula para verificar cada plazo.')) %}
+<div class="s3-brief" hidden>
+  <div class="s3-choices">
+   {% for label,fragment in [
+      (t('Role','Rol'),t('Act as a contracting specialist.', 'Actúa como especialista en contrataciones.')),
+      (t('Task','Tarea'),t('List every deliverable and its due date or frequency.', 'Enumera cada entregable y su fecha o frecuencia.')),
+      (t('Audience','Público'),t('Write for the program manager.', 'Escribe para la gerencia del programa.')),
+      (t('Format','Formato'),t('Use one table row per item.', 'Usa una fila de la tabla por entregable.')),
+      (t('Source','Fuente'),t('Use only the attached statement of work.', 'Usa solo la descripción de los trabajos adjunta.'))] %}
+     <button type="button" aria-pressed="false" data-phrase="{{ fragment }}">{{ label }}</button>
+   {% endfor %}
+  </div>
+  <div class="s3-briefing"></div>
+  <div class="s3-draft" aria-live="polite">
+   <b></b>
+   <div class="s3-copy"></div>
+   <div class="s3-grid">
+    {% for name,date in [(t('Draft plan','Plan preliminar'),t('March 15','15 de marzo')),(t('Status report','Reporte de avance'),t('Monthly','Mensual')),(t('Final report','Informe final'),t('September 30','30 de septiembre'))] %}
+       <div><span>{{ name }}</span><strong>{{ date }}</strong><code>&sect; {{ loop.index + 6 }}</code></div>
+    {% endfor %}
+   </div>
+  </div>
+  <div class="s3-row"><button type="button" class="lab-go" data-s3-full>{{ t('Load full brief','Completar prompt') }}</button>
+    <button type="button" aria-pressed="false" data-s3-cite>{{ t('Add clause numbers','Citar cláusulas') }}</button>
+    <button type="button" data-s3-reset>{{ t('Reset','Reiniciar') }}</button></div>
+  <div class="s3-note" role="status"></div>
+</div>
+<noscript>{{ t('As a contracting specialist, use the statement of work to list all deliverables and dates in a table for the program manager. Clause 8 requires monthly reports. The exact day is unspecified.', 'Como especialista en contrataciones, usa la descripción de los trabajos para preparar una tabla de entregas y fechas para la gerencia. La cláusula 8 pide reportes mensuales. El día exacto no se indica.') }}</noscript>
+<small class="lab-note">{{ t('The clause numbers extend the recording with the example in problem 2.', 'Los números de cláusula amplían el ejemplo del video con el ejercicio 2.') }}</small>
+{% endcall %}
+{% call block('memo-audit',9,t('What can the reviewer sign?', '¿Qué puede firmar quien revisa?'),
+ t('The recording checks five details in a separate memo. Check the surrounding words too. Classify each claim against the excerpt, then assemble the corrected draft.',
+ 'Ahora revisa otro memorando. El video verifica cinco datos. Revisa también las palabras que los rodean. Clasifica cada afirmación según el fragmento y arma el borrador corregido.')) %}
+{% set claims=[
+(t('The final report is due March 15.','El informe final vence el 15 de marzo.'),0,0,t('The date matches for the final report. Calling it the Phase 2 report would require another link.','La fecha coincide con el informe final. Falta confirmar si es el de la fase 2.')),
+(t('The approved total is $2.4 million.','El total aprobado es de $2.4 millones.'),1,1,t('The approved total is $4.2 million. The digits were reversed.','Se aprobaron $4.2 millones. Se invirtieron las cifras.')),
+(t('The team spent the budget in FY27.','El equipo gastó el presupuesto en el año fiscal 2027.'),2,1,t('Approval alone tells us neither the spending nor the fiscal year. Request dated expense records.','La aprobación no establece ni el gasto ni el año fiscal. Pide un registro de gastos con fechas.')),
+(t('J. Ortiz approved the scope change.','J. Ortiz aprobó el cambio de alcance.'),2,-1,t('Both the decision and the name need a source. Deleting only the name leaves the approval unsupported.','Falta respaldo tanto para la decisión como para el nombre. Borrar el nombre deja la aprobación sin verificar.')),
+(t('The memo includes the words “no further extensions”.','El memorando dice «no habrá más prórrogas».'),0,2,t('The words match. Keep the quote separate from any claim about who said it.','Las palabras coinciden. Verifica por separado quién las dijo.')),
+(t('The director made that statement.','La directora hizo esa declaración.'),2,2,t('The memo gives the wording without a speaker. Check the signed minutes before attributing it.','El texto no indica quién hizo la declaración. Consulta el acta firmada antes de atribuirla.')),
+(t('Three vendors share the work.','Tres proveedores se reparten el trabajo.'),0,3,t('A, B and C are named. The count and the assignment both match.','Se mencionan A, B y C. Coinciden la cantidad y el reparto del trabajo.')),
+(t('The next review is in early April.','La próxima revisión será a principios de abril.'),2,-1,t('No review date appears. Ask for the schedule before including one.','No se indica la fecha de revisión. Pide el calendario antes de incluirla.'))] %}
+<div class="s3-audit">
+ <div class="s3-paper"><strong>{{ t('Source memo','Memorando original') }}</strong>
+   {% for line in t(['Final report due March 15.','Approved budget of $4.2 million in total.','Statement — “no further extensions”','Work split across three vendors, A, B and C.'],['Informe final para el 15 de marzo.','Presupuesto total aprobado de $4.2 millones.','Declaración — «no habrá más prórrogas»','Trabajo repartido entre tres proveedores, A, B y C.']) %}
+    <div><b>{{ loop.index }}</b><span>{{ line }}</span></div>
+   {% endfor %}
+ </div>
+ <div class="s3-review" hidden>
+  <div class="s3-pages">{% for claim,answer,line,reason in claims %}<button type="button" data-answer="{{ answer }}" data-line="{{ line }}" data-claim="{{ claim }}" data-reason="{{ reason }}">{{ loop.index }}</button>{% endfor %}</div>
+  <div class="s3-claim" aria-live="polite"></div>
+  <div class="s3-verdict">
+   {% for name in t(['Supported','Contradicted','Unverified'],['Con respaldo','En contradicción','Sin verificar']) %}<button type="button" aria-pressed="false">{{ name }}</button>{% endfor %}
+  </div>
+ </div>
+</div>
+<div class="s3-audit-controls" hidden>
+ <div class="s3-note" role="status"></div>
+ <div class="s3-row"><button class="lab-go" type="button" data-s3-next></button><button type="button" data-s3-reset>{{ t('Start over','Reiniciar') }}</button></div>
+</div>
+<noscript>{{ t('Keep the March deadline, the quote and the vendor count. Correct the budget. The excerpt establishes no spending, approver, speaker or April review.', 'Conserva el plazo de marzo, la cita y la cantidad de proveedores. Corrige el presupuesto. No constan el gasto, la persona que aprobó, quién habló ni la revisión de abril.') }}</noscript>
+<p class="lab-next">{{ cue(11) }} <a href="{{ lesson.url }}#reuse">{{ t('Save the brief with an owner and two tests','Guarda el prompt con un responsable y dos pruebas') }}</a> · <a href="{{ lesson.url }}#exercise">{{ t('Audit the migration plan','Verifica el plan de migración') }}</a></p>
+{% endcall %}
+{% endif %}
+</div>

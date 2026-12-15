@@ -1,0 +1,334 @@
+.s3-lab :is(.s3-gate, .s3-brief, .s3-audit, .s3-audit-controls) {
+  font-size: 0.93rem;
+  line-height: 1.43;
+  color: var(--fg);
+}
+.s3-lab .s3-row,
+.s3-lab .s3-settings,
+.s3-settings label,
+.s3-choices,
+.s3-pages,
+.s3-verdict {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.s3-settings {
+  justify-content: space-between;
+}
+.s3-settings label {
+  font-weight: 650;
+}
+.s3-settings select {
+  max-width: 100%;
+}
+.s3-sieve {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(48px, 1fr) minmax(0, 1fr);
+  margin: 14px 0;
+  background: var(--inset);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #39536f;
+}
+.s3-files,
+.s3-lanes {
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+}
+.s3-files label {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  cursor: pointer;
+  padding: 8px 12px;
+  background: #122a43;
+}
+.s3-files label:not(:last-child) {
+  border-bottom: 1px solid #2c4864;
+}
+.s3-files input {
+  margin: 0;
+  accent-color: var(--gold);
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+.s3-files small,
+.s3-inbox small {
+  display: block;
+  font-size: 0.83rem;
+  color: #b9cde5;
+}
+.s3-lanes {
+  border-left: 1px solid #39536f;
+  border-right: 1px solid #39536f;
+  position: relative;
+}
+.s3-lanes:before {
+  content: "";
+  position: absolute;
+  inset: 0 50% 0 auto;
+  border-right: 1px dashed #6882a0;
+}
+.s3-lanes div {
+  display: flex;
+  align-items: center;
+  position: relative;
+  color: var(--steel);
+}
+.s3-lanes div[data-state="private"] {
+  color: var(--caut);
+}
+.s3-lanes div[data-state="allowed"] {
+  color: var(--mint);
+}
+.s3-lanes div[data-state="out"] {
+  opacity: 0.18;
+}
+.s3-lanes b {
+  height: 2px;
+  background: currentColor;
+  opacity: 0.65;
+  width: 100%;
+}
+.s3-lanes i {
+  width: 16px;
+  height: 20px;
+  border-radius: 2px;
+  position: absolute;
+  left: 0;
+  transform: translateX(-50%);
+  background: currentColor;
+  box-shadow: 0 0 10px #0003;
+}
+.s3-lanes i:after {
+  content: "";
+  border-block: 2px solid #122a43;
+  position: absolute;
+  inset: 6px 3px;
+}
+.s3-lanes div[data-state="out"] i {
+  display: none;
+}
+.s3-gate[data-phase="blocked"] .s3-lanes i {
+  left: 50%;
+}
+.s3-gate:is([data-phase="ok"], [data-phase="incident"]) .s3-lanes i {
+  left: 100%;
+}
+.s3-lab .s3-inbox strong {
+  color: inherit;
+}
+.s3-inbox {
+  color: var(--steel);
+  display: flex;
+  gap: 6px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 9px;
+}
+.s3-gate[data-phase="ok"] .s3-inbox,
+.s3-gate[data-phase="ok"] .s3-note {
+  color: var(--mint);
+}
+.s3-gate:is([data-phase="blocked"], [data-phase="incident"]) .s3-inbox,
+.s3-gate[data-phase="incident"] .s3-note {
+  color: var(--caut);
+}
+.s3-note {
+  margin: 12px 0 4px;
+  padding-inline-start: 12px;
+  border-left: 2px solid currentColor;
+  color: #c0d9f4;
+  line-height: 1.45;
+}
+.s3-lab .s3-choices button {
+  flex: auto;
+}
+.s3-lab button[aria-pressed="true"],
+.s3-lab .s3-pages button[aria-current="step"] {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: #ffc40010;
+}
+.s3-briefing,
+.s3-draft {
+  padding: 13px 16px;
+  border: 1px solid #385675;
+}
+.s3-briefing {
+  margin-top: 12px;
+  background: var(--inset);
+  border-radius: 9px 9px 0 0;
+  font-family: var(--mono);
+  font-size: 0.87rem;
+  color: #d0e6ff;
+}
+.s3-draft {
+  border-radius: 0 0 9px 9px;
+  background: #142d45;
+  border-top: none;
+  margin-bottom: 12px;
+}
+.s3-draft > b {
+  display: block;
+  color: var(--mint);
+  font-size: 0.86rem;
+  margin-bottom: 8px;
+}
+.s3-grid > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) auto;
+  gap: 6px;
+  align-items: center;
+  border-top: 1px solid #39536f;
+  padding-block: 7px;
+}
+.s3-grid code {
+  font-size: 0.85rem;
+  color: var(--steel);
+  white-space: nowrap;
+  padding: 0;
+  background: transparent;
+}
+.s3-grid > div:nth-child(2) strong {
+  color: var(--gold);
+}
+.s3-audit {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: stretch;
+}
+.s3-paper {
+  background: #e7f0fb;
+  color: #0b2442;
+  border-radius: 4px;
+  box-shadow: 0 3px 0 #6584a9;
+  padding: 14px;
+}
+.s3-lab .s3-paper strong {
+  color: #0b2442;
+  display: block;
+  padding-bottom: 7px;
+  border-bottom: 2px solid #39536f;
+}
+.s3-paper > div {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 3px;
+}
+.s3-paper b {
+  font: 600 0.8rem var(--mono);
+  color: #39638e;
+}
+.s3-signal {
+  background: #ffe68e;
+}
+.s3-review {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.s3-pages {
+  gap: 4px;
+}
+.s3-lab .s3-pages button {
+  padding: 4px;
+  flex: auto;
+  font: 600 0.88rem var(--mono);
+  min-width: 30px;
+}
+.s3-lab button.s3-done {
+  color: var(--mint);
+  border-color: var(--mint);
+  background: #43e0a810;
+}
+.s3-claim {
+  font-size: 1.05rem;
+  color: var(--head);
+  font-weight: 600;
+  margin: 13px 0;
+}
+.s3-lab .s3-verdict button {
+  flex: auto;
+  font-size: 0.83rem;
+  padding: 7px;
+}
+.s3-audit-controls .s3-note {
+  margin: 16px 0 12px;
+}
+@container (max-width:655px) {
+  .s3-audit {
+    grid-template-columns: 1fr;
+  }
+  .s3-sieve {
+    grid-template-columns: minmax(0, 1.45fr) 46px minmax(0, 1fr);
+    font-size: 0.86rem;
+  }
+  .s3-files label {
+    padding: 8px 9px 8px 6px;
+    gap: 5px;
+  }
+  .s3-files small,
+  .s3-inbox small {
+    font-size: 0.77rem;
+  }
+  .s3-lanes i {
+    width: 12px;
+    height: 18px;
+  }
+  .s3-lanes i:after {
+    inset: 5px 2px;
+  }
+  .s3-inbox {
+    padding: 8px;
+    overflow-wrap: anywhere;
+  }
+  .s3-paper {
+    font-size: 0.86rem;
+    padding: 11px;
+  }
+  .s3-paper > div {
+    padding: 4px 2px;
+  }
+  .s3-lab .s3-row button {
+    flex: auto;
+  }
+  .s3-lab .s3-pages button {
+    min-width: 27px;
+  }
+  .s3-grid > div {
+    font-size: 0.85rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .s3-paper > div {
+    transition: background-color 0.21s;
+  }
+  .s3-lanes div {
+    transition:
+      color 0.23s,
+      opacity 0.23s;
+  }
+  .s3-grid > div {
+    animation: s3-row 0.29s both;
+  }
+  .s3-grid > div:nth-child(2) {
+    animation-delay: 0.12s;
+  }
+  .s3-grid > div:last-child {
+    animation-delay: 0.24s;
+  }
+  @keyframes s3-row {
+    from {
+      opacity: 0.2;
+      transform: translateX(-7px);
+    }
+  }
+}

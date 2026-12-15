@@ -10,6 +10,7 @@ from bs4 import BeautifulSoup, Comment
 PLAYGROUNDS = {
     "1": ("From tokens to actions", "De los tokens a las acciones", None),
     "2": ("Testing a model switch", "Cómo probar un cambio de modelo", "skills"),
+    "3": ("From brief to sign-off", "Del encargo a la aprobación", "disclosure"),
 }
 
 FIRST_NAV = [
