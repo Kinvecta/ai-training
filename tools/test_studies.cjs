@@ -66,6 +66,17 @@ async function test(key, lab, es) {
       }
       break;
     }
+    case "6": {
+      await check(/1\/3 .*12 min/);
+      await field("schedule").check();
+      await check(/2\/3/);
+      await field("review").check();
+      await field("minutes").fill("32");
+      await check(/3\/3 .* = 0 min/);
+      await field("minutes").fill("40");
+      await check(/ = -8 min/);
+      break;
+    }
     default: throw Error("Missing study test for " + key);
   }
 }

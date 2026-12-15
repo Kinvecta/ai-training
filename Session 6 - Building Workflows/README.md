@@ -136,6 +136,8 @@ Measure manual work first. In an illustrative week the team spends 45 minutes pr
 
 The recording pairs time saved with three more measures. Count errors caught in review per summary, active workflows in production and other teams reusing the prompt. A rise in corrections could reflect worse drafts or more careful review. Audit a sample of delivered reports for errors that escaped. The two adoption counts tell you how widely the process is used.
 
+For this course, count a workflow as **in production** when it runs on a schedule and includes review. Count each other team that ran the saved prompt once per reporting period, however often it used the prompt. Keep those two counts separate. A single workflow could serve several teams.
+
 ## Rule of thumb
 
 <!-- chapter 12 rule -->
