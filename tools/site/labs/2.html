@@ -1,0 +1,85 @@
+{% from 'labs/shell.html' import block, jumping, cue with context %}
+<div class="lab-page">
+{% if not lesson_inline|default(false) %}
+<h1><em>{{ lesson.label }}</em> · {{ lesson.lab_title }}</h1>
+{{ jumping([('lab-start',t('Switch','Cambio')),('skill-path',t('Port a skill','Portar una skill')),('score-log',t('Drift','Deriva')),('audit-seven',t('Audit','Auditoría'))]) }}
+{% endif %}
+{% call block('lab-start',9,t('What changed on line two?', '¿Qué cambió en la segunda línea?'),
+t('A portable workflow keeps the request and its tests when the model changes. Switch from A to B, then give both the missing-currency case from the worksheet. Would you approve B?', 'Un flujo portátil conserva la solicitud y las pruebas al cambiar de modelo. Pasa de A a B y prueba ambos con el caso de la moneda faltante de la hoja. ¿Aprobarías B?')) %}
+<div class="sw-bench">
+ <div class="sw-menu" hidden>
+   <div class="lab-toggle" role="group" aria-label="{{ t('Pinned model','Modelo fijado') }}">
+    <button aria-pressed="true">{{ t('Model A','Modelo A') }}</button><button aria-pressed="false">{{ t('Model B','Modelo B') }}</button>
+   </div>
+   <label><input type="checkbox"> {{ t('Add “75” without a currency','Agregar «75» sin moneda') }}</label>
+ </div>
+ <div class="sw-grid">
+  <div class="sw-config"><b>config.yaml</b>
+    {% for k,v in [('endpoint','approved-gateway'),('model','model-a-2026-05'),('schema','vendor-neutral'),('prompt','summary_v4')] %}
+     <div><small>{{ loop.index }}</small><span>{{ k }}</span><strong>{{ v }}</strong></div>
+    {% endfor %}
+  </div>
+  <div class="sw-route">
+   <div><b>{{ t('Request','Solicitud') }}</b><span>150 MXN · 80 EUR</span></div>
+   <div><b>{{ t('Route','Ruta') }}</b><span>approved-gateway → A</span></div>
+   <div><b>{{ t('Response','Respuesta') }}</b><span>{summary, fields}</span></div>
+   <div><b>{{ t('Tests','Pruebas') }}</b><span>{{ t('Shape ✓ Facts ✓ Tone ✓','Formato ✓ Datos ✓ Tono ✓') }}</span></div>
+  </div>
+ </div>
+ <div class="sw-result" role="status">{{ t('The recording shows both models passing the stored summary checks. The extra test requires the amount and a missing-currency flag. A omits the amount. B invents USD. Both fail the extra test.', 'En el video, ambos modelos pasan las pruebas guardadas. El caso adicional exige el importe y un aviso de moneda faltante. A omite el importe y B inventa USD. Ambos fallan esa prueba.') }}</div>
+</div>
+{% endcall %}
+{% if not lesson_inline|default(false) %}
+{% call block('skill-path',10,t('One package, three applications','Un paquete, tres aplicaciones'),
+ t('The report-writing skill needs a template. All three apps install the same reviewed package. Predict which app will fail when the instructions assume a fixed folder.', 'La skill de informes necesita una plantilla. Las tres apps instalan el mismo paquete revisado. Predice cuál fallará si las instrucciones suponen una carpeta fija.')) %}
+<div class="sw-port">
+ <div class="sw-code">report-writer/ <b>v1.3</b> · templates/report.md</div>
+ <div class="sw-menu" hidden>
+  <label>{{ t('Template reference','Referencia a la plantilla') }} <select><option>{{ t('Fixed folder','Carpeta fija') }}</option><option>{{ t('Relative to package','Relativa al paquete') }}</option></select></label>
+  <button class="lab-go">{{ t('Test all three','Probar las tres') }}</button>
+ </div>
+ <div class="sw-hosts">{% for host,path in [('A','/skills/'),('B','/skills/'),('C','/tools/')] %}
+  <div><strong>{{ t('App','App') }} {{ host }}</strong><span>{{ path }}report-writer/</span><b>{{ t('Installed','Instalada') }}</b></div>
+ {% endfor %}</div>
+ <p class="sw-result" role="status">{{ t('A fixed path starting with /skills/ misses C. Resolve the template relative to the package in the revised skill and test each installation again.', 'La ruta fija que empieza con /skills/ falla en C. Busca la plantilla desde la raíz del paquete en la nueva versión y repite la prueba en cada app.') }}</p>
+</div>
+{% endcall %}
+{% call block('score-log',11,t('Two drops, two different tests','Dos caídas, dos pruebas distintas'),
+ t('An evaluation compares a result with a known answer. A falling score tells you when to investigate. Replay the same inputs on both versions to find out what changed.', 'Una evaluación compara el resultado con una respuesta conocida. Una caída indica cuándo investigar. Prueba las dos versiones con los mismos datos para distinguir las causas.')) %}
+<div class="sw-drift">
+ <div class="sw-menu" hidden>
+  <label>{{ t('Week','Semana') }} <output>7</output><input aria-label="{{ t('Week','Semana') }}" type="range" min="1" max="26" value="7"></label>
+  <button data-early>{{ t('First drop','Primera caída') }}</button><button data-late>{{ t('Second drop','Segunda caída') }}</button>
+ </div>
+ <div class="sw-chart" aria-hidden="true">
+  <svg viewBox="0 0 500 125" preserveAspectRatio="none">
+   <path d="M0 12H500M0 62H500M0 112H500" stroke="#2a4564" fill="none"/>
+   <path d="M0 62H500" stroke="#ff8976" stroke-width="2" stroke-dasharray="5 5"/>
+   <polyline opacity=".25"></polyline><polyline></polyline>
+   <line y1="0" y2="125" stroke="#bcd9f2"/><circle r="5" fill="#ffc400"/>
+  </svg>
+  <b>0.90</b><b>0.70</b><b>0.50</b>
+ </div>
+ <div class="sw-axis"><span>1</span><span>6</span><span>11</span><span>16</span><span>21</span><span>26</span></div>
+ <p class="sw-result" role="status">{{ t('At week 7 the score is 0.48, below 0.70. Compare models on the same inputs, then compare old and recent inputs on each model.', 'En la semana 7 el puntaje es 0.48, por debajo de 0.70. Compara ambos modelos con las mismas entradas y después con las muestras anteriores y recientes.') }}</p>
+ <div class="sw-menu" hidden><button data-replay-pair class="lab-go">{{ t('Run the controlled comparison','Ejecutar comparación controlada') }}</button></div>
+ <div class="sw-report" hidden>
+  <div class="sw-cross">{% for x in [t('Sample','Muestra'),t('Pinned','Fijado'),t('Candidate','Candidato'),t('Stored','Guardada'),'','',t('Recent','Reciente'),'',''] %}<span>{{ x }}</span>{% endfor %}</div>
+  <p role="status"></p>
+ </div>
+</div>
+<small class="lab-note">{{ t('Curve reconstructed from the recording. Intermediate scores and comparison runs are illustrative. A score of 0.70 meets this example’s minimum.', 'Curva reconstruida del video. Los puntajes intermedios y las comparaciones son ilustrativos. El mínimo del ejemplo es 0.70.') }}</small>
+{% endcall %}
+{% call block('audit-seven',14,t('The model retires in 30 days','El modelo se retira en 30 días'),
+ t('Friday’s grant report needs the program’s code list, amounts by currency and a flag for missing data. Mark each item your team could reproduce after the old app shuts down.', 'El informe de subvenciones del viernes requiere el catálogo de códigos, montos por moneda y una alerta de datos faltantes. Marca lo que tu equipo podría reproducir tras el cierre de la app.')) %}
+<div class="sw-audit">
+ {% for name,record in t([
+ ('Tools','Access the approved code list'),('Container','Recreate the runtime'),('Scanning','Show the review of changes'),('Skills','Recover the missing-data rule'),('Packages','Install the same dependencies'),('API','Replace the model in settings'),('Evaluations','Rerun labeled grant reports')],[
+ ('Herramientas','Acceder al catálogo aprobado'),('Contenedor','Recrear el entorno'),('Análisis','Mostrar la revisión de cambios'),('Skills','Recuperar la regla de datos faltantes'),('Paquetes','Instalar las mismas dependencias'),('API','Cambiar el modelo en la configuración'),('Evaluaciones','Repetir pruebas con informes etiquetados')]) %}
+  <label><input type="checkbox" {{ 'checked' if loop.index not in [1,7] }}><b>{{ name }}</b> {{ record }}</label>
+ {% endfor %}
+ <p class="sw-result" role="status">{{ t('A portable prompt alone cannot recover the list or prove a result. Arrange approved access and save the expected outputs before retirement.', 'El prompt por sí solo no recupera el catálogo ni demuestra un resultado. Obtén acceso autorizado y guarda los resultados esperados antes del retiro.') }}</p>
+</div>
+{% endcall %}
+{% endif %}
+</div>

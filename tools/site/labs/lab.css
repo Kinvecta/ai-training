@@ -136,3 +136,9 @@
     min-height: 42px;
   }
 }
+.reading .lab-page {margin-top:20px;border-top:1px solid var(--line)}
+.reading .lab-page .course-lab {padding:16px 0;border:0}
+.reading .lab-continue {font-size:.91rem;border-bottom:1px solid var(--line);padding-bottom:15px}
+.reading .lab-page header h2 {font-size:1.17rem;line-height:1.32;margin:0;padding:0;border:0}
+.lab-page button:focus-visible,.lab-page input:focus-visible,.lab-page select:focus-visible {outline:2px solid var(--gold);outline-offset:3px}
+.lab-page input[type=range],.lab-page select {max-width:100%}

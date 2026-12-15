@@ -191,3 +191,10 @@
  .film .film-chapters button:not([aria-current]) span{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%)}
  .film .film-chapters button[aria-current]{flex:4}
 }
+.experiment-index {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin:20px 0 32px}
+.content .experiment-index a {display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--head);min-height:54px;padding:8px 3px;border-bottom:1px solid var(--line);font-size:.98rem;font-weight:620;line-height:1.32}
+.experiment-index a b {flex:none;display:grid;place-items:center;width:29px;height:29px;border-radius:8px;border:1px solid #425776;background:#102842;color:var(--gold);font:700 .87rem var(--mono)}
+.experiment-index a span {margin-left:auto;color:var(--steel)}
+.content .experiment-index a:hover {color:var(--gold)}
+.experiment-index a:hover b {background:var(--gold);color:var(--navy)}
+@media(max-width:680px){.experiment-index{grid-template-columns:1fr}}

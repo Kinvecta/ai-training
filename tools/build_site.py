@@ -17,7 +17,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from markdown_it import MarkdownIt
 from PIL import Image
 from figures import figure
-from reading import illustrate, reading_data
+from reading import PLAYGROUNDS, illustrate, reading_data
 from guides import write_guides
 from handouts import TEXT as GUIDES, worked_pair, write_handouts, write_workbook
 
@@ -373,7 +373,10 @@ def build_language(es, courses, routes, labs, base, site):
     for item in lessons:
         key = item["key"]
         item.update(reading_data(item, THEME, es))
-        item["has_lab"] = (THEME / f"labs/{key}.html").exists()
+        item["has_lab"] = key in PLAYGROUNDS
+        if item["has_lab"]:
+            item["lab_title"] = PLAYGROUNDS[key][es]
+            item["inline_lab"] = PLAYGROUNDS[key][2]
         item["analysis"] = {}
         for anchor, suffix in [("diagram", "")] + ([("decisions", "b")] if key == "1" else []):
             task = json.loads(read(THEME / f"analysis/{key}{suffix}.json"))
@@ -458,19 +461,21 @@ def build_language(es, courses, routes, labs, base, site):
         studio = interactive or page in ("home", "interactive")
 
         def reading_assets(extension):
-            if page == "playground" and lesson["has_lab"]:
+            if page not in ("lesson", "playground"):
+                return ""
+            files = []
+            if page == "lesson":
+                files = ["reading/lesson", "reading/tasks"]
+                if lesson["key"] == "1":
+                    files += ["lesson1/tokens", "lesson1/proposals", "lesson1/inside"]
+                else:
+                    files.append("reading/trace")
+            if lesson["has_lab"] and (page == "playground" or lesson["inline_lab"]):
                 key = lesson["key"]
                 names = [key] + (["1-review", "1-control"] if key == "1" else [])
                 if extension == "css":
                     names.insert(0, "lab")
-                return "".join("\n" + read(THEME / f"labs/{name}.{extension}") for name in names)
-            if page != "lesson":
-                return ""
-            files = ["reading/lesson", "reading/tasks"]
-            if lesson["key"] == "1":
-                files += ["lesson1/tokens", "lesson1/proposals", "lesson1/inside"]
-            else:
-                files.append("reading/trace")
+                files.extend(f"labs/{name}" for name in names)
             return "".join(
                 "\n" + read(THEME / f"{name}.{extension}") for name in files
             )
@@ -593,8 +598,8 @@ def build_language(es, courses, routes, labs, base, site):
         "interactive",
         menu["interactive"],
         t(
-            "Compare two system configurations, then test whether the conclusion holds under a different assumption.",
-            "Compara dos configuraciones y determina si la conclusión se sostiene cuando cambia un supuesto.",
+            "Start with the experiments from a recording. Then apply the same idea to a new case. All simulations run in your browser.",
+            "Empieza con los experimentos del video. Después aplica la misma idea a otro caso. Todas las simulaciones se ejecutan en tu navegador.",
         ),
         THEME / "cases.json",
     )
@@ -648,7 +653,7 @@ def build_language(es, courses, routes, labs, base, site):
             render(
                 path + mode + "/",
                 mode,
-                label + " · " + (item["title"] if mode == "playground" and item["has_lab"] else item["case"]["title"]),
+                label + " · " + (item["lab_title"] if mode == "playground" and item["has_lab"] else item["case"]["title"]),
                 item["intro"] if mode == "playground" and item["has_lab"] else item["case"]["plain"],
                 THEME / "cases.json",
                 index=index,

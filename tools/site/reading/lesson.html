@@ -23,6 +23,7 @@
   </div>
   <nav class="lesson-jumps" aria-label="{{ t('On this page','En esta página') }}">
     {% for anchor, name in lesson.jumps %}<a href="#{{ anchor }}">{{ name }}</a>{% endfor %}
+    {% if lesson.inline_lab|default(false) %}<a href="#lab-start">{{ t('Experiment','Experimento') }}</a>{% endif %}
     <a href="#exercise">{{ t('Exercise','Ejercicio') }}</a>
     <a href="#check">{{ t('Review','Repaso') }}</a>
     <a href="#{{ t('chapters','capítulos') }}">{{ t('Chapters','Capítulos') }}</a>

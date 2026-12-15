@@ -53,7 +53,13 @@
 {% include 'reading/lesson.html' %}
 {% elif page == 'interactive' %}
 <h1>{{ title }}</h1><p>{{ description }}</p>
-<p class="linkrow">{% if lessons[0].has_lab %}<a class="primary" href="{{ lessons[0].url }}playground/">{{ t('Session 1 · From tokens to actions','Sesión 1 · De los tokens a las acciones') }} →</a>{% endif %}<a href="#desk">{{ t('Jump to the support desk experiments','Ir a los experimentos de la mesa de ayuda') }} ↓</a></p>
+<nav class="experiment-index" aria-label="{{ t('Recording experiments','Experimentos de los videos') }}">
+{% for item in lessons if item.has_lab %}
+<a href="{{ item.url }}playground/"><b>{{ item.key }}</b>{{ item.lab_title }}<span aria-hidden="true">→</span></a>
+{% endfor %}
+</nav>
+<h2>{{ t('Applied cases','Casos prácticos') }}</h2>
+<p class="linkrow"><a href="#desk">{{ t('Jump to the support desk experiments','Ir a los experimentos de la mesa de ayuda') }} ↓</a></p>
 <div class="screenings">
 {% for item in lessons %}
   {% with lesson=item, poster=true %}{% include 'films/' ~ item.key ~ '.html' %}{% endwith %}

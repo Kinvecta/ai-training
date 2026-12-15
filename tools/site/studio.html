@@ -21,7 +21,7 @@
 </header>
 <div class="film-table" hidden>
   <div class="seq-field" aria-hidden="true">{{ caller() }}</div>
-  {% if lesson.key == '1' %}
+  {% if lesson.has_lab %}
   <div class="film-chapters" role="group" aria-label="{{ t('Go to a step','Ir a un paso') }}">
     {% for row in steps %}<button type="button" data-chapter="{{ loop.index0 }}"><b>{{ loop.index }}</b><span>{{ row[0] }}</span></button>{% endfor %}
   </div>

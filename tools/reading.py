@@ -5,6 +5,13 @@ import re
 
 from bs4 import BeautifulSoup, Comment
 
+# English and Mexican Spanish titles, followed by the chapter just after
+# the first experiment. The lesson and playground share its implementation.
+PLAYGROUNDS = {
+    "1": ("From tokens to actions", "De los tokens a las acciones", None),
+    "2": ("Testing a model switch", "Cómo probar un cambio de modelo", "skills"),
+}
+
 FIRST_NAV = [
     ["generation", "Tokens", "Tokens"],
     ["training", "Training", "Entrenamiento"],
@@ -117,4 +124,10 @@ def illustrate(html, lesson, env, t, es):
     if not worked:
         raise ValueError(f"Missing worked example in {key}")
     worked.insert_before(doc.new_tag("div", id="worked"))
+    if lesson.get("inline_lab"):
+        anchor = lesson["inline_lab"]
+        doc.find(id=anchor).insert_before(Comment(" figure experiment "))
+        assets["experiment"] = env.get_template(f"labs/{key}.html").render(
+            lesson=lesson, t=t, es=es, lesson_inline=True
+        ) + env.get_template("labs/continue.html").render(lesson=lesson, t=t)
     return re.sub(r"<!-- figure (\w+) -->", lambda m: assets[m[1]], str(doc))
