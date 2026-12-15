@@ -1,36 +1,137 @@
 {
-  "nav": [["switches", "Four switches", "Cuatro cambios"], ["foundations", "Foundations", "Fundamentos"], ["configuration", "Configuration", "Configuración"], ["drift", "Drift", "Deriva"]],
+  "nav": [
+    [
+      "switches",
+      "Four switches",
+      "Cuatro cambios"
+    ],
+    [
+      "foundations",
+      "Foundations",
+      "Fundamentos"
+    ],
+    [
+      "configuration",
+      "Configuration",
+      "Configuración"
+    ],
+    [
+      "drift",
+      "Drift",
+      "Deriva"
+    ]
+  ],
   "worked": "configuration",
   "en": {
     "title": "Two runs of the same summary",
     "steps": [
-      ["Baseline", "model-a-2026-05", "Record the endpoint, the schema and the exact prompt version with the model identifier."],
-      ["Check A", "{summary, fields}", "Run the saved cases. In the recording, A passes the checks for structure, facts and tone."],
-      ["Switch", "model-b-2026-09", "Only line 2 changes. Send the same inputs through the same gateway."],
-      ["Check B", "{summary, fields}", "B passes all three checks too. That supports the change for these cases. Keep the results so you can compare later runs."]
+      [
+        "Baseline",
+        "model-a-2026-05",
+        "Record the endpoint, the schema and the exact prompt version with the model identifier."
+      ],
+      [
+        "Check A",
+        "{summary, fields}",
+        "Run the saved cases. In the recording, A passes the checks for structure, facts and tone."
+      ],
+      [
+        "Switch",
+        "model-b-2026-09",
+        "Only line 2 changes. Send the same inputs through the same gateway."
+      ],
+      [
+        "Check B",
+        "{summary, fields}",
+        "B passes all three checks too. That supports the change for these cases. Keep the results so you can compare later runs."
+      ]
     ],
     "question": "What can you establish from each record?",
     "items": [
-      ["The gateway offers six models. The only copy of the instructions is in the old app.", "Ready to switch", "Recover the prompt", 1, "The gateway can route requests, but you cannot yet reproduce the instructions."],
-      ["Both models return the required columns. One silently fills blank currencies with USD.", "Block the switch", "Accept the format", 0, "The second model adds facts. Test that an unknown currency stays unknown."],
-      ["A manager saved a screenshot of a 97% score. The test files and rubric are gone.", "Use 97% as the cutoff", "Rebuild the baseline", 1, "You need inputs and scoring rules to make the comparison reproducible."],
-      ["Both versions still pass the digital files. Half the new invoices now arrive as scans.", "Test a sample of scans", "Revert immediately", 0, "The work mix changed. Check both systems on scans before attributing the problem to a model change."]
+      [
+        "The gateway offers six models. The only copy of the instructions is in the old app.",
+        "Ready to switch",
+        "Recover the prompt",
+        1,
+        "The gateway can route requests, but you cannot yet reproduce the instructions."
+      ],
+      [
+        "Both models return the required columns. One silently fills blank currencies with USD.",
+        "Block the switch",
+        "Accept the format",
+        0,
+        "The second model adds facts. Test that an unknown currency stays unknown."
+      ],
+      [
+        "A manager saved a screenshot of a 97% score. The test files and rubric are gone.",
+        "Rebuild the baseline",
+        "Use 97% as the cutoff",
+        0,
+        "You need inputs and scoring rules to make the comparison reproducible."
+      ],
+      [
+        "Both versions still pass the digital files. Half the new invoices now arrive as scans.",
+        "Test a sample of scans",
+        "Revert immediately",
+        0,
+        "The work mix changed. Check both systems on scans before attributing the problem to a model change."
+      ]
     ]
   },
   "es": {
     "title": "Dos ejecuciones del mismo resumen",
     "steps": [
-      ["Línea base", "model-a-2026-05", "Registra el endpoint, el esquema y la versión exacta del prompt junto con el identificador del modelo."],
-      ["Prueba A", "{summary, fields}", "Ejecuta los casos guardados. En el video, A pasa las pruebas de estructura, datos y tono."],
-      ["Cambio", "model-b-2026-09", "Solo cambia la línea 2. Envía las mismas entradas por la misma puerta de enlace."],
-      ["Prueba B", "{summary, fields}", "B también pasa las tres pruebas. Los resultados respaldan el cambio para estos casos. Guárdalos para poder comparar futuras ejecuciones."]
+      [
+        "Línea base",
+        "model-a-2026-05",
+        "Registra el endpoint, el esquema y la versión exacta del prompt junto con el identificador del modelo."
+      ],
+      [
+        "Prueba A",
+        "{summary, fields}",
+        "Ejecuta los casos guardados. En el video, A pasa las pruebas de estructura, datos y tono."
+      ],
+      [
+        "Cambio",
+        "model-b-2026-09",
+        "Solo cambia la línea 2. Envía las mismas entradas por la misma puerta de enlace."
+      ],
+      [
+        "Prueba B",
+        "{summary, fields}",
+        "B también pasa las tres pruebas. Los resultados respaldan el cambio para estos casos. Guárdalos para poder comparar futuras ejecuciones."
+      ]
     ],
     "question": "¿Qué puedes concluir en cada caso?",
     "items": [
-      ["La puerta de enlace ofrece seis modelos. La única copia de las instrucciones está en la aplicación anterior.", "Ya podemos cambiar", "Recuperar el prompt", 1, "Puedes dirigir las solicitudes a otros modelos, pero aún no puedes reproducir las instrucciones."],
-      ["Ambos modelos devuelven las columnas requeridas. Uno rellena con USD los campos de moneda vacíos.", "Detener el cambio", "Aceptar el formato", 0, "El segundo modelo agrega datos sin fundamento. Comprueba que señale las monedas faltantes."],
-      ["Una gerente guardó una captura de una calificación de 97 %. Se perdieron los archivos de prueba y los criterios.", "Usar 97 % como umbral", "Reconstruir la línea base", 1, "Necesitas las entradas y los criterios de calificación para reproducir la comparación."],
-      ["Ambas versiones siguen procesando bien los archivos digitales. Ahora la mitad de las facturas llega escaneada.", "Probar copias escaneadas", "Volver a la versión anterior", 0, "Cambió la composición del trabajo. Prueba ambos sistemas con copias escaneadas antes de atribuir el problema al cambio de modelo."]
+      [
+        "La puerta de enlace ofrece seis modelos. La única copia de las instrucciones está en la aplicación anterior.",
+        "Ya podemos cambiar",
+        "Recuperar el prompt",
+        1,
+        "Puedes dirigir las solicitudes a otros modelos, pero aún no puedes reproducir las instrucciones."
+      ],
+      [
+        "Ambos modelos devuelven las columnas requeridas. Uno rellena con USD los campos de moneda vacíos.",
+        "Detener el cambio",
+        "Aceptar el formato",
+        0,
+        "El segundo modelo agrega datos sin fundamento. Comprueba que señale las monedas faltantes."
+      ],
+      [
+        "Una gerente guardó una captura de una calificación de 97 %. Se perdieron los archivos de prueba y los criterios.",
+        "Reconstruir la línea base",
+        "Usar 97 % como umbral",
+        0,
+        "Necesitas las entradas y los criterios de calificación para reproducir la comparación."
+      ],
+      [
+        "Ambas versiones siguen procesando bien los archivos digitales. Ahora la mitad de las facturas llega escaneada.",
+        "Probar copias escaneadas",
+        "Volver a la versión anterior",
+        0,
+        "Cambió la composición del trabajo. Prueba ambos sistemas con copias escaneadas antes de atribuir el problema al cambio de modelo."
+      ]
     ]
   }
 }

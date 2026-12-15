@@ -1,4 +1,4 @@
-# Session 2 · AI resilience: switch models and vendors without rebuilding
+# Session 2 · AI resilience when models change
 
 [![Watch on YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/BnhkCMgtz7A) [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](slides.pdf) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](transcript/Session%202%20-%20AI%20Resilience%20-%20transcript.txt)
 

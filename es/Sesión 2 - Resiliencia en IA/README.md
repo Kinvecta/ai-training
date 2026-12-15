@@ -1,4 +1,4 @@
-# Sesión 2 · Resiliencia en IA: cambia de modelo o de proveedor sin reconstruir
+# Sesión 2 · Resiliencia ante un cambio de modelo de IA
 
 [![Ver en YouTube](https://img.shields.io/badge/ver-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/U_vd79sScWU) [![Diapositivas](https://img.shields.io/badge/ver-diapositivas%20%28PDF%29-8A2BE2)](slides.pdf) [![Transcripción](https://img.shields.io/badge/leer-transcripci%C3%B3n-lightgrey)](transcripci%C3%B3n/Sesi%C3%B3n%202%20-%20Resiliencia%20en%20IA%20-%20transcripci%C3%B3n.txt)
 
