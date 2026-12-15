@@ -1,0 +1,130 @@
+{
+  "en": {
+    "title": "What crossed the API boundary?",
+    "takeaway": "When a program calls a model, the program becomes the harness. It selects the instructions, the data and the destination. A reviewer decides whether to release the draft.",
+    "concepts": [
+      [
+        "API and endpoint",
+        "The API defines how to request a service. The endpoint is its address. A vendor, cloud service or internal gateway may each handle the same model under different terms."
+      ],
+      [
+        "Container permissions",
+        "An image packages code and libraries. At launch, supply the key and restrict readable files. A separate network policy limits which services the running program can reach."
+      ],
+      [
+        "Run record",
+        "Link each request to its caller, time, prompt and model versions, usage, draft and review. Check the rate limit and reserve funds before each call, including retries."
+      ]
+    ],
+    "worked": [
+      "The museum label in run 18",
+      "A museum authorizes only title, artist and year. The outgoing request contains every column, including the donor’s name. Why did read-only access fail to prevent this?",
+      "Read-only limits edits. The program could still copy the row. Build a record from the three public fields. Put SAMPLE-18 in a fictional donor note and verify that the test request carries all three public values and omits the marker."
+    ],
+    "caution": "The output can omit a private field that the service received. Inspect a test request before treating a clean draft as evidence of privacy.",
+    "rule": "Check the files a program can read, the fields it sends and the destinations it can reach separately.",
+    "problems": [
+      [
+        "Who approved the draft?",
+        "Run 0412 links analyst-07, summary prompt v3 and a returned draft to a memo. J. Ortiz approved a draft that day. Two revisions exist. What evidence would settle which one may be released?",
+        "List what the run ID identifies and what can still change within that run.",
+        "Find a review event naming J. Ortiz, the run ID, the time, the decision and an immutable draft version. Match that version against the proposed release. A shared date permits either revision to have been reviewed."
+      ],
+      [
+        "One model, two routes",
+        "An editor may use a vendor’s chat app for public notices. A script can reach the same model through a cloud account. Its first test returns a good summary. Which decisions remain before using internal memos?",
+        "Separate the service, the permitted data and the identity of the caller.",
+        "Verify that the cloud deployment, region, retention terms and account permissions cover internal memos. Confirm which fields may leave. Test with fictional data under the intended identity. A good draft provides little evidence about authorization."
+      ],
+      [
+        "An alias in the audit record",
+        "The request diagram names model-2026-09. Run 0412 records pinned-2026-09. Today both point to release R. Can the audit certify R for that run? Specify a test that could overturn your conclusion.",
+        "An alias may change its target. Which time matters?",
+        "Leave the release unverified until a dated gateway mapping or provider record ties the request to R at execution time. A historical entry pointing to release Q would refute the claim even if both aliases resolve to R today."
+      ],
+      [
+        "Two bills for 2,500 tokens",
+        "A call costs $2 per million input tokens and $8 per million output tokens. Run 0412 used about 2,100 in and 400 out. A second call used 1,600 in and 900 out. Estimate both bills and explain the difference.",
+        "What is the net cost of moving one token from input to output?",
+        "The first estimate is (2,100 × 2 + 400 × 8) / 1,000,000 = $0.0074. The second is $0.0104. Replacing 500 input tokens with output tokens adds 500 × $6 per million, or $0.0030. Equal token totals can hide this shift."
+      ],
+      [
+        "Review a renewal clause",
+        "Only the renewal clause may go to the summary service. The extractor finds two candidate passages in contract A and none in B. Design a decision for each file and a test showing that the service received the right amount of data.",
+        "An empty extraction and an ambiguous one need separate audit outcomes.",
+        "Hold A for selection of the authorized passage. Flag B for review because no clause was detected. Send neither file. In a test, check for two distinct reasons in the run records and zero outgoing model calls. Add a positive case with one known clause and compare the exact text sent."
+      ],
+      [
+        "Two calls racing for one budget",
+        "A batch has $0.018 left. Two workers each want to reserve up to $0.012 for a call. Both read the balance before either sends. How many calls may start? The first call times out. Decide whether the second can proceed.",
+        "Trace the balance after a reservation and distinguish an unknown charge from a zero charge.",
+        "Allow one call. Check and reserve funds in one indivisible operation so the next worker sees $0.006. Keep the reservation while the charge is unknown. A confirmed charge of $0.006 or less would leave at least $0.012 for the second call."
+      ]
+    ],
+    "method": "Read the record in order. For each claim about a request, identify which system could observe it. A local log and a receiving service can record different fields."
+  },
+  "es": {
+    "title": "¿Qué datos recibió la API?",
+    "takeaway": "Cuando un programa llama al modelo, se vuelve su arnés. Elige las instrucciones, los datos y el destino. Quien revisa el borrador decide si autoriza su publicación.",
+    "concepts": [
+      [
+        "API y endpoint",
+        "La API define cómo solicitar un servicio. El endpoint es su dirección. El proveedor, la nube o una plataforma interna pueden ofrecer el mismo modelo con condiciones distintas."
+      ],
+      [
+        "Permisos del contenedor",
+        "La imagen reúne código y bibliotecas. Al iniciar el proceso, entrega la llave y limita los archivos que puede leer. Una política de red aparte restringe los destinos."
+      ],
+      [
+        "Registro de ejecución",
+        "Vincula cada solicitud con quien la inició, hora, versiones del prompt y modelo, consumo, borrador y revisión. Verifica la frecuencia y reserva fondos aun al reintentar."
+      ]
+    ],
+    "worked": [
+      "La cédula del museo en la ejecución 18",
+      "El museo autoriza solo título, artista y año. La solicitud incluye todas las columnas y el nombre del donante. ¿Por qué falló la restricción de solo lectura?",
+      "El modo de solo lectura impide editar, pero permite copiar. Arma un registro con los tres campos públicos. Agrega SAMPLE-18 a una nota ficticia sobre el donante. Verifica que la solicitud de prueba incluya los tres datos públicos y excluya la marca."
+    ],
+    "caution": "El borrador puede omitir datos privados que recibió el servicio. Examina la solicitud de prueba para saber qué información salió del equipo.",
+    "rule": "Comprueba por separado qué archivos lee el programa, qué campos envía y a qué destinos puede conectarse.",
+    "problems": [
+      [
+        "¿Cuál fue el borrador aprobado?",
+        "La ejecución 0412 vincula a analyst-07, el prompt de resumen v3 y un borrador con un memorando. J. Ortiz aprobó un borrador ese día. Hay dos versiones. ¿Qué evidencia permitiría decidir cuál se puede publicar?",
+        "¿Qué identifica el número de ejecución y qué puede cambiar durante el proceso?",
+        "Busca un registro con el nombre de J. Ortiz, el número de ejecución, la hora, la decisión y una versión inalterable del borrador. Compárala con el texto por publicar. Cualquiera de las versiones pudo pasar por revisión ese día."
+      ],
+      [
+        "Un modelo, dos rutas",
+        "Una editora tiene permiso de usar el chat del proveedor para avisos públicos. Un programa usa el mismo modelo en la nube y genera un buen resumen en la prueba. ¿Qué falta decidir antes de procesar memorandos internos?",
+        "Distingue el servicio, los datos autorizados y la identidad que inicia la solicitud.",
+        "Verifica que el servicio en la nube, la región, los plazos de conservación y los permisos cubran esos memorandos. Confirma qué campos pueden salir. Prueba con datos ficticios y la cuenta prevista. Un buen resumen aporta poca evidencia sobre los permisos."
+      ],
+      [
+        "Dos nombres en la auditoría",
+        "El diagrama indica model-2026-09. El registro 0412 dice pinned-2026-09. Hoy ambos nombres apuntan a la versión R. ¿Se puede certificar que se usó R en esa ejecución? Propón una prueba que permita descartar esa versión.",
+        "El destino de un nombre puede cambiar. ¿Qué fecha importa?",
+        "Deja la versión pendiente hasta que el historial de la puerta de enlace o un registro del proveedor vincule la llamada con R en el momento de la ejecución. Si ese registro indicara Q, quedaría descartada R aunque hoy ambos nombres apunten a ella."
+      ],
+      [
+        "Dos cobros por 2,500 tokens",
+        "Un millón de tokens de entrada cuesta $2 y uno de salida, $8. La ejecución 0412 usó unos 2,100 de entrada y 400 de salida. Otra usó 1,600 de entrada y 900 de salida. Calcula ambos costos y explica la diferencia.",
+        "¿Cuánto cambia el costo al sustituir un token de entrada por uno de salida?",
+        "La primera estimación es (2,100 × 2 + 400 × 8) / 1,000,000 = $0.0074. La segunda es $0.0104. Cambiar 500 tokens de entrada por 500 de salida suma 500 × $6 por millón, es decir, $0.0030. El total de tokens se mantiene."
+      ],
+      [
+        "Revisa una cláusula de renovación",
+        "Solo se permite enviar la cláusula de renovación. El programa detecta dos posibles cláusulas en el contrato A y ninguna en B. Decide qué hacer con cada archivo y diseña una prueba para comprobar cuánto texto recibió el servicio.",
+        "Distingue en el registro una selección ambigua de una búsqueda sin resultados.",
+        "Pide que alguien identifique la cláusula autorizada de A. Pide revisar B porque no se detectó la cláusula. Detén ambos envíos. En la prueba verifica dos motivos distintos y cero llamadas al modelo. Añade un contrato con una sola cláusula conocida y coteja el texto exacto que recibe el servicio."
+      ],
+      [
+        "Dos llamadas y un solo presupuesto",
+        "Quedan $0.018 para un lote. Dos procesos necesitan reservar hasta $0.012 cada uno. Ambos consultan el saldo antes de enviar. ¿Cuántas llamadas pueden iniciar? Si vence el tiempo de espera de la primera, ¿puede avanzar la segunda?",
+        "Calcula el saldo tras la reserva. Un cargo por confirmar aún podría cobrarse.",
+        "Autoriza una llamada. Consulta el saldo y reserva en una sola operación indivisible para que el siguiente proceso vea $0.006. Mantén la reserva hasta confirmar el cargo. Si el cobro es de $0.006 o menos, quedarán al menos $0.012 para la segunda llamada."
+      ]
+    ],
+    "method": "Lee el registro en orden. Para cada afirmación, identifica qué sistema pudo observar el dato. El registro local y el servicio receptor pueden conservar campos diferentes."
+  }
+}
