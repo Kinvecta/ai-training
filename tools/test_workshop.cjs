@@ -13,6 +13,21 @@ const answers = [1, 2, 0, 2, 1, 0, 2, 1, 0, 1];
     page.on("pageerror", (error) => errors.push(error.message));
     const round = page.locator(".kw-round:visible");
     const result = page.locator(".kw-result");
+    async function resumeRound(answered) {
+      const snapshot = () => round.evaluate((el) => ({
+        title: el.querySelector("h2").textContent,
+        question: el.querySelector(".kw-question").textContent,
+        counter: el.querySelector(".kw-index").textContent,
+        ticks: [...el.querySelectorAll(".kw-meter i")].map((i) => [i.hidden, i.className]),
+        state: [...el.querySelectorAll(".kw-choice")].map((b) => [b.disabled, b.dataset.state]),
+        feedback: el.querySelector(".kw-response").hidden ? null : el.querySelector(".kw-response").textContent,
+      }));
+      const before = await snapshot();
+      assert.equal(!!before.feedback, answered);
+      await page.reload();
+      assert.deepEqual(await snapshot(), before);
+      assert.equal(await result.isVisible(), false);
+    }
     async function choose(id, pass) {
       assert.equal(await round.getAttribute("data-key"), String(answers[id]));
       const chosen = pass ? answers[id] : (answers[id] + 1) % 3;
@@ -31,6 +46,7 @@ const answers = [1, 2, 0, 2, 1, 0, 2, 1, 0, 1];
       assert.ok(
         await round.locator(".kw-response p").evaluate((el) => el === document.activeElement),
       );
+      if (id === 0 || id === answers.length - 1) await resumeRound(true);
       await next.tap();
       return value;
     }
@@ -39,6 +55,7 @@ const answers = [1, 2, 0, 2, 1, 0, 2, 1, 0, 1];
       const misses = [0, 2, 3, 4, 6, 8, 9],
         picked = [];
       for (const i of answers.keys()) {
+        if (i === 3) await resumeRound(false);
         const hit = !misses.includes(i);
         const value = await choose(i, hit);
         if (!hit) picked.push(value);
@@ -61,7 +78,11 @@ const answers = [1, 2, 0, 2, 1, 0, 2, 1, 0, 1];
       await page.reload();
       await checkReview();
       await result.locator(".kw-retry").click();
-      for (const id of misses) await choose(id, true);
+      await resumeRound(false);
+      for (const id of misses) {
+        if (id === 3) await resumeRound(false);
+        await choose(id, true);
+      }
       assert.equal(await result.locator("h2 span").innerText(), "10 / 10");
       assert.equal(await result.locator(".kw-first span").innerText(), "3 / 10");
       assert.equal(await result.locator(".kw-links a").count(), 0);
@@ -69,9 +90,11 @@ const answers = [1, 2, 0, 2, 1, 0, 2, 1, 0, 1];
       await result.locator(".kw-restart").click();
       await page.reload();
       assert.ok(await page.locator(".kw-round").first().isVisible());
+      assert.equal(await round.locator("button.kw-choice:disabled").count(), 0);
+      assert.equal(await page.evaluate(() => history.state?.workshop), null);
     }
     assert.deepEqual(errors, []);
-    console.log("EN/ES mobile feedback, missed choices, Back, reload, retry and restart passed");
+    console.log("EN/ES mobile feedback, missed choices, Back, interrupted rounds, retry and restart passed");
   } finally {
     await browser.close();
   }

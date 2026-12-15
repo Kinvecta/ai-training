@@ -25,6 +25,12 @@
         // Restricted previews can still run the complete exercise in memory.
       }
     }
+    function checkpoint(feedback) {
+      remember({
+        version, answers, originalScore, position, feedback,
+        retryQueue: queue === all ? null : queue,
+      });
+    }
     function review() {
       const missed = missing();
       const score = rounds.length - missed.length;
@@ -91,12 +97,14 @@
                 : "";
         });
       }
+      if (focus && round && (position || queue !== all)) checkpoint(false);
       if (focus) {
         (round || results).querySelector("h2").focus({ preventScroll: true });
         game.scrollIntoView({ block: "start", behavior: "instant" });
       }
     }
 
+    const reveal = [];
     rounds.forEach((round, index) => {
       const response = round.querySelector(".kw-response");
       const status = response.querySelector("strong");
@@ -104,39 +112,46 @@
         const button = document.createElement("button");
         button.type = "button";
         button.className = choice.className;
-        const feedback = choice.dataset.feedback;
+        button.dataset.feedback = choice.dataset.feedback || "";
         button.append(...choice.childNodes);
         choice.replaceWith(button);
         button.addEventListener("click", () => {
           if (queue[position] !== index || !response.hidden) return;
-          const right = i === correct[index];
           answers[index] = i;
-          buttons.forEach((b) => {
-            b.disabled = true;
-          });
-          const best = buttons[correct[index]];
-          best.dataset.state = "correct";
-          if (!right) button.dataset.state = "incorrect";
-          const answer = best.textContent.trim();
-          const heading = right ? status.dataset.yes : status.dataset.no;
-          const correction = round.querySelector(".kw-draft ins");
-          if (correction) {
-            correction.hidden = false;
-            status.textContent = feedback || heading;
-            const revised = document.createElement("span");
-            revised.className = "sr-only";
-            revised.textContent = " " + answer;
-            status.append(revised);
-          } else status.textContent = right ? heading : heading + " · " + answer;
-          round.classList.add("kw-answered");
-          round.querySelectorAll(".kw-meter i")[position].className = right ? "kw-hit" : "kw-miss";
-          response.hidden = false;
+          checkpoint(true);
+          reveal[index](i);
           response.querySelector("p").focus({ preventScroll: true });
           // Scroll the explanation and the next action together on small screens.
           response.scrollIntoView({ block: "nearest", behavior: "instant" });
         });
         return button;
       });
+      // Restoring feedback must not click a button, advance or steal focus.
+      reveal[index] = (i) => {
+        const button = buttons[i];
+        const feedback = button.dataset.feedback;
+        const right = i === correct[index];
+        buttons.forEach((b) => {
+          b.disabled = true;
+        });
+        const best = buttons[correct[index]];
+        best.dataset.state = "correct";
+        if (!right) button.dataset.state = "incorrect";
+        const answer = best.textContent.trim();
+        const heading = right ? status.dataset.yes : status.dataset.no;
+        const correction = round.querySelector(".kw-draft ins");
+        if (correction) {
+          correction.hidden = false;
+          status.textContent = feedback || heading;
+          const revised = document.createElement("span");
+          revised.className = "sr-only";
+          revised.textContent = " " + answer;
+          status.append(revised);
+        } else status.textContent = right ? heading : heading + " · " + answer;
+        round.classList.add("kw-answered");
+        round.querySelectorAll(".kw-meter i")[position].className = right ? "kw-hit" : "kw-miss";
+        response.hidden = false;
+      };
       response.querySelector("button").addEventListener("click", () => {
         if (queue[position] !== index || response.hidden) return;
         position++;
@@ -158,18 +173,44 @@
       show();
     });
     const saved = history.state?.workshop;
-    if (
-      saved?.version === version &&
-      Array.isArray(saved.answers) &&
-      saved.answers.length === rounds.length &&
-      saved.answers.every((i) => Number.isInteger(i) && i >= 0 && i < 3)
-    ) {
+    function restore() {
+      if (saved?.version !== version || !Array.isArray(saved.answers)) return;
+      const first = saved.originalScore;
+      if (first !== null && (!Number.isInteger(first) || first < 0 || first >= rounds.length)) return;
+      // Completed reviews, including earlier versions, have no position.
+      const inProgress = saved.position !== undefined;
+      const retrying = inProgress && first !== null;
+      const order = retrying ? saved.retryQueue : all;
+      const at = inProgress ? saved.position : all.length;
+      if (retrying) {
+        if (!Array.isArray(order) || !order.length || order.length > all.length - first) return;
+        for (let n = 0; n < order.length; n++) {
+          if (!all.includes(order[n]) || (n && order[n] <= order[n - 1])) return;
+        }
+      }
+      if (inProgress && (!Number.isInteger(at) || at < 0 || at >= order.length ||
+          typeof saved.feedback !== "boolean")) return;
+      // A retry retains the full set of answers until each missed choice is replaced.
+      const count = retrying || !inProgress ? all.length : at + Number(saved.feedback);
+      if (saved.answers.length !== count) return;
+      for (let i = 0; i < count; i++) {
+        const choice = saved.answers[i];
+        if (!Number.isInteger(choice) || choice < 0 ||
+            choice >= rounds[i].querySelectorAll(".kw-choice").length) return;
+      }
       answers = saved.answers.slice();
-      originalScore = saved.originalScore;
-      position = rounds.length;
+      position = at;
+      originalScore = first;
+      queue = order;
+      return inProgress && saved.feedback;
     }
     game.classList.add("kw-ready");
+    const feedback = restore();
     show(false);
+    if (feedback) {
+      const index = queue[position];
+      reveal[index](answers[index]);
+    }
   }
   const start = () => document.querySelectorAll(".kw-game").forEach(mount);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
