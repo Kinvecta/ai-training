@@ -1,0 +1,130 @@
+{
+  "en": {
+    "title": "What can a language model actually do?",
+    "takeaway": "A language model assigns probabilities to possible next tokens. Its harness supplies context, exposes tools and decides which requests the application will execute.",
+    "concepts": [
+      [
+        "Decoding",
+        "Append one token and score the next set of possibilities. Greedy decoding takes the highest probability each time. Sampling can follow a less likely path."
+      ],
+      [
+        "Training and inference",
+        "Training adjusts model weights. During ordinary inference the weights stay fixed. An app can recall a preference by inserting it into a new request."
+      ],
+      [
+        "Who chooses the step?",
+        "A person directs a chat. A workflow follows rules set in advance. An agent chooses among permitted actions as results arrive. Any of the three can require approval."
+      ]
+    ],
+    "worked": [
+      "A vendor’s score changes direction",
+      "A proposal review app reads a scan as 6.8 out of 10. The previous score was 7.4. Its report says the vendor lost 0.6 points. A reviewer sees 8.6 on the original. Where did the error enter?",
+      "The vision model transposed two digits. The comparison used its input correctly. Substitute the verified score and the change becomes 8.6 − 7.4 = +1.2. Retain the source page and the extracted value so a reviewer can locate the first discrepancy."
+    ],
+    "caution": "The highest-ranked date can still be wrong. A schedule can verify a deadline. Token probabilities only describe how the text might continue.",
+    "rule": "Trace the input, the choice of action and the service record before claiming a task is complete.",
+    "problems": [
+      [
+        "Calculate a conditional probability",
+        "In the diagram, assume sampling uses exactly the displayed probabilities. Out of 2,500 independent starts, how many times would you expect “Friday morning”? How would greedy decoding change the count?",
+        "The second distribution already includes the first choice in its context.",
+        "The probability of the pair is 0.62 × 0.44 = 0.2728. Expect 682 pairs, with random variation around that mean. Both tokens lead their respective distributions, so a greedy decoder selects the pair on all 2,500 starts under these conditions."
+      ],
+      [
+        "Test a memory claim",
+        "A new chat uses your preferred units. A colleague concludes the model learned them during the last chat. Design a comparison that isolates one simpler mechanism. State a result that would leave the mechanism unresolved.",
+        "Hold the model version, prompt and decoding settings fixed. Inspect the input the model receives.",
+        "Compare requests with and without the stored preference injected. If the units track that change in repeat runs, the extra context explains the behavior. If both versions use the same units, defaults or another input could explain it. Neither observation establishes a weight update."
+      ],
+      [
+        "Locate a pipeline failure",
+        "An app accurately reads 8.6 from a current proposal. It claims an improvement of 1.2 over last quarter. The cited 7.4 belongs to another vendor. What can you conclude about this vendor? Specify a test for the retrieval stage.",
+        "Consider what must match besides the score and the date.",
+        "The direction of change remains unknown until we find this vendor’s prior score. Seed two similar proposals with different vendor IDs. Check the retrieved candidates and the selected passage for the requested ID and quarter before testing the subtraction."
+      ],
+      [
+        "Separate choice from approval",
+        "A report app sends every draft under 80 words automatically. Longer drafts go to an editor. A second app lets the model choose follow-up searches, then requires sign-off. Classify each design and identify which can publish alone.",
+        "Mark who chooses the next operation and who authorizes publication in each system.",
+        "The first follows a workflow. Its designer chose the branch, and a short draft can go out without review. The second delegates search choices to an agent but keeps publication with an editor. The ability to select steps and permission to publish vary independently."
+      ],
+      [
+        "Define the evidence for “latest”",
+        "An analyst asks for a summary of the most recently modified file in an approved folder. A script supplies one file to the model. What must the script establish before the summary can use the word “latest”? Propose a tie policy.",
+        "A modification time on one file establishes only one observation.",
+        "Capture a complete listing of eligible files at a stated time. Compare modification times in one time zone and pass the selected file and timestamp to the model. If two share the maximum, identify both or request a choice. Flag inaccessible entries that could change the result."
+      ],
+      [
+        "Design a test for a denied action",
+        "A dispatcher may prepare a dock change for a driver. Sending requires approval. The assistant says “sent” after the dispatcher declines. Design an isolated test that distinguishes a false status message from an unauthorized send.",
+        "Observe the tool boundary and the mail service independently using a test mailbox.",
+        "Use a unique test ID and decline the approval. Check the attempted tool calls, service receipts and outbox for that ID. A saved draft alone leaves the send claim unsupported. A matching accepted send after refusal indicates a control failure. Delivery would require separate evidence."
+      ]
+    ],
+    "method": "For a two-token sequence, multiply the first probability by the conditional probability of the second. Multiply that product by the number of starts to get the expected count."
+  },
+  "es": {
+    "title": "¿Qué puede hacer un modelo de lenguaje?",
+    "takeaway": "Un modelo de lenguaje asigna probabilidades a los posibles tokens siguientes. El arnés le da contexto, le ofrece herramientas y decide qué solicitudes ejecuta la aplicación.",
+    "concepts": [
+      [
+        "Decodificación",
+        "Cada token se agrega al contexto antes de calcular la siguiente distribución. La selección voraz elige el más probable. El muestreo puede seguir otra ruta."
+      ],
+      [
+        "Entrenamiento e inferencia",
+        "El entrenamiento ajusta los pesos. En la inferencia habitual se mantienen fijos. Una aplicación puede recordar una preferencia al incluirla en una nueva solicitud."
+      ],
+      [
+        "¿Quién elige el paso?",
+        "Una persona dirige el chat. Un flujo aplica reglas predefinidas. Un agente elige entre las acciones permitidas según los resultados. Los tres pueden requerir autorización."
+      ]
+    ],
+    "worked": [
+      "Un cambio de signo en la evaluación",
+      "Una aplicación lee 6.8 de 10 en una propuesta escaneada. El puntaje anterior era 7.4. El informe indica una caída de 0.6 puntos. Alguien ve 8.6 en el original. ¿Dónde se originó el error?",
+      "El modelo de visión invirtió dos dígitos. La resta era correcta con los datos recibidos. Al sustituir el puntaje verificado, el cambio es 8.6 − 7.4 = +1.2. Conserva la página original y el valor extraído para ubicar la primera discrepancia."
+    ],
+    "caution": "La fecha más probable puede ser incorrecta. El calendario permite verificar el plazo. Las probabilidades solo describen cómo podría continuar el texto.",
+    "rule": "Antes de dar una tarea por hecha, revisa la entrada, quién eligió la acción y el registro del servicio.",
+    "problems": [
+      [
+        "Calcula una probabilidad condicional",
+        "Supón que el muestreo usa las probabilidades de la gráfica. En 2,500 intentos independientes, ¿cuántas veces esperarías obtener «viernes temprano»? ¿Cómo cambiaría la cifra con la selección voraz?",
+        "La segunda distribución ya incluye la primera elección en el contexto.",
+        "La probabilidad del par es 0.62 × 0.44 = 0.2728. Se esperan 682 casos, con variación aleatoria alrededor de esa media. Los dos tokens encabezan sus distribuciones, así que la selección voraz produce el par en los 2,500 intentos bajo estas condiciones."
+      ],
+      [
+        "Pon a prueba la memoria",
+        "Un chat nuevo usa tus unidades preferidas. Un colega concluye que el modelo las aprendió durante el chat anterior. Diseña una comparación para aislar un mecanismo más sencillo. ¿Qué resultado dejaría la duda abierta?",
+        "Mantén fijos la versión, el mensaje y la decodificación. Revisa qué recibe el modelo.",
+        "Compara solicitudes con y sin la preferencia guardada. Si las unidades cambian con ese dato de forma repetida, el contexto adicional explica la conducta. Si coinciden en ambas versiones, puede haber un valor predeterminado u otra entrada. Ningún resultado demuestra un cambio de pesos."
+      ],
+      [
+        "Ubica la primera falla",
+        "La aplicación lee bien el 8.6 de una propuesta reciente. Afirma que el puntaje subió 1.2 respecto al trimestre pasado. El 7.4 citado pertenece a otro proveedor. ¿Qué puedes concluir sobre el cambio? Diseña una prueba de recuperación.",
+        "Además del puntaje y la fecha, ¿qué dato tendría que coincidir?",
+        "El sentido del cambio queda pendiente hasta encontrar el puntaje anterior de ese proveedor. Usa dos propuestas similares con identificadores distintos. Revisa el proveedor y el trimestre en los candidatos recuperados y en el fragmento seleccionado antes de probar la resta."
+      ],
+      [
+        "Separa la decisión de la autorización",
+        "Una aplicación publica todo texto de menos de 80 palabras y manda los demás a revisión. En otra, el modelo elige búsquedas adicionales y una editora debe aprobar la publicación. Clasifica ambos diseños. ¿Cuál puede publicar por su cuenta?",
+        "Identifica quién elige la operación y quién autoriza la publicación en cada caso.",
+        "La primera sigue un flujo. Quien lo diseñó fijó la condición y los textos breves pueden publicarse sin revisión. La segunda delega las búsquedas a un agente y reserva la publicación a la editora. La libertad para elegir pasos y el permiso para publicar son independientes."
+      ],
+      [
+        "Justifica «el archivo más reciente»",
+        "Una analista pide resumir el archivo con la modificación más reciente de una carpeta autorizada. Un programa le entrega al modelo un solo archivo. ¿Qué debe demostrar el programa para justificar la selección? Propón una regla para empates.",
+        "La hora de modificación de un archivo aporta una sola observación.",
+        "Guarda una lista completa de los archivos elegibles en un momento dado. Compara las fechas en la misma zona horaria y pasa el archivo elegido con su fecha. Si empatan, menciona ambos o pide que alguien elija. Señala archivos inaccesibles que podrían cambiar el resultado."
+      ],
+      [
+        "Prueba una acción rechazada",
+        "Despacho puede preparar un aviso de cambio de andén. El envío requiere aprobación. Tras el rechazo, el asistente afirma que lo envió. Diseña una prueba aislada para distinguir un mensaje de estado falso de un envío sin autorización.",
+        "Observa la herramienta y el servicio de correo por separado con un buzón de prueba.",
+        "Usa un identificador único y rechaza el envío. Busca ese folio en las llamadas, los acuses del servicio y la bandeja de salida. Un borrador solo deja el envío sin comprobar. Si el servicio aceptó el envío tras el rechazo, falló el control. La entrega requiere otra prueba."
+      ]
+    ],
+    "method": "Para dos tokens, multiplica la primera probabilidad por la probabilidad condicional del segundo. Multiplica el producto por el número de intentos para obtener la frecuencia esperada."
+  }
+}
