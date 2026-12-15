@@ -85,6 +85,8 @@ En el video se ejecuta dos veces un flujo que genera resúmenes. La configuraci�
 
 Ambas respuestas contienen los campos `summary` y `fields`. En estas dos pruebas se conservó la estructura. Para verificar el contenido, coteja cada importe con el original y revisa qué ocurre cuando falta la moneda. Un campo válido puede contener un valor inventado.
 
+**¿Qué versión se ejecutó?** Un identificador fijo señala una versión concreta. Un alias como `latest` puede apuntar mañana a otra versión. Registra el nombre solicitado y la versión que reporte el servicio, si está disponible. Si solo devuelve el alias, revisa el registro de enrutamiento antes de atribuir el cambio a un modelo. Fijar una versión ayuda a reproducir una ejecución mientras esa versión siga disponible.
+
 ### Una skill en tres aplicaciones
 
 <!-- chapter 10 skills -->

@@ -25,6 +25,14 @@ async function test(key, lab, es) {
         assert.deepEqual(await lab.locator(".map-grid i").evaluate(i=>[i.style.left,i.style.top]), [(8+42*x)+"%",y?"21%":"79%"]);
       }
       break;
+    case "2": {
+      for (const [i,expected] of ["AB","AA","BB"].entries()) {
+        await choose("requested", i);
+        const days = await lab.locator(".alias-days .value").allTextContents();
+        assert.equal(days.map(d=>d[0]).join(""),expected);
+      }
+      break;
+    }
     default: throw Error("Missing study test for " + key);
   }
 }
