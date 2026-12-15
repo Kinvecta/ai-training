@@ -26,7 +26,7 @@
 {% call block('pack',6,t('What belongs in the window?', '¿Qué debe entrar en la ventana?'),
  t('A visitor claims a $95 rail fare. In this 2,000-token example, the question and instructions use 600. Save 300 for the reply. Choose enough evidence to explain whether the claim qualifies.', 'Una visita solicita el reembolso de un boleto de tren de $95. De 2,000 tokens, la pregunta y las instrucciones ocupan 600. Reserva 300 para la respuesta. Elige la evidencia para determinar si procede.')) %}
 <div class="tx-box tx-pack">
- <div class="tx-checks">{% for tag,n,description in [('` 2',700,t('Current cap of $100, subject to ` 5','Tope vigente de $100, sujeto a ` 5')),('` 5',350,t('Written approval before booking','Autorización escrita antes de reservar')),('2024',300,t('Expired cap of $80','Tope anterior de $80'))] %}
+ <div class="tx-checks">{% for tag,n,description in [('§ 2',700,t('Current cap of $100, subject to § 5','Tope vigente de $100, sujeto a § 5')),('§ 5',350,t('Written approval before booking','Autorización escrita antes de reservar')),('2024',300,t('Expired cap of $80','Tope anterior de $80'))] %}
    <label><input type="checkbox" value="{{ n }}" {{ 'checked' if loop.first }}><b>{{ tag }}</b> <span>{{ description }}</span><strong>{{ n }}</strong></label>
  {% endfor %}</div>
  <div class="tx-limit" aria-hidden="true"><div>{% for size in [600,700,0,0,300] %}<i style="width:{{ size/20 }}%"></i>{% endfor %}</div></div>
