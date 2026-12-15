@@ -1,0 +1,130 @@
+{
+  "en": {
+    "title": "How do you know an agent improved the work?",
+    "takeaway": "A skill captures a method. An agent can choose its next step as evidence arrives. Evaluate the result by following the work all the way through review and correction.",
+    "concepts": [
+      [
+        "Progressive disclosure",
+        "A host can show skill names and descriptions first, load one matching procedure, then fetch a template when the task calls for it. Each layer uses context."
+      ],
+      [
+        "Decision authority",
+        "The model can propose an action based on a tool result. The harness limits attempts and holds the exact action for approval when policy requires it."
+      ],
+      [
+        "Baseline",
+        "Measure time and errors on comparable cases before introducing the skill. Repeat with the same review rules so a faster draft cannot hide extra work downstream."
+      ]
+    ],
+    "worked": [
+      "Two prices for the same contract",
+      "A review skill requires all amounts to come from the contracts system. The tool returns $1,200,000. An unsigned draft says $1,020,000. What goes in the report?",
+      "Cite $1,200,000 and the system record ID. Flag the $180,000 gap for review. Check the signed version before any change to the record. Subtraction measures the disagreement but cannot establish what the parties signed."
+    ],
+    "caution": "Four teams using a skill tells you how far it spread. You still need the time and corrections per completed report to judge whether it helped.",
+    "rule": "Test skill selection and output separately. Compare the cost of finished work, including review.",
+    "problems": [
+      [
+        "Budget for a second template",
+        "Six skill descriptions cost 80 tokens each. The selected instructions cost 2,000 tokens and the monthly template adds 150. A second template adds 420. Does this fit a 3,000-token allowance for skill material? Show what must change.",
+        "Count every description once. Include only the instructions and files actually loaded.",
+        "The skill material uses 6 × 80 + 2,000 + 150 = 2,630 tokens. Both templates take the total to 3,050, which exceeds the allowance by 50. Defer the second template if optional. If both are required, trim at least 50 tokens and retest the result."
+      ],
+      [
+        "Separate two kinds of failure",
+        "A skill drafts a table of commitments from a migration memo. It activates for a translation request. On a valid drafting request it invents a missing owner. Design a test for each failure and give the expected observation.",
+        "Which event can you score before a single word of the draft appears?",
+        "For translation, log the selected skill and expect the drafting skill to remain unused. For drafting, give it a memo with a blank owner. Expect the skill to activate and mark the owner as unknown. A single end score would obscure which test failed."
+      ],
+      [
+        "Decide when a reminder can leave",
+        "An agent finds four overdue rows. A reviewer approves the exact reminder and recipients. One row then closes, removing a recipient. The mail service has yet to receive a request. Specify the next step and a test for refusal.",
+        "What changes between the action that was approved and the one about to run?",
+        "Refresh the tracker, remove the closed item and rebuild the recipient list. The approval covered a different message. Show the three open rows, dates, recipients and revised text for a new decision. Decline it in a test and verify zero send calls."
+      ],
+      [
+        "Trace the cost of review",
+        "Ten comparable reports take 200 minutes manually. A pilot uses 95 minutes to draft and 65 for review. The goal is to save at least 20%. An audit finds ten more minutes spent checking citations. Does the time decision change?",
+        "Compute the maximum total for the batch before adding the unrecorded time.",
+        "A 20% reduction permits 160 minutes. The recorded 95 + 65 meets that boundary. The corrected 170 saves 30 of 200 minutes, or 15%. Hold expansion and include citation checks on both timing forms. Confirm that the manual total includes the same work."
+      ],
+      [
+        "Move a skill to a second host",
+        "The team approves a draft-only skill in a chat app. A scheduled runner can also send mail, and its default template folder differs. Propose two release tests and one control that should survive a change of host.",
+        "Test one normal input and one request that crosses the boundary of the task.",
+        "Use the same reviewed version and fixture in both hosts. Check that each reads the approved template and returns the expected draft. Ask for a draft plus delivery and verify zero mail calls. Remove send access from the runner for this job, even if the skill says to stop."
+      ],
+      [
+        "Design a fair follow-up",
+        "A reporting pilot cuts the average from six hours to two. The pilot handled shorter reports and used a different reviewer. Design a follow-up that could isolate the effect of the skill and specify a reason to pause.",
+        "Hold report difficulty and review standards stable. Name a measure of quality.",
+        "Group reports by length and complexity, then randomly assign work within groups to the two methods. Balance reviewers across groups and apply one rubric. Compare total minutes and corrections per report within groups. Pause if errors rise despite a time saving."
+      ]
+    ],
+    "method": "Track the work added at each step. Count only what the host actually loads. When comparing teams, include setup, review and corrections in the time spent."
+  },
+  "es": {
+    "title": "¿Cómo saber si un agente mejoró el trabajo?",
+    "takeaway": "Una skill conserva un método. Un agente puede decidir el siguiente paso según la evidencia. Para evaluar el resultado, mide el trabajo hasta terminar la revisión y las correcciones.",
+    "concepts": [
+      [
+        "Carga por capas",
+        "La aplicación puede mostrar primero los nombres y las descripciones de las skills, cargar el procedimiento elegido y abrir la plantilla cuando haga falta. Cada capa ocupa contexto."
+      ],
+      [
+        "Autoridad para decidir",
+        "El modelo puede proponer una acción a partir de una consulta. El arnés limita los intentos y detiene la acción exacta para pedir autorización cuando la política lo exige."
+      ],
+      [
+        "Línea base",
+        "Mide tiempo y errores en casos comparables antes de usar la skill. Repite con los mismos criterios de revisión para detectar si el ahorro al redactar implica más trabajo después."
+      ]
+    ],
+    "worked": [
+      "Dos montos para un mismo contrato",
+      "La skill exige usar el sistema de contratos como fuente de los montos. La herramienta devuelve $1,200,000. Un borrador sin firma indica $1,020,000. ¿Qué cifra incluyes en el reporte?",
+      "Cita los $1,200,000 y el identificador del registro. Señala la diferencia de $180,000 para revisión. Consulta la versión firmada antes de cambiar el registro. La resta mide la discrepancia, pero por sí sola no aclara qué firmaron las partes."
+    ],
+    "caution": "Que cuatro equipos usen la skill indica su alcance. Para saber si ayudó, todavía hay que medir el tiempo y las correcciones por reporte terminado.",
+    "rule": "Prueba por separado la selección y el resultado de la skill. Incluye la revisión al comparar costos.",
+    "problems": [
+      [
+        "¿Cabe una segunda plantilla?",
+        "Hay seis descripciones de 80 tokens cada una. Las instrucciones elegidas ocupan 2,000 tokens y la plantilla mensual agrega 150. Otra plantilla agrega 420. ¿Cabe todo en los 3,000 tokens reservados para las skills? Explica qué cambiarías.",
+        "Cuenta cada descripción una vez. Suma solo las instrucciones y los archivos que se cargaron.",
+        "Los archivos y las instrucciones ocupan 6 × 80 + 2,000 + 150 = 2,630 tokens. Con ambas plantillas se llega a 3,050, 50 por encima del límite. Aplaza la segunda si es opcional. Si necesitas las dos, recorta al menos 50 tokens y vuelve a probar el resultado."
+      ],
+      [
+        "Distingue dos tipos de falla",
+        "Una skill extrae una tabla de compromisos de un memorando de migración. Se activa cuando le piden traducir. Ante una solicitud válida, inventa el nombre de un responsable que falta. Diseña una prueba para cada falla e indica qué esperas observar.",
+        "¿Qué puedes evaluar antes de leer la primera palabra del borrador?",
+        "Para la traducción, registra la selección y verifica que la skill de redacción quede inactiva. Para la tabla, usa un memorando sin responsable. La skill debe activarse y marcar el dato como pendiente. Una sola calificación ocultaría cuál de las pruebas falló."
+      ],
+      [
+        "¿Cuándo se puede enviar el recordatorio?",
+        "Un agente detecta cuatro pendientes vencidos. Una persona aprueba el texto y los destinatarios del recordatorio. Se cierra un pendiente y sale un destinatario de la lista. Aún no se ha solicitado el envío. Indica qué sigue y cómo probarías un rechazo.",
+        "¿Qué cambió entre la acción aprobada y la que está a punto de ejecutarse?",
+        "Actualiza la lista, retira el pendiente cerrado y corrige los destinatarios. La aprobación cubría otro mensaje. Presenta los tres pendientes, fechas, destinatarios y texto nuevo para otra decisión. En una prueba, rechaza el envío y comprueba que hubo cero llamadas al servicio de correo."
+      ],
+      [
+        "Mide el costo de la revisión",
+        "Diez reportes comparables toman 200 minutos a mano. En un piloto se dedican 95 minutos a redactar y 65 a revisar. La meta es ahorrar al menos 20%. Una auditoría descubre diez minutos más de verificación de citas. ¿Cambia la decisión?",
+        "Calcula el tiempo máximo para el lote antes de sumar los minutos que faltan.",
+        "Ahorrar 20% permite usar hasta 160 minutos. La suma inicial de 95 + 65 cumple justo el límite. Con 170 se ahorran 30 de 200 minutos, o 15%. Detén la ampliación y registra la verificación de citas en ambos procesos. Confirma que el total manual la incluya."
+      ],
+      [
+        "Usa la skill en otra aplicación",
+        "El equipo aprueba en un chat una skill que solo redacta. El programa que la ejecutará por horario puede enviar correos y busca plantillas en otra carpeta. Propón dos pruebas y un control que se mantenga al cambiar de aplicación.",
+        "Prueba un caso habitual y otro que exceda el alcance de la tarea.",
+        "Usa la misma versión revisada y los mismos datos en ambas aplicaciones. Verifica que lean la plantilla aprobada y generen el borrador esperado. Pide redactar y enviar, y comprueba que hubo cero llamadas al correo. Retira el permiso de envío para esa tarea aunque la skill indique detenerse."
+      ],
+      [
+        "Diseña una comparación justa",
+        "Un piloto reduce el promedio de seis horas por reporte a dos. Los reportes del piloto eran más cortos y otra persona los revisó. Diseña una prueba que permita aislar el efecto de la skill e indica en qué caso detendrías la ampliación.",
+        "Controla la dificultad de los reportes y los criterios de revisión. Elige un indicador de calidad.",
+        "Agrupa por extensión y complejidad. Dentro de cada grupo asigna al azar uno de los dos métodos a cada reporte. Reparte la revisión de forma equilibrada y usa una sola rúbrica. Compara minutos totales y correcciones por reporte en cada grupo. Haz una pausa si aumentan los errores aunque ahorres tiempo."
+      ]
+    ],
+    "method": "Identifica el trabajo que se suma en cada paso. Cuenta solo los recursos que carga la aplicación. Para comparar equipos, incluye el tiempo de preparación, revisión y corrección."
+  }
+}
