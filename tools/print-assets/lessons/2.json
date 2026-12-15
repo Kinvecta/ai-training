@@ -1,0 +1,130 @@
+{
+  "en": {
+    "title": "What survives a model switch?",
+    "takeaway": "Portability depends on the task. Name the outputs the team relies on, then show that another system can reproduce them within the time and cost available.",
+    "concepts": [
+      [
+        "Four kinds of change",
+        "A model version can change an answer. A provider may encode a tool call differently. An endpoint sets the destination. A harness controls what the model can see."
+      ],
+      [
+        "Seven foundations",
+        "Inventory authorized tools, containers, scan reports, skills, code packages, the API layer and saved evaluations. Name who can retrieve each one."
+      ],
+      [
+        "Baseline and drift",
+        "Score both versions on the same saved cases. Then hold the version fixed and compare old and recent cases to see whether the work has changed."
+      ]
+    ],
+    "worked": [
+      "Two scores of 2 out of 3",
+      "Both systems preserve 150 MXN and 80 EUR. For a bare 75, A reports only “currency missing” and B returns 75 USD. Each row needs its amount and a currency or a missing flag. Inventing a currency blocks release.",
+      "Each system loses one point. A omits the amount. B invents USD, triggering the release rule. Hold the switch and save “75, currency missing” as the expected result. Test a row with two currencies next."
+    ],
+    "caution": "A valid response format can hide a fabricated amount. Compare each field with the source and retain the failures alongside the total score.",
+    "rule": "Rehearse the switch on saved inputs. Define which errors block release before scoring either system.",
+    "problems": [
+      [
+        "Locate the dependency",
+        "The same model and provider now run in a different spreadsheet app. “Use the active sheet” returns April’s total while May is selected. Identify the dependency and design a test that would expose a silent failure.",
+        "What information does the app have to supply before the model can calculate anything?",
+        "The harness supplies the sheet selection. Give April and May different totals, request May by name and check both the selected rows and the sum. Repeat with April active. If the app cannot select by name, export May alone and verify the export."
+      ],
+      [
+        "Decide what a score can prove",
+        "The only record of last quarter’s evaluation is a screenshot showing 97%. A candidate scores 94% on 100 newly labeled reports. Can you infer a decline? Design a fair comparison while both systems are available.",
+        "Which inputs, expected results and scoring decisions can you reproduce?",
+        "The three-point gap mixes different tests. Preserve the 100 reports, reference answers and scoring rule. Run both systems repeatedly on those inputs with fixed prompt and tool versions. Save paired results and settings to establish a reproducible baseline."
+      ],
+      [
+        "Separate prompt and model effects",
+        "On the same 20 orders, “code only” yields 20 printable, correct labels per model. “Describe the bin” yields 13 for the current model and 14 for the candidate. Decompose the change from current/code to candidate/describe by changing the prompt first.",
+        "Compare within a model, then within a prompt. Count labels lost or gained.",
+        "Changing the prompt costs seven labels on the current model. Switching models under “describe” gains one. The net loss is six. With “code only” the models tie. Repeat on unseen orders and distinguish rejected formats from wrong codes that still print."
+      ],
+      [
+        "Investigate a threshold breach",
+        "A weekly score drops to 0.48 against a 0.70 minimum when a model changes. The team also starts receiving more scans. Design a comparison that could distinguish model behavior from workload mix. Describe evidence that would implicate both.",
+        "Cross two model versions with two samples. Track performance separately by file format.",
+        "Run each version repeatedly on the same saved and recent samples under fixed settings. A persistent loss for the new version on matched files suggests a model effect. If both do worse on scans and scans have become more common, the mix can also depress the score."
+      ],
+      [
+        "Find the losses behind a tie",
+        "Two screeners each classify 94 of the same 100 research abstracts correctly. They misclassify two abstracts in common and share no other errors. How many correct decisions would the switch reverse? Design a review before using the new screener.",
+        "Divide the papers into four groups by whether each system was correct.",
+        "Each makes six errors, two in common. The replacement fixes four errors and introduces four, reversing four correct decisions. Both get 90 right. Review the eight disagreements for false exclusions, then inspect the two shared errors for a common blind spot."
+      ],
+      [
+        "Plan for the last Friday",
+        "A provider retires a model in 30 days. Friday’s grant report must list spending by currency and flag incomplete entries. The prompt is portable, but only the old app has the grant code list. Specify a handoff, an acceptance test and a fallback after retirement.",
+        "Who controls the code list? Which evidence will survive the loss of access?",
+        "Have the grants officer secure an approved copy of the code list and document its version. Before retirement, test both systems on mixed currencies, a missing currency and an unknown code. Require separate totals and flagged exceptions. If checks fail, have finance reconcile by hand."
+      ]
+    ],
+    "method": "First hold one variable fixed. Compare across a row for the effect of changing models, then down a column for the effect of changing instructions. The same 20 orders appear in every test."
+  },
+  "es": {
+    "title": "¿Qué se conserva al cambiar de modelo?",
+    "takeaway": "La portabilidad depende de la tarea. Define qué resultados necesita el equipo y comprueba si otro sistema puede reproducirlos con el tiempo y el presupuesto disponibles.",
+    "concepts": [
+      [
+        "Cuatro cambios",
+        "La versión del modelo influye en la respuesta. El proveedor define el formato de las llamadas a herramientas. El endpoint indica el destino. El arnés controla qué ve el modelo."
+      ],
+      [
+        "Siete fundamentos",
+        "Identifica quién puede recuperar las herramientas autorizadas, contenedores, análisis de componentes, skills, paquetes de código, capa de API y evaluaciones guardadas."
+      ],
+      [
+        "Línea base y deriva",
+        "Califica ambas versiones con los mismos casos. Luego usa una sola versión con casos antiguos y recientes para detectar cambios en el trabajo."
+      ]
+    ],
+    "worked": [
+      "Un empate a dos aciertos de tres",
+      "Ambos conservan 150 MXN y 80 EUR. Ante un 75 sin moneda, A solo dice “falta la moneda” y B da 75 USD. Cada fila exige el importe y la moneda o un aviso de que falta. Inventar una moneda impide el cambio.",
+      "Cada sistema pierde un punto. A omite el importe. B inventa USD, lo que impide aprobarlo. Pospón el cambio y guarda “75, falta la moneda” como respuesta esperada. Agrega una prueba con dos monedas en la misma fila."
+    ],
+    "caution": "Una respuesta con el formato correcto puede incluir un importe inventado. Coteja cada campo con la fuente y guarda los errores junto con la calificación.",
+    "rule": "Ensaya el cambio con datos guardados. Antes de calificar, define qué errores impiden aprobarlo.",
+    "problems": [
+      [
+        "Ubica la dependencia",
+        "El modelo y el proveedor siguen iguales en una nueva aplicación de hojas de cálculo. “Usa la hoja activa” devuelve el total de abril aunque está seleccionado mayo. Identifica la dependencia y diseña una prueba que detecte el error.",
+        "¿Qué dato debe aportar la aplicación antes de que el modelo calcule la suma?",
+        "El arnés indica qué hoja usar. Asigna totales distintos a abril y mayo, pide mayo por nombre y comprueba las filas y la suma. Repite con abril como hoja activa. Si la aplicación no admite el nombre de la hoja, exporta solo mayo y valida el archivo."
+      ],
+      [
+        "Interpreta una calificación",
+        "Del trimestre anterior solo queda una captura con 97 % de aciertos. Un candidato obtiene 94 % en 100 reportes nuevos con respuestas verificadas. ¿Se puede concluir que empeoró el desempeño? Diseña una comparación justa mientras tengas acceso a ambos sistemas.",
+        "¿Qué entradas, respuestas esperadas y criterios puedes recuperar?",
+        "La diferencia de tres puntos mezcla pruebas distintas. Conserva los 100 reportes, las respuestas y los criterios. Prueba ambos sistemas varias veces con esos datos y las mismas versiones del prompt y las herramientas. Guarda resultados por caso y configuración para establecer la línea base."
+      ],
+      [
+        "Separa dos efectos",
+        "Con las mismas 20 órdenes, “solo el código” produce 20 etiquetas correctas e imprimibles por modelo. “Describe la ubicación” da 13 con el actual y 14 con el candidato. Pasa del actual con “solo el código” al candidato con “describe”. ¿Cuánto aporta cada cambio si primero modificas el prompt?",
+        "Compara dos instrucciones con un modelo y después dos modelos con una instrucción.",
+        "Cambiar la instrucción cuesta siete etiquetas con el modelo actual. Con “describe”, el candidato recupera una. La pérdida neta es de seis. Con “solo el código” hay empate. Repite con órdenes nuevas y distingue los formatos rechazados de los códigos erróneos que se imprimen."
+      ],
+      [
+        "Investiga una caída",
+        "La calificación semanal baja a 0.48 frente a un mínimo de 0.70 al cambiar de modelo. También llegan más facturas escaneadas. Diseña una comparación para distinguir el efecto del modelo del cambio de trabajo. ¿Qué evidencia apuntaría a ambos?",
+        "Cruza dos versiones con dos muestras. Calcula los aciertos por formato.",
+        "Prueba cada versión varias veces con los mismos archivos anteriores y recientes y la misma configuración. Si la nueva versión falla más en los mismos archivos, hay indicios de un efecto del modelo. Si ambos fallan más con escaneos y ahora llegan más, la mezcla también puede bajar la calificación."
+      ],
+      [
+        "Examina un empate",
+        "Dos sistemas clasifican los mismos 100 artículos por su resumen. Cada uno acierta en 94. Coinciden en dos errores y todos los demás errores son distintos. ¿Cuántos aciertos se perderían al cambiar de sistema? Propón una revisión previa al cambio.",
+        "Forma cuatro grupos según acierte o falle cada sistema.",
+        "Cada uno falla en seis, dos en común. El reemplazo corrige cuatro errores y pierde cuatro aciertos. Ambos aciertan en 90 artículos. Revisa los ocho desacuerdos para detectar exclusiones indebidas y los dos errores compartidos para identificar una posible limitación común."
+      ],
+      [
+        "Prepara el último viernes",
+        "Retiran el modelo en 30 días. El reporte del viernes exige gastos por moneda y avisos de datos faltantes. El prompt se puede trasladar, pero solo la aplicación anterior tiene el catálogo de becas. Define cómo transferirlo, cómo probar el reemplazo y qué hacer si falla tras el retiro.",
+        "¿Quién controla el catálogo? ¿Qué evidencia quedará cuando pierdas el acceso?",
+        "Pide al responsable de becas una copia autorizada del catálogo con su versión. Antes del retiro, prueba ambos sistemas con varias monedas, una moneda faltante y una clave desconocida. Exige totales separados y avisos de excepción. Si falla, que Finanzas revise las cuentas a mano."
+      ]
+    ],
+    "method": "Mantén una variable fija. Compara una fila para medir el efecto del modelo y una columna para medir el efecto de la instrucción. Las cuatro pruebas usan los mismos 20 pedidos."
+  }
+}
