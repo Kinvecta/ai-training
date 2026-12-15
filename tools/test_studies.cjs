@@ -77,6 +77,16 @@ async function test(key, lab, es) {
       await check(/ = -8 min/);
       break;
     }
+    case "7": {
+      for (const dest of [0,1]) for (const fields of [0,1]) {
+        await choose("destination", dest);
+        await choose("fields", fields);
+        assert.equal(await field("confirm").isChecked(),false);
+        await field("confirm").check();
+        assert.equal(await lab.locator(".result").getAttribute("data-good"),String(dest===0 && fields===1));
+      }
+      break;
+    }
     default: throw Error("Missing study test for " + key);
   }
 }

@@ -6,7 +6,7 @@
   {% if lesson.key != '1' %}<p><strong>{{ lesson.activity.question }}</strong></p>{% endif %}
   {% for row in tasks %}
   {% if lesson.key == "1" %}{% set pattern, prompt, reason = row %}
-  {% else %}{% set prompt, first, second, pattern, reason = row %}{% set patterns = {0:first, 1:second} %}{% endif %}
+  {% else %}{% set prompt, first, second, pattern, reason = row %}{% set patterns = {0:first, 1:second, 2:lesson.activity.third} if lesson.activity.third is defined else {0:first, 1:second} %}{% endif %}
   {% set number = loop.index %}
   <div class="task-row" data-answer="{{ pattern }}" role="radiogroup" aria-labelledby="s1-task-{{ number }}">
     <span id="s1-task-{{ number }}"><b>{{ number }}</b>{{ prompt }}</span>
@@ -27,7 +27,7 @@
     <ol>
       {% for row in tasks %}
   {% if lesson.key == "1" %}{% set pattern, prompt, reason = row %}
-  {% else %}{% set prompt, first, second, pattern, reason = row %}{% set patterns = {0:first, 1:second} %}{% endif %}
+  {% else %}{% set prompt, first, second, pattern, reason = row %}{% set patterns = {0:first, 1:second, 2:lesson.activity.third} if lesson.activity.third is defined else {0:first, 1:second} %}{% endif %}
       <li><strong>{{ patterns[pattern] }}</strong> · <span>{{ reason }}</span></li>
       {% endfor %}
     </ol>

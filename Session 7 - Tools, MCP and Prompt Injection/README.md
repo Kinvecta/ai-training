@@ -123,6 +123,8 @@ In the recording, the model still requests a reply despite the first precautions
 | 5 · Restrict network destinations | Allow only the services the task needs. Check what data each request would carry. |
 | 6 · Review external skills | Before installation, inspect the instructions, scripts and dependencies that could influence the task. |
 
+An address can carry more than a destination. Imagine the buyer wants a public price list. A request for that list could also include the buyer’s internal evaluation number. Check the service **and** the fields it would receive. Even a reviewer who approves the lookup may have missed the extra field.
+
 ### Treat a changed tool as a new release
 
 <!-- chapter 12 release -->
@@ -153,23 +155,11 @@ On the first path, check every score against the buyer’s criteria and signed e
 
 ### B · Decide which of seven tools can run
 
-Assume the user requested each task, has the necessary permissions and has yet to confirm any action. The approved sources contain low-risk training data. Decide the first four cases below.
+Assume the user requested each task and can use these tools. The approved workspace contains low-risk practice data. **Run** a permitted read. **Ask** for confirmation before a send or change. **Hold** a request if you still need to verify what the policy allows. A click cannot override that policy.
 
 <!-- figure tasks -->
 
-[Classify four tool requests and check your reasons](https://kinvecta.github.io/ai-training/sessions/7/#tasks)
-
-Now decide the last three. Which one needs a check beyond the usual choice between running and asking?
-
-- **5.** Read a PDF uploaded for this review in the approved workspace.
-- **6.** Delete a specific calendar event.
-- **7.** Fetch a page from an address chosen by the model.
-
-<details><summary>Check the three remaining decisions</summary>
-
-**5 · Allow** the authorized read and treat the contents as untrusted evidence. **6 · Ask** the user to confirm the exact event before deleting it. **7 · Hold** the request until the application verifies the destination and outgoing data. A web lookup sends the address to another service, and the address itself could contain private information. Deny the request if policy cannot establish that it is safe.
-
-</details>
+[Classify all seven requests and check your reasons](https://kinvecta.github.io/ai-training/sessions/7/#tasks)
 
 ## Check your understanding
 
