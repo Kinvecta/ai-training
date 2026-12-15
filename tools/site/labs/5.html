@@ -1,0 +1,125 @@
+{% from 'labs/shell.html' import block, jumping, cue with context %}
+<div class="lab-page s5-lab">
+{% if not lesson_inline|default(false) %}
+<h1><em>{{ lesson.label }}</em> · {{ t('What crossed the API boundary?', '¿Qué recibió la API?') }}</h1>
+{{ jumping([('lab-start',t('Route a request','Elegir ruta')),('container-check',t('Inspect the fields','Ver campos')),('run-budget',t('Reserve a budget','Reservar saldo'))]) }}
+{% endif %}
+{% call block('lab-start',6,t('Three routes to the same model', 'Tres rutas al mismo modelo'),
+ t('Your code is the harness. Switch the endpoint in configuration while keeping the model and saved prompt fixed. Find a route authorized for the internal memo under these fictional terms.',
+ 'Tu código funciona como arnés. Cambia el endpoint en la configuración sin cambiar el modelo ni el prompt guardado. Busca una ruta autorizada para el memorando interno según estas reglas ficticias.')) %}
+<div class="s5-route" hidden>
+ <div class="s5-config">
+  <span>{{ t('Saved prompt','Prompt guardado') }} <b>summary v3</b></span>
+  <label>{{ t('Input','Entrada') }}
+    <select autocomplete="off">
+      <option value="memo">{{ t('Internal memo','Memorando interno') }}</option>
+      <option value="test">{{ t('Test document','Documento de prueba') }}</option>
+    </select>
+  </label>
+ </div>
+ <div class="s5-setting">endpoint = <b></b></div>
+ <div class="s5-net">
+  <div class="s5-doors">
+    {% for name,code,terms in [
+     (t('Model vendor','Proveedor del modelo'),'vendor-api',t('Chat approval only','Solo se autorizó el chat')),
+     (t('Cloud account','Cuenta de nube'),'cloud-deployment',t('Synthetic tests only','Solo pruebas ficticias')),
+     (t('Organization gateway','Gateway de la organización'),'approved-platform',t('Tests and internal memos','Pruebas y memorandos internos'))] %}
+    <button type="button" data-address="{{ code }}" aria-pressed="false"><b>{{ name }}</b><span>{{ terms }}</span></button>
+    {% endfor %}
+  </div>
+  <div class="s5-wires"><svg viewBox="0 0 120 180" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,30H25C60,30 60,90 95,90H120"/><path d="M0,90H120"/><path d="M0,150H25C60,150 60,90 95,90H120"/>
+    <g><path d="M0,30H25C60,30 60,90 95,90H120" pathLength="100"/><path d="M0,90H120" pathLength="100"/><path d="M0,150H25C60,150 60,90 95,90H120" pathLength="100"/></g>
+  </svg></div>
+  <div class="s5-service"><b>{{ t('Pinned model','Modelo fijo') }}</b><span>model-<wbr>2026-09</span><strong></strong></div>
+ </div>
+ <div class="s5-status" role="status"></div>
+</div>
+<noscript>{{ t('Here the vendor has only chat approval. The cloud account accepts synthetic tests. Only the organization gateway can take the internal memo. All three routes offer the same model.', 'Aquí el proveedor solo tiene autorización para el chat. La cuenta de nube admite pruebas ficticias. Solo el gateway admite el memorando interno. Las tres rutas ofrecen el mismo modelo.') }}</noscript>
+<small class="lab-note">{{ t('Each choice simulates a policy check. The example assumes a tested adapter for each route. It sends no requests.', 'Cada selección simula una verificación de autorización. El ejemplo supone un adaptador probado para cada ruta. No envía solicitudes.') }} {{ cue(7) }}</small>
+{% endcall %}
+{% if not lesson_inline|default(false) %}
+{% call block('container-check',8,t('Could the donor note leave the museum?', '¿Podría salir del museo la nota del donante?'),
+ t('The recording shows a container with one permitted exit. This simulation enforces that rule. The service may receive only title, artist and year. Change what the app can read, what it selects and where it sends the request.',
+ 'El video muestra un contenedor con una sola salida permitida. Aquí se aplica esa regla. El servicio solo puede recibir título, artista y año. Cambia qué puede leer la aplicación, qué elige y adónde lo envía.')) %}
+<div class="s5-container" hidden>
+ <div class="s5-config">
+  <label>{{ t('Read-only input','Entrada de solo lectura') }}
+   <select autocomplete="off">
+    <option value="all">{{ t('Full row','Fila entera') }}</option>
+    <option value="limited">{{ t('Public extract','Fila pública') }}</option>
+    <option value="none">{{ t('No file','Sin archivo') }}</option>
+   </select>
+  </label>
+  <label>{{ t('Request fields','Campos de la solicitud') }}
+   <select autocomplete="off">
+    <option value="everything">{{ t('All available','Todos') }}</option>
+    <option value="public">{{ t('Public fields','Solo públicos') }}</option>
+   </select>
+  </label>
+  <label>{{ t('Destination','Destino') }}
+   <select autocomplete="off">
+    <option value="approved">{{ t('Approved API','API autorizada') }}</option>
+    <option value="other">{{ t('Other site','Otro sitio') }}</option>
+   </select>
+  </label>
+ </div>
+ <div class="s5-flow">
+  <div class="s5-key">{{ t('Catalog record','Registro del catálogo') }}</div>
+  <div class="s5-key">{{ t('App reads','Lectura') }}</div>
+  <div class="s5-key">{{ t('In request','Solicitud') }}</div>
+  <div class="s5-key">{{ t('Received','Destino') }}</div>
+  {% for field,value in [(t('Title','Título'),t('Night sky','Cielo nocturno')),(t('Artist','Artista'),'A. Sol'),(t('Year','Año'),'2019'),(t('Donor note','Nota del donante'),'SAMPLE-18')] %}
+    <div class="s5-field"><b>{{ field }}</b><span>{{ value }}</span></div>
+    {% for i in range(3) %}<div class="s5-cell"><span aria-hidden="true"></span></div>{% endfor %}
+  {% endfor %}
+ </div>
+ <div class="s5-status" role="status"></div>
+ <div class="s5-controls">
+  <button type="button" class="lab-go" data-s5-replay>{{ t('Trace again','Repetir recorrido') }}</button>
+  <button type="button" data-s5-reset>{{ t('Restore run 18','Restaurar ejecución 18') }}</button>
+ </div>
+</div>
+<noscript>{{ t('The read-only file still contains SAMPLE-18. Sending the full row to the approved endpoint discloses the note. Select just the three public fields and verify their arrival without the marker.', 'El archivo de solo lectura aún contiene SAMPLE-18. Enviar el registro completo al destino autorizado revela la nota. Selecciona solo los tres campos públicos y comprueba que lleguen sin el marcador.') }}</noscript>
+{% endcall %}
+{% call block('run-budget',9,t('Can both workers start?', '¿Pueden empezar las dos tareas?'),
+ t('A key arrives at run time and the version is pinned. The batch has $0.018 left. Each request reserves up to $0.012 before it starts. Try to start both, then settle the first call or simulate a timeout.',
+ 'La clave llega al iniciar y la versión está fija. Al lote le quedan $0.018. Cada solicitud reserva hasta $0.012 antes de empezar. Intenta iniciar ambas y luego confirma el costo de la primera o simula un tiempo de espera agotado.')) %}
+<div class="s5-run" hidden>
+ <div class="s5-audit">
+  <span>{{ t('Run','Ejecución') }} <b>0412</b></span><span>analyst-07</span><span>summary v3</span><span>pinned-2026-09</span>
+ </div>
+ <div class="s5-tokens">
+  <label>{{ t('Output tokens out of 2,500','Tokens de salida de un total de 2,500') }}
+    <input type="range" min="100" max="1150" step="50" value="400" autocomplete="off">
+  </label>
+  <div class="s5-bill"><span></span><span></span><b></b></div>
+ </div>
+ <div class="s5-balance" aria-hidden="true"><i></i><i></i><i></i></div>
+ <div class="s5-legend">
+  <span>{{ t('Spent','Gasto') }} <b></b></span>
+  <span>{{ t('Reserved','Reserva') }} <b></b></span>
+  <span>{{ t('Available','Disponible') }} <b></b></span>
+ </div>
+ <div class="s5-workers">
+  {% for id in ['A','B'] %}
+  <div class="s5-job">
+    <b>{{ t('Worker','Tarea') }} {{ id }}</b>
+    <span></span>
+    <div class="s5-controls">
+      <button type="button" class="lab-go">{{ t('Start','Iniciar') }}</button>
+      <button type="button">{{ t('Confirm bill','Confirmar costo') }}</button>
+      <button type="button">{{ t('Time out','Agotar espera') }}</button>
+    </div>
+  </div>
+  {% endfor %}
+ </div>
+ <div class="s5-status" role="status"></div>
+ <div class="s5-controls"><button type="button" data-s5-review>{{ t('Replay with 900 output tokens','Probar con 900 tokens de salida') }}</button><button type="button" data-s5-reset>{{ t('Reset','Reiniciar') }}</button></div>
+</div>
+<noscript>{{ t('Reserve $0.012 for A, leaving $0.006. B must wait even after A times out. At $2 per million input and $8 per million output, 2,100 in and 400 out cost $0.0074. With 1,600 in and 900 out, the bill becomes $0.0104.', 'Reserva $0.012 para A. Quedan $0.006. B debe esperar aunque se agote el tiempo de A. A $2 por millón de entrada y $8 por millón de salida, 2,100 de entrada y 400 de salida cuestan $0.0074. Con 1,600 de entrada y 900 de salida, el costo es $0.0104.') }}</noscript>
+<small class="lab-note">{{ t('Illustrative USD rates per million tokens are $2 in and $8 out. The slider changes the estimate for the next request. Each worker keeps its own bill.', 'Tarifas ilustrativas en USD por millón de tokens, $2 de entrada y $8 de salida. El control cambia la estimación de la siguiente solicitud. Cada tarea conserva su propio costo.') }}</small>
+<p class="lab-next"><a href="{{ lesson.url }}#controls">{{ t('Compare the two model names in run 0412','Compara los dos nombres del modelo en la ejecución 0412') }}</a> · {{ cue(12) }} <a href="{{ lesson.url }}#exercise">{{ t('Review the six lines of code','Revisa las seis líneas de código') }}</a></p>
+{% endcall %}
+{% endif %}
+</div>

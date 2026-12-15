@@ -12,6 +12,7 @@ PLAYGROUNDS = {
     "2": ("Testing a model switch", "Cómo probar un cambio de modelo", "skills"),
     "3": ("From brief to sign-off", "Del encargo a la aprobación", "disclosure"),
     "4": ("What fits in a request?", "¿Qué cabe en una solicitud?", "usage"),
+    "5": ("What crossed the API boundary?", "¿Qué recibió la API?", "settings"),
 }
 
 FIRST_NAV = [
