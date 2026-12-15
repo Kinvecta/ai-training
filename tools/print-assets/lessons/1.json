@@ -25,7 +25,7 @@
     "rule": "Trace the input, the choice of action and the service record before claiming a task is complete.",
     "problems": [
       [
-        "Calculate a conditional probability",
+        "Predict a two-token sequence",
         "In the diagram, assume sampling uses exactly the displayed probabilities. Out of 2,500 independent starts, how many times would you expect “Friday morning”? How would greedy decoding change the count?",
         "The second distribution already includes the first choice in its context.",
         "The probability of the pair is 0.62 × 0.44 = 0.2728. Expect 682 pairs, with random variation around that mean. Both tokens lead their respective distributions, so a greedy decoder selects the pair on all 2,500 starts under these conditions."
@@ -89,7 +89,7 @@
     "rule": "Antes de dar una tarea por hecha, revisa la entrada, quién eligió la acción y el registro del servicio.",
     "problems": [
       [
-        "Calcula una probabilidad condicional",
+        "Predice una secuencia de dos tokens",
         "Supón que el muestreo usa las probabilidades de la gráfica. En 2,500 intentos independientes, ¿cuántas veces esperarías obtener «viernes temprano»? ¿Cómo cambiaría la cifra con la selección voraz?",
         "La segunda distribución ya incluye la primera elección en el contexto.",
         "La probabilidad del par es 0.62 × 0.44 = 0.2728. Se esperan 682 casos, con variación aleatoria alrededor de esa media. Los dos tokens encabezan sus distribuciones, así que la selección voraz produce el par en los 2,500 intentos bajo estas condiciones."
