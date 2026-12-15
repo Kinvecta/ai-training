@@ -17,6 +17,7 @@ PLAYGROUNDS = {
     "7": ("Who can run the tool?", "¿Quién puede ejecutar la herramienta?", "design"),
     "8": ("From skill to pilot", "De la skill al piloto", "inspection"),
     "A": ("Inside the ticket server", "Dentro del servidor de tickets", "definition"),
+    "B": ("Which image can ship?", "¿Qué imagen se puede publicar?", "hosting"),
 }
 
 FIRST_NAV = [
