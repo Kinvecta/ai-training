@@ -84,8 +84,8 @@
 <noscript>{{ t('The read-only file still contains SAMPLE-18. Sending the full row to the approved endpoint discloses the note. Select just the three public fields and verify their arrival without the marker.', 'El archivo de solo lectura aún contiene SAMPLE-18. Enviar el registro completo al destino autorizado revela la nota. Selecciona solo los tres campos públicos y comprueba que lleguen sin el marcador.') }}</noscript>
 {% endcall %}
 {% call block('run-budget',9,t('Can both workers start?', '¿Pueden empezar las dos tareas?'),
- t('A key arrives at run time and the version is pinned. The batch has $0.018 left. Each request reserves up to $0.012 before it starts. Try to start both, then settle the first call or simulate a timeout.',
- 'La clave llega al iniciar y la versión está fija. Al lote le quedan $0.018. Cada solicitud reserva hasta $0.012 antes de empezar. Intenta iniciar ambas y luego confirma el costo de la primera o simula un tiempo de espera agotado.')) %}
+ t('A key arrives at run time and the version is pinned. The batch has $0.018 left. Each request reserves $0.012 before it starts. Try to start both, then settle the first call or simulate a timeout.',
+ 'La clave llega al iniciar y la versión está fija. Al lote le quedan $0.018. Cada solicitud reserva $0.012 antes de empezar. Intenta iniciar ambas y luego confirma el costo de la primera o simula un tiempo de espera agotado.')) %}
 <div class="s5-run" hidden>
  <div class="s5-audit">
   <span>{{ t('Run','Ejecución') }} <b>0412</b></span><span>analyst-07</span><span>summary v3</span><span>pinned-2026-09</span>
@@ -104,9 +104,9 @@
  </div>
  <div class="s5-workers">
   {% for id in ['A','B'] %}
-  <div class="s5-job">
+  <div class="s5-job" role="group" aria-label="{{ t('Worker','Tarea') }} {{ id }}">
     <b>{{ t('Worker','Tarea') }} {{ id }}</b>
-    <span></span>
+    <div><span></span><small></small></div>
     <div class="s5-controls">
       <button type="button" class="lab-go">{{ t('Start','Iniciar') }}</button>
       <button type="button">{{ t('Confirm bill','Confirmar costo') }}</button>

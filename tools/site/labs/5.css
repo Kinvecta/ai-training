@@ -324,6 +324,11 @@
 .s5-job .s5-controls {
   justify-content: end;
 }
+.s5-job small {
+  display: block;
+  font-size: 0.81rem;
+  color: #c6d8ef;
+}
 .s5-job span {
   font-size: 0.88rem;
   color: #bdd5ef;
@@ -398,7 +403,7 @@
     grid-column: 1/-1;
     justify-content: flex-start;
   }
-  .s5-job span {
+  .s5-job > div:first-of-type {
     text-align: end;
   }
   .s5-lab .s5-controls button {

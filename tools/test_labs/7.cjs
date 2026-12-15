@@ -34,6 +34,11 @@ const engine = process.env.BROWSER === "webkit" ? webkit : chromium;
         }
         await click("step");
         assert.equal(await phase(), "confirm");
+        await click("back");
+        assert.equal(await phase(), "5");
+        assert.ok(await find("confirm").isHidden());
+        assert.ok(await get(".s7-envelope").isHidden());
+        await click("step");
         await fit();
         await click("decline");
         assert.equal(await phase(), "declined");
@@ -42,6 +47,7 @@ const engine = process.env.BROWSER === "webkit" ? webkit : chromium;
         await click("play");
         await click("confirm");
         assert.equal(await phase(), "accepted");
+        assert.ok(await find("back").isHidden());
         assert.equal(await find("writes").textContent(), "1");
         assert.match(await find("status").textContent(), /M17/);
         await find("policy").selectOption("read");
@@ -52,6 +58,10 @@ const engine = process.env.BROWSER === "webkit" ? webkit : chromium;
         await click("play");
         assert.equal(await phase(), "denied");
         assert.equal(await find("reads").textContent(), "0");
+        await click("back");
+        assert.equal(await phase(), "3");
+        await click("step");
+        assert.equal(await phase(), "denied");
       }
       for (let value = 0; value < 8; value++) {
         for (const [i, name] of ["email", "score", "view"].entries())
@@ -91,6 +101,9 @@ const engine = process.env.BROWSER === "webkit" ? webkit : chromium;
       await click("play");
       await click("play");
       assert.equal(await phase(), "1");
+      await click("back");
+      assert.equal(await phase(), "0");
+      assert.ok(await find("back").isDisabled());
       await click("again");
       await click("run");
       await get('.s7-pair[data-shown="2"]').waitFor();

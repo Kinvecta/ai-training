@@ -61,28 +61,50 @@ const base = process.env.COURSE_URL || "http://127.0.0.1:8000/";
             );
             await fit();
           }
+      assert.match(
+        await q(".s5-cell").last().getAttribute("aria-label"),
+        lang
+          ? /Nota del donante · Destino · Ausente/
+          : /Donor note · Received · Absent/,
+      );
+      const focused = (s) => q(s).evaluate((e) => e === document.activeElement);
       const act = (j, n) =>
         q(".s5-job").nth(j).locator("button").nth(n).click();
       const balances = () => q(".s5-legend b").allTextContents();
       assert.equal(await q(".s5-bill b").innerText(), "$0.0074");
       await act(0, 0);
+      assert.ok(await focused(".s5-job:first-child button:nth-child(2)"));
       await act(1, 0);
       await act(0, 2);
+      assert.ok(await focused(".s5-job:first-child button:nth-child(2)"));
       await act(1, 0);
       assert.deepEqual(await balances(), ["$0.0000", "$0.0120", "$0.0060"]);
       await q(".s5-tokens input").fill("900");
       assert.equal(await q(".s5-bill b").innerText(), "$0.0104");
+      assert.match(
+        await q(".s5-job:first-child small").innerText(),
+        /\$0\.0074/,
+      );
       await act(0, 1);
       assert.deepEqual(await balances(), ["$0.0074", "$0.0000", "$0.0106"]);
       await q(".s5-run [data-s5-reset]").click();
       await q(".s5-tokens input").fill("100");
       await act(1, 0);
       await act(1, 1);
+      assert.ok(await focused(".s5-job:first-child button:nth-child(1)"));
       await act(0, 0);
+      assert.ok(await q(".s5-tokens input").isDisabled());
+      assert.match(
+        await q(".s5-run .s5-status").innerText(),
+        lang ? /primer cobro/ : /first bill/,
+      );
       assert.deepEqual(await balances(), ["$0.0056", "$0.0120", "$0.0004"]);
       await fit();
       await act(0, 1);
       assert.deepEqual(await balances(), ["$0.0112", "$0.0000", "$0.0068"]);
+      assert.ok(await focused(".s5-run [data-s5-reset]"));
+      await q(".s5-run [data-s5-reset]").click();
+      assert.ok(await q(".s5-tokens input").isEnabled());
       assert.deepEqual(errors, []);
       await p.close();
     }

@@ -36,6 +36,13 @@ const base = process.env.COURSE_URL || "http://127.0.0.1:8000/";
         await page.goto(url + path);
         await q("task").selectOption("draft");
         assert.match(await text("usage"), /2,480/);
+        await q("file").last().check();
+        assert.match(await text("usage"), /2,900/);
+        assert.match(
+          await page.locator(".sk8-loading [role=status]").innerText(),
+          /100.*150/,
+        );
+        await q("file").last().uncheck();
         await q("file").first().check();
         assert.match(await text("usage"), /2,630/);
         assert.match(await text("share"), /1\.32%/);
@@ -56,8 +63,17 @@ const base = process.env.COURSE_URL || "http://127.0.0.1:8000/";
         await q("mismatch").setChecked(conflict);
         await q("join").click();
         assert.equal(await text("cite"), "—");
-        for (const button of await q("tool").all()) await button.click();
+        for (const button of await q("tool").all()) {
+          assert.ok(await button.evaluate((b) => b === document.activeElement));
+          await page.keyboard.press("Enter");
+        }
+        assert.ok(
+          await q("join").evaluate((b) => b === document.activeElement),
+        );
         await q("join").click();
+        assert.ok(
+          await q("reset").evaluate((b) => b === document.activeElement),
+        );
         assert.match(await text("cite"), /\$1,200,000.*C-17/);
         assert.ok((await text("gap")).endsWith(conflict ? "$180,000" : "$0"));
         await fit();
@@ -69,6 +85,18 @@ const base = process.env.COURSE_URL || "http://127.0.0.1:8000/";
       assert.equal(await stage(), "changed");
       assert.ok(await q("act=send").isHidden());
       assert.ok(!(await text("to")).includes("Max"));
+      await q("log").locator("button").nth(5).click();
+      assert.match(
+        await page.locator(".sk8-agent [role=status]").innerText(),
+        lang
+          ? /^Paso anterior .*Ana, Leo, Luz, Max/
+          : /^Earlier step .*Ana, Leo, Luz, Max/,
+      );
+      assert.match(
+        await text("current"),
+        lang ? /otra aprobación/ : /New approval/,
+      );
+      assert.ok(await q("act=send").isHidden());
       await act("decline");
       assert.match(await text("count"), /0$/);
       await act("reset");

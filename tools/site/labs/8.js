@@ -48,10 +48,15 @@
                 "Esta skill redacta reportes mensuales. Traducir un reporte existente queda fuera de su alcance. Aquí no se activa ninguna de las seis.",
               )
             : !files[0].checked
-              ? t(
-                  "The host selected status-report. Load template.md to match the required monthly format.",
-                  "La aplicación eligió status-report. Carga template.md para usar el formato mensual solicitado.",
-                )
+              ? files[1].checked
+                ? t(
+                    "You have 100 tokens left. The required template needs 150. Remove the optional file to make room for it.",
+                    "Quedan 100 tokens. La plantilla obligatoria requiere 150. Quita el archivo opcional para darle espacio.",
+                  )
+                : t(
+                    "The host selected status-report. Load template.md to match the required monthly format.",
+                    "La aplicación eligió status-report. Carga template.md para usar el formato mensual solicitado.",
+                  )
               : balance >= 0
                 ? t(
                     "The report now has its template. Will the optional 420-token file fit? Compare its size with the remaining allowance.",
@@ -128,6 +133,8 @@
               "Las fechas pasaron la prueba de orden. Este resultado no verifica el monto del contrato.",
             ),
           ][i];
+          const next = sources.find((b) => !b.disabled) || join;
+          next.focus();
         }),
     );
     join.onclick = () => {
@@ -154,6 +161,7 @@
             "Los montos coinciden. Pide verificar las cláusulas y las fechas antes de actualizar el sistema. Ahora prueba el borrador sin firma.",
           );
       join.disabled = true;
+      el("[data-sk8-reset]").focus({ preventScroll: true });
     };
     clear();
     root.hidden = false;
@@ -173,7 +181,11 @@
       [...log.children].forEach((b) =>
         b.setAttribute("aria-pressed", String(b === entry)),
       );
-      note.textContent = entry.dataset.reason;
+      const historical = log.lastElementChild !== entry;
+      const snapshot = entry.dataset.reason;
+      note.textContent = historical
+        ? t("Earlier step · ", "Paso anterior · ") + snapshot
+        : snapshot;
     }
     function record(label, reason) {
       const entry = document.createElement("button");
@@ -188,8 +200,16 @@
       root.dataset.status = status;
       root.dataset.closed = String(closed);
       const recipients = people.slice(0, closed ? 3 : 4);
-      el("[data-sk8-to]").textContent =
-        t("To", "Para") + " · " + recipients.join(", ");
+      const list = recipients.join(", ");
+      el("[data-sk8-to]").textContent = t("To", "Para") + " · " + list;
+      el("[data-sk8-current]").textContent = {
+        review: t("Awaiting approval", "Pendiente de aprobación"),
+        changed: t("New approval required", "Se requiere otra aprobación"),
+        approved: t("Approved once", "Autorizado para un envío"),
+        declined: t("Declined", "Rechazado"),
+        unknown: t("Send unconfirmed", "Envío sin confirmar"),
+        sent: t("Send recorded", "Envío registrado"),
+      }[status];
       const calls = Number(["unknown", "sent"].includes(status));
       el("[data-sk8-count]").textContent =
         t("Mail calls", "Solicitudes de envío") + " · " + calls;
@@ -205,15 +225,12 @@
           "The agent paused for review. Check all four rows and the exact message. Approval permits a single simulated send.",
           "El agente se detuvo. Revisa las cuatro filas y el mensaje exacto. La autorización permite un solo envío simulado.",
         ),
-        approved: closed
-          ? t(
-              "Approved for three recipients. The mail service has not been called yet.",
-              "Se aprobó el envío a tres personas. Aún no se ha llamado al servicio de correo.",
-            )
-          : t(
-              "Approved for the recipients above. No call has been made. Try changing the tracker before sending.",
-              "Se autorizó el envío a las personas indicadas. Todavía no se hizo la llamada. Prueba un cambio antes del envío.",
-            ),
+        approved: t(
+          "Approved for " + list + ". No mail call had been made at this step.",
+          "Se aprobó el envío a " +
+            list +
+            ". En este paso aún no se había solicitado el envío.",
+        ),
         changed: t(
           "Max’s row closed. The old approval covered four recipients. Review the revised draft for three before any mail call.",
           "Se cerró la fila de Max. La autorización anterior cubría cuatro destinatarios. Revisa el borrador para tres antes de enviar.",

@@ -8,6 +8,7 @@
     const el = (s) => root.querySelector(s);
     const policy = el("[data-s7-policy]");
     const play = el("[data-s7-play]"),
+      back = el("[data-s7-back]"),
       step = el("[data-s7-step]"),
       reset = el("[data-s7-reset]");
     const approve = el("[data-s7-confirm]"),
@@ -79,6 +80,8 @@
               : t("No request", "Sin solicitud");
       el(".s7-envelope").hidden = !done || denied;
       play.hidden = step.hidden = !pending();
+      back.disabled = index === 0;
+      back.hidden = Boolean(decision);
       approve.hidden = decline.hidden = !waiting();
       if (play.hidden && moveFocus)
         (waiting() ? decline : reset).focus({ preventScroll: true });
@@ -123,7 +126,10 @@
     function tick() {
       stop();
       if (pending()) index++;
-      if (pending()) timer = setTimeout(tick, 1550);
+      if (pending()) {
+        const words = explanation[index].split(/\s+/).length;
+        timer = setTimeout(tick, Math.max(3500, words * 315));
+      }
       paint();
     }
     play.onclick = () => {
@@ -141,6 +147,12 @@
       tick();
     };
     policy.onchange = reset.onclick = start;
+    back.onclick = () => {
+      stop();
+      if (!decision && index > 0) index--;
+      paint();
+      if (index === 0) step.focus({ preventScroll: true });
+    };
     step.onclick = () => {
       stop();
       if (pending()) index++;

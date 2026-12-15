@@ -81,6 +81,8 @@
     if (!box) return;
     const [file, filter, dest] = box.querySelectorAll("select");
     const cells = [...box.querySelectorAll(".s5-cell")];
+    const rowNames = [...box.querySelectorAll(".s5-field b")];
+    const columns = [...box.querySelectorAll(".s5-key")].slice(1);
     function trace() {
       const readable = file.value !== "none";
       const full = file.value === "all";
@@ -106,11 +108,15 @@
         cell.setAttribute("role", "img");
         cell.setAttribute(
           "aria-label",
-          included
-            ? t("Included", "Incluido")
-            : stopped
-              ? t("Blocked", "Bloqueado")
-              : t("Absent", "Ausente"),
+          [
+            rowNames[row].textContent,
+            columns[col].textContent,
+            included
+              ? t("Included", "Incluido")
+              : stopped
+                ? t("Blocked", "Bloqueado")
+                : t("Absent", "Ausente"),
+          ].join(" · "),
         );
         animate(
           dot,
@@ -207,6 +213,7 @@
       return [spent, held, cap - spent - held];
     }
     function paint(message) {
+      field.disabled = jobs.every((job) => job.state !== "idle");
       balance().forEach((n, i) => {
         labels[i].textContent = money(n);
         blocks[i].style.width = (100 * n) / cap + "%";
@@ -217,6 +224,9 @@
         start.hidden = state !== "idle";
         settle.hidden = state === "idle" || state === "settled";
         timeout.hidden = state !== "active";
+        const locked = el.querySelector("small");
+        locked.hidden = state !== "active" && state !== "unknown";
+        locked.textContent = t("Estimate ", "Estimación ") + money(charge);
         el.querySelector("span").textContent = {
           idle: t("Waiting", "En espera"),
           active: t("Reserved ", "Reserva ") + money(hold),
@@ -259,11 +269,17 @@
         job.charge = estimate();
         paint(
           job.id +
-            t(
-              " reserved $0.012 before sending. Try starting the other worker before confirming this bill.",
-              " reservó $0.012 antes del envío. Intenta iniciar la otra tarea antes de confirmar este cobro.",
-            ),
+            (jobs.some((j) => j.state === "idle")
+              ? t(
+                  " reserved $0.012 before sending. Try starting the other worker before confirming this bill.",
+                  " reservó $0.012 antes del envío. Intenta iniciar la otra tarea antes de confirmar este cobro.",
+                )
+              : t(
+                  " reserved $0.012 after the first bill cleared. Confirm this bill to compare the two charges with the batch limit.",
+                  " reservó $0.012 al liquidarse el primer cobro. Confirma este costo y compara los dos cobros con el límite del lote.",
+                )),
         );
+        settle.focus({ preventScroll: true });
       };
       timeout.onclick = () => {
         job.state = "unknown";
@@ -273,6 +289,7 @@
             "La aplicación dejó de esperar. El servicio aún puede cobrar. Conserva la reserva hasta conocer el costo.",
           ),
         );
+        settle.focus({ preventScroll: true });
       };
       settle.onclick = () => {
         job.state = "settled";
@@ -296,6 +313,12 @@
                     "Quedan menos de $0.012. Reinicia, fija la primera salida en 100 y repite.",
                   )),
         );
+        const other = jobs.find((j) => j.state === "idle");
+        const next =
+          other && remains >= hold
+            ? other.el.querySelector("button")
+            : box.querySelector("[data-s5-reset]");
+        next.focus();
       };
     }
     field.oninput = estimate;

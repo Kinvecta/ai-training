@@ -30,14 +30,23 @@ const engine = process.env.BROWSER === "webkit" ? webkit : chromium;
         assert.equal(await get("[data-w6]").getAttribute("data-phase"), "1");
         await go("run");
         assert.ok(await get("[data-w6-approve]").isVisible());
+        await go("back");
+        assert.equal(await get("[data-w6]").getAttribute("data-phase"), "4");
+        assert.ok(await get("[data-w6-approve]").isHidden());
+        await go("step");
         assert.equal(await get("[data-w6-mail]").textContent(), "0");
         await go("approve");
         assert.equal(await get("[data-w6-mail]").textContent(), "1");
+        assert.ok(await get("[data-w6-back]").isHidden());
         await get("[data-w6-draft]").selectOption("B");
         await go("run");
         assert.equal(await get("[data-w6]").getAttribute("data-phase"), "held");
         assert.equal(await get(".w6-checks span[data-log=ok]").count(), 3);
         assert.ok(await get("[data-w6-approve]").isHidden());
+        await go("back");
+        assert.equal(await get(".w6-checks span[data-log]").count(), 0);
+        await go("step");
+        assert.equal(await get("[data-w6]").getAttribute("data-phase"), "held");
         await check();
         await get("[data-w6-draft]").selectOption("C");
         await go("run");
@@ -80,6 +89,17 @@ const engine = process.env.BROWSER === "webkit" ? webkit : chromium;
           await get(".w6-case [data-log=stop]").count(),
           name === "pass" ? 0 : 1,
         );
+        if (name !== "pass") {
+          assert.equal(
+            await get(".w6-case[aria-pressed=true] [data-log=stop]").count(),
+            1,
+          );
+          if (name === "omit")
+            assert.match(
+              await get(".w6-observed").innerText(),
+              lang ? /Solo Díaz/ : /Diaz only/,
+            );
+        }
         await go("release");
         await check();
       }

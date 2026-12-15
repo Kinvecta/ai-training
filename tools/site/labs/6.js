@@ -12,7 +12,7 @@
     function tick() {
       pause();
       runStep();
-      if (pending()) timer = setTimeout(tick, delay);
+      if (pending()) timer = setTimeout(tick, delay());
       render();
     }
     function toggle() {
@@ -46,6 +46,7 @@
     const el = (s) => root.querySelector(s);
     const draft = el("[data-w6-draft]"),
       run = el("[data-w6-run]"),
+      back = el("[data-w6-back]"),
       step = el("[data-w6-step]");
     const approve = el("[data-w6-approve]"),
       reject = el("[data-w6-return]");
@@ -57,7 +58,13 @@
     const held = () => n >= 4 && draft.value === "B";
     const waiting = () => n === 5 && !decision;
     const pending = () => !held() && n < 5;
-    const player = playback(root, paint, () => n++, pending, 1100);
+    const player = playback(
+      root,
+      paint,
+      () => n++,
+      pending,
+      () => 5000,
+    );
     function paint() {
       const moveFocus =
         document.activeElement === run || document.activeElement === step;
@@ -112,6 +119,8 @@
         else check.dataset.log = failed ? "stop" : "ok";
       });
       run.hidden = step.hidden = !pending();
+      back.disabled = n === 0;
+      back.hidden = Boolean(decision);
       approve.hidden = reject.hidden = !waiting();
       if (moveFocus && run.hidden)
         (waiting() ? reject : reset).focus({ preventScroll: true });
@@ -198,6 +207,12 @@
     }
     draft.onchange = reset.onclick = start;
     run.onclick = player.toggle;
+    back.onclick = () => {
+      player.pause();
+      if (!decision && n > 0) n--;
+      paint();
+      if (n === 0) step.focus({ preventScroll: true });
+    };
     step.onclick = () => {
       player.pause();
       if (pending()) n++;
@@ -339,9 +354,19 @@
     const player = playback(
       root,
       paint,
-      () => test(rows.findIndex((_, i) => !tested.has(i))),
-      () => tested.size < 6,
-      900,
+      () => {
+        test(rows.findIndex((_, i) => !tested.has(i)));
+        // When a batch ends on a pass, keep the blocking discrepancy visible.
+        if (tested.size === rows.length && tested.has(problem())) {
+          selected = problem();
+          note.textContent = t(
+            "One pair failed. Compare the highlighted outputs. Which requirement did v3 miss?",
+            "Un par falló. Compara los resultados resaltados. ¿Qué requisito incumplió v3?",
+          );
+        }
+      },
+      () => tested.size < rows.length,
+      () => (selected === problem() ? 4500 : 1700),
     );
     function test(i) {
       tested.add(i);
