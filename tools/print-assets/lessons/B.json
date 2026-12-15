@@ -1,0 +1,130 @@
+{
+  "en": {
+    "title": "Which container image earned a release?",
+    "takeaway": "A release decision ties a specific image and platform to the build that produced it, the findings that apply to it and the behavior the team observed in staging.",
+    "concepts": [
+      [
+        "Image identity",
+        "A container runs an image. A registry tag can move. A digest identifies specific content, which may be a single manifest or an index listing several platforms."
+      ],
+      [
+        "Build provenance",
+        "Provenance records the source and build process. Check that it names the expected commit, workflow and digest. Verify the signature against the intended signer and issuer."
+      ],
+      [
+        "Release policy",
+        "An inventory lists components. A dated scan flags known issues within its scope. A release rule states which findings require the team to stop and what evidence permits a retry."
+      ]
+    ],
+    "worked": [
+      "A missing caption test",
+      "A museum requires a scan and caption test on each platform. Signed index M lists laptop image X and arm64 kiosk image Y. Both passed scans. Only X has a playback report. Can the gallery open with Y?",
+      "Hold Y. The signature covers the index. Playback evidence covers X. Run the clip on an arm64 kiosk using Y. Check when the first caption appears and whether the last line fits. Record both results against Y and the platform."
+    ],
+    "caution": "Rebuilding a tested commit may pull different dependencies. Promote the verified digest unchanged, then review the permissions and network rules in each environment.",
+    "rule": "Match the scan, signature and tests to the target image and platform. Promote the tested digest.",
+    "problems": [
+      [
+        "Reconcile the release records",
+        "The registry tag stable pointed to digest R in staging. The signed approval and test log both name R. By deployment time stable points to S for the same platform and source commit. Which image can you defend and what would S require?",
+        "Can a shared source commit establish the contents of two builds?",
+        "Only R has the stated approval and tests. Verify the remaining evidence and deploy R by digest if it passes. To use S, establish its provenance and contents, repeat the scan and tests and verify its signature. Obtain fresh approval. A base or dependency may have changed since staging."
+      ],
+      [
+        "Read a passing health check",
+        "The ticket desk’s health check opens a TCP connection to port 8000. It succeeds. The release requirement says a declined closure must leave a fictional ticket open. Explain the gap and design a staging test.",
+        "List the observations needed before and after a person refuses the change.",
+        "The check shows that a process accepts connections. On the staged digest, read open TCK-1002, request closure and decline once. Check the refusal message and confirm the ticket remains open through both the lookup tool and the resource before restarting."
+      ],
+      [
+        "Apply the manual gate",
+        "Block a KEV listing, EPSS ≥ 0.10 or a fixable issue with CVSS ≥ 9.0. Fictional A, B and F all have fixes. Their CVSS and EPSS pairs are A (9.8, 0.92), B (9.1, 0.01) and F (7.5, 0.61). Only A is on KEV. Count blockers and give one reason for each.",
+        "A single finding may meet several conditions. Count distinct findings.",
+        "All three block release. A is in the known exploited catalog and meets both numerical rules, so count it once. B has a fix and a severity of 9.1. F exceeds the EPSS threshold. Its score estimates the probability of exploitation in the wild in the next 30 days, leaving the local impact unresolved."
+      ],
+      [
+        "Explain two scan results",
+        "Fictional C is HIGH with no fix, CVSS 7.8, EPSS 0.03 and no KEV entry. The slide checks fixable HIGH and CRITICAL findings. The sample CI workflow includes unfixed ones too. Which check stops publication for C, and what does a missing patch change?",
+        "Keep scanner filters separate from the lab’s manual decision rules.",
+        "The slide’s filter excludes C. The sample workflow stops because HIGH is in scope even without a fix. Keep the release on hold. For an exception, document exposure, mitigation, an owner and an expiry date, then seek approval under the release policy."
+      ],
+      [
+        "Review a proposed cleanup",
+        "A build accidentally copies an active service key into the first layer of the runtime image. A later layer deletes the file. A reviewer sees an empty directory and a valid signature. Decide whether to publish and describe the recovery evidence.",
+        "Which facts can a final directory listing and a signature actually establish?",
+        "Hold the image. An earlier layer can still contain the key. Revoke it, review its use, exclude the file from the build and supply the replacement at run time. Rebuild and check the new layers and configuration, then repeat scans, tests and signing for the new digest."
+      ],
+      [
+        "Track a change outside the image",
+        "The ticket server still runs digest R. A separate assistant changes its model and prompt together. Refusal tests now fail in 3 of 20 trials. Design a comparison that separates the two changes and state what you would record for each trial.",
+        "How many pairings are possible with two model versions and two prompt versions?",
+        "Run all four model and prompt combinations on the same cases with fixed tools and permissions. Reset each ticket between trials. Record the versions, proposed calls, reviewer decision and final status. Compare failure rates across pairs and repeat before attributing a cause."
+      ]
+    ],
+    "method": "Follow the same platform and digest from the scan to production. At each handoff, ask what was verified, what changed and whose approval covers the selected image."
+  },
+  "es": {
+    "title": "¿Qué imagen de contenedor se puede publicar?",
+    "takeaway": "Para decidir si una imagen puede pasar a producción, relaciona la imagen y la plataforma con su origen, los hallazgos que le afectan y las pruebas en preproducción.",
+    "concepts": [
+      [
+        "Identidad de la imagen",
+        "Un contenedor ejecuta una imagen. Una etiqueta puede cambiar de destino. El digest identifica contenido específico, como un manifiesto o un índice con varias plataformas."
+      ],
+      [
+        "Procedencia",
+        "La procedencia registra el origen y el proceso de construcción. Coteja el commit, el flujo y el digest. Verifica que la firma corresponda a la identidad y al emisor esperados."
+      ],
+      [
+        "Política de publicación",
+        "El inventario enumera componentes. Un escaneo fechado detecta fallas conocidas dentro de su alcance. Define qué hallazgos frenan la entrega y qué evidencia permite reanudarla."
+      ]
+    ],
+    "worked": [
+      "Falta una prueba de subtítulos",
+      "Un museo exige un escaneo y una prueba de subtítulos por plataforma. El índice firmado M incluye X para laptop y Y para kiosco arm64. Pasaron el escaneo. Solo X tiene un informe de reproducción. ¿Se puede usar Y?",
+      "Detén el despliegue de Y. La firma cubre el índice y la prueba de reproducción cubre X. Usa Y en un kiosco arm64. Verifica que el primer subtítulo aparezca a tiempo y que la última línea quepa. Registra los resultados con el digest de Y y la plataforma."
+    ],
+    "caution": "Al reconstruir el mismo commit pueden cambiar las dependencias. Despliega el digest verificado y revisa los permisos y las reglas de red de cada entorno.",
+    "rule": "Vincula escaneo, firma y pruebas con la imagen y la plataforma de destino. Despliega el digest probado.",
+    "problems": [
+      [
+        "Coteja los registros de la entrega",
+        "En preproducción, la etiqueta stable apuntaba al digest R. La aprobación firmada y las pruebas indican R. Ahora stable apunta a S, con el mismo commit y plataforma. ¿Qué imagen puedes justificar? ¿Qué exigirías para usar S?",
+        "¿Basta compartir el commit de origen para conocer el contenido de dos imágenes?",
+        "Solo R cuenta con la aprobación y las pruebas citadas. Revisa la evidencia restante y, si cumple, despliega R por digest. Para usar S, verifica procedencia y contenido, repite el escaneo y las pruebas y valida la firma. Obtén otra aprobación. Pudo cambiar la base o una dependencia."
+      ],
+      [
+        "Interpreta la prueba de conexión",
+        "El servidor de tickets supera una prueba que abre una conexión TCP al puerto 8000. La entrega exige que un ticket ficticio permanezca abierto al rechazar su cierre. Explica qué falta y diseña una prueba en preproducción.",
+        "Enumera qué observarías antes y después de rechazar el cambio.",
+        "La prueba confirma que un proceso acepta conexiones. Con el digest en preproducción, verifica que TCK-1002 esté abierto, pide cerrarlo y rechaza una vez. Revisa el mensaje de rechazo y comprueba que la consulta y el recurso muestren el ticket abierto antes de reiniciar."
+      ],
+      [
+        "Aplica la política manual",
+        "Bloquea si aparece en KEV, si EPSS ≥ 0.10 o si hay solución y CVSS ≥ 9.0. Los casos ficticios A, B y F tienen solución. Sus valores de CVSS y EPSS son A (9.8, 0.92), B (9.1, 0.01) y F (7.5, 0.61). Solo A figura en KEV. Cuenta los bloqueos y justifica cada uno.",
+        "Un hallazgo puede cumplir varias condiciones. Cuenta hallazgos distintos.",
+        "Los tres impiden publicar. A figura en el catálogo de fallas explotadas y cumple ambos criterios numéricos. Cuenta una vez. B tiene solución y gravedad de 9.1. F supera el umbral de EPSS. Su valor estima la probabilidad de observar explotación en los próximos 30 días. Falta evaluar el impacto local."
+      ],
+      [
+        "Explica dos resultados del escaneo",
+        "El caso ficticio C es de gravedad HIGH, sin solución, con CVSS 7.8, EPSS 0.03 y fuera de KEV. La diapositiva filtra HIGH y CRITICAL con solución. El ejemplo de CI también incluye los que carecen de ella. ¿Qué control detiene la entrega por C? ¿Qué implica la falta de parche?",
+        "Distingue los filtros del escáner de los criterios manuales del laboratorio.",
+        "El filtro de la diapositiva excluye C. El flujo de ejemplo se detiene porque incluye HIGH aunque falte el parche. Mantén la entrega en pausa. Para pedir una excepción, documenta la exposición, una medida de mitigación, responsable y vencimiento. Solicita la aprobación prevista en la política."
+      ],
+      [
+        "Evalúa una limpieza propuesta",
+        "Una compilación copia por error una llave activa en la primera capa de la imagen de ejecución. Otra capa borra el archivo. Quien revisa ve el directorio vacío y una firma válida. Decide si publicarías y explica cómo comprobarías la corrección.",
+        "¿Qué pueden demostrar el contenido visible del directorio y la firma?",
+        "Detén la publicación. La capa anterior puede conservar la llave. Revócala, revisa su uso, excluye el archivo de la compilación y entrega la nueva llave al iniciar el servicio. Reconstruye, revisa las capas y la configuración, y repite el escaneo, las pruebas y la firma para el nuevo digest."
+      ],
+      [
+        "Aísla un cambio externo a la imagen",
+        "El servidor de tickets conserva el digest R. Un asistente externo cambia de modelo y de prompt a la vez. Ahora fallan 3 de 20 pruebas de rechazo. Diseña una comparación para distinguir ambos cambios e indica qué registrarías en cada prueba.",
+        "¿Cuántas combinaciones puedes formar con dos versiones del modelo y dos del prompt?",
+        "Prueba las cuatro combinaciones con los mismos casos, herramientas y permisos. Restablece cada ticket entre pruebas. Registra versiones, llamadas propuestas, decisión de quien revisa y estado final. Compara las tasas de falla entre combinaciones y repite antes de atribuir la causa."
+      ]
+    ],
+    "method": "Sigue la plataforma y el digest desde el escaneo hasta producción. En cada etapa pregunta qué se verificó, qué cambió y quién aprobó la imagen seleccionada."
+  }
+}
