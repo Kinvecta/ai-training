@@ -1,0 +1,130 @@
+{
+  "en": {
+    "title": "Which claims can a reviewer sign off on?",
+    "takeaway": "Permission to share a record and evidence for a claim are separate checks. Clear the input before upload, then make every statement traceable to the record.",
+    "concepts": [
+      [
+        "Authorized input",
+        "Confirm that the service, account and task are approved for the data. Extract only what you need, checking attachments, comments and signatures."
+      ],
+      [
+        "Five-part brief",
+        "Specify role, task, audience, format and source. Request a passage for every value and an explicit marker where the source leaves a question open."
+      ],
+      [
+        "Two-way review",
+        "Trace each claim to the current source. Read back from the source to catch omitted conditions. A named reviewer checks wording and records the decision."
+      ]
+    ],
+    "worked": [
+      "Who said they would come back?",
+      "At a workshop with 120 attendees, 50 answered a voluntary survey. Of those, 40 said they would attend another workshop. The draft says “80% of attendees will return.” What can you publish?",
+      "“Of 120 attendees, 50 responded. Of those, 40 (80%) said they would attend another workshop.” The ratio is 40 ÷ 50. The other 70 gave no answer, and the survey measured intention. Actual attendance would require a later count."
+    ],
+    "caution": "A record of discussion leaves approval open. Reporting that a proposal was rejected would add just as much unsupported detail as saying it passed.",
+    "rule": "Check permission before upload. Trace claims to passages and have a named reviewer check for omissions.",
+    "problems": [
+      [
+        "Decide what to send",
+        "A work account permits the delivery schedule alone. A supplier email contains that schedule, private rates in comments and a payroll attachment. A colleague uploads the full email and asks the model to ignore the rest. What should have happened, and what now?",
+        "At what point did the service receive the extra material?",
+        "Extract only the permitted schedule before upload. The full upload already disclosed the rest. Stop and follow the incident procedure immediately. Notify the designated contact, record the time, tool, account and data type without recirculating the file, and follow preservation instructions."
+      ],
+      [
+        "Draft a checkable brief",
+        "A program manager wants reminders from a statement of work. Clause 8 requires “monthly status reports” and clause 9 requires a final report on September 30. Write a five-part prompt and the expected row for clause 8. Can you schedule the last Friday?",
+        "Distinguish an interval from a calendar date. Make missing information visible.",
+        "“As a contracting specialist, use only this statement of work to make a table for the program manager. Give each deliverable, frequency, date and clause. Mark gaps ‘not stated.’” Expect status report, monthly, date not stated, clause 8. Confirm the day before scheduling."
+      ],
+      [
+        "Audit a migration note",
+        "The operations director writes “1. Phase 2 lasts six weeks. 2. The board approved a $310,000 budget. 5. The steering board receives reports every Friday.” A draft says “Eight weeks, $130,000 paid, Friday reports to the director.” Repair it by line. Which question stays open?",
+        "Separate the amount from the action. Who receives the reports? Who wrote the note?",
+        "Line 1 fixes the duration at six weeks. Line 2 gives an approved budget of $310,000. The amount actually paid remains unknown. Line 5 keeps Friday and replaces the director with the steering board. Obtain a payment record before making a spending claim."
+      ],
+      [
+        "Recover an omitted exception",
+        "A university handbook says “Applications close May 1.” A current addendum says “Sites awaiting ethics review may file by May 15 with written confirmation.” The draft quotes the handbook accurately. Is the notice ready for all sites? Revise it and explain how you found the gap.",
+        "Read outward from the quoted sentence to every provision that can alter a filing decision.",
+        "“Applications close May 1. Sites awaiting ethics review may file by May 15 with written confirmation.” The quote matches the handbook, but a source-to-draft check of the addendum reveals the omitted exception. Cite both documents so eligible sites can verify the condition."
+      ],
+      [
+        "Challenge an attribution",
+        "Minutes record “no further extensions” without naming a speaker. A log shows that Lee’s report arrived two days late. A draft says “The director warned Lee, who carelessly missed the deadline.” Write a defensible version and identify evidence needed before a personnel review.",
+        "Check the speaker, intended recipient and judgment independently.",
+        "“The minutes state ‘no further extensions.’ The log records Lee’s report arriving two days late.” Verify who spoke and to whom with an attributed record. Check the cause of the delay with the reviewer before any decision. Timing alone cannot establish carelessness."
+      ],
+      [
+        "Test whether a prompt reads the source",
+        "An instruction extracts reporting obligations. In the approved memo, line 5 requires a Friday report to the steering board. Design two edited copies that would expose a memorized answer. Specify expected changes, a field that should stay fixed and what to save for reuse.",
+        "Change the evidence in one copy and remove part of it in another.",
+        "Change Friday to Thursday in one copy. In the other, retain Friday and remove the recipient. Expect Thursday with the board, then Friday with recipient unknown. Keep line 5 as the reference. Save the reviewed prompt version, owner, permitted inputs, test copies and expected rows."
+      ]
+    ],
+    "method": "Check each assertion against a source. Then read the source in reverse, looking for conditions the draft leaves out. Keep a separate list of facts that still need evidence."
+  },
+  "es": {
+    "title": "¿Qué afirmaciones puedes respaldar?",
+    "takeaway": "El permiso para compartir un documento y la evidencia para sustentar una afirmación se revisan por separado. Verifica el permiso antes de subirlo y coteja después cada frase.",
+    "concepts": [
+      [
+        "Datos autorizados",
+        "Confirma que el servicio, la cuenta y la tarea estén autorizados para esos datos. Revisa adjuntos, comentarios y firmas. Extrae solo lo indispensable."
+      ],
+      [
+        "Prompt con cinco elementos",
+        "Define rol, tarea, público, formato y fuente. Pide el fragmento que sustenta cada valor y una indicación explícita cuando la fuente deja una duda."
+      ],
+      [
+        "Revisión en ambos sentidos",
+        "Rastrea cada afirmación en la fuente vigente. Vuelve al borrador para detectar condiciones omitidas. La persona responsable revisa la redacción y registra su decisión."
+      ]
+    ],
+    "worked": [
+      "¿Quién dijo que volvería?",
+      "De 120 asistentes a un taller, 50 contestaron una encuesta voluntaria y 40 de ellos dijeron que irían a otro taller. El borrador dice “El 80 % de los asistentes regresará”. ¿Qué puedes publicar?",
+      "“De 120 asistentes, 50 respondieron. De esas personas, 40 (80 %) dijeron que irían a otro taller”. La proporción es 40 ÷ 50. Las otras 70 no respondieron. La encuesta midió una intención. Para saber quién volvió habría que contar la asistencia después."
+    ],
+    "caution": "Si el acta solo registra una discusión, la decisión queda pendiente de verificar. Afirmar que se rechazó la propuesta tiene tan poco sustento como decir que se aprobó.",
+    "rule": "Verifica el permiso antes del envío. Coteja las afirmaciones y asigna a alguien la revisión de omisiones.",
+    "problems": [
+      [
+        "Decide qué enviar",
+        "La cuenta de trabajo solo permite el calendario de entregas. El correo de un proveedor trae también tarifas privadas en comentarios y un adjunto de nómina. Una colega sube el correo completo y pide al modelo que ignore lo demás. ¿Qué debió hacer y cómo debe actuar ahora?",
+        "¿En qué momento recibió el servicio los datos adicionales?",
+        "Debió extraer solo el calendario autorizado. El envío ya expuso el resto. Detengan la conversación y sigan de inmediato el procedimiento de incidentes. Avisen al contacto designado, registren hora, herramienta, cuenta y tipo de datos sin reenviar el archivo y sigan las indicaciones para conservar evidencia."
+      ],
+      [
+        "Redacta un prompt verificable",
+        "La gerencia quiere recordatorios a partir de la descripción de los trabajos. La cláusula 8 exige “reportes mensuales de avance” y la 9, un informe final el 30 de septiembre. Escribe un prompt con cinco elementos y la fila esperada para la cláusula 8. ¿Puedes programar el último viernes?",
+        "Distingue la frecuencia de la fecha. Deja a la vista los datos faltantes.",
+        "“Como especialista en contrataciones, usa solo la descripción de los trabajos para preparar una tabla para la gerencia. Incluye entregable, frecuencia, fecha y cláusula. Si falta un dato, escribe ‘no se indica’”. La fila debe decir reporte de avance, mensual, fecha sin indicar, cláusula 8. Confirma el día primero."
+      ],
+      [
+        "Revisa una nota de migración",
+        "La dirección de Operaciones escribe “1. La fase 2 dura seis semanas. 2. El comité aprobó un presupuesto de $310,000. 5. El comité directivo recibe reportes cada viernes”. Un borrador dice “Ocho semanas, $130,000 pagados, reportes a la dirección cada viernes”. Corrige por punto. ¿Qué falta saber?",
+        "Distingue cada cifra de la acción que describe. ¿Quién recibe los reportes y quién escribió la nota?",
+        "El punto 1 fija seis semanas. El 2 indica un presupuesto aprobado de $310,000. Se desconoce el monto pagado. El 5 conserva el viernes y cambia el destinatario al comité directivo. Pide un comprobante de pago antes de afirmar cuánto se gastó."
+      ],
+      [
+        "Recupera una excepción",
+        "El manual dice “El plazo vence el 1 de mayo”. Un anexo vigente indica “Las sedes en espera de revisión ética podrán solicitar hasta el 15 de mayo con confirmación por escrito”. El aviso solo cita el manual. ¿Está listo para todas las sedes? Corrígelo y explica cómo detectaste la omisión.",
+        "Busca en la fuente las condiciones que pueden cambiar la decisión de presentar una solicitud.",
+        "“El plazo vence el 1 de mayo. Las sedes en espera de revisión ética podrán solicitar hasta el 15 de mayo con confirmación por escrito”. La cita coincide con el manual, pero al comparar el anexo con el borrador aparece la excepción omitida. Cita ambas fuentes para que cada sede compruebe si cumple la condición."
+      ],
+      [
+        "Cuestiona una atribución",
+        "El acta dice “no habrá más prórrogas” sin identificar a quien lo dijo. Según la bitácora, el informe de Lee llegó dos días tarde. El borrador dice “La directora advirtió a Lee, quien incumplió por descuido”. Reescribe el texto e indica qué evidencia pedirías antes de evaluar a Lee.",
+        "Verifica por separado quién habló, a quién se dirigía y en qué se basa el juicio.",
+        "“El acta dice ‘no habrá más prórrogas’. La bitácora registra que el informe de Lee llegó dos días tarde”. Busca un registro que identifique a quien habló y a quien recibió el mensaje. Aclara la causa con quien revisa el caso antes de decidir. El retraso por sí solo no demuestra descuido."
+      ],
+      [
+        "Pon a prueba un prompt reutilizable",
+        "Un prompt extrae obligaciones de entrega. El punto 5 del memorando autorizado exige un reporte al comité directivo los viernes. Diseña dos versiones para detectar si el modelo repite una respuesta memorizada. ¿Qué debe cambiar, qué debe quedar igual y qué guardarías?",
+        "En una copia modifica un dato y en la otra elimina parte de la evidencia.",
+        "Cambia viernes por jueves en una copia. En la otra conserva el viernes y omite el destinatario. Espera jueves y comité en la primera, viernes y destinatario sin indicar en la segunda. Conserva la referencia al punto 5. Guarda el prompt revisado, su versión, responsable, entradas permitidas, copias y filas esperadas."
+      ]
+    ],
+    "method": "Verifica cada afirmación con la fuente. Después vuelve a leer la fuente en busca de condiciones que el borrador omitió. Anota por separado los datos que faltan por comprobar."
+  }
+}
