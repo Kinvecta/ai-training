@@ -76,6 +76,7 @@ async function run(browser, es) {
   const selected = () => text(".dc-row.chosen span");
   await draw.fill("63");
   assert.equal(await selected(), es ? "lunes" : "Monday");
+  assert.match(await text(".dc-sample span"), /63–83/);
   await draw.fill("62");
   assert.equal(await selected(), first);
   await click("[data-pick]");
@@ -90,7 +91,14 @@ async function run(browser, es) {
     Math.random = () => 0.53;
   });
   await click("button[data-rule=sample]");
+  await click("[data-auto]");
+  await get(".dc-strip b").waitFor();
+  await click("[data-auto]");
+  assert.match(await text(".dc-sample span"), /54 \/ 100.*1–62/);
+  assert.deepEqual(await tokens(), []);
+  await page.evaluate(() => (Math.random = () => 0.99));
   await click("[data-pick]");
+  await page.evaluate(() => (Math.random = () => 0.53));
   assert.match(await text(".dc-history"), /54 \/ 100/);
   assert.ok(await get(".dc-strip b").isHidden());
   await click("[data-pick]");

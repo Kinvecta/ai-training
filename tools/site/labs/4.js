@@ -48,8 +48,8 @@
     find(".tx-split .tx-answer").textContent =
       n === 14
         ? t(
-            "The shorter order takes six more tokens per line. For 500 identical lines the gap is 500 × 6 = 3,000 tokens, before separators.",
-            "La orden más corta usa seis tokens más por línea. Para 500 líneas iguales faltan 500 × 6 = 3,000 tokens antes de agregar separadores.",
+            "The shorter text of the purchase order takes six more tokens per line. For 500 identical lines the gap is 500 × 6 = 3,000 tokens, before separators.",
+            "La orden ocupa seis tokens más que la oración, aunque tiene menos caracteres. En 500 líneas la diferencia es de 500 × 6 = 3,000 tokens, sin contar separadores.",
           )
         : (n < 8
             ? t("Neither line is complete. ", "Ninguna línea está completa. ")
@@ -87,6 +87,7 @@
   });
   split(8);
   if (!find(".tx-pack")) return;
+  all(".tx-checks input").forEach((el) => (el.disabled = false));
   function pack() {
     const [cap, rule, old] = all(".tx-checks input").map((el) =>
       el.checked ? Number(el.value) : 0,
@@ -124,6 +125,7 @@
   pack();
   const turns = all(".tx-turns button"),
     discount = find(".tx-turns input");
+  find(".tx-total").hidden = find(".tx-counts").hidden = false;
   let current = 0;
   function bill(index) {
     current = index;
@@ -144,16 +146,21 @@
       }
       if (i === index) appear(row.querySelector("span"));
     });
-    const price = ((total - cache) * 2 + cache * 0.5 + out * 8) / 1000;
-    find(".tx-total span").textContent =
-      total -
-      cache +
+    // Costs per 1,000 conversations at the stated rates per million.
+    const price = (tokens, cached, output) =>
+      "$" +
+      (((tokens - cached) * 2 + cached * 0.5 + output * 8) / 1000).toFixed(2);
+    const reused = discount.checked && index ? input[index - 1] : 0;
+    find("[data-turn-price]").textContent = price(input[index], reused, 300);
+    find(".tx-counts").textContent =
+      t("Per conversation · ", "Por conversación · ") +
+      (total - cache).toLocaleString("en-US") +
       t(" regular + ", " normales + ") +
-      cache +
+      cache.toLocaleString("en-US") +
       t(" cached + ", " en caché + ") +
       out +
       t(" output", " de salida");
-    find(".tx-total strong").textContent = "$" + price.toFixed(2);
+    find(".tx-total strong").textContent = price(total, cache, out);
     find(".tx-turns .tx-answer").textContent =
       t("Latest call", "Última llamada") +
       " · " +

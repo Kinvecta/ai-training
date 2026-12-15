@@ -46,9 +46,20 @@ const base = process.env.COURSE_URL || "http://127.0.0.1:8000/";
           assert.equal(samples[7], week === 7 ? "0.85" : "0.60");
         }
       }
-      for (const input of await get(".sw-audit input").all())
-        await input.check();
-      assert.equal(await get(".sw-audit :checked").count(), 7);
+      const owners = get(".sw-audit select");
+      const summary = () => get(".sw-audit .sw-result").innerText();
+      assert.equal(await owners.count(), 7);
+      const initial = await summary();
+      assert.match(initial, /75/);
+      assert.match(initial, /Vendor|Proveedor/);
+      await owners.last().selectOption("team");
+      assert.doesNotMatch(await summary(), /75/);
+      for (const owner of await owners.all()) await owner.selectOption("team");
+      assert.match(await summary(), /all seven|los siete/);
+      await owners.first().selectOption("missing");
+      assert.match(await summary(), /Friday|viernes/);
+      await get(".sw-restore").click();
+      assert.equal(await summary(), initial);
       assert.deepEqual(errors, []);
       await p.close();
     }

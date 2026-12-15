@@ -195,6 +195,17 @@
   padding-top: 13px;
   font: 600 0.9rem/1.5 var(--mono);
 }
+.tx-total > div {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.tx-counts {
+  font: 500 0.85rem/1.5 var(--mono);
+  color: #bdd3eb;
+  margin: 6px 0;
+}
 .tx-total strong {
   color: var(--mint);
   font-size: 1.28rem;

@@ -23,6 +23,7 @@
   let mode = "greedy",
     index = 0,
     done = false,
+    pendingDraw = null,
     timer = 0;
 
   function stop() {
@@ -54,6 +55,11 @@
     let edge = 0;
     return rows[index].findIndex(([, prob]) => draw < (edge += prob));
   }
+  function interval(selected) {
+    const row = rows[index];
+    const start = 1 + row.slice(0, selected).reduce((sum, [, n]) => sum + n, 0);
+    return start + "–" + (start + row[selected][1] - 1);
+  }
   function showDraw(draw, selected) {
     marker.style.left = draw + 0.5 + "%";
     marker.hidden = mode === "greedy";
@@ -61,7 +67,10 @@
       t("Draw ", "Sorteo ") +
       (draw + 1) +
       " / 100 → " +
-      rows[index][selected][0];
+      rows[index][selected][0] +
+      " (" +
+      interval(selected) +
+      ")";
     bars.forEach((r, i) => r.classList.toggle("chosen", selected === i));
   }
   manual.oninput = () => {
@@ -76,6 +85,7 @@
   }
   function restart() {
     done = false;
+    pendingDraw = null;
     index = 0;
     stop();
     drawLabel.textContent = "";
@@ -112,8 +122,9 @@
       mode === "manual"
         ? Number(manual.value) - 1
         : sampling
-          ? Math.floor(Math.random() * 100)
+          ? (pendingDraw ?? Math.floor(Math.random() * 100))
           : 0;
+    pendingDraw = null;
     const selected = selection(draw);
     const value = rows[index][selected][0];
     showDraw(draw, selected);
@@ -154,7 +165,10 @@
           " · " +
           (draw + 1) +
           " / 100 → " +
-          first;
+          first +
+          " (1–" +
+          rows[0][0][1] +
+          ")";
         drawLabel.textContent = t("Next draw", "Siguiente sorteo");
       }
       if (mode === "manual") {
@@ -229,6 +243,16 @@
     if (done) restart();
     document.dispatchEvent(new CustomEvent("kin-play", { detail: root }));
     const tick = () => {
+      // Show the sampled interval on the original bars before rescoring.
+      // If paused, resume with the same draw even when the learner steps manually.
+      if (mode === "sample" && pendingDraw === null) {
+        pendingDraw = Math.floor(Math.random() * 100);
+        showDraw(pendingDraw, selection(pendingDraw));
+        pick.textContent = t("Use ", "Usar ") + (pendingDraw + 1);
+        status.textContent = drawLabel.textContent;
+        timer = setTimeout(tick, 1900);
+        return;
+      }
       advance();
       if (!done) timer = setTimeout(tick, 2400);
     };

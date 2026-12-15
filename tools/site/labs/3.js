@@ -142,7 +142,9 @@
       find(".s3-briefing").textContent = [
         !task ? generic : "",
         ...pieces.filter(chosen).map((b) => b.dataset.phrase),
-        evidence ? t("Add clause numbers.", "Agrega las cláusulas.") : "",
+        evidence
+          ? t("Add clause numbers.", "Agrega los números de cláusula.")
+          : "",
       ]
         .filter(Boolean)
         .join(" ");
@@ -151,6 +153,9 @@
           ? t("Contract review", "Revisión del contrato")
           : t("Draft", "Borrador")) +
         (audience ? t(" · Program manager", " · Gerencia del programa") : "");
+      document
+        .querySelector(".s3-source")
+        .classList.toggle("s3-cited", ready && evidence);
       const grid = find(".s3-grid"),
         copy = find(".s3-copy");
       grid.hidden = !(ready && format);

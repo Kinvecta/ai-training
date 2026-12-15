@@ -28,14 +28,14 @@
  t('A visitor claims a $95 rail fare. In this 2,000-token example, the question and instructions use 600. Save 300 for the reply. Choose enough evidence to explain whether the claim qualifies.', 'Una visita solicita el reembolso de un boleto de tren de $95. De 2,000 tokens, la pregunta y las instrucciones ocupan 600. Reserva 300 para la respuesta. Elige la evidencia para determinar si procede.')) %}
 <div class="tx-box tx-pack">
  <div class="tx-checks">{% for tag,n,description in [('§ 2',700,t('Current cap of $100, subject to § 5','Tope vigente de $100, sujeto a § 5')),('§ 5',350,t('Written approval before booking','Autorización escrita antes de reservar')),('2024',300,t('Expired cap of $80','Tope anterior de $80'))] %}
-   <label><input type="checkbox" value="{{ n }}" {{ 'checked' if loop.first }}><b>{{ tag }}</b> <span>{{ description }}</span><strong>{{ n }}</strong></label>
+   <label><input type="checkbox" disabled value="{{ n }}" {{ 'checked' if loop.first }}><b>{{ tag }}</b> <span>{{ description }}</span><strong>{{ n }}</strong></label>
  {% endfor %}</div>
  <div class="tx-limit" aria-hidden="true"><div>{% for size in [600,700,0,0,300] %}<i style="width:{{ size/20 }}%"></i>{% endfor %}</div></div>
  <div class="tx-legend"><span>{{ t('Fixed','Fijo') }}</span><span>{{ t('Evidence','Evidencia') }}</span><span>{{ t('Reply','Respuesta') }}</span><b>1,600 / 2,000</b></div>
  <div class="tx-answer" role="status">{{ t('Choose sections 2 and 5. The total is 1,950. The fare is under the cap but written approval still needs to be verified.', 'Elige las secciones 2 y 5. El total es de 1,950. La tarifa cumple el tope, pero aún falta comprobar la autorización escrita.') }}</div>
 </div>
 {% endcall %}
-{% call block('turns',7,t('What does the third request cost?', '¿Cuánto cuesta la tercera solicitud?'),
+{% call block('turns',7,t('How much does each turn add to the bill?', '¿Cuánto suma cada turno a la factura?'),
  t('This app resends the full history. Step through the calls, then apply the worksheet’s cache discount. Each request has a 6,000-token window. The bill covers 1,000 conversations.', 'Esta app reenvía el historial completo. Avanza por las llamadas y aplica el descuento por caché del ejercicio. Cada solicitud tiene una ventana de 6,000 tokens. La factura cubre 1,000 conversaciones.')) %}
 <div class="tx-box tx-turns">
  <div class="tx-rail" hidden>
@@ -46,8 +46,12 @@
  <div class="tx-call"><b>{{ loop.index }}</b><div><i></i><i style="width:{{ n/60 }}%"></i><i></i></div><span>{{ n }} + 300</span></div>
  {% endfor %}
  <div class="tx-legend"><span>{{ t('Regular','Normal') }}</span><span>{{ t('Cached','Caché') }}</span><span>{{ t('Output','Salida') }}</span></div>
- <div class="tx-total"><span></span><strong></strong></div>
- <div class="tx-answer" role="status">{{ t('Three calls use 7,900 input and 900 output tokens. At these rates the bill falls from $23 to $17.30 when 3,800 input tokens per conversation are cached.', 'Tres llamadas usan 7,900 tokens de entrada y 900 de salida. Con estas tarifas el costo baja de $23 a $17.30 al aplicar el descuento a 3,800 tokens por conversación.') }}</div>
+ <div class="tx-total" hidden>
+  <div><span>{{ t('This turn', 'Este turno') }}</span> <b data-turn-price></b></div>
+  <div><span>{{ t('Total so far', 'Total acumulado') }}</span> <strong></strong></div>
+ </div>
+ <p class="tx-counts" hidden></p>
+ <div class="tx-answer" role="status">{{ t('Per conversation, the three calls use 7,900 input and 900 output tokens. The third call adds $10.60 per 1,000 conversations before the discount. At these rates the bill falls from $23 to $17.30 when 3,800 input tokens per conversation are cached.', 'Las tres llamadas usan 7,900 tokens de entrada y 900 de salida por conversación. Sin el descuento, la tercera suma $10.60 por cada 1,000 conversaciones. Con estas tarifas el costo baja de $23 a $17.30 al aplicar el descuento a 3,800 tokens por conversación.') }}</div>
 </div>
 <small class="lab-note">{{ t('Fictional prices per million tokens. $2 regular input, $0.50 cached input and $8 output. The discounted example assumes 1,200 cached on turn 2 and 2,600 on turn 3.', 'Tarifas ficticias por millón de tokens. $2 de entrada normal, $0.50 de entrada en caché y $8 de salida. El ejemplo supone 1,200 en caché en el turno 2 y 2,600 en el turno 3.') }}</small>
 {% endcall %}

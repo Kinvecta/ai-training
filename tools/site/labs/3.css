@@ -146,6 +146,23 @@
   color: #c0d9f4;
   line-height: 1.45;
 }
+.s3-source {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--steel);
+  background: var(--inset);
+  color: #d7e6f5;
+  font-size: 0.9rem;
+}
+.s3-source b {
+  color: var(--steel);
+}
+.s3-cited span:nth-of-type(2) {
+  color: var(--gold);
+  font-weight: 650;
+}
 .s3-lab .s3-choices button {
   flex: auto;
 }

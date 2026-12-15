@@ -45,13 +45,22 @@ const base = process.env.COURSE_URL || "http://127.0.0.1:8000/";
         await gate.locator("[data-s3-reset]").click();
         await fit();
       }
+      const clause = q(".s3-source span").nth(1);
+      assert.match(await clause.innerText(), /§ 8.*(monthly|mensuales)/);
+      assert.doesNotMatch(await clause.innerText(), /Friday|viernes/);
       await q("[data-s3-full]").click();
       assert.equal(await q(".s3-grid>div:visible").count(), 3);
       await q("[data-s3-cite]").click();
       assert.equal(await q(".s3-grid code:visible").count(), 3);
       assert.match(await q(".s3-grid").innerText(), /30/);
+      assert.equal(await q(".s3-source.s3-cited").count(), 1);
+      assert.match(
+        await q(".s3-grid>div").nth(1).innerText(),
+        /day unspecified|día sin indicar/,
+      );
       await q("[data-phrase]").last().click();
       assert.ok(await q(".s3-grid").isHidden());
+      assert.equal(await q(".s3-source.s3-cited").count(), 0);
       const answer = q(".s3-verdict button"),
         next = q("[data-s3-next]");
       for (const n of [0, 1, 2, 2, 0, 2, 0, 2]) {

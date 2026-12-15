@@ -43,11 +43,17 @@
 {% call block('brief-builder',8,t('Can you schedule the last Friday?', '¿Puedes programar el último viernes?'),
  t('Replace “Summarize this” with the five parts of the contracting specialist’s brief. Compare the scripted drafts, then request clause numbers to check each deadline.',
  'Sustituye «Resume esto» por los cinco elementos del encargo de la especialista en contrataciones. Compara los borradores simulados y pide los números de cláusula para verificar cada plazo.')) %}
+<div class="s3-source">
+  <b>{{ t('Statement of work · excerpt','Descripción de los trabajos · fragmento') }}</b>
+  <span>§ 7 · {{ t('Submit a draft plan by March 15.', 'Entregar un plan preliminar a más tardar el 15 de marzo.') }}</span>
+  <span>§ 8 · {{ t('Provide monthly status reports.', 'Presentar reportes mensuales de avance.') }}</span>
+  <span>§ 9 · {{ t('Submit the final report by September 30.', 'Entregar el informe final a más tardar el 30 de septiembre.') }}</span>
+</div>
 <div class="s3-brief" hidden>
   <div class="s3-choices">
    {% for label,fragment in [
       (t('Role','Rol'),t('Act as a contracting specialist.', 'Actúa como especialista en contrataciones.')),
-      (t('Task','Tarea'),t('List every deliverable and its due date or frequency.', 'Enumera cada entregable y su fecha o frecuencia.')),
+      (t('Task','Tarea'),t('List each deliverable and its deadline or frequency. Flag missing dates.', 'Enumera cada entregable y su fecha o frecuencia. Indica si falta la fecha.')),
       (t('Audience','Público'),t('Write for the program manager.', 'Escribe para la gerencia del programa.')),
       (t('Format','Formato'),t('Use one table row per item.', 'Usa una fila de la tabla por entregable.')),
       (t('Source','Fuente'),t('Use only the attached statement of work.', 'Usa solo la descripción de los trabajos adjunta.'))] %}
@@ -59,7 +65,7 @@
    <b></b>
    <div class="s3-copy"></div>
    <div class="s3-grid">
-    {% for name,date in [(t('Draft plan','Plan preliminar'),t('March 15','15 de marzo')),(t('Status report','Reporte de avance'),t('Monthly','Mensual')),(t('Final report','Informe final'),t('September 30','30 de septiembre'))] %}
+    {% for name,date in [(t('Draft plan','Plan preliminar'),t('March 15','15 de marzo')),(t('Status report','Reporte de avance'),t('Monthly · day unspecified','Mensual · día sin indicar')),(t('Final report','Informe final'),t('September 30','30 de septiembre'))] %}
        <div><span>{{ name }}</span><strong>{{ date }}</strong><code>&sect; {{ loop.index + 6 }}</code></div>
     {% endfor %}
    </div>
@@ -70,7 +76,7 @@
   <div class="s3-note" role="status"></div>
 </div>
 <noscript>{{ t('As a contracting specialist, use the statement of work to list all deliverables and dates in a table for the program manager. Clause 8 requires monthly reports. The exact day is unspecified.', 'Como especialista en contrataciones, usa la descripción de los trabajos para preparar una tabla de entregas y fechas para la gerencia. La cláusula 8 pide reportes mensuales. El día exacto no se indica.') }}</noscript>
-<small class="lab-note">{{ t('The clause numbers extend the recording with the example in problem 2.', 'Los números de cláusula amplían el ejemplo del video con el ejercicio 2.') }}</small>
+<small class="lab-note">{{ t('Fictional example. Clauses 8 and 9 come from worksheet problem 2. Clause 7 adds a draft deadline for comparison.', 'Ejemplo ficticio. Las cláusulas 8 y 9 vienen del ejercicio 2. La cláusula 7 agrega el plazo del borrador para comparar.') }}</small>
 {% endcall %}
 {% call block('memo-audit',9,t('What can the reviewer sign?', '¿Qué puede firmar quien revisa?'),
  t('The recording checks five details in a separate memo. Check the surrounding words too. Classify each claim against the excerpt, then assemble the corrected draft.',

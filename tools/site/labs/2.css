@@ -25,8 +25,7 @@
   font-weight: 600;
   cursor: pointer;
 }
-.sw-menu input,
-.sw-audit input {
+.sw-menu input {
   margin: 0;
   accent-color: var(--gold);
   width: 18px;
@@ -206,16 +205,26 @@
   cursor: pointer;
   display: grid;
   align-items: center;
-  grid-template-columns: 22px 10rem 1fr;
+  grid-template-columns: 9rem 1fr 10rem;
   gap: 8px;
   border-bottom: 1px solid var(--line);
   padding: 9px 0;
 }
-.sw-audit label:has(:checked) b {
+.sw-audit label:has([value="team"]:checked) b {
   color: var(--mint);
 }
 .sw-audit label b {
   color: #ffcd35;
+}
+.sw-audit label:has([value="missing"]:checked) b {
+  color: #ff9380;
+}
+.sw-audit select {
+  min-width: 0;
+  width: 100%;
+}
+.sw-audit .sw-restore {
+  margin-top: 12px;
 }
 @container (max-width:690px) {
   .sw-grid {
@@ -226,11 +235,11 @@
     font-size: 0.84rem;
   }
   .sw-audit label {
-    grid-template-columns: 22px 1fr;
+    grid-template-columns: minmax(0, 1fr) 10rem;
     gap: 4px 8px;
   }
-  .sw-audit label input {
-    grid-row: span 2;
+  .sw-audit label select {
+    grid-area: 1 / 2 / 3;
   }
   .sw-drift .sw-menu label {
     min-width: 100%;
@@ -247,6 +256,12 @@
   .sw-route {
     font-size: 0.79rem;
     padding: 8px;
+  }
+  .sw-audit label {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sw-audit label select {
+    grid-area: auto;
   }
   .sw-hosts {
     grid-template-columns: minmax(0, 1fr);

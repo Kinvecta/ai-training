@@ -159,7 +159,9 @@
       )[phase];
     find("[data-replay-pair]").disabled = phase !== 1 && phase !== 3;
   };
-  drift.querySelectorAll(".sw-menu").forEach((m) => (m.hidden = false));
+  drift
+    .querySelectorAll(".sw-menu, .sw-chart, .sw-axis")
+    .forEach((m) => (m.hidden = false));
   range.oninput = () => move(+range.value);
   find("[data-early]").onclick = () => move(7);
   find("[data-late]").onclick = () => move(21);
@@ -187,23 +189,59 @@
   };
   move(7);
   const audit = document.querySelector(".sw-audit");
-  audit.onchange = () => {
-    const missing = [...audit.querySelectorAll("input:not(:checked)")].map(
-      (i) => i.nextElementSibling.textContent,
-    );
-    audit.querySelector("p").textContent = missing.length
-      ? t("Still needed", "Falta resolver") +
-        " · " +
-        missing.join(", ") +
-        ". " +
+  const owners = [...audit.querySelectorAll("select")];
+  const restore = audit.querySelector("button");
+  owners.forEach((el) => (el.hidden = false));
+  restore.hidden = false;
+  function assess() {
+    const list = (kind) =>
+      owners
+        .filter((el) => el.value === kind)
+        .map((el) => el.parentElement.querySelector("b").textContent)
+        .join(", ");
+    const gaps = list("missing");
+    const vendor = list("vendor");
+    const advice = [];
+    if (gaps)
+      advice.push(
+        t("Missing · ", "Falta · ") +
+          gaps +
+          ". " +
+          (owners[6].value === "missing"
+            ? t(
+                "Save labeled reports before switching. Include the row with 75 and no currency.",
+                "Guarda informes etiquetados antes del cambio. Incluye la fila de 75 sin moneda.",
+              )
+            : t(
+                "Assign a person to recover the missing capability and test it before Friday.",
+                "Asigna a alguien para recuperar lo que falta y probarlo antes del viernes.",
+              )),
+      );
+    if (vendor)
+      advice.push(
+        t("Vendor · ", "Proveedor · ") +
+          vendor +
+          ". " +
+          t(
+            "Confirm continued access or test a replacement before the old app shuts down.",
+            "Confirma el acceso o prueba una alternativa antes del cierre de la app.",
+          ),
+      );
+    if (!gaps && !vendor)
+      advice.push(
         t(
-          "Choose a responsible person and a test for the first gap before Friday.",
-          "Asigna un responsable y una prueba para la primera brecha antes del viernes.",
-        )
-      : t(
-          "All seven have evidence. Now replay a missing-currency case, get approval and rehearse a manual report in case the replacement fails.",
-          "Las siete bases tienen evidencia. Prueba el caso sin moneda, solicita aprobación y ensaya un informe manual por si falla el reemplazo.",
-        );
+          "Your team owns all seven. Test the new model on the saved cases, obtain approval and rehearse a manual report in case it fails.",
+          "Tu equipo controla los siete componentes. Prueba el modelo con los casos guardados, solicita aprobación y ensaya un informe manual por si falla.",
+        ),
+      );
+    audit.querySelector("p").textContent = advice.join(" ");
+  }
+  audit.onchange = assess;
+  restore.onclick = () => {
+    owners.forEach((el) => {
+      el.value = [...el.options].find((option) => option.defaultSelected).value;
+    });
+    assess();
   };
-  audit.onchange();
+  assess();
 })();

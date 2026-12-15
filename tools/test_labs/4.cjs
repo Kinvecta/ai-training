@@ -44,13 +44,17 @@ const { chromium, webkit } = require("playwright");
         );
         assert.equal(await get(".tx-over").count(), +(sum > 2000));
       }
-      for (const [on, prices] of [
-        [false, ["4.80", "12.40", "23.00"]],
-        [true, ["4.80", "10.60", "17.30"]],
+      for (const [on, prices, increments] of [
+        [false, ["4.80", "12.40", "23.00"], ["4.80", "7.60", "10.60"]],
+        [true, ["4.80", "10.60", "17.30"], ["4.80", "5.80", "6.70"]],
       ]) {
         await get(".tx-turns input").setChecked(on);
         for (const [i, price] of prices.entries()) {
           await get(".tx-turns button").nth(i).click();
+          assert.equal(
+            await get("[data-turn-price]").innerText(),
+            "$" + increments[i],
+          );
           assert.equal(
             await get(".tx-total strong").textContent(),
             "$" + price,

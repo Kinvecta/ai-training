@@ -52,7 +52,7 @@ t('A portable workflow keeps the request and its tests when the model changes. S
   <label>{{ t('Week','Semana') }} <output>7</output><input aria-label="{{ t('Week','Semana') }}" type="range" min="1" max="26" value="7"></label>
   <button data-early>{{ t('First drop','Primera caída') }}</button><button data-late>{{ t('Second drop','Segunda caída') }}</button>
  </div>
- <div class="sw-chart" aria-hidden="true">
+ <div class="sw-chart" hidden aria-hidden="true">
   <svg viewBox="0 0 500 125" preserveAspectRatio="none">
    <path d="M0 12H500M0 62H500M0 112H500" stroke="#2a4564" fill="none"/>
    <path d="M0 62H500" stroke="#ff8976" stroke-width="2" stroke-dasharray="5 5"/>
@@ -61,7 +61,7 @@ t('A portable workflow keeps the request and its tests when the model changes. S
   </svg>
   <b>0.90</b><b>0.70</b><b>0.50</b>
  </div>
- <div class="sw-axis"><span>1</span><span>6</span><span>11</span><span>16</span><span>21</span><span>26</span></div>
+ <div class="sw-axis" hidden><span>1</span><span>6</span><span>11</span><span>16</span><span>21</span><span>26</span></div>
  <p class="sw-result" role="status">{{ t('At week 7 the score is 0.48, below 0.70. Compare models on the same inputs, then compare old and recent inputs on each model.', 'En la semana 7 el puntaje es 0.48, por debajo de 0.70. Compara ambos modelos con las mismas entradas y después con las muestras anteriores y recientes.') }}</p>
  <div class="sw-menu" hidden><button data-replay-pair class="lab-go">{{ t('Run the controlled comparison','Ejecutar comparación controlada') }}</button></div>
  <div class="sw-report" hidden>
@@ -73,13 +73,21 @@ t('A portable workflow keeps the request and its tests when the model changes. S
 <small class="lab-note">{{ t('Curve reconstructed from the recording. Intermediate scores and comparison runs are illustrative. A score of 0.70 meets this example’s minimum.', 'Curva reconstruida del video. Los puntajes intermedios y las comparaciones son ilustrativos. El mínimo del ejemplo es 0.70.') }}</small>
 {% endcall %}
 {% call block('audit-seven',14,t('The model retires in 30 days','El modelo se retira en 30 días'),
- t('Friday’s grant report needs the program’s code list, amounts by currency and a flag for missing data. Mark each item your team could reproduce after the old app shuts down.', 'El informe de subvenciones del viernes requiere el catálogo de códigos, montos por moneda y una alerta de datos faltantes. Marca lo que tu equipo podría reproducir tras el cierre de la app.')) %}
+ t('Friday’s grant report needs the program’s code list, amounts by currency and a flag for missing data. For each part of the workflow, choose who controls it now. Then see what could stop the report after the switch.', 'El informe de subvenciones del viernes requiere el catálogo de códigos, montos por moneda y una alerta de datos faltantes. Indica quién controla hoy cada parte del flujo. Luego revisa qué podría impedir la entrega al cambiar de modelo.')) %}
 <div class="sw-audit">
  {% for name,record in t([
  ('Tools','Access the approved code list'),('Container','Recreate the runtime'),('Scanning','Show the review of changes'),('Skills','Recover the missing-data rule'),('Packages','Install the same dependencies'),('API','Replace the model in settings'),('Evaluations','Rerun labeled grant reports')],[
  ('Herramientas','Acceder al catálogo aprobado'),('Contenedor','Recrear el entorno'),('Análisis','Mostrar la revisión de cambios'),('Skills','Recuperar la regla de datos faltantes'),('Paquetes','Instalar las mismas dependencias'),('API','Cambiar el modelo en la configuración'),('Evaluaciones','Repetir pruebas con informes etiquetados')]) %}
-  <label><input type="checkbox" {{ 'checked' if loop.index not in [1,7] }}><b>{{ name }}</b> {{ record }}</label>
+  {% set owner = 'missing' if loop.index == 7 else 'vendor' if loop.index in [1,6] else 'team' %}
+  <label><b>{{ name }}</b><span>{{ record }}</span>
+   <select hidden autocomplete="off">
+    {% for key, title in [('team',t('Our team','Nuestro equipo')),('vendor',t('Vendor','Proveedor')),('missing',t('Missing','Falta'))] %}
+     <option value="{{ key }}" {{ 'selected' if owner == key }}>{{ title }}</option>
+    {% endfor %}
+   </select>
+  </label>
  {% endfor %}
+ <button type="button" class="sw-restore" hidden>{{ t('Restore example','Restaurar ejemplo') }}</button>
  <p class="sw-result" role="status">{{ t('A portable prompt alone cannot recover the list or prove a result. Arrange approved access and save the expected outputs before retirement.', 'El prompt por sí solo no recupera el catálogo ni demuestra un resultado. Obtén acceso autorizado y guarda los resultados esperados antes del retiro.') }}</p>
 </div>
 {% endcall %}
