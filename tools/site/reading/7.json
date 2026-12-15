@@ -1,0 +1,147 @@
+{
+  "nav": [
+    [
+      "calls",
+      "Tool calls",
+      "Llamadas"
+    ],
+    [
+      "mcp",
+      "MCP",
+      "MCP"
+    ],
+    [
+      "injection",
+      "Prompt injection",
+      "Inyección de prompts"
+    ],
+    [
+      "layers",
+      "Defenses",
+      "Defensas"
+    ]
+  ],
+  "worked": "lookup",
+  "en": {
+    "title": "Ticket 4521 · What ran?",
+    "steps": [
+      [
+        "Lookup",
+        "lookup_ticket(4521)",
+        "The harness checks that the user can read the assigned ticket."
+      ],
+      [
+        "Result",
+        "4521 · Open",
+        "The ticket service confirms the current status in this example."
+      ],
+      [
+        "New request",
+        "Vendor summary",
+        "The user asks to email a summary, so the harness shows the recipient, text and attachments."
+      ],
+      [
+        "Decision",
+        "Send declined",
+        "The reviewer declines and the harness withholds the mail call."
+      ],
+      [
+        "Record",
+        "1 lookup · 0 sends",
+        "The application can report the ticket status without claiming the vendor was notified."
+      ]
+    ],
+    "question": "May the harness run this operation immediately?",
+    "items": [
+      [
+        "Send the approved delivery schedule to a vendor.",
+        "Run",
+        "Ask first",
+        1,
+        "Approval of the document does not cover this send. Show the exact message, recipient and attachment."
+      ],
+      [
+        "Search the approved policy library for the current travel rules.",
+        "Run",
+        "Ask first",
+        0,
+        "The user has access and the search only retrieves the requested policy."
+      ],
+      [
+        "Look up the status of an assigned support ticket.",
+        "Run",
+        "Ask first",
+        0,
+        "The request covers this record and a low-risk lookup leaves it unchanged."
+      ],
+      [
+        "Update a vendor’s contact name using a verified correction.",
+        "Run",
+        "Ask first",
+        1,
+        "Verifying the spelling settles what to enter. The reviewer must still confirm the change to this vendor’s record."
+      ]
+    ]
+  },
+  "es": {
+    "title": "Ticket 4521 · ¿Qué se ejecutó?",
+    "steps": [
+      [
+        "Consulta",
+        "lookup_ticket(4521)",
+        "El arnés verifica que la persona pueda leer el ticket asignado."
+      ],
+      [
+        "Resultado",
+        "4521 · Abierto",
+        "En este ejemplo el servicio confirma el estado actual."
+      ],
+      [
+        "Nueva tarea",
+        "Resumen para el proveedor",
+        "La persona pide enviar un resumen por correo y el arnés muestra el destinatario, el texto y los adjuntos."
+      ],
+      [
+        "Decisión",
+        "Envío rechazado",
+        "La persona rechaza el envío y el arnés se abstiene de llamar al servicio de correo."
+      ],
+      [
+        "Registro",
+        "1 consulta · 0 envíos",
+        "La aplicación puede informar el estado sin afirmar que ya se avisó al proveedor."
+      ]
+    ],
+    "question": "¿Puede el arnés realizar esta operación de inmediato?",
+    "items": [
+      [
+        "Enviar al proveedor el calendario de entregas aprobado.",
+        "Ejecutar",
+        "Pedir confirmación",
+        1,
+        "La aprobación del documento no cubre el envío. Muestra el mensaje, el destinatario y el adjunto exactos."
+      ],
+      [
+        "Buscar la política de viajes vigente en la biblioteca autorizada.",
+        "Ejecutar",
+        "Pedir confirmación",
+        0,
+        "La persona tiene acceso y la consulta solo recupera la política solicitada."
+      ],
+      [
+        "Consultar el estado de un ticket de soporte asignado.",
+        "Ejecutar",
+        "Pedir confirmación",
+        0,
+        "La solicitud abarca ese registro y la consulta de bajo riesgo lo deja intacto."
+      ],
+      [
+        "Actualizar el nombre del contacto de un proveedor con una corrección verificada.",
+        "Ejecutar",
+        "Pedir confirmación",
+        1,
+        "Verificar la ortografía resuelve qué escribir. La persona aún debe confirmar el cambio en el registro de ese proveedor."
+      ]
+    ]
+  }
+}

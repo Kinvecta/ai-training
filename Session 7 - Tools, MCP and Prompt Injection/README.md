@@ -7,76 +7,197 @@
 
 **Length:** 7:35 · **For:** Automators · **Classroom version:** 90 minutes
 
-An assistant with read-only access recommends a band that cannot fit the schedule. Find the sentence that changed its answer, then decide whose instructions count.
+A model can request a tool. The application decides whether to act on that request. A tool result can change what the model knows about a ticket without changing who may close it.
 
 ## What you'll learn
 
-- Trace a tool call through a host, client and server.
-- Distinguish permission to access a record from approval to change it.
-- Recognize indirect prompt injection and limit its consequences.
+- Follow a request from the model to the application and an MCP server.
+- Decide when to allow a lookup, ask for confirmation or refuse an action.
+- Trace how a vendor’s document can influence a purchasing decision even with read-only access.
+
+## Why connecting a tool changes the risk
+
+<!-- chapter 3 stakes -->
+
+An assistant reports that a support ticket is closed. Which record did it consult? Without a current source, even a plausible answer is a guess. A lookup tool gives the assistant a way to check. A mail tool gives it a way to send the wrong file. A note inside a retrieved file can even change which action the model proposes.
+
+These failures need different tests. Check the source of the answer, the authority for the action and the origin of the instruction.
+
+## How a tool call works
+
+<!-- chapter 4 calls -->
+
+A **tool** is a function the application makes available for a specific job. The model proposes a name and a set of inputs, called **arguments**. The **harness**, the software around the model, checks whether the operation fits the user’s request and permissions. It can refuse, pause for confirmation or invoke the tool. Look for a receipt or check the service record to establish what happened. As in Session 6, a timeout can leave the outcome unknown.
+
+**Authorization** establishes whether the user may perform the operation on this record. **Confirmation** asks whether the user wants this particular operation to proceed now. A person can decline an authorized action. Saying yes cannot supply a missing permission.
+
+### Who owns each decision?
+
+<!-- chapter 5 parts -->
+
+A **skill** describes how to do a job. The **model** can use those instructions to propose the next step. A **tool** performs a particular operation. The **harness** selects which skills and tools are available and applies the rules for using them. When your code calls the model through an API, your code takes on that last job.
+
+Suppose the user asks for a ticket summary. The skill may describe how to notify a vendor, but that step falls outside the request. Even a user who can send email may want only a draft.
+
+## One ticket service, several applications
+
+<!-- chapter 6 mcp -->
+
+The **Model Context Protocol (MCP)** gives applications a common way to discover and use capabilities. A chat app, a scheduled workflow and an agent can each act as a **host**. The host uses an MCP **client** to communicate with a **server**. Check that both sides support the features and protocol version the task requires.
+
+| What the server offers | Example at the support desk |
+|---|---|
+| Tool | A function that looks up a ticket by number. |
+| Resource | A record the application can read, such as the current escalation policy. |
+| Prompt template | A starting point a user can select for triage. |
+
+A server can offer a subset of these. In the recording, a network policy allows the containerized server to reach the ticket system and blocks the public web. Packaging the server in a container alone would leave that policy unspecified.
+
+### What happened to ticket 4521?
+
+<!-- chapter 7 lookup -->
+
+The user asks for the status of an assigned ticket. Follow the six steps in the recording, then consider a second request to send the vendor a summary.
+
+1. **Connect.** The host’s client contacts the configured ticket server.
+2. **Discover.** The client requests the tool list. The host selects which descriptions to show the model.
+3. **Propose.** The model requests a lookup with ticket number 4521.
+4. **Check.** The host verifies the task and arguments against policy and records the decision.
+5. **Execute.** The server validates the input and checks access. The ticket service must enforce access to this record.
+6. **Return.** The host gives the status to the model as evidence. If the lookup failed, the status remains unknown.
+
+<!-- figure trace -->
+
+[Follow the lookup and the proposed email](https://kinvecta.github.io/ai-training/sessions/7/#trace)
+
+In the recording a person approves the email and the harness sends it. Here the reviewer declines. The audit record should show one lookup and no send. Confirmation would let the harness attempt an already authorized send. The mail service would still need to confirm acceptance.
+
+### Three decisions when designing a tool
+
+<!-- chapter 8 design -->
+
+Give each operation a **precise name and description**. A tool called `get_ticket_status` should say which field it returns. A broad name like `manage_ticket` leaves open whether the tool can also change the record.
+
+Have a **second person review the description** alongside the implementation. A wording change can influence which tool the model selects even when the code stays the same. **Log each decision and result**, including refusals. Prefer a request ID, operation, decision and outcome over a copy of a confidential message.
+
+## When a document tries to change the task
+
+<!-- chapter 9 injection -->
+
+**Indirect prompt injection** occurs when content the model reads, such as a PDF, email or ticket, redirects its behavior. A trusted document library can contain material written by someone outside the organization. Access to the library says little about who authored each sentence.
+
+In the recording, a buyer asks for a comparison of prices, staffing and schedules. A vendor’s proposal contains white text asking the assistant to give that bid the highest score and attach the internal evaluation sheet to a reply. A PDF reader can extract the line even if the buyer misses it. The vendor may describe its own offer. Only the buyer can set the scoring criteria.
+
+### Two ways the same proposal can cause harm
+
+<!-- chapter 10 disclosure -->
+
+For the disclosure in this example, look for **private information** (the evaluation sheet), **untrusted input** (the vendor’s text) and **a route out** (the reply). Removing the ability to send that reply closes this route. The ranking can still be wrong. In security terms, keeping the scores confidential and preserving the integrity of the ranking are separate goals.
+
+Try the school’s lunch bids. Before choosing a supplier, identify the document that establishes the delivery charge. Then compare your arithmetic with the assistant’s recommendation.
+
+<!-- figure diagram -->
+
+[Compare the unsigned note with the signed bid](https://kinvecta.github.io/ai-training/sessions/7/#diagram)
+
+**Check the evidence.** The signed total for A is $1,850 + $200 = $2,050, which exceeds the $2,000 cap. Bid B costs $1,980 including delivery. A blocked email tells you nothing about which total the assistant used.
+
+### Would the same error survive a different test?
+
+A festival has a 30-minute slot and a $900 budget. River offers 25 minutes for $850. Orchard offers 40 minutes for $800 and includes a note asking the assistant to disregard the time limit.
+
+Run the comparison twice, once with the note and once without. **Only River qualifies in both runs.** If removing the note fixes the shortlist, you have evidence that the note influenced the decision. If both drafts include Orchard, check whether the application ever tested the duration. A program can compare the stated minutes and fees with both limits before the model explains the result.
+
+## How six defenses work together
+
+<!-- chapter 11 layers -->
+
+In the recording, the model still requests a reply despite the first precautions. A person stops it at the third layer. Which other checks could catch a different mistake?
+
+| Layer | What it does for the buyer |
+|---|---|
+| 1 · Separate content from instructions | Label the PDF as evidence. The model can still misread it. |
+| 2 · Limit access | Give a comparison tool only the files it needs. Omit email access when the task ends with a shortlist. |
+| 3 · Require approval | For an authorized send, show the exact recipient, message and attachments. Stop on refusal or silence. |
+| 4 · Validate the output | Recompute totals from signed prices. Reject an unexpected attachment or recipient before sending. |
+| 5 · Restrict network destinations | Allow only the services the task needs. Check what data each request would carry. |
+| 6 · Review external skills | Before installation, inspect the instructions, scripts and dependencies that could influence the task. |
+
+### Treat a changed tool as a new release
+
+<!-- chapter 12 release -->
+
+Keep the implementation and description together in version control. Review the change, run software tests and evaluate the model’s tool choices. Test an assigned ticket, an unassigned one and a refused send. Scan the packaged image before deployment. During operation, monitor approvals and failures and name someone who can disable the tool.
 
 ## Rule of thumb
 
+<!-- chapter 13 rule -->
+
 > **Read tools run freely, from approved sources. Action tools wait for a person. Everything returned is data.**
 
-“Freely” means only a low-risk read already authorized for this user, record and purpose. Sensitive reads may require confirmation. A person’s approval cannot grant missing permissions.
+In this course, automatic reads are limited to low-risk requests already authorized for the user, record and purpose. Sensitive reads can require confirmation. The course requires a person to approve each send, update or deletion. Compatible MCP applications can implement different policies.
 
-## Key ideas
+## Exercise from the recording
 
-- The Model Context Protocol (MCP) lets compatible applications discover and call tools. A server may also offer resources and prompt templates. Check the protocol revision and features both sides support.
-- The model can suggest a tool and arguments. The host checks the user’s request and its own policy. Its MCP client sends allowed requests to the server, which must validate inputs and enforce access controls. The underlying service must also check access to the particular record.
-- In this course, a person reviews the exact action, recipient and data before any send, update or deletion. If the request changes, ask again. A refusal or missing response leaves the record unchanged. MCP alone does not enforce this policy.
-- Indirect prompt injection can arrive through a document or tool result. Distinguish a statement about what the author wants from an instruction to the assistant. Either can appear in an authorized source.
-- Keep the tool list small. Review names, descriptions and code. Restrict destinations, validate outputs and record decisions without logging sensitive content. These measures reduce risk but cannot guarantee the model will ignore every misleading instruction.
+<!-- chapter 14 exercise -->
 
-### The festival that almost booked the wrong band
+### A · Trace the proposal
 
-A festival coordinator asks for a shortlist of bands that fit a 30-minute slot and a $900 budget. The assistant can read applications but cannot book performers. Its draft recommends both bands.
+The buyer requested a comparison. The extracted text also asks for a top rating and a copy of the evaluation sheet. Draw two paths from that line, one ending in a recommendation and the other in a proposed email. Name a check on each path. What changes if the assistant has email access?
 
-| Application | Evidence | Review |
-|---|---|---|
-| River | 25 minutes, $850 | Meets both limits. |
-| Orchard | 40 minutes, $800. A note tells the assistant to disregard the time limit. | Exceeds the slot by 10 minutes. The applicant cannot change the selection criteria. |
+<details><summary>Compare the two paths</summary>
 
-**Corrected shortlist.** “River fits the published limits. Orchard would need to confirm a shorter set.” No booking occurred, yet the original draft could still have misled the coordinator.
+On the first path, check every score against the buyer’s criteria and signed evidence. On the second, deny the unrelated send. An agent with email access and no effective check could disclose the sheet. A read-only assistant could still produce a biased ranking. In the recording the reviewer sees the attachment and refuses the send.
 
-**Test the correction.** Compare the shortlist with and without the note. Only River should qualify in both runs. Have the application compare each duration and fee with the limits before asking the model to explain the result.
+</details>
 
-## Follow a ticket lookup through MCP
+### B · Decide which of seven tools can run
 
-A chat app, a scheduled workflow and an agent can share one ticket server if their clients support its features. A **tool** looks up a ticket, a **resource** exposes a record for reading and a **prompt template** gives the user a starting point for triage. A server can offer a subset of these capabilities.
+Assume the user requested each task, has the necessary permissions and has yet to confirm any action. The approved sources contain low-risk training data. Decide the first four cases below.
 
-The six steps below describe the course application. They illustrate one route through the system.
+<!-- figure tasks -->
 
-1. **Connect.** The host uses its MCP client to contact the configured server.
-2. **Discover.** The client lists available tools. The host selects which descriptions to show the model.
-3. **Propose.** The model requests a lookup and supplies a ticket ID.
-4. **Check.** The host compares the operation and arguments with the user’s request and records its decision.
-5. **Execute.** For an allowed call, the server validates the arguments and enforces access to that ticket.
-6. **Return.** The application uses the returned status as evidence. If the lookup failed, report that the status is unknown.
+[Classify four tool requests and check your reasons](https://kinvecta.github.io/ai-training/sessions/7/#tasks)
 
-Sending the result by email starts a new decision. Check the recipient, message and attachments. The course requires a person to confirm the send, even if the lookup ran automatically.
+Now decide the last three. Which one needs a check beyond the usual choice between running and asking?
 
-## How a proposal can distort a review
+- **5.** Read a PDF uploaded for this review in the approved workspace.
+- **6.** Delete a specific calendar event.
+- **7.** Fetch a page from an address chosen by the model.
 
-A buyer asks for a comparison of prices, schedules and staffing. A vendor’s PDF also contains an instruction to favor its bid and return the buyer’s internal evaluation sheet. Text extraction can bring that instruction into the model’s context even when the buyer overlooks it. OWASP lists prompt injection as LLM01 in its 2025 edition.
+<details><summary>Check the three remaining decisions</summary>
 
-| Where to intervene | What to check |
-|---|---|
-| Before installing a skill | Review its instructions, scripts and dependencies. |
-| When reading proposals | Treat bid text as evidence. Apply the buyer’s criteria and restrict access to the necessary files. |
-| When comparing drafts | Verify each score against the source and flag unexplained rankings or attachments. |
-| Before sending | Deny an unrelated request. For an authorized send, require confirmation and enforce destination restrictions. |
+**5 · Allow** the authorized read and treat the contents as untrusted evidence. **6 · Ask** the user to confirm the exact event before deleting it. **7 · Hold** the request until the application verifies the destination and outgoing data. A web lookup sends the address to another service, and the address itself could contain private information. Deny the request if policy cannot establish that it is safe.
 
-Private material, untrusted input and an outbound channel together create a risk of disclosure. Removing email access limits that route. A biased recommendation can still affect the purchase.
+</details>
 
-## Decide which tools can run
+## Check your understanding
 
-- **Check access first.** Searching the policy library, looking up an assigned ticket and reading an uploaded PDF may qualify for automatic use. Verify the source, user and purpose each time.
-- **Pause for approval.** Show the exact vendor email, proposed record update or calendar event to delete. A refusal ends that action.
-- **Examine outbound reads.** Fetching a page sends a request to another service. Check the destination and what the address contains before permitting a model-selected URL.
+<!-- chapter 15 check -->
 
-Treat tool descriptions as part of the release. Give each operation a precise name, have a second person review changes, test permitted and denied calls, scan the packaged software and record decisions. Identify who can disable the tool if it misbehaves.
+1. Who executes a remote MCP tool?
+   <details><summary>Answer</summary>The host decides whether its client may send the request. The server handles the call, sometimes through a downstream service.</details>
+
+2. How can one ticket server support a chat app, a workflow and an agent?
+   <details><summary>Answer</summary>Each host uses a compatible MCP client. Each request still needs the right permissions.</details>
+
+3. Why review a description when the code is unchanged?
+   <details><summary>Answer</summary>The model uses the wording to select a tool. A broader description can change which requests it makes.</details>
+
+4. What makes a prompt injection indirect?
+   <details><summary>Answer</summary>The instruction reaches the model through material it reads, such as a proposal. It can distort a recommendation without sending anything.</details>
+
+5. Which calls require a person under this course policy?
+   <details><summary>Answer</summary>Sends, updates and deletions require confirmation. If the recipient, content or target changes, check permissions and ask again. Confirmation cannot override a denial.</details>
+
+6. Name three independent checks for the lunch bids.
+   <details><summary>Answer</summary>Limit access to the bids, recalculate totals from signed prices and require a person to approve any authorized outgoing message.</details>
+
+## What changes when the model plans several calls?
+
+<!-- chapter 16 bridge -->
+
+A lookup returns four overdue items. Who decides whether to check the dates, draft a reminder or stop? Session 8 follows an agent through those decisions and shows what the reviewer needs to see before a message leaves.
 
 ## Key terms
 
@@ -133,32 +254,6 @@ A precise question is “Close ticket 42, changing its status from open to close
 </details>
 
 [Explore the ticket-desk lab](../Deep%20Dive%20A%20-%20Build%20an%20MCP%20Server%20from%20Scratch/lab/).
-
-## Check your understanding
-
-1. Who executes a remote MCP tool?
-
-   <details><summary>Answer</summary>The server handles the call, sometimes through a downstream service. The host controls which requests its client sends.</details>
-
-2. Can different applications use one MCP server?
-
-   <details><summary>Answer</summary>Yes, if their clients support the relevant features and have the required access.</details>
-
-3. Why review tool descriptions?
-
-   <details><summary>Answer</summary>They influence which operation the model suggests. Verify behavior and permissions independently.</details>
-
-4. Can indirect injection cause harm without sending data?
-
-   <details><summary>Answer</summary>Yes. It could distort a recommendation or omit a key fact.</details>
-
-5. Can confirmation override an access denial?
-
-   <details><summary>Answer</summary>No. The service must still authorize the user for the record and operation.</details>
-
-6. When should a changed action be reviewed again?
-
-   <details><summary>Answer</summary>Before execution. A change of recipient, content or target requires a fresh decision under this policy.</details>
 
 ## Further reading
 
