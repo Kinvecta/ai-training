@@ -47,7 +47,7 @@
 
 **Container vs VM**
 
-| | Virtual machine | Container |
+| Feature | Virtual machine | Container |
 |---|---|---|
 | Isolation boundary | Hypervisor; each VM has its own kernel | Shared host kernel; namespaces/cgroups |
 | Size / start time | GBs; tens of seconds to minutes | MBs; milliseconds to seconds |

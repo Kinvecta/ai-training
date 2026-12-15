@@ -61,6 +61,16 @@ const base = process.env.COURSE_URL || "http://127.0.0.1:8000/";
         );
         await fits();
       }
+      const checkD = el("key=D").locator("input");
+      const description = () =>
+        checkD.evaluate((input) =>
+          input
+            .getAttribute("aria-describedby")
+            .split(" ")
+            .map((id) => document.getElementById(id).textContent)
+            .join(" "),
+        );
+      assert.match(await description(), /CVSS 8.1, EPSS 0.02, KEV no/);
       for (const [policy, blocked] of [
         ["manual", "ABF"],
         ["slide", "ABDF"],
@@ -68,6 +78,7 @@ const base = process.env.COURSE_URL || "http://127.0.0.1:8000/";
       ]) {
         await el("policy").selectOption(policy);
         await el("clear").click();
+        assert.doesNotMatch(await description(), /✓|×/);
         await el("check").click();
         assert.equal(
           await page
@@ -81,6 +92,29 @@ const base = process.env.COURSE_URL || "http://127.0.0.1:8000/";
             .check();
         await el("check").click();
         assert.equal(await page.locator(".ddb [data-result=ok]").count(), 6);
+        assert.ok(
+          await page
+            .locator(".ddb-gate [role=status]")
+            .evaluate(
+              (note) => note.getBoundingClientRect().bottom <= innerHeight + 1,
+            ),
+        );
+        assert.match(await description(), /✓/);
+        if (policy === "manual") {
+          assert.match(await description(), /VEX/);
+          assert.match(
+            await el("key=C").locator("small").textContent(),
+            /expiry|vencimiento/,
+          );
+          assert.match(
+            await el("key=E").locator("small").textContent(),
+            /routine|rutina/,
+          );
+        } else {
+          assert.match(await description(), /HIGH/);
+        }
+        await checkD.setChecked(!blocked.includes("D"));
+        assert.doesNotMatch(await description(), /✓|×/);
         await fits();
       }
       assert.deepEqual(errors, []);

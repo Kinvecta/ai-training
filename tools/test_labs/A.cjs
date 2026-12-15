@@ -53,6 +53,9 @@ const root = process.env.COURSE_URL || "http://127.0.0.1:8000/";
         assert.equal(await tx("priority"), expected);
         await fits();
       }
+      assert.equal(await tx("saved"), "—");
+      const initialNote = await q("note").inputValue();
+      assert.ok(initialNote.includes(lang ? "tóner" : "toner"));
       for (const [id, length, forms] of [
         ["TCK-102", 5, 0],
         ["TCK-9999", 5, 0],
@@ -65,9 +68,20 @@ const root = process.env.COURSE_URL || "http://127.0.0.1:8000/";
         await q("note").fill("a".repeat(length));
         await q("call").click();
         assert.equal(await tx("forms"), String(forms));
+        assert.equal(await tx("read-id"), id);
+        if (id === "TCK-9999") {
+          assert.equal(await tx("saved"), lang ? "Sin ticket" : "No ticket");
+          assert.equal(await tx("resource"), "{}");
+          assert.doesNotMatch(await tx("log"), /TCK-1002/);
+        } else {
+          assert.equal(await tx("saved"), forms ? "open" : "—");
+          assert.equal(await tx("resource"), forms ? "open" : "—");
+        }
         await fits();
       }
       await q("reset").click();
+      assert.equal(await tx("saved"), "—");
+      assert.equal(await q("note").inputValue(), initialNote);
       for (const mode of ["fixed", "bug"])
         for (const [action, checked] of [
           ["accept", true],
@@ -77,8 +91,40 @@ const root = process.env.COURSE_URL || "http://127.0.0.1:8000/";
         ]) {
           await q("handler").selectOption(mode);
           await q("call").click();
+          assert.ok(
+            await q("box").evaluate((box) => box === document.activeElement),
+          );
+          assert.ok(
+            await page
+              .locator(".mca-form")
+              .evaluate(
+                (form) =>
+                  form.getBoundingClientRect().bottom <= innerHeight + 1,
+              ),
+          );
           await q("box").setChecked(checked);
           await q("replytype=" + action).click();
+          assert.ok(
+            await page
+              .locator(".mca-test [role=status]")
+              .evaluate(
+                (result) =>
+                  result === document.activeElement &&
+                  result.getBoundingClientRect().bottom <= innerHeight + 1,
+              ),
+          );
+          const requests = await q("log")
+            .locator("div code:first-child")
+            .allTextContents();
+          assert.equal(requests.length, 2);
+          const args =
+            "close_ticket(TCK-1002, " + JSON.stringify(initialNote) + ")";
+          assert.equal(requests[0], "→ 41 · " + args);
+          assert.ok(
+            requests[1].startsWith(
+              "→ 42 · " + args + " · inputResponses · " + action,
+            ),
+          );
           const result = action === "accept" && checked ? "closed" : "open";
           assert.equal(await tx("saved"), result);
           assert.equal(await tx("resource"), result);

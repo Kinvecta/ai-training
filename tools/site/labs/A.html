@@ -36,26 +36,26 @@ t('A host app connects to the ticket desk through an MCP client. A user can load
 <div class="mca-panel mca-test" hidden>
   <div class="mca-line mca-inputs">
     <label>ticket_id<select data-ma-id><option>TCK-1002</option><option>TCK-102</option><option>TCK-9999</option></select></label>
-    <label>{{ t('Resolution (5–500 characters)','Resolución (5–500 caracteres)') }} <input type="text" data-ma-note value="Replaced toner." spellcheck="false" autocapitalize="off" autocomplete="off"></label>
+    <label>{{ t('Resolution (5–500 characters)','Resolución (5–500 caracteres)') }} <input type="text" data-ma-note value="{{ t('Replaced toner.','Se cambió el tóner.') }}" spellcheck="false" autocapitalize="off" autocomplete="off"></label>
     <label>{{ t('Handler','Función') }}<select data-ma-handler><option value="fixed">{{ t('Read decision first','Leer primero la decisión') }}</option><option value="bug">{{ t('Bug · acceptedContent only','Error · solo acceptedContent') }}</option></select></label>
   </div>
   <div class="mca-line"><button type="button" class="lab-go" data-ma-call>close_ticket →</button><span data-ma-length></span><button type="button" data-ma-reset>{{ t('Reset','Reiniciar') }}</button></div>
   <ol class="mca-stages">{% for title in t(['Schema','Record','Form','Result'],['Esquema','Registro','Formulario','Resultado']) %}<li>{{ title }}</li>{% endfor %}</ol>
   <div class="mca-log" data-ma-log></div>
-  <div class="mca-form" hidden>
-    <b>{{ t('Close TCK-1002?','¿Cerrar TCK-1002?') }}</b>
+  <div class="mca-form" role="group" aria-labelledby="mca-confirm-title" hidden>
+    <b id="mca-confirm-title">{{ t('Close TCK-1002?','¿Cerrar TCK-1002?') }}</b>
     <label><input type="checkbox" data-ma-box>{{ t('Yes, close this ticket','Sí, cerrar este ticket') }}</label>
     <div class="mca-line">{% for key,name in [('decline',t('Decline','Rechazar')),('cancel',t('Cancel','Cancelar')),('accept',t('Submit form','Enviar formulario'))] %}<button type="button" data-ma-replytype="{{ key }}">{{ name }}</button>{% endfor %}</div>
   </div>
   <div class="mca-reads">
     <span>{{ t('Forms','Formularios') }} <b data-ma-forms>0</b></span>
-    <span>get_ticket <b data-ma-saved>open</b></span>
-    <span>tickets://TCK-1002 <b data-ma-resource>open</b></span>
+    <span>get_ticket <b data-ma-saved>—</b></span>
+    <span>tickets://<span data-ma-read-id></span> <b data-ma-resource>—</b></span>
   </div>
-  <p role="status"></p>
+  <p role="status" tabindex="-1"></p>
 </div>
 <noscript>{{ t('TCK-102 fails validation. TCK-9999 is absent. An existing ticket with a valid note produces one form. Check the action first so that decline and cancel end the call. Only a checked, submitted form closes this ticket.','TCK-102 tiene un formato incorrecto. TCK-9999 no existe. Un ticket válido con una nota válida genera un formulario. Revisa primero la acción para terminar la llamada al rechazar o cancelar. Solo se cierra el ticket al enviar el formulario con la casilla marcada.') }}</noscript>
-<small class="lab-note">{{ t('Each run starts with the printer ticket open. Read both views in the same process. A retry keeps the original arguments and echoes requestState unchanged if supplied.','Cada prueba inicia con el ticket de la impresora abierto. Consulta ambas vistas en el mismo proceso. Al repetir la llamada, conserva los argumentos y devuelve requestState sin cambios si lo recibiste.') }} {{ cue(13) }} {{ t('TypeScript fix','Corrección en TypeScript') }}</small>
+<small class="lab-note">{{ t('Each run starts with the printer ticket open. A dash means no read was made. The tool and the resource read the same process. A retry keeps the original arguments and echoes requestState unchanged if supplied.','Cada prueba inicia con el ticket de la impresora abierto. Un guion indica que no hubo consulta. La herramienta y el recurso consultan el mismo proceso. Al repetir la llamada, conserva los argumentos y devuelve requestState sin cambios si lo recibiste.') }} {{ cue(13) }} {{ t('TypeScript fix','Corrección en TypeScript') }}</small>
 {% endcall %}
 {% call block('ticket-checks',16,t('What did the release test miss?','¿Qué pasó por alto la prueba de la versión?'),t('The candidate still lists two tools. Introduce one change at a time. Predict which test should detect it, then compare the candidate to the approved version.','La versión candidata aún incluye dos herramientas. Introduce un cambio a la vez. Predice qué prueba debería detectarlo y compara el resultado con la versión aprobada.')) %}
 <div class="mca-panel mca-audit" hidden>

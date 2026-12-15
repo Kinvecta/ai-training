@@ -170,21 +170,26 @@
             ? "marked"
             : "idle";
         explanation.hidden = !checked;
+        if (!checked) {
+          // aria-describedby can expose text in hidden elements. Clear previous answers.
+          explanation.textContent = "";
+          continue;
+        }
         const answer = hold ? t("Block", "Bloquear") : t("Review", "Revisar");
         const followup =
           row.dataset.dbKey === "C"
             ? t(
-                "No patch. Review mitigation, owner and expiry.",
-                "Sin parche. Revisa mitigación, responsable y vencimiento.",
+                "No patch. Request approval for a temporary exception with an owner, mitigation and expiry.",
+                "Sin parche. Solicita aprobación para una excepción con responsable, mitigación y vencimiento.",
               )
             : row.dataset.dbKey === "D"
               ? t(
-                  "Check the claim that this code cannot run.",
-                  "Confirma si el código puede ejecutarse.",
+                  "Verify that the affected code cannot run in this build before recording “not affected” in VEX.",
+                  "Verifica que el código afectado no se pueda ejecutar en esta versión antes de indicar «no afectado» en VEX.",
                 )
               : t(
-                  "Schedule a routine fix.",
-                  "Programa una corrección de rutina.",
+                  "Medium severity, low EPSS and a patch available. Schedule a routine fix.",
+                  "Gravedad media, EPSS bajo y parche disponible. Programa una corrección de rutina.",
                 );
         explanation.textContent =
           (correct ? "✓ " : "× ") +
@@ -209,8 +214,8 @@
           "). " +
           (policy.value === "manual"
             ? t(
-                "A meets three conditions but counts once.",
-                "A cumple tres condiciones pero cuenta una vez.",
+                "A meets three conditions but counts once. Find F. Which condition makes it a blocker?",
+                "A cumple tres condiciones pero cuenta una vez. Busca F. ¿Qué condición impide publicar?",
               )
             : policy.value === "ci"
               ? t(
@@ -218,8 +223,8 @@
                   "C tiene gravedad alta. El ejemplo usa ignore-unfixed con el valor false.",
                 )
               : t(
-                  "C remains unresolved even though this filter skips it.",
-                  "C sigue pendiente aunque el filtro lo omita.",
+                  "C still needs review. D blocks because this scan checks severity and patch availability, without a verified exception.",
+                  "C sigue pendiente. D bloquea porque este análisis revisa gravedad y parche disponible, sin una excepción verificada.",
                 ))
         : t(
             "Try predicting what changes when the scanner includes unfixed issues.",
@@ -230,7 +235,14 @@
       .querySelectorAll("input")
       .forEach((input) => (input.onchange = () => show(false)));
     policy.onchange = () => show(false);
-    el("[data-db-check]").onclick = () => show(true);
+    el("[data-db-check]").onclick = () => {
+      show(true);
+      // The per-row explanations expand above the button on narrow screens.
+      el("[role=status]").scrollIntoView({
+        block: "nearest",
+        behavior: "instant",
+      });
+    };
     el("[data-db-clear]").onclick = () => {
       rows.forEach((r) => (r.querySelector("input").checked = false));
       show(false);

@@ -45,6 +45,12 @@
 .mca .mca-reads b {
   color: var(--mint);
 }
+.mca .mca-reads[data-read="idle"] b {
+  color: inherit;
+}
+.mca .mca-reads[data-read="missing"] :is([data-ma-saved], [data-ma-resource]) {
+  color: #ffb49c;
+}
 .mca .mca-panel code {
   font: 500 0.86rem/1.45 var(--mono);
   white-space: normal;

@@ -73,7 +73,7 @@
 <noscript>{{ t('A later deletion hides the key in the final filesystem. The earlier layer still stores it. Revoke any exposed credential, investigate access and rebuild without the key. A signature alone cannot clear the image.','La clave desaparece del sistema de archivos final, pero sigue en la capa anterior. Revoca las credenciales expuestas, investiga el acceso y genera otra imagen sin la clave. La firma por sí sola no basta.') }}</noscript>
 <small class="lab-note">{{ t('Illustrative layers based on the lab. The ticket server ships without keys. The lab sets USER 65532:65532 in image configuration. That setting adds no application files.', 'Capas ilustrativas basadas en el laboratorio. El servidor de tickets se distribuye sin claves. El laboratorio incluye USER 65532:65532 en la configuración de la imagen. Ese ajuste no agrega archivos de la aplicación.') }} {{ cue(9) }} {{ t('Key rotation','Rotación de claves') }}</small>
 {% endcall %}
-{% call block('release-policy',22,t('Which findings stop this release?','¿Qué hallazgos detienen esta versión?'),t('Mark every blocker among the six fictional findings from the video. Count each finding once. Then change the policy and check what happens to C, which has no patch.', 'Marca todos los hallazgos que bloquean la publicación entre los seis casos ficticios del video. Cuenta cada caso una vez. Cambia la política y observa qué sucede con C, que no tiene parche.')) %}
+{% call block('release-policy',22,t('Which findings stop this release?','¿Qué hallazgos detienen esta versión?'),t('Mark each finding that blocks release. Count each once. C has no patch. For D, the team claims the affected code never runs in this build. How does the decision change under each policy?', 'Marca cada hallazgo que impide publicar y cuéntalo una vez. C no tiene parche. En D, el equipo afirma que el código afectado nunca se ejecuta en esta versión. ¿Qué cambia con cada política?')) %}
 {% set findings=[('A',9.8,92,true,true),('B',9.1,1,false,true),('C',7.8,3,false,false),('D',8.1,2,false,true),('E',5.3,1,false,true),('F',7.5,61,false,true)] %}
 <div class="ddb-card ddb-gate" hidden>
   <div class="ddb-bar">
@@ -89,12 +89,13 @@
     <div class="ddb-finding"><b>{{ t('Block','Frenar') }}</b><b>CVSS</b><b>EPSS</b><b>KEV</b><b>{{ t('Fix','Parche') }}</b></div>
     {% for id,cvss,epss,kev,fix in findings %}
     <div class="ddb-finding" data-db-key="{{ id }}" data-cvss="{{ cvss }}" data-epss="{{ epss }}" data-kev="{{ kev|int }}" data-fix="{{ fix|int }}">
-      <label><input type="checkbox" aria-label="{{ t('Block','Bloquear') }} {{ id }}"><b>{{ id }}</b></label>
+      <label><input type="checkbox" aria-label="{{ t('Block','Bloquear') }} {{ id }}" aria-describedby="db-facts-{{ id }} db-result-{{ id }}"><b>{{ id }}</b></label>
       <span style="--pct:{{ cvss*10 }}%">{{ cvss }}</span>
       <span style="--pct:{{ epss }}%">{{ '%.2f'|format(epss/100) }}</span>
       <span>{{ t('Yes','Sí') if kev else '—' }}</span>
       <span>{{ t('Yes','Sí') if fix else t('No','No') }}</span>
-      <small hidden></small>
+      <span id="db-facts-{{ id }}" hidden>CVSS {{ cvss }}, EPSS {{ '%.2f'|format(epss/100) }}, KEV {{ t('yes','sí') if kev else 'no' }}, {{ t('fix available','parche disponible') if fix else t('no fix','sin parche') }}.</span>
+      <small id="db-result-{{ id }}" hidden></small>
     </div>
     {% endfor %}
   </div>
@@ -104,8 +105,8 @@
   </div>
   <p role="status"></p>
 </div>
-<noscript>{{ t('The manual policy blocks A, B and F. The slide’s fixable HIGH or CRITICAL filter also blocks D. The sample CI file includes C as well because it includes unfixed HIGH findings.', 'La política manual bloquea A, B y F. El filtro de gravedad alta o crítica con parche también bloquea D. El archivo de CI incluye además C porque admite hallazgos de gravedad alta sin parche.') }}</noscript>
-<small class="lab-note">{{ t('In this exercise HIGH starts at CVSS 7.0 and CRITICAL at 9.0. EPSS estimates the probability of exploitation in the wild within the next 30 days. KEV records known exploitation. These policies are examples.', 'En este ejercicio la gravedad alta inicia en CVSS 7.0 y la crítica en 9.0. EPSS estima la probabilidad de explotación en los próximos 30 días. KEV registra casos de explotación conocida. Estas políticas son ejemplos.') }} <a href="https://www.first.org/cvss/v3.1/specification-document#Qualitative-Severity-Rating-Scale">CVSS</a> · <a href="https://www.first.org/epss/">EPSS</a> · <a href="https://github.com/cisagov/kev-data">CISA KEV</a></small>
+<noscript>{{ t('The manual policy blocks A, B and F. For C, request a time-limited exception with an owner and mitigation. For D, verify the claim before documenting it in VEX. Schedule E for a routine fix. The slide’s fixable HIGH or CRITICAL filter also blocks D. The sample CI file includes C as well because it includes unfixed HIGH findings.', 'La política manual bloquea A, B y F. Para C, solicita una excepción con responsable, mitigación y fecha de vencimiento. Para D, comprueba la afirmación antes de documentarla en VEX. Programa E como corrección de rutina. El filtro de gravedad alta o crítica con parche también bloquea D. El archivo de CI incluye además C porque admite hallazgos de gravedad alta sin parche.') }}</noscript>
+<small class="lab-note">{{ t('In this exercise HIGH starts at CVSS 7.0 and CRITICAL at 9.0. EPSS estimates the probability of exploitation in the wild within the next 30 days. KEV records known exploitation. A VEX statement documents whether a vulnerability affects a specific product. These policies are examples.', 'En este ejercicio la gravedad alta inicia en CVSS 7.0 y la crítica en 9.0. EPSS estima la probabilidad de explotación en los próximos 30 días. KEV registra casos de explotación conocida. Una declaración VEX documenta si una vulnerabilidad afecta a un producto específico. Estas políticas son ejemplos.') }} <a href="https://www.first.org/cvss/v3.1/specification-document#Qualitative-Severity-Rating-Scale">CVSS</a> · <a href="https://www.first.org/epss/">EPSS</a> · <a href="https://github.com/cisagov/kev-data">CISA KEV</a> · <a href="https://github.com/openvex/spec/blob/main/OPENVEX-SPEC.md">OpenVEX</a></small>
 <p class="lab-next">{{ cue(16) }} <a href="{{ base }}labs/b/">{{ t('Read the lab’s image scan settings','Revisa el análisis de imágenes del laboratorio en inglés') }}</a> · <a href="{{ lesson.url }}#behavior">{{ t('What if only the model changes?','¿Y si solo cambia el modelo?') }}</a></p>
 {% endcall %}
 {% else %}

@@ -86,13 +86,13 @@ The [MCP Inspector](https://modelcontextprotocol.io/docs/tools/inspector) is opt
 # Web UI: opens a browser, connect to the stdio command or to an HTTP URL
 npx @modelcontextprotocol/inspector@2.19.0 python server.py
 
-# CLI mode: list the tools (two), then call one, then call it with a bad ID
+# List both tools, then look up an existing ticket and a missing one.
 npx @modelcontextprotocol/inspector@2.19.0 --cli python server.py --method tools/list
 npx @modelcontextprotocol/inspector@2.19.0 --cli python server.py --method tools/call --tool-name get_ticket --tool-arg ticket_id=TCK-1001
 npx @modelcontextprotocol/inspector@2.19.0 --cli python server.py --method tools/call --tool-name get_ticket --tool-arg ticket_id=TCK-9999
 ```
 
-The bad-ID call prints a readable `isError` result and exits with code 5, which is what you want in a script. For the TypeScript server, run the same commands from `ts/` (after `npm ci`) with `npx tsx stdio.ts` in place of `python server.py`, or start `npm run http` and pass `http://127.0.0.1:3000/mcp --transport http` as the target. Add `--format json` when you want to pipe the result into `jq`.
+`TCK-9999` has the right format but no matching record. The lookup prints a readable `isError` result and exits with code 5. For the TypeScript server, run the same commands from `ts/` (after `npm ci`) with `npx tsx stdio.ts` in place of `python server.py`, or start `npm run http` and pass `http://127.0.0.1:3000/mcp --transport http` as the target. Add `--format json` when you want to pipe the result into `jq`.
 
 `close_ticket` asks the person a question (elicitation). The CLI mode cannot answer questions, so it refuses that call; use the web UI, where a form appears, or the tests.
 

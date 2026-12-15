@@ -130,10 +130,27 @@
       }
       log.append(row);
     }
-    function evidence(forms, closed = false) {
+    function evidence(forms, status = "—", resource = status) {
       el("[data-ma-forms]").textContent = forms;
-      el("[data-ma-saved]").textContent = el("[data-ma-resource]").textContent =
-        closed ? "closed" : "open";
+      el(".mca-reads").dataset.read =
+        status === "—" ? "idle" : status === resource ? "ok" : "missing";
+      el("[data-ma-read-id]").textContent = id.value;
+      el("[data-ma-saved]").textContent = status;
+      el("[data-ma-resource]").textContent = resource;
+    }
+    // Both rounds keep the original arguments. Only the request ID and response change.
+    function request(number) {
+      const chars = [...input.value];
+      const resolution =
+        chars.length > 50 ? chars.slice(0, 49).join("") + "…" : input.value;
+      return (
+        number +
+        " · close_ticket(" +
+        id.value +
+        ", " +
+        JSON.stringify(resolution) +
+        ")"
+      );
     }
     function ready() {
       state(0);
@@ -151,13 +168,13 @@
     }
     input.oninput = id.onchange = handler.onchange = ready;
     el("[data-ma-reset]").onclick = () => {
-      input.value = "Replaced toner.";
+      input.value = input.defaultValue;
       id.selectedIndex = handler.selectedIndex = 0;
       ready();
     };
     call.onclick = () => {
       ready();
-      const first = "41 · close_ticket(" + id.value + ")";
+      const first = request(41);
       if (!/^TCK-\d{4}$/.test(id.value) || length() < 5 || length() > 500) {
         state(0, 0);
         line(first, t("Invalid arguments", "Argumentos inválidos"));
@@ -168,14 +185,15 @@
       } else if (id.value === "TCK-9999") {
         state(1, 1);
         line(first, "No ticket TCK-9999");
+        evidence(0, t("No ticket", "Sin ticket"), "{}");
         note.textContent = t(
-          "The schema accepts the ID. The record is missing, so the lab never requests confirmation.",
-          "El esquema acepta el ID. El registro no existe, así que el laboratorio nunca pide confirmación.",
+          "The ID passes validation. The lab stops before confirmation. A separate lookup reports a missing ticket and the resource returns an empty object.",
+          "El ID es válido. La prueba se detiene antes de pedir confirmación. Una consulta aparte indica que falta el ticket y el recurso devuelve un objeto vacío.",
         );
       } else {
         state(3);
         line(first, "input_required · confirm");
-        evidence(1);
+        evidence(1, "open");
         form.hidden = false;
         call.disabled = true;
         note.textContent = t(
@@ -183,7 +201,9 @@
           "El ticket sigue abierto. Envía el formulario sin marcar la casilla para probar si basta con enviarlo.",
         );
         box.focus({ preventScroll: true });
+        form.scrollIntoView({ block: "nearest", behavior: "instant" });
       }
+      if (form.hidden) note.focus();
     };
     for (const button of root.querySelectorAll("[data-ma-replytype]"))
       button.onclick = () => {
@@ -193,7 +213,7 @@
         const reply =
           action + (action === "accept" ? " · confirm=" + box.checked : "");
         line(
-          "42 · close_ticket · inputResponses · " + reply,
+          request(42) + " · inputResponses · " + reply,
           loop
             ? "input_required · confirm"
             : closed
@@ -201,7 +221,7 @@
               : "TCK-1002 NOT closed",
         );
         state(4, loop ? 3 : -1);
-        evidence(loop ? 2 : 1, closed);
+        evidence(loop ? 2 : 1, closed ? "closed" : "open");
         form.hidden = true;
         call.disabled = false;
         note.textContent = loop
@@ -223,7 +243,7 @@
                   "The server honored the decision once. The retry used a new ID and both reads still show open. Change the handler to reproduce the loop.",
                   "El servidor respetó la decisión una sola vez. La segunda llamada usó otro ID. Ambas consultas indican que sigue abierto. Cambia la función para reproducir el ciclo.",
                 );
-        call.focus({ preventScroll: true });
+        note.focus();
       };
     ready();
     root.hidden = false;
