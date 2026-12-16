@@ -26,7 +26,7 @@ const engine = process.env.BROWSER === "webkit" ? webkit : chromium;
       const links = await get(".experiment-links a").evaluateAll((nodes) =>
         nodes.map((a) => a.pathname + a.hash),
       );
-      assert.ok(links.length >= 35);
+      assert.equal(links.length, 44);
       assert.equal(new Set(links).size, links.length);
       const ticket = get(".gallery li").first();
       await ticket.locator(".cycle").click();

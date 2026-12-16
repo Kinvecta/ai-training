@@ -53,6 +53,8 @@ python tools/build_site.py --base /ai-training/ --site-url https://kinvecta.gith
 
 Each [playground](site/labs/) has a bilingual template, a stylesheet and a script. The `block` macro takes a **one-based** chapter number. It looks up the time in the matching recording. In Sessions 2–8 and the deep dives the first block also appears in the lesson. [PLAYGROUNDS](reading.py) sets the heading and the chapter that follows the embedded activity. The template’s `experiments` list supplies links to each remaining activity from both pages.
 
+Each session also has a [chapter exercise](site/studies/) shared between the reading and the playground. The template sets its anchor, bilingual name and one-based recording chapter. The build adds it to the lesson, chapter navigation, search results and experiment index. Keep a worked example outside the hidden controls so learners can still follow the reasoning without JavaScript.
+
 [The case data](site/cases.json) pairs each exercise with its video chapter, sources and four outcomes in both languages. The builder uses those outcomes for the no-script table, interactive feedback, summaries and answer keys. The chapter index is zero-based. The worked examples use fictional data.
 
 [The chart code](site/replay.js) computes totals at each step. To test both predictions for every combination, start the preview above and run the following commands in a second terminal from the checkout. Playwright is a development-only dependency.
@@ -61,6 +63,7 @@ Each [playground](site/labs/) has a bilingual template, a stylesheet and a scrip
 npm install --no-save --no-package-lock playwright
 npx playwright install chromium
 node tools/test_session1.cjs
+node tools/test_studies.cjs
 node tools/test_labs/coverage.cjs
 for key in 2 3 4 5 6 7 8 A B; do node "tools/test_labs/$key.cjs" || break; done
 node tools/test_playgrounds.cjs

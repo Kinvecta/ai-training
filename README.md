@@ -137,7 +137,7 @@ Each video is also a 90-minute classroom module. Every session page has key idea
 
 [Search the course library](https://kinvecta.github.io/ai-training/course/#browse) by topic, worked example or chapter. Mark completed sessions as you go. Your last lesson and completed sessions stay in this browser and carry over when you switch languages.
 
-Explore **34 experiments** linked to video chapters. Test a model switch, fit evidence into a request or investigate why two builds gave different results. Each simulation runs in your browser with sample data.
+Explore **44 experiments** linked to video chapters. Test a model switch, fit evidence into a request or investigate why two builds gave different results. Each simulation runs in your browser with sample data.
 
 [![A support ticket passes from the original record to a draft with two claims and a check against the source](docs/assets/verification.svg)](https://kinvecta.github.io/ai-training/sessions/3/playground/#diagram)
 
