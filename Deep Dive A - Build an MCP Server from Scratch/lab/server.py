@@ -7,7 +7,7 @@ from pydantic import BaseModel, Field
 
 from mcp.server import MCPServer
 from mcp.server.mcpserver import AcceptedElicitation, Elicit, ElicitationResult, Resolve
-from mcp.server.mcpserver.exceptions import ToolError
+from mcp.server.mcpserver.exceptions import ResourceNotFoundError, ToolError
 from mcp.types import ToolAnnotations
 
 log = logging.getLogger("ticket-desk")  # logging writes to stderr, never stdout
@@ -86,7 +86,9 @@ async def close_ticket(
 @mcp.resource("tickets://{ticket_id}", mime_type="application/json")
 def ticket_resource(ticket_id: str) -> str:
     """A ticket as JSON, for attaching as context."""
-    return json.dumps(TICKETS.get(ticket_id, {}))
+    if ticket_id not in TICKETS:
+        raise ResourceNotFoundError(f"No ticket {ticket_id}.")
+    return json.dumps(TICKETS[ticket_id])
 
 
 # 4) Prompt: user-invoked template (slash command in most hosts)

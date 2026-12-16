@@ -4,6 +4,7 @@ import {
     inputRequired,
     inputResponse,
     McpServer,
+    ResourceNotFoundError,
     ResourceTemplate
 } from '@modelcontextprotocol/server';
 import type { CallToolResult, InputRequiredResult } from '@modelcontextprotocol/server';
@@ -79,9 +80,13 @@ export function createServer(): McpServer {
         'ticket',
         new ResourceTemplate('tickets://{ticketId}', { list: undefined }),
         { title: 'Ticket JSON', description: 'A ticket as JSON', mimeType: 'application/json' },
-        async (uri, { ticketId }) => ({
-            contents: [{ uri: uri.href, mimeType: 'application/json', text: JSON.stringify(TICKETS[String(ticketId)] ?? {}) }]
-        })
+        async (uri, { ticketId }) => {
+            const id = String(ticketId);
+            if (!Object.hasOwn(TICKETS, id)) throw new ResourceNotFoundError(uri.href);
+            return {
+                contents: [{ uri: uri.href, mimeType: 'application/json', text: JSON.stringify(TICKETS[id]) }]
+            };
+        }
     );
 
     // 4) Prompt

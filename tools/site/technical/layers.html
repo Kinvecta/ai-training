@@ -1,0 +1,32 @@
+{% from 'technical/controls.html' import controls, findings %}
+{% set cases = [
+  (t('Dependency list', 'Lista de dependencias'), t('The builder reads requirements.txt to install packages. If the runtime needs to read this file, you must explicitly copy it too.', 'La etapa de compilación lee requirements.txt para instalar paquetes. Si la aplicación necesita leer el archivo al ejecutarse, también tendrás que copiarlo.')),
+  (t('Application','Aplicación'), t('The two COPY instructions transfer the virtual environment and the two Python files. That is how the application imports mcp without reinstalling it.', 'Las dos instrucciones COPY pasan el entorno virtual y los dos archivos de Python a la imagen final. Así se puede importar mcp sin instalarlo de nuevo.')),
+  (t('Base image','Imagen base'), t('The second FROM starts a fresh stage. The shell comes from that Python base. Changing the files copied from the builder leaves it in place.', 'El segundo FROM inicia otra etapa. El intérprete de comandos viene de la base de Python. Aunque cambies los archivos que copias de la otra etapa, seguirá ahí.'))
+] %}
+<figure id="build-boundary" class="lab-guide build-boundary" data-lab-view="1">
+  <figcaption>{{ t('What crosses the stage boundary?', '¿Qué pasa de una etapa a la otra?') }}</figcaption>
+  <p>{{ t('Follow a file from the Dockerfile to the running service. Where did it enter the image?', 'Sigue un archivo desde el Dockerfile hasta el servicio en ejecución. ¿En qué momento llegó a la imagen?') }}</p>
+  {{ controls(t('Trace an input', 'Sigue un elemento'), cases, 1) }}
+  <div class="build-matrix">
+    <div class="build-titles"><span>01 · {{ t('Build','Compilación') }}</span><span>02 · {{ t('Runtime','Ejecución') }}</span></div>
+    {% for name, source, rule, outcome in [
+      ('list', 'requirements.txt', t('Stop','Se queda'), t('Absent','Ausente')),
+      ('files', '/opt/venv', 'COPY', '/opt/venv'),
+      ('files', 'server.py · app.py', 'COPY', 'server.py · app.py'),
+      ('base', 'python:3.13-slim', 'FROM', 'python:3.13-slim')
+    ] %}
+    <div class="build-row build-{{ name }}">
+      <b>{% if name == 'list' %}requirements<wbr>.txt{% else %}{{ source }}{% endif %}</b>
+      <span>{{ rule }}</span>
+      <b>{{ outcome }}</b>
+    </div>
+    {% endfor %}
+    <div class="build-base-note">{{ t('Each stage starts from the same base. The runtime runs as UID 65532.', 'Las dos etapas parten de la misma base. El servicio se ejecuta con el UID 65532.') }}</div>
+  </div>
+  {{ findings(cases, 1) }}
+  <div class="lab-source">{{ t('Check the two FROM instructions against', 'Compara las dos instrucciones FROM con') }}
+    <a href="https://docs.docker.com/build/building/multi-stage/">{{ t('Docker’s multi-stage build guide','la guía de Docker sobre compilaciones de varias etapas') }}</a>.
+    {{ t('Which packages would remain if you removed both COPY instructions from the final stage?', '¿Qué paquetes quedarían si quitaras ambas instrucciones COPY de la etapa final?') }}
+  </div>
+</figure>

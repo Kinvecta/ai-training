@@ -1,0 +1,32 @@
+{% from 'technical/controls.html' import controls, findings %}
+{% set cases = [
+  (t('At test','Prueba'), t('The stable tag points to digest R. Pulling it gives local image ID 7fa, the one you scanned.', 'La etiqueta stable apunta al digest R. La descarga devuelve el ID local 7fa, el que escaneaste.')),
+  (t('Tag moves','Cambio'), t('A new pull gets S (ID 91b). You scanned R (ID 7fa). Hold the release and obtain evidence for S.', 'La descarga trae S (ID 91b). Escaneaste R (ID 7fa). Detén la publicación y pide las pruebas de S.')),
+  (t('Pin R','Fijar R'), t('Pulling by digest R returns ID 7fa even after the tag moves. Now check the signature and build history for R.', 'Al descargar por digest R obtienes el ID 7fa aunque cambie la etiqueta. Ahora verifica la firma y el historial de compilación de R.'))
+] %}
+<figure class="lab-sample lab-registry" data-lab-view="1">
+  <figcaption>{{ t('Which build arrives?', '¿Qué versión llega?') }} <span>linux/amd64</span></figcaption>
+  {{ controls(t('Reference to pull','Referencia para la descarga'), cases, 1) }}
+  <svg viewBox="0 0 360 166" aria-hidden="true" class="wire-chart">
+    <defs><g id="image-package" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6">
+      <path d="M0 -14L14 -7V8L0 15 -14 8V-7Z M-14 -7L0 0 14 -7M0 0V15M-7 -10.5L7 -3.5V2"/>
+    </g></defs>
+    <g class="wire-label">
+      <rect class="wire-head" x="77" y="1" width="206" height="30" rx="6"/>
+      <text x="180" y="21" data-values="ticket-desk:stable|ticket-desk:stable|ticket-desk@R">ticket-desk:stable</text>
+      <text x="180" y="161">{{ t('Scanned ID','ID escaneado') }} · 7fa…</text>
+    </g>
+    {% for x, ref, local in [(85, 'R', '7fa'), (275, 'S','91b')] %}
+    <g class="package-{{ ref }}">
+      <path class="pull-path" d="M180 31V44Q180 54 {{ 168 if ref == 'R' else 192 }} 54H{{ x + (12 if ref == 'R' else -12) }}Q{{ x }} 54 {{ x }} 66V75"/>
+      <circle cx="{{ x }}" cy="74" r="4" fill="currentColor"/>
+      <rect x="{{ x-78 }}" y="78" width="156" height="57" rx="7"/>
+      <use href="#image-package" x="{{ x-51 }}" y="106"/>
+      <text x="{{ x+19 }}" y="101">Digest {{ ref }}</text>
+      <text x="{{ x+19 }}" y="121" class="package-id">ID {{ local }}…</text>
+    </g>
+    {% endfor %}
+  </svg>
+  <span class="lab-sr">{{ t('The local scan used ID 7fa. R and S represent different registry digests. All identifiers are abbreviated.', 'El escaneo local usó el ID 7fa. R y S representan digests distintos del registro. Los identificadores están abreviados.') }}</span>
+  {{ findings(cases, 1) }}
+</figure>

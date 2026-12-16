@@ -99,6 +99,10 @@ The [lab Dockerfile](lab/Dockerfile) and the video illustrate different stages o
 | `USER 65532:65532` | The default process uses a non-root user and group. Check that deployment settings preserve that choice. |
 | `HEALTHCHECK` | The TCP check confirms a listener on port 8000. To test the application, use an MCP client to list the tools and read a fictional ticket. |
 
+<!-- figure layers -->
+
+[Trace the files from build to runtime](https://kinvecta.github.io/ai-training/sessions/b/#build-boundary)
+
 ### Rotate a key without rebuilding the image
 
 <!-- chapter 9 secrets -->
@@ -174,6 +178,10 @@ The [annotated workflow](lab/ci-pipeline.yml.example) is a teaching file. The fu
 3. **Build, scan and sign.** Only a push to the main branch can run this job after the other two succeed. It scans the local image before publication. It then pushes, pulls by registry digest and compares the local image IDs for `linux/amd64`. It signs the digest, attaches the SBOM and records build provenance.
 
 **Which policy ran?** The slide and the first local scan in part 2 of the lab filter for fixable high and critical vulnerabilities. The workflow file sets `ignore-unfixed: false`, so its severity check also includes those without a fix. Neither setting implements the six-row manual EPSS and KEV policy. The file ends with verification. A production deployment still needs its own admission and staging checks.
+
+<!-- figure evidence -->
+
+[Compare the release evidence for two digests](https://kinvecta.github.io/ai-training/sessions/b/#release-evidence)
 
 ### The scanner is also a dependency
 

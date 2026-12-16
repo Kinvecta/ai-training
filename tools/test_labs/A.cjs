@@ -51,6 +51,9 @@ const root = process.env.COURSE_URL || "http://127.0.0.1:8000/";
         await q("op").nth(index).click();
         await q("send").click();
         assert.equal(await tx("priority"), expected);
+        if (id === "TCK-9999") {
+          assert.match(await tx("reply"), index === 2 ? /-32602/ : /isError = true/);
+        }
         await fits();
       }
       assert.equal(await tx("saved"), "—");
@@ -71,7 +74,7 @@ const root = process.env.COURSE_URL || "http://127.0.0.1:8000/";
         assert.equal(await tx("read-id"), id);
         if (id === "TCK-9999") {
           assert.equal(await tx("saved"), lang ? "Sin ticket" : "No ticket");
-          assert.equal(await tx("resource"), "{}");
+          assert.equal(await tx("resource"), "-32602");
           assert.doesNotMatch(await tx("log"), /TCK-1002/);
         } else {
           assert.equal(await tx("saved"), forms ? "open" : "—");

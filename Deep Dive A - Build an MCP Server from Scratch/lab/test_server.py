@@ -1,7 +1,7 @@
 import json
 
 import pytest
-from mcp import Client
+from mcp import Client, MCPError
 from mcp.types import ElicitResult
 
 from server import mcp, TICKETS
@@ -50,6 +50,9 @@ async def test_bad_id_is_tool_error(client: Client):
 async def test_resource_and_prompt(client: Client):
     res = await client.read_resource("tickets://TCK-1002")
     assert "Printer" in res.contents[0].text
+    with pytest.raises(MCPError) as missing:
+        await client.read_resource("tickets://TCK-9999")
+    assert missing.value.code == -32602
     p = await client.get_prompt("triage_ticket", {"ticket_id": "TCK-1002"})
     assert "TCK-1002" in p.messages[0].content.text
     assert "Do not close" in p.messages[0].content.text
@@ -58,7 +61,7 @@ async def test_resource_and_prompt(client: Client):
 @pytest.mark.anyio
 @pytest.mark.parametrize("mode", ["auto", "legacy"])
 async def test_close_requires_confirmation(mode, monkeypatch):
-    """An unanswered or unchecked request must leave both views of the ticket open."""
+    """Only checked approval changes the status. A later decline must preserve it."""
     ticket_id = "TCK-1002"
     monkeypatch.setitem(TICKETS[ticket_id], "status", "open")
     arguments = {"ticket_id": ticket_id, "resolution": "Replaced toner"}
@@ -76,13 +79,15 @@ async def test_close_requires_confirmation(mode, monkeypatch):
             assert unexpected_prompts == []
             assert TICKETS[ticket_id]["status"] == "open"
 
+    # One process, in order. The reply describes the attempt, the reads describe the record.
     cases = [
-        (ElicitResult(action="decline"), "open"),
-        (ElicitResult(action="cancel"), "open"),
-        (ElicitResult(action="accept", content={"confirm": False}), "open"),
-        (ElicitResult(action="accept", content={"confirm": True}), "closed"),
+        (ElicitResult(action="decline"), "NOT closed", "open"),
+        (ElicitResult(action="cancel"), "NOT closed", "open"),
+        (ElicitResult(action="accept", content={"confirm": False}), "NOT closed", "open"),
+        (ElicitResult(action="accept", content={"confirm": True}), "closed.", "closed"),
+        (ElicitResult(action="decline"), "NOT closed", "closed"),
     ]
-    for answer, expected in cases:
+    for answer, reply, expected in cases:
         prompts = []
 
         async def respond(context, params):
@@ -94,9 +99,12 @@ async def test_close_requires_confirmation(mode, monkeypatch):
             result = await c.call_tool("close_ticket", arguments)
             assert len(prompts) == 1 and ticket_id in prompts[0]
             assert not result.is_error
-            assert ("NOT closed" in result.content[0].text) == (expected == "open")
+            assert result.content[0].text.startswith(f"{ticket_id} {reply}")
             lookup = await c.call_tool("get_ticket", {"ticket_id": ticket_id})
             resource = await c.read_resource(f"tickets://{ticket_id}")
-            assert lookup.structured_content["status"] == expected
-            assert json.loads(resource.contents[0].text)["status"] == expected
-            print(mode, answer.action, result.content[0].text)
+            tool_status = lookup.structured_content["status"]
+            resource_status = json.loads(resource.contents[0].text)["status"]
+            assert tool_status == expected
+            assert resource_status == expected
+            print(mode, answer.action, result.content[0].text,
+                  f"get_ticket={tool_status} tickets://{ticket_id}={resource_status}")

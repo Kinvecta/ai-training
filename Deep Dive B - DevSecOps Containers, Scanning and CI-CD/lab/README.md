@@ -23,6 +23,12 @@ Pin the scanners too. Install a specific version from the project's release page
 
 ## Part 1: build the hardened image (15 min)
 
+**Which files reach the running server?** In the [two-stage build](https://docs.docker.com/build/building/multi-stage/), each `FROM` starts from the Python base. Trace the two `COPY --from=build` instructions. Can you explain why the server can import `mcp` even though `/app/requirements.txt` is absent?
+
+<!-- lab-figure layers -->
+
+The builder installs the packages in `/opt/venv`. The runtime receives that directory, `server.py` and `app.py`. It also inherits everything in its own base, including the shell. Check that distinction when you read the package inventory in part 2.
+
 1. From the repository root, create a clean build directory. This avoids copying any local secrets, test output or virtual environments and leaves the Python lab untouched. Keep the same terminal for the build.
 
    ```bash
@@ -30,11 +36,14 @@ Pin the scanners too. Install a specific version from the project's release page
    lab_dir="$PWD/Deep Dive B - DevSecOps Containers, Scanning and CI-CD/lab"
    build_dir=$(mktemp -d)
    revision=$(git rev-parse HEAD)
+   git status --short -- "$source_dir/server.py" "$source_dir/app.py" "$source_dir/requirements.txt" \
+     "$lab_dir/Dockerfile" "$lab_dir/.dockerignore"
    cp "$source_dir/server.py" "$source_dir/app.py" "$source_dir/requirements.txt" "$build_dir/"
    cp "$lab_dir/Dockerfile" "$lab_dir/.dockerignore" "$build_dir/"
    cd "$build_dir"
    ```
-2. Read the Dockerfile top to bottom. Every block has a comment saying what it prevents.
+
+2. **Could two builds show the same revision but run different code?** The `GIT_SHA` argument supplies a label. The copy commands take files from your working directory, including uncommitted changes. Record any edits listed by Git and the base pin you add to the temporary Dockerfile below. Describe this build as a local variant of the recorded commit.
 3. Pin the base by digest. Resolve the digest for the tag, then replace the `ARG BASE_IMAGE=` line with the pinned form:
 
    ```bash
@@ -70,6 +79,7 @@ Pin the scanners too. Install a specific version from the project's release page
 
    ```bash
    docker image inspect ticket-desk:dev --format '{{.Os}}/{{.Architecture}} {{.Id}}'
+   docker image inspect ticket-desk:dev --format '{{index .Config.Labels "org.opencontainers.image.revision"}}'
    docker history ticket-desk:dev
    docker inspect ticket-desk:dev --format '{{json .Config.Env}}'   # ENV is visible to anyone who can pull
    docker inspect ticket-desk:dev --format '{{.Config.User}}'       # 65532:65532
@@ -175,20 +185,37 @@ To make D stick in the tools, write an OpenVEX document and pass it to the scann
 
 ## Part 5: sign the digest and read the pipeline (15 min)
 
-1. Open [the example workflow](ci-pipeline.yml.example). Trace one image from the local build through the scan, push, digest check, signing and verification. The publishing job runs only after checks pass on a push to `main`. Identify the single build and the comparison of local and published image IDs. The workflow is a reading exercise with placeholder action SHAs and requires the [tool-list snapshot](../../Deep%20Dive%20A%20-%20Build%20an%20MCP%20Server%20from%20Scratch/lab/exercises.md) from Deep Dive A.
-2. Explain the difference between a registry manifest digest and a local image ID. If you have no approved test registry, skip the commands below and answer the review questions. The local route ends without an upload or signature.
+**Would a green run authorize deployment?** Open [the example workflow](ci-pipeline.yml.example). It is a reading exercise with placeholder action SHAs and requires the [tool-list snapshot](../../Deep%20Dive%20A%20-%20Build%20an%20MCP%20Server%20from%20Scratch/lab/exercises.md) from Deep Dive A. On a push to `main`, after checks pass, the publishing job builds once for `linux/amd64`, scans locally, pushes, pulls by digest and compares the two image IDs.
+
+<!-- lab-figure evidence -->
+
+1. **Read the final step.** Cosign checks the image signature and the CycloneDX inventory attestation against the expected workflow identity and issuer. The workflow creates a provenance attestation, but its final `echo` only asks for review. It also leaves the local scan without a signed report tied to the registry digest. There is no deployment step.
+2. **Decide what is missing.** [Verify the provenance](https://slsa.dev/spec/v1.2/verifying-artifacts) against the trusted builder and expected source revision. Check that its `subject` digest identifies the release candidate. Request the scan report and the record linking the scanned image ID to that digest and platform.
+
+   Without an approved test registry, skip step 3 and answer the review questions. The local route ends without an upload or signature.
+
 3. **Optional registry exercise.** Only continue after the scan passes and you have permission to publish a disposable image and attestations. Cosign can also publish signing information to a transparency log. Use public training data, a registry that supports signatures and a fresh working directory for test keys. Keep the private key out of the repository and the Docker build context. Set `REPOSITORY` to the approved registry path without a tag.
 
    ```bash
    docker tag ticket-desk:dev "${REPOSITORY:?Set the authorized lab repository}:lab-$revision"
    docker push "$REPOSITORY:lab-$revision"
-   # Copy the complete sha256:... digest printed by docker push into DIGEST.
-   IMAGE="$REPOSITORY@${DIGEST:?Set the digest from the push}"
-   docker pull "$IMAGE"
-   docker image inspect --format '{{.Id}}' ticket-desk:dev "$IMAGE"
    ```
 
-   Stop if the two IDs differ. Both should identify the same single-platform image. The registry digest in `IMAGE` identifies its manifest. Keep the SBOM generated for this build.
+   Set `DIGEST` to the complete `sha256:...` value printed by the push.
+
+   ```bash
+   docker buildx imagetools inspect "$REPOSITORY@${DIGEST:?Set the digest from the push}"
+   ```
+
+   [Inspect the registry object](https://docs.docker.com/reference/cli/docker/buildx/imagetools/inspect/). For a single image manifest, set `MANIFEST=$DIGEST`. For an index or manifest list, record the index digest and set `MANIFEST` to the digest of the entry matching your platform from part 1. Stop if the match is missing or ambiguous. This exercise signs just that platform’s manifest.
+
+   ```bash
+   IMAGE="$REPOSITORY@${MANIFEST:?Set the platform manifest digest}"
+   docker pull "$IMAGE"
+   docker image inspect --format '{{.Os}}/{{.Architecture}} {{.Id}}' ticket-desk:dev "$IMAGE"
+   ```
+
+   Compare both lines with the platform and local image ID recorded in part 1. Stop if either differs. The manifest digest identifies the registry object you will sign. The local ID helps connect it to the build you scanned. Use the SBOM from that same build.
 
    ```bash
    cd "$(mktemp -d)"
@@ -203,16 +230,16 @@ To make D stick in the tools, write an OpenVEX document and pass it to the scann
 
 Questions to answer in your own words:
 
-- Why push the scanned image instead of rebuilding from cache?
+- The scan report names yesterday’s image ID. Today’s build has the same revision label and a new ID. Can you reuse the report?
 - Where would an attacker who controlled a tag of `trivy-action` get stopped in this workflow, and where would they succeed in `Dockerfile.naive`'s pipeline?
-- Staging passed. What exactly gets promoted to production, and what must not happen on the way?
+- An index lists two platforms. Staging passed on amd64 and production runs on arm64. Is the same index digest enough?
 
 <details>
 <summary>Suggested answers</summary>
 
-- A rebuild can resolve different dependencies or produce different metadata. Tag and push the scanned image, pull it back by the reported digest, compare image IDs and tie the release evidence to that digest.
+- Scan today’s image. Even with the same revision label, a rebuild can resolve different dependencies or produce different metadata. Push the scanned image without rebuilding, compare image IDs after pulling by digest, and tie the report to that digest and platform.
 - After the placeholders are replaced by reviewed commit SHAs, moving a tag will not change the action code. The naive version tracks a moving branch. Its separate scan command also suppresses failures.
-- The same digest, by reference, with its signature and attestations verified at admission. It must not be rebuilt, retagged from a different build, or pulled by tag.
+- Hold the release. The index can select a different manifest on arm64. Identify that manifest, obtain its scan and inventory, verify its signer and build evidence, and test it on arm64 in staging. Promote the tested digest on that platform without rebuilding. Verify the evidence again before deployment.
 </details>
 
 ## Where this leaves you

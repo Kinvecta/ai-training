@@ -17,7 +17,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from markdown_it import MarkdownIt
 from PIL import Image
 from figures import figure
-from reading import PLAYGROUNDS, illustrate, reading_data
+from reading import LAB_FIGURES, PLAYGROUNDS, illustrate, reading_data
 from guides import write_guides
 from handouts import TEXT as GUIDES, worked_pair, write_handouts, write_workbook
 
@@ -461,6 +461,18 @@ def build_language(es, courses, routes, labs, base, site):
         file = PREFIX[es] + path
         paired = page not in ("lab", "notfound")
         other = base + PREFIX[1 - es] + (path if paired else "labs/")
+        guide = {"labs/a/": "A", "labs/b/": "B"}.get(path)
+        if guide:
+            other += "#" + guide
+            for name in LAB_FIGURES[guide]:
+                marker = f"<!-- lab-figure {name} -->"
+                if body.count(marker) != 1:
+                    raise ValueError(f"Expected one {marker} in {source}")
+                diagram = TEMPLATE.environment.get_template(f"technical/{name}.html")
+                body = body.replace(marker, diagram.render(t=t, es=es))
+        technical = guide or page == "labs" or (
+            page == "lesson" and lesson["key"] in LAB_FIGURES
+        )
         alternates = (
             {lang: site + PREFIX[i] + path for i, lang in enumerate(LANGS)}
             if paired
@@ -532,6 +544,7 @@ def build_language(es, courses, routes, labs, base, site):
             + ("\n" + read(THEME / "risk.js") if page == "home" else "")
             + ("\n" + read(THEME / "missions.js") if missions else "")
             + ("\n" + read(THEME / "practice.js") if practice else "")
+            + ("\n" + read(THEME / "technical/figures.js") if technical else "")
             + ("\n" + read(THEME / "finders.js") if finders else ""),
             library_style=read(THEME / "library.css")
             + ("\n" + read(THEME / "replay.css") if page in ("home", "playground") else "")
@@ -543,6 +556,9 @@ def build_language(es, courses, routes, labs, base, site):
             + ("\n" + read(THEME / "practice.css") if practice else "")
             + ("\n" + read(THEME / "finders.css") if finders else "")
             + reading_assets("css")
+            + ("\n" + read(THEME / "technical/figures.css") if technical else "")
+            + ("\n" + read(THEME / "technical/index.css") if page == "labs" else "")
+            + ("\n" + read(THEME / "technical/nav.css") if guide else "")
             + ("\n" + read(THEME / "stages.css") if page == "course" else ""),
             workshop=workshop,
             replay=read(THEME / "replay.js"),
