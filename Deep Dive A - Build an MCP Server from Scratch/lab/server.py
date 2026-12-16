@@ -60,7 +60,7 @@ async def confirm_close(ticket_id: str, resolution: str) -> Elicit[Confirm]:
     if ticket_id not in TICKETS:
         raise ToolError(f"No ticket {ticket_id}.")
     return Elicit(
-        f"Close ticket {ticket_id}? Proposed resolution: {json.dumps(resolution)}. "
+        f"Close ticket {ticket_id}? Proposed resolution: {json.dumps(resolution, ensure_ascii=False)}. "
         "Lab only. Only the status changes. No notification will be sent.",
         Confirm,
     )

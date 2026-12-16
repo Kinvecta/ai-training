@@ -1,17 +1,16 @@
 # syntax=docker/dockerfile:1
 #
 # Hardened example Dockerfile for the ticket-desk MCP server from Deep Dive A (Python, Streamable HTTP).
-# This is a teaching example, not a product. Copy it, with .dockerignore, into the Deep Dive A lab folder
-# (next to server.py, app.py and requirements.txt) and build from there. See README.md in this folder.
+# Follow Part 1 of README.md. In a clean folder, put this file and .dockerignore alongside
+# server.py, app.py and requirements.txt from Deep Dive A. Build from that folder.
 #
-# What it shows, in order: a pinned base, a multi-stage build, no secrets, a non-root user, and nothing
-# in the runtime stage that the server does not need.
+# The runtime inherits the Python base (including its shell) and adds the virtual environment
+# and two application files. Run as a non-root user and keep credentials out of the image.
 
 # ---------- Build stage: has pip and build tools; nothing from here ships unless copied ----------
-# Pin the base by digest. The tag is kept for humans; the digest is what Docker checks.
-# Resolve the digest for the tag you choose, then paste it after the @:
-#   docker buildx imagetools inspect python:3.13-slim   # use the first Digest entry
-# Until you do, the line below builds from the tag alone. Step 1 of the walkthrough is to pin it.
+# The default tag can move. Part 1 resolves and reviews its top-level index digest, then
+# passes --build-arg BASE_IMAGE="python:3.13-slim@${base_digest}" to pin both stages.
+# The optional release template uses the default, so pin that default before using it.
 ARG BASE_IMAGE=python:3.13-slim
 FROM ${BASE_IMAGE} AS build
 

@@ -6,6 +6,7 @@ yourself while following the video, then compare with server.py.
 Run it:            python starter.py              (stdio; it waits silently, which is correct)
 List its tools:    npx @modelcontextprotocol/inspector@2.19.0 --cli --protocol-era modern python starter.py --method tools/list
 """
+import json  # noqa: F401 (used in step 2 to quote the proposed resolution)
 import logging
 from typing import Annotated, Literal
 

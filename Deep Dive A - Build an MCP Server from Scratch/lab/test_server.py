@@ -70,7 +70,7 @@ async def test_close_requires_confirmation(mode, monkeypatch, caplog):
     """Only checked approval changes the status. A later decline must preserve it."""
     ticket_id = "TCK-1002"
     monkeypatch.setitem(TICKETS[ticket_id], "status", "open")
-    arguments = {"ticket_id": ticket_id, "resolution": "Replaced toner"}
+    arguments = {"ticket_id": ticket_id, "resolution": "Replaced toner · Se cambió el tóner"}
     caplog.set_level("INFO", logger="ticket-desk")
     if mode == "auto":
         # Missing client support is different from a person declining the form.
