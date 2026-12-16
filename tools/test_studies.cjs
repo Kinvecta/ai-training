@@ -178,6 +178,10 @@ async function test(key, lab, es) {
           await p.setViewportSize({width,height:840});
           const overflow=await lab.evaluate(el=>[document.documentElement,el,...el.querySelectorAll("button,select,div,p,label,fieldset,span")].filter(x=>x.clientWidth && x.scrollWidth>x.clientWidth+3).map(x=>x.className));
           assert.deepEqual(overflow,[],url+" at "+width+"px "+overflow);
+          if (k==="8" && !part) {
+            const example = p.locator("pre:has(.language-markdown)");
+            assert.ok(await example.evaluate(el=>el.scrollWidth <= el.clientWidth+1),url+" skill sample at "+width);
+          }
         }
         if(process.env.SHOTS && part){
           await p.setViewportSize({width:lang?320:1240,height:900});
