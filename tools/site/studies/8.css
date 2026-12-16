@@ -1,0 +1,9 @@
+.reading pre:has(.language-markdown) {padding:12px}
+.reading pre .language-markdown {white-space:pre-wrap;overflow-wrap:anywhere}
+.study .drafts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-block:14px}
+.study .drafts .line {font-size:.89rem}
+.study .drafts .screen > b {display:block;min-height:2.9em;color:#aaccff}
+@container(max-width:570px) {
+  .study .drafts {grid-template-columns:1fr}
+  .study .drafts .screen > b {min-height:0}
+}

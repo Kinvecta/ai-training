@@ -1,0 +1,9 @@
+.map-plot {display:grid;grid-template-columns:minmax(0,1fr);gap:4px;font:600 .79rem/1.4 var(--mono);color:var(--muted)}
+.map-plot b:last-child {text-align:right}
+.map-grid {position:relative;height:117px;border-left:1px solid #769ac3;border-bottom:1px solid #769ac3;background:linear-gradient(90deg,transparent 49.7%,#44617c 50%,transparent 50.3%),linear-gradient(#0c243e 49.5%,#45607e 50%,#06182d 51%)}
+.map-grid span {position:absolute;left:15%;top:2%;font-size:.73rem;color:#bdd7f5}
+.map-grid span+span {top:auto;bottom:2%}
+.map-grid i {position:absolute;translate:-50% -50%;width:15px;height:15px;border-radius:50%;background:#ffce29;box-shadow:0 0 14px #ffc40095;border:2px solid #132633;outline:1px solid #ffce29}
+.map-grid:before {content:"";position:absolute;inset:0 8%;border-inline:1px dashed #415d78}
+.map-x {display:flex;justify-content:space-between;color:#c9dcf3}
+@media(prefers-reduced-motion:no-preference){.map-grid i{transition:left .38s,top .38s}}

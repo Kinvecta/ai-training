@@ -134,6 +134,8 @@ The same distinction matters when checking a headline against a published study.
 4. **Publish.** Save the reviewed version and test cases together so another person can reproduce the check.
 5. **Reuse.** Repeat review and testing when the prompt, source format or model changes. Record which version produced each result.
 
+**Two different tests.** First change a sentence that has no authority over the contract. The extracted schedule should stay the same. Then change the actual deadline in a test copy. The schedule should change with it. A prompt that always prints the old deadline can pass the first test and fail the second.
+
 ## Rule of thumb
 
 <!-- chapter 12 rule -->

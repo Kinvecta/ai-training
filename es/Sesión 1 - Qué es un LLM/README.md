@@ -179,6 +179,8 @@ El curso distingue cinco etapas según lo que permite el entorno autorizado.
 
 Si ya conoces los pasos, puede bastar la etapa 3. Un flujo de trabajo puede seguir rutas alternativas, reintentar una operación y detenerse para que alguien revise el resultado. Delega la decisión al modelo cuando el siguiente paso dependa de lo que el sistema descubra.
 
+**¿Dónde conviene detenerse?** En el ejemplo del video, el chat permite trabajar en la etapa 1. Con una API y un script se cubren las etapas 1 a 3. Las llamadas a herramientas amplían el alcance hasta la etapa 4 y un arnés de agentes puede admitir las cinco. Cada uso requiere autorización. Para el reporte del viernes bastan un horario, un archivo conocido y una revisión. El script puede quedarse en la etapa 3 aunque la plataforma admita la 5.
+
 ## Ejercicio del video
 
 <!-- chapter 16 exercise -->

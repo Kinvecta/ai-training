@@ -123,6 +123,8 @@ En el video, pese a las primeras precauciones, el modelo pide responder al prove
 | 5 · Restringir destinos de red | Permite solo los servicios necesarios. Verifica qué datos llevaría cada solicitud. |
 | 6 · Revisar las skills externas | Antes de instalarlas, inspecciona las instrucciones, los scripts y las dependencias que podrían influir en la tarea. |
 
+Una dirección también puede contener datos. Imagina que Compras solicita una lista pública de precios. La consulta podría incluir el folio interno de la evaluación. Verifica el servicio **y** los campos que recibiría. Incluso quien aprueba la consulta podría pasar por alto el campo adicional.
+
 ### Cómo publicar un cambio en una herramienta
 
 <!-- chapter 12 release -->
@@ -153,23 +155,11 @@ En la primera, verifica cada puntaje con los criterios de compras y la evidencia
 
 ### B · Decide cuáles de siete herramientas pueden ejecutarse
 
-Supón que la persona pidió cada tarea, tiene los permisos necesarios y aún no ha confirmado ninguna acción. Las fuentes aprobadas contienen datos de práctica de bajo riesgo. Resuelve los primeros cuatro casos.
+Supón que la persona solicitó cada tarea y puede usar estas herramientas. El espacio autorizado contiene datos de práctica de bajo riesgo. Elige **Ejecutar** para una lectura permitida y **Preguntar** para confirmar un envío o cambio. Elige **Detener** cuando falte verificar qué permite la política. Una confirmación no puede anularla.
 
 <!-- figure tasks -->
 
-[Clasifica cuatro solicitudes y revisa tu razonamiento](https://kinvecta.github.io/ai-training/es/sessions/7/#tasks)
-
-Ahora resuelve los últimos tres casos. ¿Cuál exige una revisión adicional antes de decidir si procede o requiere confirmación?
-
-- **5.** Leer un PDF cargado para esta revisión en el espacio de trabajo autorizado.
-- **6.** Eliminar un evento específico del calendario.
-- **7.** Consultar una página en una dirección elegida por el modelo.
-
-<details><summary>Revisa las tres decisiones restantes</summary>
-
-**5 · Permite** la lectura autorizada y trata el contenido como evidencia sin verificar. **6 · Pide** que la persona confirme el evento exacto antes de eliminarlo. **7 · Detén** la consulta hasta que la aplicación verifique el destino y los datos que saldrán. Al consultar una página, se envía la dirección a otro servicio y la dirección misma podría incluir información privada. Rechaza la consulta si la política no permite determinar que sea segura.
-
-</details>
+[Clasifica las siete solicitudes y revisa tu razonamiento](https://kinvecta.github.io/ai-training/es/sessions/7/#tasks)
 
 ## Pon a prueba lo aprendido
 

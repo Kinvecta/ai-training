@@ -85,6 +85,8 @@ The recording shows two runs of a summary workflow. Its configuration specifies 
 
 The fields `summary` and `fields` are present in both responses. That observation establishes structural compatibility for these runs. To test meaning, compare each returned amount with its source and check how the model handles a missing currency. A valid field can contain an invented value.
 
+**Which version actually ran?** A pinned identifier names a specific release while an alias such as `latest` can point to a different release tomorrow. Save both the requested name and the version the service reports, when available. If the service only returns the alias, get the routing record before attributing a change to a particular model. A pin helps reproduce a run only while that release remains available.
+
 ### One skill in three applications
 
 <!-- chapter 10 skills -->

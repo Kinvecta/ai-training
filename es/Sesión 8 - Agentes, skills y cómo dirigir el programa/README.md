@@ -106,6 +106,24 @@ Para el memorando de migración, una prueba habitual podría cambiar la entrega 
 
 Pide a otra persona que revise los archivos y los resultados. Registra quién se hace responsable y qué versión se aprobó en la biblioteca compartida. Las apps de chat, los scripts y los agentes pueden reutilizar esa versión si son compatibles. Verifica las rutas de archivos, las herramientas y los permisos en cada aplicación.
 
+**Borrador de `migration-summary/SKILL.md`**
+
+~~~markdown
+---
+name: migration-summary
+description: >
+  Preparar una tabla de compromisos
+  a partir del memo de migración.
+---
+1. Lee el memorando actual.
+2. Llena una fila por compromiso.
+3. Cita el renglón. Si falta un dato,
+   escribe "sin especificar".
+4. Entrega el borrador para revisión.
+~~~
+
+El equipo guarda en `assets/template.md` una fila en blanco con cuatro campos, **compromiso · día · destinatario · fuente**. En la sesión 3 una fila diría “Reporte de avance · viernes · comité directivo · punto 5”. Guarda ese ejemplo completo en las pruebas. Si lo dejas en la plantilla, el siguiente borrador podría incluir un destinatario creíble aunque el documento no lo mencione.
+
 ### ¿Hasta qué etapa llega cada puesto?
 
 <!-- chapter 9 stages -->

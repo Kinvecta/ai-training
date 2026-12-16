@@ -81,6 +81,10 @@ MCP uses JSON-RPC messages. Under the July revision each request carries protoco
 
 If the server returns [error `-32022`](https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning), compare its supported versions with the client’s. Retry only with a mutually supported version. The Python lab also tests a legacy client that uses the older handshake.
 
+**Six messages, three questions.** In the recording, `server/discover` asks which versions and capabilities the server supports. The second request, `tools/list`, gets two tool definitions and a cache hint. Only the third, `tools/call` with `get_ticket`, returns the requested ticket. Each request has its own response.
+
+Suppose the list response contains [`ttlMs`](https://modelcontextprotocol.io/specification/2026-07-28/server/utilities/caching) of 300,000 milliseconds. Divide by 1,000 to get 300 seconds, or five minutes. This client may reuse that list in the same authorization context until it expires, assuming no earlier invalidation. On the next use after expiry it asks for the list again. The hint says nothing about when a ticket last changed. The five minutes are an example for this exercise. The downloadable lab does not set that interval.
+
 ## Choose a lab implementation
 
 <!-- chapter 9 setup -->
@@ -90,7 +94,7 @@ The recording starts a fresh project. The [lab setup instructions](lab/) use the
 | Route | Packages and entry point | First check after setup |
 |---|---|---|
 | Python | `mcp[cli]` 2.3.0 provides `MCPServer`. Start from [starter.py](lab/starter.py) in a practice copy or inspect the finished server. | Run `python -m pytest -q` against the finished files. Expect six passes. |
-| TypeScript | The ES module project uses `@modelcontextprotocol/server` 2.4.0, `registerTool` and Zod. | From `ts/` run `npm ci`, `npm test` and `npm run typecheck`. |
+| TypeScript | The ES module project uses `@modelcontextprotocol/server` 2.5.0, `registerTool` and Zod. | From `ts/` run `npm ci`, `npm test` and `npm run typecheck`. |
 
 **Version note.** The Node minimum in the recording predates the lab’s optional Inspector 2.19.0. Check the [Inspector requirements](https://modelcontextprotocol.io/docs/tools/inspector) separately. On the Node 22 line, that release requires at least 22.23.4.
 

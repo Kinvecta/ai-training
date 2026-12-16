@@ -69,7 +69,9 @@ const engine = process.env.BROWSER === "webkit" ? webkit : chromium;
         assert.equal(await rows.count(),activity.items.length);
         for (const [i, [, , , valid, why]] of activity.items.entries()) {
           const row = rows.nth(i);
-          for (const choice of [1-valid,valid]) {
+          const choices = activity.third ? [0,1,2] : [0,1];
+          assert.equal(await row.locator("label").count(),choices.length);
+          for (const choice of [...choices.filter(n=>n!==valid),valid]) {
             await row.locator("label").nth(choice).click();
             assert.equal(await row.getAttribute("data-match"),String(choice===valid));
             assert.ok((await row.locator("[role=status]").innerText()).includes(why));

@@ -40,12 +40,18 @@ def reading_data(lesson, theme, es):
         if not (
             len(en["steps"]) == len(mx["steps"]) >= 3
             and len(en["items"]) == len(mx["items"]) >= 3
+            and bool(en.get("third")) == bool(mx.get("third"))
             and [row[3] for row in en["items"]] == [row[3] for row in mx["items"]]
         ):
             raise ValueError(f"Check bilingual decision and step alignment in {key}")
         activity = mx if es else en
         for row in activity["items"]:
-            if len(row) != 5 or row[3] not in (0, 1) or row[1] == row[2]:
+            choices = row[1:3] + ([activity["third"]] if activity.get("third") else [])
+            if (
+                len(row) != 5
+                or row[3] not in range(len(choices))
+                or len(set(choices)) != len(choices)
+            ):
                 raise ValueError(f"Invalid decision in {key}")
         if not activity["title"].strip() or any(
             len(row) != 3 or not all(row) for row in activity["steps"]
@@ -143,5 +149,18 @@ def illustrate(html, lesson, env, t, es):
         assets["experiment"] = env.get_template(f"labs/{key}.html").render(
             lesson=lesson, t=t, es=es, lesson_inline=True
         )
+    if study := lesson.get("study"):
+        # Put the exercise at the end of the concept it tests. The same HTML
+        # also appears in the playground, with a localized video timestamp.
+        heading = doc.select(".reading-heading")[seen.index(study["chapter"])]
+        following = heading.find_next_sibling(class_="reading-heading")
+        if key == "4":  # The bill is part A. Part B starts a new retrieval exercise.
+            following = heading.find_next_siblings("h3")[1]
+        marker = Comment(" figure study ")
+        if following:
+            following.insert_before(marker)
+        else:
+            heading.parent.append(marker)
+        assets["study"] = study["html"]
     worked.insert_before(doc.new_tag("div", id="worked"))
     return re.sub(r"<!-- figure (\w+) -->", lambda m: assets[m[1]], str(doc))

@@ -1,0 +1,37 @@
+{% from 'labs/shell.html' import block with context %}
+{% from 'studies/shared.html' import ask, choose with context %}
+{% set anchor = 'list-clock' %}
+{% set name = t("Check freshness", "Vigencia de la lista") %}
+{% set chapter = 8 %}
+<div class="lab-page study">
+{% call block(anchor, chapter, t("What stays fresh for five minutes?", "¿Qué sigue vigente durante cinco minutos?"),
+  t("At 0:00 the client gets a tool list and reads TCK-1001 as open. At 2:00 another analyst closes it. The client can reuse its tool list for five minutes. Move to 4:59 and decide what you can tell the customer.", "Al inicio, el cliente recibe una lista de herramientas y consulta TCK-1001. Está abierto. A los dos minutos otra analista lo cierra. El cliente puede reutilizar la lista durante cinco minutos. Avanza hasta 4:59 y decide qué puedes informar.")) %}
+<div class="bench" hidden>
+{{ ask(t('At 4:59, what would verify the current status?', 'A los 4:59, ¿cómo verificarías el estado actual?'), [
+('server/discover',t('Discovery returns versions and capabilities.', 'El descubrimiento devuelve versiones y capacidades.')),
+('tools/list',t('This describes operations. It contains no ticket status.','La lista describe las operaciones. No incluye el estado del ticket.')),
+('get_ticket',t('An authorized call returns the record. Check the returned ID.','Una llamada autorizada devuelve el registro. Verifica el ID recibido.'))],2) }}
+<div class="inputs">
+ <label><span>{{ t('Time since lookup','Tiempo desde la consulta') }} <b class="value"></b></span>
+  <input type="range" name="elapsed" min="0" max="360" value="119">
+ </label>
+</div>
+<div class="cache-clock">
+ <div class="tick-row"><span>0:00</span><span>2:00 · {{ t('Closed','Cierre') }}</span><span>5:00 · {{ t('Expiry','Vence') }}</span></div>
+</div>
+<div class="split">
+ <div class="inputs">
+  {{ choose('request', t('What does the client do now?', '¿Qué hace ahora el cliente?'),[t('Check the list only','Revisar solo la lista'),t('Also call get_ticket','También llamar a get_ticket')]) }}
+  <small>{{ t('Assume the same authorized user and no early invalidation.', 'Supón que la persona autorizada es la misma y que no se invalidó la lista antes.') }}</small>
+ </div>
+ <div class="screen">
+  <div class="line"><b>tools/list</b><span data-list></span></div>
+  <div class="line"><b>get_ticket</b><span data-call></span></div>
+  <div class="line"><b>TCK-1001</b><span data-record></span></div>
+ </div>
+</div>
+<p class="result" role="status"></p>
+</div>
+<small class="lab-note">{{ t("At 4:59 the list is reusable. At 5:00 this client refreshes it on use. At either time only a new lookup in this example confirms the closure. Each position simulates a separate request from the same starting point.", "A los 4:59 se puede reutilizar la lista. A los 5:00 este cliente la actualiza al usarla. En ambos casos, solo una nueva consulta del ticket confirma el cierre. Cada posición simula una solicitud independiente desde el mismo punto de partida.") }}</small>
+{% endcall %}
+</div>

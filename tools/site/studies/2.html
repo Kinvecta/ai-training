@@ -1,0 +1,25 @@
+{% from 'labs/shell.html' import block with context %}
+{% from 'studies/shared.html' import ask, choose with context %}
+{% set anchor = 'alias-log' %}
+{% set name = t("Replay an alias", "Probar un alias") %}
+{% set chapter = 9 %}
+<div class="lab-page study">
+{% call block(anchor, chapter, t("Did the model change without an edit?", "¿Cambió el modelo sin editar el archivo?"),
+  t("On Monday, latest points to A. On Friday the gateway moves it to B. The same three records, prompt and schema go through both days. The last record says “75” with no currency.", "El lunes, latest apunta a A. El viernes, la pasarela lo cambia a B. En ambos días se usan los mismos tres registros, el mismo prompt y el mismo esquema. El último registro dice «75» sin moneda.")) %}
+<div class="bench" hidden>
+{{ ask(t('What settles which version ran on Friday?', '¿Qué dato confirma qué versión se ejecutó el viernes?'),[
+(t('The file','El archivo'),t('It can contain a moving alias.','Puede contener un alias que cambia.')),
+(t('The score','El puntaje'),t('Two runs can miss the same row for different reasons.','Dos ejecuciones pueden fallar en la misma fila por motivos distintos.')),
+(t('The resolved version','La versión ejecutada'),t('Compare the gateway’s version records for both requests.','Compara los registros de versión de ambas solicitudes.'))],2) }}
+<div class="inputs">{{ choose('requested',t('Requested model on both days','Modelo solicitado ambos días'),['latest','model-a-2026-05','model-b-2026-09']) }}</div>
+<div class="split alias-days">
+{% for day in [t('Monday','Lunes'),t('Friday','Viernes')] %}
+<div class="screen"><b>{{ day }}</b> · 2/3
+<div class="line"><span>{{ t('Ran','Versión') }}</span><strong class="value"></strong></div>
+<div class="line"><span>75 →</span><span class="reply"></span></div></div>
+{% endfor %}
+</div><p class="result" role="status"></p>
+</div>
+<small class="lab-note">{{ t("In this simulation the acceptance rule requires preserving 75 and flagging the missing currency. A omits the amount. B invents USD. Neither meets the rule.", "La regla de esta simulación exige conservar 75 y señalar la falta de moneda. A omite la cantidad. B inventa USD. Ninguno cumple la regla.") }}</small>
+{% endcall %}
+</div>

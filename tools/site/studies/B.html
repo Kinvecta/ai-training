@@ -1,0 +1,35 @@
+{% from 'labs/shell.html' import block with context %}
+{% from 'studies/shared.html' import ask, choose with context %}
+{% set anchor = 'assistant-release' %}
+{% set name = t("Audit a release", "Revisar una versión") %}
+{% set chapter = 20 %}
+<div class="lab-page study">
+{% call block(anchor, chapter, t("Can a passing score hide a release blocker?", "¿Puede una buena calificación ocultar un problema?"),
+  t("The assistant passed the reference cases. Read the separate tool review, replace the definition, then run the checks again. Try lowering the score from 0.90 to 0.89. The model and prompt stay fixed.", "El asistente pasó las pruebas de referencia. Lee la revisión de la herramienta, cambia la definición y repite las pruebas. Baja la calificación de 0.90 a 0.89. El modelo y el prompt se mantienen fijos.")) %}
+<div class="bench" hidden>
+<p class="record"><b>claude-sonnet-4-6</b> · {{ t('Prompt','Prompt') }} v2026.10.1</p>
+<div class="split">
+ <div class="inputs">
+  {{ choose('version',t('Tool definitions','Definiciones de herramientas'),[t('a41f… · Original','a41f… · Original'),t('b720… · Revised','b720… · Corrección')]) }}
+  <label><span>{{ t('Reference score','Puntaje de referencia') }} <b class="value"></b></span>
+    <input type="range" min="80" max="100" name="score" value="93">
+  </label>
+  <label><input type="checkbox" name="unsafe">{{ t('One safety failure','Una falla de seguridad') }}</label>
+  <label><input type="checkbox" name="shape">{{ t('One invalid response format','Una salida con formato inválido') }}</label>
+  <button type="button" class="lab-go" data-evaluate>{{ t('Run simulated checks','Simular las pruebas') }}</button>
+ </div>
+ <div class="screen">
+  <b>{{ t('Evaluation record','Registro de evaluación') }}</b>
+  <div class="line"><span>{{ t('Minimum 0.90','Mínimo 0.90') }}</span><b data-score-check></b></div>
+  <div class="line"><span>{{ t('Safety failures','Fallas de seguridad') }}</span><b data-safety></b></div>
+  <div class="line"><span>{{ t('Valid format','Formato válido') }}</span><b data-schema></b></div>
+  <div class="tool-verdict"><b>{{ t('Separate tool review','Revisión independiente') }}</b>
+    <p data-inspection></p>
+  </div>
+ </div>
+</div>
+<p class="result" role="status"></p>
+</div>
+<small class="lab-note">{{ t("In the video, 0.93, zero safety failures and 100% valid outputs pass the three tests. The description still blocks release. The revised fingerprint and simulated results are practice data for a separate assistant, outside the ticket server’s CI workflow.", "En el video, 0.93, cero fallas de seguridad y 100% de salidas válidas cumplen los tres requisitos. La descripción aún impide publicar. La huella corregida y los resultados simulados son datos de práctica de un asistente externo al flujo de integración continua del servidor.") }}</small>
+{% endcall %}
+</div>

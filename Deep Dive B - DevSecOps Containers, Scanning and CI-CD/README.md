@@ -209,6 +209,12 @@ The ticket-desk lab exposes MCP tools and calls no model. An assistant using tho
 
 For a declined closure, check that the reply follows the expected format, the tool reports that confirmation was withheld and the ticket remains open. A response that says “declined” while the ticket closes is a failed test even if the text is perfectly formatted.
 
+**Read the release record in Figure 12.** The recording fixes the model ID (`claude-sonnet-4-6`), prompt revision (`v2026.10.1`) and a fingerprint of the tool definitions (`a41f…`). A fingerprint helps detect a change. It cannot tell you whether a description is appropriate.
+
+On a reference set of cases with expected outcomes, the assistant scores **0.93** against a minimum of **0.90**. There are zero safety failures and every output has the required structure. The next check still stops the release. A tool description tries to override the user’s instructions. Inspect the change, correct it, record the new fingerprint and test the revised combination. The old results belong to the old definition.
+
+The example also limits the running assistant to an approved model service and repeats evaluations on a schedule. These are controls for the assistant in the video. The sample ticket server’s CI workflow has no model to evaluate.
+
 ## Rule of thumb
 
 <!-- chapter 21 rule -->

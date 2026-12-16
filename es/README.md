@@ -40,7 +40,7 @@ El código del laboratorio (Inmersión técnica A) y la investigación de la Inm
 
 [Busca en la biblioteca](https://kinvecta.github.io/ai-training/es/course/#browse) por tema, ejemplo o capítulo. Marca cada sesión que termines. Tu última lección y tu avance se guardan en este navegador y se conservan al cambiar de idioma.
 
-Explora **34 experimentos** vinculados a los capítulos de los videos. Prueba un cambio de modelo, ajusta el contexto de una solicitud o investiga por qué dos compilaciones dieron resultados distintos. Cada simulador usa datos de ejemplo y se ejecuta en tu navegador.
+Explora **44 experimentos** vinculados a los capítulos de los videos. Prueba un cambio de modelo, ajusta el contexto de una solicitud o investiga por qué dos compilaciones dieron resultados distintos. Cada simulador usa datos de ejemplo y se ejecuta en tu navegador.
 
 [![Compara las dos afirmaciones del borrador con el registro original](../docs/assets/verificacion.svg)](https://kinvecta.github.io/ai-training/es/sessions/3/playground/#diagram)
 

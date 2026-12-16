@@ -12,6 +12,7 @@
 {% macro jumping(items) %}
 <nav class="lab-nav" aria-label="{{ t('Experiments','Experimentos') }}">
   {% for hash, name in items %}<a href="#{{ hash }}"><b>{{ loop.index }}</b> {{ name }}</a>{% endfor %}
+  {% if lesson.study is defined %}<a href="#{{ lesson.study.anchor }}"><b>{{ items|length + 1 }}</b> {{ lesson.study.name }}</a>{% endif %}
   <a href="#diagram">{{ t('Cases','Casos') }}</a><a href="{{ lesson.url }}worksheet.pdf">{{ t('Worksheet','Ejercicios') }} (PDF)</a>
 </nav>
 {% endmacro %}

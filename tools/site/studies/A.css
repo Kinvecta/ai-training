@@ -1,0 +1,9 @@
+.study .cache-clock {margin:0 6px 18px}
+.study .inputs [name=elapsed] {appearance:none; background:transparent; cursor:pointer; --scale:linear-gradient(to right,#84b0dd 33.333%,#39dcb5 33.333% 83.333%,#7186a0 83.333%)}
+.study [name=elapsed]::-webkit-slider-runnable-track {background:var(--scale);height:9px;border-radius:4px}
+.study [name=elapsed]::-webkit-slider-thumb {appearance:none;margin-top:-6px;background:var(--gold);border:2px solid #11243b;width:21px;height:21px;border-radius:50%}
+.study [name=elapsed]::-moz-range-track {background:var(--scale);height:9px;border-radius:4px}
+.study [name=elapsed]::-moz-range-thumb {background:var(--gold);border:2px solid #11243b;width:17px;height:17px;border-radius:50%}
+.study .tick-row {position:relative;font:600 .79rem/1.6 var(--mono)}
+.study .tick-row span:nth-child(2) {position:absolute;left:33.333%;transform:translateX(-32%)}
+.study .tick-row span:last-child {position:absolute;right:0}

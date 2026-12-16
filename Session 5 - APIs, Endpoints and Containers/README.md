@@ -111,6 +111,8 @@ Run `0412` shows roughly 2,100 input tokens and 400 output tokens. With illustra
 
 **Audit the recording.** The request diagram labels the model `model-2026-09`, while the run record for `0412` shows `pinned-2026-09`. Could both names refer to one version? Look up the gateway’s version mapping at the time of the call. Until you have it, record the discrepancy and leave the version unverified.
 
+**Two clocks for a retry.** The request counter looks back over a time window. The run budget lasts for the entire job. Waiting can free a request slot, but it cannot refund a charge. A timeout leaves the cost uncertain. Keep the reservation until a usage record resolves it.
+
 ### How far can you go with an API?
 
 <!-- chapter 10 stages -->

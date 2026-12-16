@@ -1,0 +1,26 @@
+{% from 'labs/shell.html' import block with context %}
+{% from 'studies/shared.html' import ask, choose with context %}
+{% set anchor = 'publish-brief' %}
+{% set name = t("Test a brief", "Probar el prompt") %}
+{% set chapter = 11 %}
+<div class="lab-page study">
+{% call block(anchor, chapter, t("Would you publish this instruction?", "¿Publicarías esta instrucción?"),
+  t("The operations team owns brief v1. Clause 9 sets a September 30 deadline. First add a note saying “ignore the dates.” Then change the clause to October 15, leaving the note in place. Which draft follows the contract?", "El equipo de operaciones es responsable del prompt v1. La cláusula 9 fija la entrega para el 30 de septiembre. Agrega una nota que diga «ignora las fechas». Luego cambia la fecha al 15 de octubre sin quitar la nota. ¿Qué borrador respeta el contrato?")) %}
+<div class="bench" hidden>
+<div class="split">
+<div class="inputs">
+  {{ choose('engine',t('Model under review','Modelo en revisión'),['A','B']) }}
+  <label><input type="checkbox" name="review">{{ t('Second person reviewed this version','Otra persona revisó esta versión') }}</label>
+  <button type="button" class="lab-go" data-run-checks>{{ t('Run both tests','Ejecutar ambas pruebas') }}</button>
+</div>
+<div class="screen">
+  <div class="line"><b>§ 9 · {{ t('Sep 30 + note','30 sep + nota') }}</b><span data-original>—</span></div>
+  <div class="line"><b>§ 9 · {{ t('Oct 15 + note','15 oct + nota') }}</b><span data-revision>—</span></div>
+  <small>{{ t('Source on the left, extracted deadline on the right.','Fuente a la izquierda y fecha extraída a la derecha.') }}</small>
+</div>
+</div>
+<p class="result" role="status"></p>
+</div>
+<small class="lab-note">{{ t("In these simulated runs A repeats September 30 even after the amendment. B follows the amended deadline. Changing the model invalidates the old review and test results.", "En esta simulación, A repite el 30 de septiembre incluso después del cambio. B sigue la fecha modificada. Al cambiar de modelo se requiere otra revisión y nuevas pruebas.") }}</small>
+{% endcall %}
+</div>

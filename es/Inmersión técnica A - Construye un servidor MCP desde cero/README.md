@@ -81,6 +81,10 @@ MCP usa mensajes JSON-RPC. En la revisión de julio, cada solicitud lleva metada
 
 Si el servidor devuelve el [error `-32022`](https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning), compara las versiones que admite con las del cliente. Reintenta solo si hay una versión compatible con ambos. El laboratorio de Python también prueba un cliente que usa el saludo inicial anterior.
 
+**Seis mensajes, tres preguntas.** En el video, `server/discover` pregunta qué versiones y capacidades admite el servidor. La segunda solicitud, `tools/list`, devuelve dos definiciones de herramientas y una indicación para la caché. Solo la tercera, `tools/call` con `get_ticket`, devuelve el ticket solicitado. Cada solicitud tiene su propia respuesta.
+
+Supón que la lista incluye un valor de [`ttlMs`](https://modelcontextprotocol.io/specification/2026-07-28/server/utilities/caching) de 300,000 milisegundos. Divide entre 1,000 para obtener 300 segundos, es decir, cinco minutos. Con el mismo contexto de autorización y sin una invalidación previa, el cliente puede reutilizar esa lista hasta que venza. Cuando vuelva a necesitarla después del vencimiento, la pedirá de nuevo. Este dato no indica cuándo cambió el ticket. Los cinco minutos son un ejemplo para el ejercicio. El laboratorio descargable no fija ese intervalo.
+
 ## Elige una implementación del laboratorio
 
 <!-- chapter 9 setup -->
@@ -90,7 +94,7 @@ El video inicia un proyecto nuevo. Las [instrucciones de instalación](../../Dee
 | Ruta | Paquetes y punto de partida | Primera comprobación después de instalar |
 |---|---|---|
 | Python | `mcp[cli]` 2.3.0 incluye `MCPServer`. Empieza con una copia de práctica de [starter.py](../../Deep%20Dive%20A%20-%20Build%20an%20MCP%20Server%20from%20Scratch/lab/starter.py) o examina el servidor terminado. | Ejecuta `python -m pytest -q` con los archivos terminados. Deben pasar seis pruebas. |
-| TypeScript | El proyecto usa módulos ES, `@modelcontextprotocol/server` 2.4.0, `registerTool` y Zod. | Desde `ts/` ejecuta `npm ci`, `npm test` y `npm run typecheck`. |
+| TypeScript | El proyecto usa módulos ES, `@modelcontextprotocol/server` 2.5.0, `registerTool` y Zod. | Desde `ts/` ejecuta `npm ci`, `npm test` y `npm run typecheck`. |
 
 **Nota de versión.** El mínimo de Node que menciona el video es anterior a la versión opcional 2.19.0 del Inspector del laboratorio. Consulta por separado los [requisitos del Inspector](https://modelcontextprotocol.io/docs/tools/inspector). Si usas la serie 22 de Node, esa versión del Inspector requiere al menos 22.23.4.
 

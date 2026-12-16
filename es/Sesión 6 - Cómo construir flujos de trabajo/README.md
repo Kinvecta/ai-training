@@ -136,6 +136,8 @@ Primero mide el trabajo manual. En una semana de ejemplo, preparar y revisar el 
 
 La grabación propone tres medidas más. Cuenta los errores detectados en la revisión de cada resumen, los flujos activos en producción y los demás equipos que reutilizan el prompt. Si aumentan las correcciones, podrían haber empeorado los borradores o mejorado la revisión. Examina una muestra de reportes entregados para detectar errores que pasaron inadvertidos. Las últimas dos cifras indican el grado de adopción.
 
+En este curso, un flujo cuenta como **flujo en producción** cuando se ejecuta de forma programada e incluye una revisión. Cuenta una sola vez por periodo a cada equipo distinto al tuyo que usó el prompt guardado, aunque lo haya usado varias veces. Un mismo flujo puede servir a varios equipos.
+
 ## La regla de oro
 
 <!-- chapter 12 rule -->

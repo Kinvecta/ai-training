@@ -1,0 +1,31 @@
+{% from 'labs/shell.html' import block with context %}
+{% from 'studies/shared.html' import ask, choose with context %}
+{% set anchor = 'memo-tests' %}
+{% set name = t("Test the skill", "Probar la skill") %}
+{% set chapter = 8 %}
+<div class="lab-page study">
+{% call block(anchor, chapter, t("Which test catches a copied recipient?", "¿Qué prueba detecta un destinatario copiado?"),
+  t("In the migration memo, line 5 assigns a Friday report to the steering board. Two drafts agree on the original. Try Thursday, then try Friday with no recipient. Can both templates still pass?", "El punto 5 del memorando de migración asigna un reporte de los viernes al comité directivo. Dos borradores coinciden con el original. Prueba con el jueves y luego con el viernes sin destinatario. ¿Ambas plantillas siguen pasando las pruebas?")) %}
+<div class="bench" hidden>
+<div class="inputs">
+  {{ choose('memo',t('Line 5 · Status report','Punto 5 · Reporte de avance'),[t('Every Friday to the steering board','Cada viernes al comité directivo'),t('Every Thursday to the steering board','Cada jueves al comité directivo'),t('Every Friday','Cada viernes')]) }}
+</div>
+<div class="drafts">
+  {% for which, title in [('copy',t('A · Reuse last recipient if absent','A · Si falta el dato, usar el anterior')),('source',t('B · Use only the current memo','B · Usar solo el memorando actual'))] %}
+  <div class="screen" data-draft="{{ which }}">
+    <b>{{ title }}</b>
+    <div class="line"><span>{{ t('Day','Día') }}</span><strong data-day></strong></div>
+    <div class="line"><span>{{ t('Recipient','Para') }}</span><strong data-to></strong></div>
+    <div class="line"><span>{{ t('Test','Prueba') }}</span><b data-check></b></div>
+  </div>
+  {% endfor %}
+</div>
+<div class="inputs">
+  {{ choose('candidate',t('Version for the team library','Versión para la biblioteca'),['A','B']) }}
+  <label><input type="checkbox" name="review">{{ t('A second person checked this version','Otra persona revisó esta versión') }}</label>
+</div>
+<p class="result" role="status"></p>
+</div>
+<small class="lab-note">{{ t("Both rules pass the original and the Thursday revision. Only B marks the absent recipient as unspecified. Save the three inputs and expected rows alongside the reviewed version.", "Ambas reglas pasan las pruebas del original y del cambio al jueves. Solo B marca el destinatario ausente como «sin especificar». Guarda las tres entradas y las filas esperadas junto a la versión revisada.") }}</small>
+{% endcall %}
+</div>

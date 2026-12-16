@@ -1,0 +1,34 @@
+{% from 'labs/shell.html' import block with context %}
+{% from 'studies/shared.html' import ask, choose with context %}
+{% set anchor = 'production-count' %}
+{% set name = t("Measure adoption", "Medir la adopción") %}
+{% set chapter = 11 %}
+<div class="lab-page study">
+{% call block(anchor, chapter, t("What counts as a production workflow?", "¿Qué cuenta como flujo en producción?"),
+  t("Count a workflow only if it has both a schedule and a review step. Monday’s runs on schedule with review. Tuesday’s has review but runs on demand. Friday’s runs on schedule without review. Two other teams used your saved prompt this week. Finance ran it twice and Operations once.", "Cuenta solo los flujos que tengan horario fijo y revisión. El del lunes se ejecuta en un horario fijo e incluye revisión. El del martes se revisa, pero solo se ejecuta a petición. El del viernes está programado y no tiene revisión. Esta semana Finanzas usó tu prompt guardado dos veces y Operaciones una vez.")) %}
+<div class="bench" hidden>
+{{ ask(t('Before any changes, how many production workflows and how many other teams?', 'Antes de hacer cambios, ¿cuántos flujos en producción y cuántos equipos más hay?'), [
+(t('3 workflows · 3 teams','3 flujos · 3 equipos'),t('Three uses came from just two teams. Which reports meet both conditions?','Los tres usos corresponden a dos equipos. ¿Qué informes cumplen las dos condiciones?')),
+(t('1 workflow · 2 teams','1 flujo · 2 equipos'),t('Only Monday qualifies. Finance counts once.','Solo el del lunes cumple. Finanzas cuenta una sola vez.')),
+(t('2 workflows · 2 teams','2 flujos · 2 equipos'),t('Tuesday lacks a schedule and Friday lacks review.','Al del martes le falta un horario fijo y al del viernes le falta la revisión.'))],1) }}
+<div class="split">
+ <div class="inputs">
+  <label><input type="checkbox" name="schedule">{{ t('Schedule Tuesday’s report','Programar el informe del martes') }}</label>
+  <label><input type="checkbox" name="review">{{ t('Add a Friday review','Agregar revisión el viernes') }}</label>
+  <label><span>{{ t('Monday review','Revisión del lunes') }} <b class="value"></b></span><input name="minutes" type="range" min="5" max="40" value="20"></label>
+ </div>
+ <div class="screen">
+  <div class="line"><b>{{ t('In production','En producción') }}</b><span data-live></span></div>
+  <div class="line"><b>{{ t('Other teams','Otros equipos') }}</b><span>2</span></div>
+  <div class="line"><b>{{ t('By hand','A mano') }}</b><span>45 min</span></div>
+  <div class="meter"><i style="width:81.818%"></i></div>
+  <div class="line"><b>{{ t('Monday workflow','Flujo del lunes') }}</b><span data-run></span></div>
+  <div class="meter"><i></i><i></i><i></i></div>
+  <small data-breakdown></small>
+ </div>
+</div>
+<p class="result" role="status"></p>
+</div>
+<small class="lab-note">{{ t("With a schedule on Tuesday and review on Friday, all three qualify. On Monday, subtract 8 minutes of preparation and 5 of corrections from the 45 minutes by hand. At 32 minutes of review, the saving disappears. Check the errors that reach readers before changing review time.", "Si programas el del martes y agregas revisión al del viernes, los tres cumplen. El lunes, resta 8 minutos de preparación y 5 de corrección a los 45 del proceso manual. Con 32 minutos de revisión se agota el ahorro. Antes de acortar la revisión, mira qué errores les llegan a los lectores.") }}</small>
+{% endcall %}
+</div>

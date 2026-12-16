@@ -1,0 +1,31 @@
+{% from 'labs/shell.html' import block with context %}
+{% from 'studies/shared.html' import ask, choose with context %}
+{% set anchor = 'retry-window' %}
+{% set name = t("Time a retry", "Programar un reintento") %}
+{% set chapter = 9 %}
+<div class="lab-page study">
+{% call block(anchor, chapter, t("Can the next request leave?", "¿Puede salir la siguiente solicitud?"),
+  t("The contract workflow sent requests at 0 and 20 seconds. Its policy permits two in any rolling 60 seconds and $1 per run. Confirmed charges total $0.86. Predict the result of an eight-cent retry at 40 seconds.", "El flujo de contratos envió solicitudes en los segundos 0 y 20. Se permiten dos en una ventana móvil de 60 segundos y $1 por ejecución. Los cargos confirmados suman $0.86. Predice si se permite un reintento de ocho centavos en el segundo 40.")) %}
+<div class="bench" hidden>
+{{ ask(t('At 40 seconds, what blocks an 8¢ retry with no pending charges?', 'En el segundo 40, ¿qué impide reintentar por 8 centavos si no hay cargos pendientes?'), [
+(t('Rate','Frecuencia'), t('Both earlier requests are still in the window.', 'Las dos solicitudes siguen dentro de la ventana.')),
+(t('Budget','Presupuesto'),t('86 + 8 = 94 cents. Check the timestamps.','86 + 8 = 94 centavos. Revisa los tiempos.')),
+(t('Neither','Ninguno'),t('A third call would exceed two per minute.', 'Sería la tercera llamada en un minuto.'))],0) }}
+<div class="split">
+ <div class="inputs">
+  <label><span>{{ t('Retry at','Reintentar en') }} <b class="value"></b></span><input name="time" type="range" min="30" max="90" value="40"></label>
+  {{ choose('estimate',t('Reserve for retry','Reserva del reintento'),['$0.08','$0.14','$0.16']) }}
+  <label><input type="checkbox" name="pending">{{ t('Another $0.08 pending','Otros $0.08 pendientes') }}</label>
+ </div>
+ <div class="screen">
+  <div class="line"><b>{{ t('Calls in window','Llamadas en la ventana') }}</b><span data-rate></span></div>
+  <div class="time-window" aria-hidden="true"><i></i><b>0 s</b><b>20 s</b></div>
+  <div class="line"><b>{{ t('If reserved','Con la reserva') }}</b><span data-budget></span></div>
+  <div class="meter"><i style="width:86%"></i><i></i><i></i></div>
+ </div>
+</div>
+<p class="result" role="status"></p>
+</div>
+<small class="lab-note">{{ t("Illustrative policy. A request leaves the counter exactly 60 seconds after it was sent. At 61 seconds only the second request counts. With no pending charge the run can reserve at most $0.14.", "En este ejemplo una solicitud sale del contador al cumplir 60 segundos. En el segundo 61 solo cuenta la segunda. Sin cargos pendientes, la ejecución puede reservar hasta $0.14.") }}</small>
+{% endcall %}
+</div>

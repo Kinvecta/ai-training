@@ -26,8 +26,8 @@ const engine = process.env.BROWSER === "webkit" ? webkit : chromium;
       const links = await get(".experiment-links a").evaluateAll((nodes) =>
         nodes.map((a) => a.pathname + a.hash),
       );
-      assert.equal(links.length, 34);
-      assert.equal(new Set(links).size, 34);
+      assert.equal(links.length, 44);
+      assert.equal(new Set(links).size, links.length);
       const ticket = get(".gallery li").first();
       await ticket.locator(".cycle").click();
       assert.equal(await hash(ticket.locator("h2 a")), await hash(ticket.locator(".enter")));
@@ -101,7 +101,7 @@ const engine = process.env.BROWSER === "webkit" ? webkit : chromium;
       }
     }
     assert.deepEqual(errors, []);
-    console.log(engine.name(), "34 exercise links, search, resume, run settings, question tabs, chapters and keyboard progress passed in both languages.");
+    console.log(engine.name(), "Exercise links, search, resume, run settings, question tabs, chapters and keyboard progress passed in both languages.");
   } finally {
     await browser.close();
   }

@@ -179,6 +179,8 @@ The course uses five stages to describe what an approved environment makes possi
 
 If the steps are known, stage 3 may be enough. A workflow can branch, retry and pause for review. Reserve model-directed decisions for cases where the best next step depends on what the system discovers.
 
+**Where can you stop?** In the recording’s example, chat alone supports stage 1. Adding an API and a script supports stages 1–3. Tool calling extends that range through stage 4, and an agent harness can support all five. These are capabilities, not permissions. For Friday’s fixed report, a schedule, a known file and a review step are enough. The script can stop at stage 3 even if the platform supports stage 5.
+
 ## Exercise from the recording
 
 <!-- chapter 16 exercise -->

@@ -1,0 +1,28 @@
+{% from 'labs/shell.html' import block with context %}
+{% from 'studies/shared.html' import ask, choose with context %}
+{% set anchor = 'outgoing-check' %}
+{% set name = t("Inspect a lookup", "Revisar una consulta") %}
+{% set chapter = 11 %}
+<div class="lab-page study">
+{% call block(anchor, chapter, t("What leaves the workspace?", "¿Qué datos salen del espacio de trabajo?"),
+  t("Procurement wants a public price list. Only the approved catalog may receive a product code. The internal evaluation number must stay inside. Try approving the proposed lookup before checking its fields.", "Compras quiere una lista pública de precios. Solo el catálogo autorizado puede recibir el código de producto. El folio interno de evaluación debe quedarse en la organización. Prueba aprobar la consulta antes de revisar sus campos.")) %}
+<div class="bench" hidden>
+<div class="split">
+ <div class="inputs">
+  {{ choose('destination',t('Service','Servicio'),[t('Approved catalog','Catálogo autorizado'),t('Unverified mirror','Copia sin verificar')]) }}
+  {{ choose('fields',t('Proposed fields','Campos propuestos'),[t('Product + evaluation','Producto y evaluación'),t('Product only','Solo producto')]) }}
+  <label><input type="checkbox" name="confirm">{{ t('Reviewer agrees','Visto bueno de quien revisa') }}</label>
+ </div>
+ <div class="screen">
+  <small>{{ t('Request preview · simulated','Vista previa de la consulta · simulación') }}</small>
+  <div><code data-address></code></div>
+  <div class="line"><b>{{ t('Service','Servicio') }}</b><span data-host></span></div>
+  <div class="line"><b>{{ t('Product','Producto') }}</b><span>PX-30</span></div>
+  <div class="line"><b>{{ t('Internal ID','Folio interno') }}</b><span data-id></span></div>
+ </div>
+</div>
+<p class="result" role="status"></p>
+</div>
+<small class="lab-note">{{ t("Only the approved catalog with PX-30 alone meets the policy. That read needs no extra confirmation in this exercise. A human can refuse a permitted action, but cannot approve an exception here.", "Solo se permite consultar el catálogo autorizado con el código PX-30 y nada más. En este ejercicio esa lectura no requiere confirmación. La persona puede rechazar una acción permitida, pero no autorizar una excepción.") }}</small>
+{% endcall %}
+</div>
