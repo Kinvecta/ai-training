@@ -94,7 +94,7 @@ The recording starts a fresh project. The [lab setup instructions](lab/) use the
 | Route | Packages and entry point | First check after setup |
 |---|---|---|
 | Python | `mcp[cli]` 2.3.0 provides `MCPServer`. Start from [starter.py](lab/starter.py) in a practice copy or inspect the finished server. | Run `python -m pytest -q` against the finished files. Expect six passes. |
-| TypeScript | The ES module project uses `@modelcontextprotocol/server` 2.4.0, `registerTool` and Zod. | From `ts/` run `npm ci`, `npm test` and `npm run typecheck`. |
+| TypeScript | The ES module project uses `@modelcontextprotocol/server` 2.5.0, `registerTool` and Zod. | From `ts/` run `npm ci`, `npm test` and `npm run typecheck`. |
 
 **Version note.** The Node minimum in the recording predates the lab’s optional Inspector 2.19.0. Check the [Inspector requirements](https://modelcontextprotocol.io/docs/tools/inspector) separately. On the Node 22 line, that release requires at least 22.23.4.
 

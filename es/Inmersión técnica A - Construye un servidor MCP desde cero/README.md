@@ -94,7 +94,7 @@ El video inicia un proyecto nuevo. Las [instrucciones de instalación](../../Dee
 | Ruta | Paquetes y punto de partida | Primera comprobación después de instalar |
 |---|---|---|
 | Python | `mcp[cli]` 2.3.0 incluye `MCPServer`. Empieza con una copia de práctica de [starter.py](../../Deep%20Dive%20A%20-%20Build%20an%20MCP%20Server%20from%20Scratch/lab/starter.py) o examina el servidor terminado. | Ejecuta `python -m pytest -q` con los archivos terminados. Deben pasar seis pruebas. |
-| TypeScript | El proyecto usa módulos ES, `@modelcontextprotocol/server` 2.4.0, `registerTool` y Zod. | Desde `ts/` ejecuta `npm ci`, `npm test` y `npm run typecheck`. |
+| TypeScript | El proyecto usa módulos ES, `@modelcontextprotocol/server` 2.5.0, `registerTool` y Zod. | Desde `ts/` ejecuta `npm ci`, `npm test` y `npm run typecheck`. |
 
 **Nota de versión.** El mínimo de Node que menciona el video es anterior a la versión opcional 2.19.0 del Inspector del laboratorio. Consulta por separado los [requisitos del Inspector](https://modelcontextprotocol.io/docs/tools/inspector). Si usas la serie 22 de Node, esa versión del Inspector requiere al menos 22.23.4.
 
