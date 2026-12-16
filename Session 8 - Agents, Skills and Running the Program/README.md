@@ -106,6 +106,24 @@ For the migration memo, a routine test could change Friday’s reporting deadlin
 
 Have a second person inspect the files and results. Record an owner and version in one shared library. Chat applications, scripts and agents can reuse that approved version if their hosts support it. Test each host’s file paths, available tools and permissions.
 
+**A working draft of `migration-summary/SKILL.md`**
+
+~~~markdown
+---
+name: migration-summary
+description: >
+  Draft a table of commitments from
+  a supplied migration memo.
+---
+1. Read the current memo.
+2. Fill one row per commitment.
+3. Cite its line. If a field is
+   missing, write "unspecified".
+4. Return the draft for review.
+~~~
+
+The team keeps a blank row in `assets/template.md` with four fields, **commitment · day · recipient · source**. A row from Session 3 reads “Status report · Friday · steering board · line 5.” Keep that completed example in the tests. Leaving it in the template would give the next draft a plausible answer even if the source omitted the recipient.
+
 ### Where should each role stop?
 
 <!-- chapter 9 stages -->

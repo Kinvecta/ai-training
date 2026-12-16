@@ -88,6 +88,23 @@ async function test(key, lab, es) {
       }
       break;
     }
+    case "8": {
+      await check(/2\/3/);
+      await field("review").check();
+      for (const i of [1,0,2]) {
+        await choose("memo",i);
+        assert.deepEqual(await lab.locator("[data-check]").evaluateAll(xs=>xs.map(x=>x.dataset.good)),[String(i!==2),"true"]);
+        assert.equal(await lab.locator("[data-day]").first().innerText(), i===1 ? (es?"Jueves":"Thursday") : (es?"Viernes":"Friday"));
+      }
+      assert.equal(await lab.locator("[data-to]").last().innerText(),es?"Sin especificar":"Unspecified");
+      await choose("candidate",1);
+      await check(/3\/3/);
+      assert.equal(await field("review").isChecked(),false);
+      assert.equal(await lab.locator(".result").getAttribute("data-good"),"false");
+      await field("review").check();
+      assert.equal(await lab.locator(".result").getAttribute("data-good"),"true");
+      break;
+    }
     default: throw Error("Missing study test for " + key);
   }
 }
@@ -113,7 +130,7 @@ async function test(key, lab, es) {
           id=await lab.getAttribute("id");
           await p.locator('.lesson-jumps a[href="#'+id+'"]').click();
           assert.ok(await p.locator(".study .course-lab:target").isVisible());
-          assert.ok((await p.locator(".switch").getAttribute("href")).endsWith("#"+id));
+          await p.locator('.switch[href$="#'+id+'"]').waitFor({state:"attached"});
         } else {
           assert.equal(await lab.getAttribute("id"),id);
           await p.locator('.lab-nav a[href="#'+id+'"]').click();
