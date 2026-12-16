@@ -65,6 +65,7 @@ npx playwright install chromium
 node tools/test_session1.cjs
 node tools/test_studies.cjs
 node tools/test_labs/coverage.cjs
+node tools/test_labs/guides.cjs
 for key in 2 3 4 5 6 7 8 A B; do node "tools/test_labs/$key.cjs" || break; done
 node tools/test_playgrounds.cjs
 node tools/test_scenes.cjs
@@ -94,7 +95,7 @@ python tools/test_print.py
 
 Open both workbooks to check page breaks, charts and writing space. The online practice cases still use [handouts.json](site/handouts.json).
 
-The container CI check resolves the Python base digest for each run, builds the lab image, and checks its local listener and numeric user with a read-only filesystem and no external network. It never publishes or signs an image.
+The container CI check resolves the Python base digest for each run, builds the lab image, and checks its local listener and numeric user with a read-only filesystem and no external network. The same job runs the Python lab’s `check_http.py` inside the container to verify a modern tool list, an unapproved Origin and an unapproved Host. It never publishes or signs an image.
 
 The five-stage case on the course page and the six retrieval tasks in Session 4 adapt the original course README and exercises. The planning prompts in [transfer.html](site/transfer.html) use fictional examples and export with the four written responses. Only the question number appears in a shared question link. The video test uses a local substitute to verify chapter timestamps and fallback URLs. Check actual streaming separately.
 

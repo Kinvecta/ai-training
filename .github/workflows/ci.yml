@@ -85,6 +85,7 @@ jobs:
           for _ in {1..20}; do
             if [[ $(docker inspect -f '{{.State.Health.Status}}' "$cid") == healthy ]]; then
               docker exec "$cid" python -c 'import os; assert os.getuid() == 65532'
+              docker exec -i "$cid" python - < "Deep Dive A - Build an MCP Server from Scratch/lab/check_http.py"
               exit 0
             fi
             sleep 2

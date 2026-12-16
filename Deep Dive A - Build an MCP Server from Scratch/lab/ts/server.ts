@@ -46,9 +46,9 @@ export function createServer(): McpServer {
         'close_ticket',
         {
             title: 'Close a ticket',
-            description: 'Close a ticket with a resolution note. Requests confirmation through the client.',
+            description: 'Ask the client to confirm a proposed resolution. Only the ticket status is saved.',
             inputSchema: z.object({ ticket_id: TicketId, resolution: z.string().min(5).max(500) }),
-            annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false }
+            annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false }
         },
         async ({ ticket_id, resolution }, ctx): Promise<CallToolResult | InputRequiredResult> => {
             if (!TICKETS[ticket_id]) return { content: [{ type: 'text', text: `No ticket ${ticket_id}.` }], isError: true };
@@ -62,7 +62,8 @@ export function createServer(): McpServer {
                 return inputRequired({
                     inputRequests: {
                         confirm: inputRequired.elicit({
-                            message: `Close ticket ${ticket_id}? Lab only. No notification will be sent.`,
+                            message: `Close ticket ${ticket_id}? Proposed resolution: ${JSON.stringify(resolution)}. ` +
+                                'Lab only. Only the status changes. No notification will be sent.',
                             requestedSchema: Confirm
                         })
                     }
@@ -70,7 +71,7 @@ export function createServer(): McpServer {
             }
             if (!answer.confirm) return { content: [{ type: 'text', text: `${ticket_id} NOT closed: user did not confirm.` }] };
             TICKETS[ticket_id].status = 'closed';
-            console.error(`AUDIT close_ticket ${ticket_id} resolution=${JSON.stringify(resolution)}`);
+            console.error(`AUDIT close_ticket ${ticket_id} status=closed`);
             return { content: [{ type: 'text', text: `${ticket_id} closed.` }] };
         }
     );
@@ -95,7 +96,7 @@ export function createServer(): McpServer {
         {
             title: 'Triage a ticket',
             description: 'Draft a triage plan for one ticket',
-            argsSchema: z.object({ ticket_id: z.string() })
+            argsSchema: z.object({ ticket_id: TicketId })
         },
         ({ ticket_id }) => ({
             messages: [

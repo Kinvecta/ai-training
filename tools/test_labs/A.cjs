@@ -85,6 +85,14 @@ const root = process.env.COURSE_URL || "http://127.0.0.1:8000/";
       await q("reset").click();
       assert.equal(await tx("saved"), "—");
       assert.equal(await q("note").inputValue(), initialNote);
+      await q("handler").selectOption("unattended");
+      await q("call").click();
+      assert.equal(await tx("forms"), "0");
+      assert.match(await tx("log"), /-32021/);
+      assert.equal(await tx("saved"), "open");
+      assert.equal(await tx("resource"), "open");
+      assert.ok(await q("box").isHidden());
+      await fits();
       for (const mode of ["fixed", "bug"])
         for (const [action, checked] of [
           ["accept", true],
@@ -105,6 +113,7 @@ const root = process.env.COURSE_URL || "http://127.0.0.1:8000/";
                   form.getBoundingClientRect().bottom <= innerHeight + 1,
               ),
           );
+          assert.equal(await tx("proposal"), initialNote);
           await q("box").setChecked(checked);
           await q("replytype=" + action).click();
           assert.ok(

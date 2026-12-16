@@ -794,13 +794,17 @@ def build_language(es, courses, routes, labs, base, site):
     if not es:
         for source, path in labs.items():
             title, rest = read(source).split("\n", 1)
+            # These links must work on GitHub and stay in the active course build.
+            body = markdown(rest, source, routes, t).replace(
+                'href="https://kinvecta.github.io/ai-training/', f'href="{base}'
+            )
             render(
                 path,
                 "lab",
                 title[2:],
                 title[2:],
                 source,
-                markdown(rest, source, routes, t),
+                body,
             )
         render("404.html", "notfound", "Page not found", "")
 

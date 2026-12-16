@@ -1,14 +1,16 @@
 """ticket-desk: a minimal MCP server (Python SDK 2.x)."""
 import json
 import logging
+import re
 from typing import Annotated, Literal
 
 from pydantic import BaseModel, Field
 
+from mcp import MCPError
 from mcp.server import MCPServer
 from mcp.server.mcpserver import AcceptedElicitation, Elicit, ElicitationResult, Resolve
 from mcp.server.mcpserver.exceptions import ResourceNotFoundError, ToolError
-from mcp.types import ToolAnnotations
+from mcp.types import INVALID_PARAMS, ToolAnnotations
 
 log = logging.getLogger("ticket-desk")  # logging writes to stderr, never stdout
 
@@ -24,7 +26,8 @@ TICKETS: dict[str, dict] = {
     "TCK-1002": {"id": "TCK-1002", "title": "Printer on 3rd floor offline", "status": "open", "priority": "low"},
 }
 
-TicketId = Annotated[str, Field(pattern=r"^TCK-\d{4}$", description="Ticket ID, e.g. TCK-1001")]
+TICKET_PATTERN = r"^TCK-[0-9]{4}$"
+TicketId = Annotated[str, Field(pattern=TICKET_PATTERN, description="Ticket ID, e.g. TCK-1001")]
 
 
 class Ticket(BaseModel):
@@ -49,20 +52,24 @@ def get_ticket(ticket_id: TicketId) -> Ticket:
 
 # 2) Action tool that requests client confirmation (elicitation via a resolver)
 class Confirm(BaseModel):
-    confirm: bool = Field(description="Yes, close this ticket")
+    confirm: bool = Field(strict=True, description="Yes, close this ticket")
 
 
-async def confirm_close(ticket_id: str) -> Elicit[Confirm]:
+async def confirm_close(ticket_id: str, resolution: str) -> Elicit[Confirm]:
     """Resolver: request a decision from the client before closing."""
     if ticket_id not in TICKETS:
         raise ToolError(f"No ticket {ticket_id}.")
-    return Elicit(f"Close ticket {ticket_id}? Lab only. No notification will be sent.", Confirm)
+    return Elicit(
+        f"Close ticket {ticket_id}? Proposed resolution: {json.dumps(resolution, ensure_ascii=False)}. "
+        "Lab only. Only the status changes. No notification will be sent.",
+        Confirm,
+    )
 
 
 @mcp.tool(
     title="Close a ticket",
     annotations=ToolAnnotations(
-        read_only_hint=False, destructive_hint=False, idempotent_hint=True, open_world_hint=False
+        read_only_hint=False, destructive_hint=True, idempotent_hint=True, open_world_hint=False
     ),
 )
 async def close_ticket(
@@ -70,13 +77,13 @@ async def close_ticket(
     resolution: Annotated[str, Field(min_length=5, max_length=500)],
     confirm: Annotated[ElicitationResult[Confirm], Resolve(confirm_close)],
 ) -> str:
-    """Close a ticket with a resolution note. Requests confirmation through the client."""
+    """Ask the client to confirm a proposed resolution. Only the ticket status is saved."""
     if ticket_id not in TICKETS:
         raise ToolError(f"No ticket {ticket_id}.")
     match confirm:
         case AcceptedElicitation(data=Confirm(confirm=True)):
             TICKETS[ticket_id]["status"] = "closed"
-            log.info("AUDIT close_ticket %s resolution=%r", ticket_id, resolution)
+            log.info("AUDIT close_ticket %s status=closed", ticket_id)
             return f"{ticket_id} closed."
         case _:
             return f"{ticket_id} NOT closed: the user did not confirm."
@@ -95,6 +102,9 @@ def ticket_resource(ticket_id: str) -> str:
 @mcp.prompt(title="Triage a ticket")
 def triage_ticket(ticket_id: str) -> str:
     """Draft a triage plan for one ticket."""
+    # Prompt arguments are strings. Check the ID before including it in instructions.
+    if not re.fullmatch(TICKET_PATTERN, ticket_id):
+        raise MCPError(code=INVALID_PARAMS, message="Use a ticket ID such as TCK-1002.")
     return (
         f"Use get_ticket to read {ticket_id}. Propose priority, owner team and next step. "
         "Do not close the ticket."
