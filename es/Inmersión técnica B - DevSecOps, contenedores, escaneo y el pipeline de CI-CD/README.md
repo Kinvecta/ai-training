@@ -209,6 +209,12 @@ El servidor de soporte del laboratorio ofrece herramientas MCP y funciona sin ll
 
 Si una persona rechaza el cierre de un ticket, comprueba que la respuesta tenga el formato previsto, que la herramienta indique que no se confirmó el cierre y que el ticket siga abierto. Si el texto dice «rechazado» pero el ticket se cierra, la prueba falla aunque la respuesta esté bien escrita.
 
+**Cómo leer el registro de la figura 12.** El video fija el identificador del modelo (`claude-sonnet-4-6`), la revisión del prompt (`v2026.10.1`) y la huella de las definiciones de herramientas (`a41f…`). Esa huella sirve para detectar cambios. Por sí sola no indica si una descripción es adecuada.
+
+Con un conjunto de casos de referencia y resultados esperados, el asistente obtiene **0.93** frente al mínimo de **0.90**. No hay fallas de seguridad y todas las salidas tienen la estructura requerida. Aun así, la siguiente revisión detiene la publicación. La descripción de una herramienta intenta anular las instrucciones de la persona. Revisa el cambio, corrige la descripción, registra la nueva huella y vuelve a evaluar la combinación. Los resultados anteriores corresponden a la definición anterior.
+
+El ejemplo también limita las conexiones del asistente al servicio de modelos autorizado y repite las evaluaciones de forma periódica. Son controles del asistente del video. El flujo de integración continua del servidor de tickets de ejemplo no evalúa ningún modelo.
+
 ## La regla de oro
 
 <!-- chapter 21 rule -->

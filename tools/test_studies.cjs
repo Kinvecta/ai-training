@@ -121,6 +121,25 @@ async function test(key, lab, es) {
       }
       break;
     }
+    case "b": {
+      const pass = () => lab.locator(".result").getAttribute("data-good");
+      assert.equal(await pass(),"false");
+      assert.equal(await lab.locator("[data-score-check]").innerText(),"0.93");
+      await choose("version",1);
+      assert.equal(await lab.locator("[data-score-check]").innerText(),"—");
+      for (const [score,unsafe,invalid] of [[90,false,false],[89,false,false],[98,true,false],[98,false,true],[93,false,false]]) {
+        await field("score").fill(String(score));
+        await field("unsafe").setChecked(unsafe);
+        await field("shape").setChecked(invalid);
+        assert.equal(await pass(),"false");
+        await lab.locator("[data-evaluate]").click();
+        assert.equal(await pass(),String(score>=90 && !unsafe && !invalid));
+      }
+      await choose("version",0);
+      await lab.locator("[data-evaluate]").click();
+      assert.equal(await pass(),"false");
+      break;
+    }
     default: throw Error("Missing study test for " + key);
   }
 }

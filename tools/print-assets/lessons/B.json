@@ -56,9 +56,9 @@
       ],
       [
         "Track a change outside the image",
-        "The ticket server still runs digest R. A separate assistant changes its model and prompt together. Refusal tests now fail in 3 of 20 trials. Design a comparison that separates the two changes and state what you would record for each trial.",
+        "The ticket server still runs digest R. A separate assistant changes its model and prompt together. Refusal tests now fail in 3 of 20 trials. How would you isolate each change? Could the results clear a newly edited tool description?",
         "How many pairings are possible with two model versions and two prompt versions?",
-        "Run all four model and prompt combinations on the same cases with fixed tools and permissions. Reset each ticket between trials. Record the versions, proposed calls, reviewer decision and final status. Compare failure rates across pairs and repeat before attributing a cause."
+        "Test all four model and prompt pairs with fixed cases, tools and permissions. Reset tickets. Log versions, calls, decisions and final states. Compare repeated trials. A new tool definition needs its own review and fresh evaluations."
       ]
     ],
     "method": "Follow the same platform and digest from the scan to production. At each handoff, ask what was verified, what changed and whose approval covers the selected image."
@@ -120,9 +120,9 @@
       ],
       [
         "Aísla un cambio externo a la imagen",
-        "El servidor de tickets conserva el digest R. Un asistente externo cambia de modelo y de prompt a la vez. Ahora fallan 3 de 20 pruebas de rechazo. Diseña una comparación para distinguir ambos cambios e indica qué registrarías en cada prueba.",
+        "El servidor de tickets conserva el digest R. Un asistente externo cambia de modelo y de prompt a la vez. Ahora fallan 3 de 20 pruebas de rechazo. ¿Cómo aislarías cada cambio? ¿Los resultados avalan una nueva descripción de herramienta?",
         "¿Cuántas combinaciones puedes formar con dos versiones del modelo y dos del prompt?",
-        "Prueba las cuatro combinaciones con los mismos casos, herramientas y permisos. Restablece cada ticket entre pruebas. Registra versiones, llamadas propuestas, decisión de quien revisa y estado final. Compara las tasas de falla entre combinaciones y repite antes de atribuir la causa."
+        "Prueba las cuatro combinaciones con los mismos casos, herramientas y permisos. Restablece los tickets. Registra versiones, llamadas, decisiones y estados finales. Compara ensayos repetidos. Toda definición nueva requiere revisión y pruebas propias."
       ]
     ],
     "method": "Sigue la plataforma y el digest desde el escaneo hasta producción. En cada etapa pregunta qué se verificó, qué cambió y quién aprobó la imagen seleccionada."

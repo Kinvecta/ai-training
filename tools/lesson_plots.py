@@ -281,7 +281,7 @@ def figure(p, y):
         )
         rows = [
             t(("Build A", "Critical finding", "Stop"), ("Versión A", "Falla crítica", "Detener")),
-            t(("Build B", "New scan passes", "Publish"), ("Versión B", "Nuevo escaneo", "Publicar")),
+            t(("Build B", "New scan passes", "Publish"), ("Versión B", "Escaneo aprobado", "Publicar")),
             t(("Registry", "Sign digest R", "R"), ("Registro", "Firmar digest R", "R")),
             t(("Staging", "Verify and test", "R"), ("Pruebas", "Verificar y probar", "R")),
             t(("Production", "Deploy by digest", "R"), ("Producción", "Usar el digest", "R")),
