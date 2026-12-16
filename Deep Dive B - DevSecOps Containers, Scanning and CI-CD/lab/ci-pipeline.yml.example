@@ -15,7 +15,7 @@
 # comments were checked in October 2026 and will move.
 #
 # The flow: test -> build locally -> scan the local image -> only then push -> sign the digest ->
-# attach the SBOM and provenance to the same digest -> verify. Staging and production deploy that digest.
+# attach the SBOM and provenance to the same digest -> verify. Deployment and admission are separate.
 
 name: ticket-desk release (example)
 
@@ -40,10 +40,16 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Secret scan (git history)
-        uses: gitleaks/gitleaks-action@<full-commit-sha>   # v3; organization repos need GITLEAKS_LICENSE
+      # Use the checksummed CLI so fork pull requests need no license secret.
+      - name: Gitleaks
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_VERSION: 8.30.1
+          GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          curl -sSfL -o gitleaks.tgz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  gitleaks.tgz" | sha256sum -c -
+          tar xzf gitleaks.tgz gitleaks
+          ./gitleaks git . --no-banner --redact --exit-code 1
 
       - name: Dockerfile and config scan
         uses: aquasecurity/trivy-action@<full-commit-sha>  # v0.36.0 (use v0.35.0 or newer; older tags were hijacked)
@@ -71,10 +77,11 @@ jobs:
         with:
           node-version: "22.x"
       - name: Tool list must match the committed snapshot
+        shell: bash
         # A changed tool name, description or schema is a change-control event. The snapshot was
         # created with the same command and committed (see Deep Dive A lab/exercises.md).
         run: |
-          npx --yes @modelcontextprotocol/inspector@2.19.0 --cli python server.py \
+          npx --yes @modelcontextprotocol/inspector@2.19.0 --cli --protocol-era modern python server.py \
             --method tools/list --format json | python -m json.tool | diff -u tools.snapshot.json -
 
   # ------------------------------------------------------------------
@@ -112,6 +119,9 @@ jobs:
 
       - name: Scan the local image (gate)
         uses: aquasecurity/trivy-action@<full-commit-sha>  # v0.36.0
+        env:
+          TRIVY_IMAGE_SRC: docker  # require the local build
+          TRIVY_IMAGE_CONFIG_SCANNERS: secret,misconfig  # check metadata too
         with:
           image-ref: local/ticket-desk:scan
           severity: CRITICAL,HIGH
@@ -167,7 +177,7 @@ jobs:
           subject-digest: ${{ steps.push.outputs.digest }}
           push-to-registry: true
 
-      - name: Verify what we just shipped (the same check a deploy gate runs)
+      - name: Verify the signature and inventory attestation
         run: |
           identity="https://github.com/$GITHUB_REPOSITORY/.github/workflows/release.yml@refs/heads/main"
           issuer=https://token.actions.githubusercontent.com
@@ -180,6 +190,6 @@ jobs:
 # - No long-lived cloud or registry keys in secrets. The job uses GITHUB_TOKEN and OIDC.
 # - No "|| true" after a scanner. A failed gate fails the job.
 # - No push before scan. The image is built locally, scanned, and only then tagged and pushed without rebuilding.
-# - No rebuild for production. Staging and production deploy ${{ steps.push.outputs.digest }}.
+# - No deployment job. A separate release process can promote the verified digest after staging.
 # - No evals job, because ticket-desk calls no model. A workload that does should pin the model ID and
 #   prompt version and run evals as a gate here, with a separate low-quota key in a protected environment.
