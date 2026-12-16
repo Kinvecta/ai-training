@@ -4,6 +4,7 @@ mountStudy(({field, set, t}) => {
   return () => {
     const approved = field("destination").value === "0";
     const clean = field("fields").value === "1";
+    set("[data-address]", (approved ? "catalog" : "mirror") + ".example/prices?product=PX-30" + (clean ? "" : "&evaluation=EV-4521"));
     set("[data-host]", approved ? t("Catalog ✓","Catálogo ✓") : t("Unverified","Sin verificar"), approved);
     set("[data-id]", clean ? t("Omitted","Omitido") : "EV-4521", clean);
     const issues = [];

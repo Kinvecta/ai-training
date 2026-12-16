@@ -82,6 +82,7 @@ async function test(key, lab, es) {
         await choose("destination", dest);
         await choose("fields", fields);
         assert.equal(await field("confirm").isChecked(),false);
+        assert.equal(await lab.locator("[data-address]").innerText(),(dest?"mirror":"catalog") + ".example/prices?product=PX-30" + (fields?"":"&evaluation=EV-4521"));
         await field("confirm").check();
         assert.equal(await lab.locator(".result").getAttribute("data-good"),String(dest===0 && fields===1));
       }
@@ -110,6 +111,9 @@ async function test(key, lab, es) {
         if (!part) {
           chapterLinks=await p.locator(".chapters li > a:first-child").evaluateAll(a=>a.map(x=>x.href));
           id=await lab.getAttribute("id");
+          await p.locator('.lesson-jumps a[href="#'+id+'"]').click();
+          assert.ok(await p.locator(".study .course-lab:target").isVisible());
+          assert.ok((await p.locator(".switch").getAttribute("href")).endsWith("#"+id));
         } else {
           assert.equal(await lab.getAttribute("id"),id);
           await p.locator('.lab-nav a[href="#'+id+'"]').click();

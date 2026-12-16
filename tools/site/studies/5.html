@@ -7,7 +7,7 @@
 {% call block(anchor, chapter, t("Can the next request leave?", "¿Puede salir la siguiente solicitud?"),
   t("The contract workflow sent requests at 0 and 20 seconds. Its policy permits two in any rolling 60 seconds and $1 per run. Confirmed charges total $0.86. Predict the result of an eight-cent retry at 40 seconds.", "El flujo de contratos envió solicitudes en los segundos 0 y 20. Se permiten dos en una ventana móvil de 60 segundos y $1 por ejecución. Los cargos confirmados suman $0.86. Predice si se permite un reintento de ocho centavos en el segundo 40.")) %}
 <div class="bench" hidden>
-{{ ask(t('What blocks this retry?', '¿Qué impide el reintento?'), [
+{{ ask(t('At 40 seconds, what blocks an 8¢ retry with no pending charges?', 'En el segundo 40, ¿qué impide reintentar por 8 centavos si no hay cargos pendientes?'), [
 (t('Rate','Frecuencia'), t('Both earlier requests are still in the window.', 'Las dos solicitudes siguen dentro de la ventana.')),
 (t('Budget','Presupuesto'),t('86 + 8 = 94 cents. Check the timestamps.','86 + 8 = 94 centavos. Revisa los tiempos.')),
 (t('Neither','Ninguno'),t('A third call would exceed two per minute.', 'Sería la tercera llamada en un minuto.'))],0) }}
