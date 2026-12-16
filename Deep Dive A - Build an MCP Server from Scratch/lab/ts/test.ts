@@ -34,6 +34,7 @@ console.log(bad.isError, (bad.content as any)[0].text);
 
 const missing = await client.callTool({ name: 'get_ticket', arguments: { ticket_id: 'TCK-9999' } });
 assert.equal(missing.isError, true);
+await assert.rejects(client.readResource({ uri: 'tickets://TCK-9999' }), { code: -32602 });
 
 // One process, in order. A later decline must preserve the earlier close.
 for (const [choice, reply, expected] of [

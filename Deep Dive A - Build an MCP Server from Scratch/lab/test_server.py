@@ -1,7 +1,7 @@
 import json
 
 import pytest
-from mcp import Client
+from mcp import Client, MCPError
 from mcp.types import ElicitResult
 
 from server import mcp, TICKETS
@@ -50,6 +50,9 @@ async def test_bad_id_is_tool_error(client: Client):
 async def test_resource_and_prompt(client: Client):
     res = await client.read_resource("tickets://TCK-1002")
     assert "Printer" in res.contents[0].text
+    with pytest.raises(MCPError) as missing:
+        await client.read_resource("tickets://TCK-9999")
+    assert missing.value.code == -32602
     p = await client.get_prompt("triage_ticket", {"ticket_id": "TCK-1002"})
     assert "TCK-1002" in p.messages[0].content.text
     assert "Do not close" in p.messages[0].content.text

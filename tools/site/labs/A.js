@@ -60,10 +60,10 @@
       reply.textContent = [
         "Use get_ticket to read " + id + ". …",
         "get_ticket  ·  close_ticket",
-        hasData ? "JSON · " + value : "{}",
+        hasData ? "JSON · " + value : "JSON-RPC · -32602",
         hasData
           ? "structuredContent · " + value
-          : "ToolError · No ticket " + id,
+          : "isError = true · No ticket " + id,
       ][operation];
       priority.textContent = hasData ? priorityValue : "—";
       note.textContent = [
@@ -81,8 +81,8 @@
               "La aplicación puede adjuntar este JSON como contexto. El recurso proporcionó la prioridad sin llamar a get_ticket.",
             )
           : t(
-              "The resource returns an empty object for a missing ticket in this lab. Compare the tool’s response.",
-              "En este laboratorio el recurso devuelve un objeto vacío si falta el ticket. Compara la respuesta de la herramienta.",
+              "The resource is missing. Compare the JSON-RPC error with the result from get_ticket for the same ID.",
+              "Falta el recurso. Compara el error de JSON-RPC con el resultado de get_ticket para el mismo ID.",
             ),
         hasData
           ? t(
@@ -185,10 +185,10 @@
       } else if (id.value === "TCK-9999") {
         state(1, 1);
         line(first, "No ticket TCK-9999");
-        evidence(0, t("No ticket", "Sin ticket"), "{}");
+        evidence(0, t("No ticket", "Sin ticket"), "-32602");
         note.textContent = t(
-          "The ID passes validation. The lab stops before confirmation. A separate lookup reports a missing ticket and the resource returns an empty object.",
-          "El ID es válido. La prueba se detiene antes de pedir confirmación. Una consulta aparte indica que falta el ticket y el recurso devuelve un objeto vacío.",
+          "The ID passes validation. The server stops before confirmation. The lookup reports a missing ticket and the resource read returns JSON-RPC error -32602.",
+          "El ID es válido. El servidor se detiene antes de pedir confirmación. La consulta indica que falta el ticket y la lectura del recurso devuelve el error -32602 de JSON-RPC.",
         );
       } else {
         state(3);
