@@ -190,9 +190,18 @@
           "The ID passes validation. The server stops before confirmation. The lookup reports a missing ticket and the resource read returns JSON-RPC error -32602.",
           "El ID es válido. El servidor se detiene antes de pedir confirmación. La consulta indica que falta el ticket y la lectura del recurso devuelve el error -32602 de JSON-RPC.",
         );
+      } else if (handler.value === "unattended") {
+        state(2, 2);
+        line(first, "JSON-RPC · -32021 · elicitation.form");
+        evidence(0, "open");
+        note.textContent = t(
+          "This client cannot display the form. Nobody declined. The server stopped before asking, and both reads still show open. Select Read decision first to try with a form.",
+          "El cliente no puede mostrar el formulario. Nadie rechazó la solicitud. El servidor se detuvo antes de preguntar y ambas lecturas indican open. Elige Leer primero la decisión para probar con el formulario.",
+        );
       } else {
         state(3);
         line(first, "input_required · confirm");
+        el("[data-ma-proposal]").textContent = input.value;
         evidence(1, "open");
         form.hidden = false;
         call.disabled = true;
@@ -231,8 +240,8 @@
             )
           : closed
             ? t(
-                "The accepted form contained confirm=true. Both reads show closed. The lab also writes a closure audit entry.",
-                "El formulario aceptado incluía confirm=true. Ambas consultas indican el cierre. El laboratorio también registra el cierre en la bitácora.",
+                "The accepted form contained confirm=true. Both reads show closed. The lab logs the ticket ID and status and omits the resolution.",
+                "El formulario aceptado incluía confirm=true. Ambas consultas indican el cierre. La bitácora incluye el ID y el estado del ticket y omite la solución.",
               )
             : action === "accept"
               ? t(

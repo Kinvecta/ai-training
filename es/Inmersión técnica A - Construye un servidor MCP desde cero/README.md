@@ -52,7 +52,7 @@ El laboratorio sustituye el último sistema por un diccionario. El cliente de pr
 
 Elige el **prompt** `triage_ticket` para obtener una plantilla que pide prioridad, responsable y siguiente paso. La aplicación puede adjuntar el **recurso** `tickets://TCK-1002` como contexto en formato JSON. El modelo puede proponer una llamada a una **herramienta** como `get_ticket`. Cargar la plantilla por sí solo no consulta el ticket.
 
-Estas son formas habituales de uso. Una aplicación también puede invocar herramientas directamente, como hacen las pruebas. La **solicitud de datos** o *elicitation* permite al servidor pedir información adicional mediante el cliente. La [revisión de julio](https://modelcontextprotocol.io/specification/2026-07-28/changelog) marcó como obsoletas las funciones *sampling* y *roots*, que permitían pedirle al cliente resultados de un modelo o listas de directorios.
+Estas son formas habituales de uso. La aplicación también puede invocar herramientas directamente. El servidor puede pedir datos adicionales mediante el cliente (*elicitation*). La [revisión de julio](https://modelcontextprotocol.io/specification/2026-07-28/changelog) marcó como obsoletas las funciones Roots, Sampling y Logging de MCP. Algunas integraciones aún las admiten. Para archivos usa entradas explícitas, para llamadas al modelo usa la API del proveedor y para diagnósticos locales usa stderr.
 
 ## Qué ofrece la definición de una herramienta
 
@@ -73,7 +73,9 @@ Un número válido podría pertenecer al ticket de otra organización. Revisar e
 
 <!-- chapter 8 wire -->
 
-MCP usa mensajes JSON-RPC. En la revisión de julio, cada solicitud lleva metadatos, entre ellos la versión del protocolo y las funciones del cliente. Este intercambio prescinde del saludo inicial `initialize` y del identificador de sesión anteriores. El servidor debe admitir `server/discover`. El cliente puede elegir si empieza con ese método.
+**Elige la versión antes de comparar mensajes.** La lección sigue [MCP 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28), la [revisión vigente](https://modelcontextprotocol.io/specification/latest) al 15 de diciembre de 2026. El [borrador](https://modelcontextprotocol.io/specification/draft) puede cambiar. Inspector 2.19.0 [usa el modo anterior de forma predeterminada](https://modelcontextprotocol.io/docs/tools/inspector/protocol-eras). Elige `modern` para seguir la lección. Si el primer mensaje es `initialize`, revisa el modo de conexión antes de modificar el servidor.
+
+En la revisión de julio, cada solicitud JSON-RPC lleva la versión del protocolo, los datos del cliente y sus capacidades en `params._meta`. El cliente puede consultar `server/discover` o pasar directamente a una operación. El servidor debe admitir esa consulta. El intercambio no requiere un saludo inicial ni un identificador de sesión.
 
 <!-- figure trace -->
 
@@ -129,17 +131,23 @@ Compara tres entradas. **`TCK-102`** incumple el patrón antes de que se ejecute
 
 Los argumentos de `close_ticket` son el identificador y una nota de solución de **5 a 500 caracteres**. La diapositiva muestra el mínimo. El código del laboratorio también aplica el máximo.
 
-En Python, `Resolve(confirm_close)` mantiene la confirmación fuera de los argumentos visibles para el modelo. La función auxiliar comprueba que el ticket exista y prepara el formulario. La función de cierre solo cambia el estado si recibe `AcceptedElicitation(data=Confirm(confirm=True))`. El registro incluye la nota de solución, así que usa solo datos ficticios. El formulario identifica el ticket. En producción, quien revisa también necesitaría conocer la solución propuesta y el estado actual del registro.
+En Python, `Resolve(confirm_close)` prepara el formulario fuera de los argumentos de la herramienta. Revisa el ID y la solución propuesta antes de aceptar. El estado solo cambia si se acepta el formulario con `confirm=true`. La bitácora incluye el ID y el nuevo estado. El laboratorio descarta la nota. En producción, verifica quién autorizó la operación y comprueba el cambio exacto contra el registro vigente.
+
+**¿Por qué se marca como destructiva esta operación?** La [definición de la anotación](https://modelcontextprotocol.io/specification/2026-07-28/schema#toolannotations) reserva `destructiveHint=false` para cambios que solo agregan datos. Cerrar un ticket sustituye un estado existente, aunque después se pueda reabrir. Ambos servidores usan ahora el valor true. La aplicación aún debe verificar los permisos por separado.
 
 ### Por qué una decisión puede requerir dos llamadas
 
 <!-- chapter 12 rounds -->
+
+El cliente anuncia que admite formularios con `elicitation.form`. Sin esa capacidad, un intento de cierre válido devuelve [`-32021`](https://modelcontextprotocol.io/specification/2026-07-28/schema#missingrequiredclientcapabilityerror) antes de mostrar el formulario. Un rechazo es distinto. Alguien sí tuvo la oportunidad de responder. Nunca pidas credenciales en estos formularios. Para interacciones sensibles el protocolo especifica el [modo URL](https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation).
 
 Una [solicitud de varias vueltas](https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/mrtr) permite que el servidor pida datos faltantes en su respuesta. Supón que el técnico cambió el tóner, pero todavía necesitas una impresión de prueba.
 
 1. El cliente llama a `close_ticket` para `TCK-1002`. El servidor devuelve `input_required` con un formulario de confirmación. El ticket sigue abierto.
 2. Rechazas el cierre. El cliente repite la solicitud original con un **identificador JSON-RPC nuevo** y la decisión en `inputResponses`. Si el servidor proporcionó `requestState`, el cliente debe devolverlo sin cambios.
 3. El servidor puede terminar la llamada con un rechazo. El ticket debe seguir abierto y el formulario debe haberse mostrado una sola vez.
+
+Si el servidor omite `requestState`, tampoco lo envíes en el siguiente intento. Cuando el servidor basa una decisión en ese dato, debe proteger su integridad. Vincúlalo con la identidad de quien llama y con la operación, verifica la vigencia y registra su uso en el servidor si la autorización solo se puede usar una vez.
 
 ¿Qué pasa si el cliente olvida adjuntar tu decisión? Compara las solicitudes en la animación.
 
@@ -190,6 +198,8 @@ Con **stdio**, la aplicación inicia un proceso hijo. Las solicitudes llegan por
 
 Con **Streamable HTTP**, el cliente envía un POST a un solo endpoint, aquí `/mcp`. La respuesta puede llegar como JSON o como un flujo de eventos. En una llamada a herramienta de la revisión de julio, la versión del protocolo, el método y el nombre de la herramienta deben coincidir entre los encabezados y el cuerpo. El [error `-32020`](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http) indica encabezados faltantes, mal formados o inconsistentes. El código HTTP `421` del laboratorio de Python se debe a otra verificación. El host solicitado quedó fuera de la lista permitida.
 
+Cambia un dato a la vez. Con la misma solicitud válida, un `Origin` no permitido devuelve HTTP `403`. Esto protege al servicio local de orígenes web no confiables. Aunque se acepten Host y Origin, falta verificar la identidad y el permiso para leer el ticket.
+
 ### ¿Dónde debe ejecutarse el servidor?
 
 <!-- chapter 15 placement -->
@@ -225,7 +235,7 @@ En los [ejemplos de configuración](../../Deep%20Dive%20A%20-%20Build%20an%20MCP
 El [flujo de autorización de MCP](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) se aplica a conexiones HTTP protegidas. Un token de acceso es una credencial y su **audiencia** identifica al servicio al que está destinado.
 
 1. Una solicitud sin autenticación puede recibir `401` y una referencia a los metadatos del recurso protegido. El cliente usa esos datos para localizar al servidor de autorización.
-2. En el flujo con código de autorización del video, el cliente usa PKCE para vincular el intercambio con quien lo inició e identifica el recurso MCP.
+2. El cliente envía la URI canónica del servidor MCP como `resource` al pedir la autorización y al solicitar el token. Antes de redirigir, guarda el emisor validado junto con el verificador de PKCE. Antes de canjear el código, verifica que el valor de `iss` coincida exactamente con el emisor y se detiene si falta el parámetro que el servidor anunció.
 3. El servidor MCP valida el token, incluida su audiencia y vigencia. Verifica la organización de quien llama y el permiso para esa operación. Un token inválido requiere `401`. Un alcance insuficiente puede dar lugar a `403`.
 4. La API de tickets necesita su propia credencial. Reenviar el token recibido lo presentaría ante otro servicio. Mantén los tokens fuera de las URL y los registros.
 

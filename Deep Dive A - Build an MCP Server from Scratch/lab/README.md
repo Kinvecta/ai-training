@@ -6,16 +6,23 @@ The code from [Deep Dive A](../README.md). **ticket-desk** is a minimal help-des
 |---|---|---|
 | Tool (read-only) | `get_ticket` | A tight input schema (`TCK-` plus four digits), structured output, and a tool error for bad input |
 | Tool (action) | `close_ticket` | A change that requests confirmation through the client and leaves the ticket untouched on decline or cancel |
-| Resource | `tickets://{ticket_id}` | A ticket as JSON, attached as context by the app |
+| Resource | `tickets://TCK-1002` | The app reads a specific ticket as JSON. The template variable is `ticket_id` in Python and `ticketId` in TypeScript. |
 | Prompt | `triage_ticket` | A template asking the host to read a ticket and propose a plan. The template itself runs no tools. |
 
-**Start in this directory.** From the repository root, run `cd "Deep Dive A - Build an MCP Server from Scratch/lab"`. Choose one language. No model, account, API key or external ticket system is involved. Setup downloads packages, then the tests run in memory. The tickets are fictional. Restarting the server resets them. Nothing sends emails or notifies a requester.
+**Choose [Python](#python) or [TypeScript](#typescript).** Both routes start in the same folder. From the root of the repository, run this once in Bash or zsh.
 
-**Your goal.** A technician sees `NOT closed` twice for the same printer ticket. Can the ticket be open the first time and closed the second? Use the tool and the resource to show what a refusal actually changes.
+```bash
+cd "Deep Dive A - Build an MCP Server from Scratch/lab"
+```
+
+Setup downloads packages. The tests run in memory with fictional tickets and need no model, account, API key or external service. Only the ticket status changes. Restarting the server resets it. Nothing sends email or notifies a requester.
+
+**Your goal.** A technician declines two requests to close the same printer ticket and sees `NOT closed` both times. Can the ticket be open the first time and closed the second? Use the tool and the resource to show what a refusal actually changes.
 
 | File | What it is |
 |---|---|
 | `server.py` | The finished Python server (stdio by default) |
+| [`check_http.py`](check_http.py) | Run this from another terminal while the Python HTTP server is running to verify the tool list and the Origin and Host checks. |
 | `app.py` | The same server as a Streamable HTTP app for `uvicorn`, with Host-header checks |
 | `test_server.py` | Six tests through an in-memory client, including the decline path in both protocol eras |
 | `starter.py` | An empty server to start Part A of the video's lab from, if you want to type the tools yourself |
@@ -24,52 +31,68 @@ The code from [Deep Dive A](../README.md). **ticket-desk** is a minimal help-des
 
 ## Python
 
-Start in `Deep Dive A - Build an MCP Server from Scratch/lab`. Requires Python 3.10+ (tested on 3.13).
+Use Python 3.10 or later. Start in `Deep Dive A - Build an MCP Server from Scratch/lab`, next to `server.py` and `requirements.txt`. Create the environment and install the SDK and test tools.
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 python -m pip install -r requirements.txt -r requirements-dev.txt
-python -m pytest -q          # 6 tests, in-memory client, no network
+```
+
+Run the full suite, then repeat just the confirmation tests with their output visible.
+
+```bash
+python -m pytest -q
 python -m pytest -q -s -k close_requires_confirmation
 ```
 
-Expect six passing tests in the full run and two in the focused run, one per client mode. Auto mode tries discovery, while legacy mode uses the earlier handshake. The [SDK guide](https://github.com/modelcontextprotocol/python-sdk/blob/main/docs/protocol-versions.md) explains why the same server handles both.
+Expect six passes, then two focused passes. The client in auto mode tries `server/discover`. The legacy client uses the earlier `initialize` handshake. The [Python SDK guide](https://github.com/modelcontextprotocol/python-sdk/blob/main/docs/protocol-versions.md) explains the difference. [Compare the results](#check-the-result) before trying either optional route below.
 
-**Writing your own tools in `starter.py`?** The tests import the finished `server.py`, so they can pass while your starter is empty. With the Inspector prerequisites below, run this command before you start and after each tool you add.
-
-```bash
-npx @modelcontextprotocol/inspector@2.19.0 --cli python starter.py --method tools/list
-```
-
-Expect an empty list first, then `get_ticket`, then both tools. To check behavior, launch the web Inspector with `python starter.py` in place of `python server.py`. Look up `TCK-1002`, decline a close and look it up again. The two-tool starter has no resource template. Use the finished server for the comparison below.
-
-For manual inspection, choose **one** transport. A desktop host normally launches the stdio process for you. Both commands wait for connections or input. Stop a manual run with Ctrl+C.
+**If you are writing the two tools in `starter.py`.** The tests import the finished `server.py`. They can pass while your starter is empty. Check the [Inspector prerequisites](#inspect-it-without-an-ai-app) first. Run the following from the active Python environment before and after each change.
 
 ```bash
-python server.py             # stdio
-# Or, in a separate terminal with the environment active:
-uvicorn app:app --host 127.0.0.1 --port 8000   # Streamable HTTP at http://127.0.0.1:8000/mcp
+npx @modelcontextprotocol/inspector@2.19.0 --cli --protocol-era modern python starter.py --method tools/list
 ```
 
-`app.py` only accepts `localhost` and `127.0.0.1` Host headers by default and answers anything else with `421 Misdirected Request` (the DNS-rebinding guard from the video). Set `MCP_ALLOWED_HOSTS` (comma-separated, for example `tickets.internal.example:*`) if you put it behind a proxy, and add authentication before it leaves your machine.
+Expect an empty list first, then `get_ticket`, then both tools. In the web Inspector command below, replace `python server.py` with `python starter.py`. Look up `TCK-1002`, decline a close and look it up again. Return to the finished server for the resource comparison. The two-tool starter has no resource template.
 
-Use the Inspector for protocol checks. A bare HTTP GET does not list tools. Depending on the protocol revision and transport, the SDK may exchange multiple requests before returning the list.
+**Optional manual server.** The Inspector can start the standard input/output (stdio) server itself. If you run it by hand, it waits silently for protocol messages. Stop it with Ctrl+C.
+
+```bash
+python server.py
+```
+
+For Streamable HTTP instead, run the next command in the active environment. Keep it running while your client connects to `http://127.0.0.1:8000/mcp`. Use Ctrl+C when finished.
+
+```bash
+uvicorn app:app --host 127.0.0.1 --port 8000
+```
+
+Use the Inspector for protocol checks. A bare HTTP GET cannot list tools. By default `app.py` accepts loopback Host headers for `localhost` and `127.0.0.1`. Leave the allow-list in place.
 
 ## TypeScript
 
-Start in `Deep Dive A - Build an MCP Server from Scratch/lab`. The lab package targets Node 20 or newer. Use a supported and patched runtime. Node 22.23.5 was used for the Inspector walkthrough.
+Start in `Deep Dive A - Build an MCP Server from Scratch/lab`, one level above `ts/`. The lab package targets Node 20 or newer. Choose a supported, patched version. Node 22.23.5 works with both the lab and the optional Inspector.
 
 ```bash
 cd ts
 npm ci
-npm test            # end-to-end test through an in-memory HTTP transport
+npm test
 npm run typecheck
-# Optional manual server. Choose one and stop it with Ctrl+C.
-# npm run stdio
-# npm run http      # Streamable HTTP at http://127.0.0.1:3000/mcp
 ```
 
-`http.ts` uses the SDK's Express helper, which also rejects unknown Host and Origin headers on localhost.
+The test runs the client and server over an in-memory HTTP transport. Look for the five results in the test output. A successful type check exits without diagnostics. [Compare the results](#check-the-result) before trying either optional command.
+
+**Optional manual server.** From `ts/`, choose one transport. For stdio, silence the npm banner to keep ordinary text off the protocol stream.
+
+```bash
+npm --silent run stdio
+```
+
+For Streamable HTTP, connect your client to `http://127.0.0.1:3000/mcp` after starting the server. The SDK's Express helper checks the Host and Origin headers on localhost. Stop either server with Ctrl+C.
+
+```bash
+npm run http
+```
 
 ## Check the result
 
@@ -87,10 +110,10 @@ The reply describes one attempt. A refusal skips the write, so the ticket keeps 
 
 <!-- lab-figure state -->
 
-**Try a restart.** Use the web Inspector below with the finished server. Keep the same connection through the first three steps.
+**Try a restart.** Use the [web Inspector](#inspect-it-without-an-ai-app) with the finished server. Keep the same connection through the first three steps.
 
 1. Call `get_ticket` with `ticket_id=TCK-1002`. Read the resource template with the same ID. Record both starting values.
-2. Call `close_ticket` with that ID and the resolution `Replaced toner`. Check the box, submit and repeat both reads.
+2. Call `close_ticket` with that ID and the resolution `Replaced toner`. Verify the ticket ID and proposed resolution on the form. Check the box, submit and repeat both reads.
 3. Request the same close again and decline. Record the reply and both fresh reads. Did the refusal undo the earlier change?
 4. Stop the server process and launch it again. Repeat only the reads. Both return `open` because the new process loads the original tickets into memory.
 
@@ -98,31 +121,48 @@ Give a reviewer the values from steps 2 and 3. If you had restarted before check
 
 **When should the form stay hidden?** Predict the prompt count for `TCK-102`, `TCK-9999` and a declined request for `TCK-1002`. Find `unexpected_prompts` in [the Python test](test_server.py) and run `python -m pytest -q -s -k close_requires_confirmation` from the Python lab. Both modes should pass. The malformed ID and the missing ticket each trigger zero prompts. Declining a valid request takes one prompt and preserves the previous status.
 
-**Explain the boundary.** The two reads check different interfaces to the same in-memory data. The application trusts the client to collect a decision. A client could supply it automatically. A production service must authenticate the caller, check authorization and verify approval for the exact proposed change. This lab does none of those production checks.
+**Explain the boundary.** The two reads check different interfaces to the same in-memory record. The application trusts the client to collect a decision. A client could supply it automatically. A production service must authenticate the caller, check authorization and verify approval for the exact proposed change. This lab does none of those production checks.
 
 ## Inspect it without an AI app
 
-The [MCP Inspector](https://modelcontextprotocol.io/docs/tools/inspector) is optional. Version 2.19.0 declares Node `^22.23.4 || ^24.22.1 || >=26.12.1`. Check `node --version` and the [release notes](https://github.com/modelcontextprotocol/inspector/releases) first. Return from `ts/` to the Python lab and activate its virtual environment for these commands.
+The [MCP Inspector](https://modelcontextprotocol.io/docs/tools/inspector) is optional. Check `node --version` even if you chose Python. Inspector [2.19.0](https://github.com/modelcontextprotocol/inspector/releases) requires Node `^22.23.4 || ^24.22.1 || >=26.12.1`. The first `npx` invocation may ask to install it. You can finish the lab using just the tests.
+
+**Choose the protocol deliberately.** Inspector 2.19.0 defaults to legacy for these ad hoc connections. The commands below select [modern MCP](https://modelcontextprotocol.io/docs/tools/inspector/protocol-eras) explicitly so you can see the July 2026 confirmation exchange.
+
+**Web Inspector.** Run one command for your language. Keep the terminal open. The Inspector launches the stdio server when you connect.
+
+**Python.** Use the lab folder with the virtual environment active.
 
 ```bash
-# Web UI: opens a browser, connect to the stdio command or to an HTTP URL
-npx @modelcontextprotocol/inspector@2.19.0 python server.py
-
-# List both tools, then look up an existing ticket and a missing one.
-npx @modelcontextprotocol/inspector@2.19.0 --cli python server.py --method tools/list
-npx @modelcontextprotocol/inspector@2.19.0 --cli python server.py --method tools/call --tool-name get_ticket --tool-arg ticket_id=TCK-1001
-npx @modelcontextprotocol/inspector@2.19.0 --cli python server.py --method tools/call --tool-name get_ticket --tool-arg ticket_id=TCK-9999
+npx @modelcontextprotocol/inspector@2.19.0 --web --protocol-era modern python server.py
 ```
 
-`TCK-9999` has the right format but no matching record. The lookup prints a readable `isError` result and exits with code 5. For the TypeScript server, run the same commands from `ts/` (after `npm ci`) with `npx tsx stdio.ts` in place of `python server.py`, or start `npm run http` and pass `http://127.0.0.1:3000/mcp --transport http` as the target. Add `--format json` when you want to pipe the result into `jq`.
+**TypeScript.** Run from `ts/` after `npm ci`.
 
-**Inspect the same ID two ways.** In the web Inspector, run `get_ticket` and read the `tickets://{ticket_id}` resource template for `TCK-1002`. Repeat with `TCK-9999`. Record which field tells you the request failed in each case.
+```bash
+npx @modelcontextprotocol/inspector@2.19.0 --web --protocol-era modern node --import tsx stdio.ts
+```
+
+1. In **Servers**, switch on the connection beside `python` or `node`. A read-only server list is normal for this launch. Check for **MCP 2026-07-28** on the server and **MODERN** in the Protocol panel. For an editable saved connection, choose **Server Settings → Protocol Era → modern**, then reconnect.
+2. In **Tools**, select **Look up a ticket**, enter `TCK-1002` and choose **Execute Tool**. In **Resources → Templates**, select `ticket_resource` in Python or **Ticket JSON** in TypeScript. Enter the same ID and choose **Read Resource**. Both should show `open` on a new server.
+3. In **Tools → Close a ticket**, enter the ID and `Replaced toner`, then choose **Execute Tool**. Review the form. Try **Decline**. The history can show **OK** while the reply says `NOT closed`. The call completed successfully. Did it change the record? Check both reads. In **Protocol**, look for two rounds of `tools/call` for one decision. To test `confirm=false` if **Submit** is disabled, check and then uncheck the box before submitting.
+4. Follow the [restart experiment](#check-the-result). Re-run the lookup and refresh the resource after each choice so you see current values. Stop the Inspector with Ctrl+C before launching a different server.
+
+**Command-line checks.** Each stdio command starts a fresh process. Use these for individual reads. The examples use Python. For TypeScript, run them in `ts/` with `node --import tsx stdio.ts` in place of `python server.py`. For a running HTTP server, substitute its loopback URL followed by `--transport http`.
+
+```bash
+npx @modelcontextprotocol/inspector@2.19.0 --cli --protocol-era modern python server.py --method tools/list
+npx @modelcontextprotocol/inspector@2.19.0 --cli --protocol-era modern python server.py --method tools/call --tool-name get_ticket --tool-arg ticket_id=TCK-1002
+npx @modelcontextprotocol/inspector@2.19.0 --cli --protocol-era modern python server.py --method resources/read --uri tickets://TCK-1002
+```
+
+**Try a missing record.** Change `TCK-1002` to `TCK-9999` in the last two commands and run each separately. Both exit with code 5. The tool returns `isError: true`. The CLI labels the resource error `jsonRpcCode: -32602`. Compare those fields with the protocol messages below.
 
 <!-- lab-figure errors -->
 
 Under the [July 2026 resource rules](https://modelcontextprotocol.io/specification/2026-07-28/server/resources), the missing resource produces JSON-RPC error `-32602`. Earlier versions of this exercise returned an empty object. A client could mistake that for a valid ticket with no priority. Check the error before reading any fields.
 
-`close_ticket` asks the person a question (elicitation). The CLI mode cannot answer questions, so it refuses that call; use the web UI, where a form appears, or the tests.
+**Why does a CLI close fail?** Inspector 2.19.0's CLI does not advertise form elicitation. A valid `close_ticket` request for an existing record returns `-32021` (missing capability) and exits with code 5. No one declined the request. Use the web Inspector or the tests to observe a decision.
 
 Without an operating-system keychain the Inspector stores secrets in an unencrypted file under `~/.mcp-inspector/`, so be careful on shared machines.
 
@@ -145,11 +185,16 @@ Claude Desktop (`claude_desktop_config.json`, found under Settings, Developer, E
 
 Use the interpreter from the virtual environment. This example needs no credentials.
 
-Claude Code (local scope by default; `--` separates Claude's options from the server command):
+Claude Code uses local scope by default. Choose one transport. For stdio, replace both paths with absolute paths on your machine. The `--` separates Claude's options from the server command.
 
 ```bash
 claude mcp add --transport stdio ticket-desk -- /absolute/path/to/lab/.venv/bin/python /absolute/path/to/lab/server.py
-claude mcp add --transport http ticket-desk-remote http://127.0.0.1:8000/mcp   # after starting uvicorn
+```
+
+For HTTP, start the Python HTTP server first, then run this command in another terminal.
+
+```bash
+claude mcp add --transport http ticket-desk-remote http://127.0.0.1:8000/mcp
 ```
 
 VS Code (`.vscode/mcp.json` in the workspace; the top-level key is `servers`, and sandboxing is available on macOS and Linux):
@@ -182,8 +227,8 @@ If the host says the server failed but it runs by hand, look at the host's log f
 ## Safety notes
 
 - Logging goes to stderr. On stdio, anything printed to stdout corrupts the protocol.
-- Keep resolution notes fictional. The teaching code logs their contents. Redact sensitive fields in a real audit trail.
+- Use fictional notes. The form displays the resolution for review. Only the status changes. The audit line includes the ticket ID and status and leaves out the note. Never ask for passwords, tokens or keys through a [form](https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation).
 - Keep the HTTP server on localhost. Never pass a client's token through to another API.
 - Check the Python requirements and the TypeScript lockfile for the versions in this checkout. The Python files pin direct dependencies only. Update and scan them before you reuse this code.
 
-Next: [exercises.md](exercises.md) extends the server step by step, and [Deep Dive B](../../Deep%20Dive%20B%20-%20DevSecOps%20Containers%2C%20Scanning%20and%20CI-CD/) puts it in a container, scans it and ships it.
+Continue with [six server exercises](exercises.md) or [Deep Dive B](../../Deep%20Dive%20B%20-%20DevSecOps%20Containers%2C%20Scanning%20and%20CI-CD/) to package the service and review a release decision.

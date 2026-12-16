@@ -52,7 +52,7 @@ The lab replaces the last system with a dictionary. Its test client can answer a
 
 Select the **prompt** `triage_ticket` to obtain a template asking for priority, owner and next step. The application can attach the **resource** `tickets://TCK-1002` as JSON context. The model can propose a **tool** call such as `get_ticket`. Loading the template alone runs no lookup.
 
-These are typical control patterns. An application can also invoke tools directly, as the tests do. **Elicitation** lets a server request additional input through the client. The [July revision](https://modelcontextprotocol.io/specification/2026-07-28/changelog) deprecated sampling and roots, two earlier ways to request model output or lists of directories from the client.
+These are typical control patterns. An application can also invoke tools directly. **Elicitation** lets a server request additional input through the client. The [July revision](https://modelcontextprotocol.io/specification/2026-07-28/changelog) deprecated Roots, Sampling and the MCP Logging feature. Older integrations may still support them. Use explicit inputs for files, a provider API for model calls and stderr for local diagnostics.
 
 ## What the tool definition promises
 
@@ -73,7 +73,9 @@ A valid ticket number could still refer to another organization’s record. A fo
 
 <!-- chapter 8 wire -->
 
-MCP uses JSON-RPC messages. Under the July revision each request carries protocol metadata, including the protocol version and client capabilities. The old `initialize` handshake and session ID are absent from this exchange. A server must implement `server/discover`, and the client may choose to start there.
+**Choose a protocol before comparing traces.** This lesson follows [MCP 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28), the [current revision](https://modelcontextprotocol.io/specification/latest) when we checked on December 15, 2026. The [draft](https://modelcontextprotocol.io/specification/draft) can change. Inspector 2.19.0 [defaults to legacy](https://modelcontextprotocol.io/docs/tools/inspector/protocol-eras). Select `modern` to match the lesson. If the first message is `initialize`, check the connection mode before changing your server.
+
+In the July revision, each JSON-RPC request carries the protocol version, client information and capabilities in `params._meta`. The client can ask `server/discover` what the server supports or go straight to an operation. The server must support discovery. This exchange needs no startup handshake or session ID.
 
 <!-- figure trace -->
 
@@ -129,17 +131,23 @@ Compare three inputs. **`TCK-102`** fails the pattern before the function runs. 
 
 The arguments for `close_ticket` are a ticket ID and a resolution of **5 to 500 characters**. The slide shows the lower bound. The shipped code also enforces the upper bound.
 
-Python’s `Resolve(confirm_close)` keeps the confirmation out of the tool arguments shown to the model. The helper checks for the ticket and builds a form. The handler changes the status only for `AcceptedElicitation(data=Confirm(confirm=True))`. It logs the resolution text, so use fictional notes only. The form identifies the ticket. A production reviewer would also need the proposed resolution and the current record.
+The Python resolver `Resolve(confirm_close)` builds the form outside the tool arguments. Compare the ticket ID and proposed resolution before accepting. Only `confirm=true` on an accepted form changes the status. The audit line records the ID and new status. The lab discards the note. In production, verify the approver and the exact operation against the current record.
+
+**Why mark this operation as destructive?** The [annotation definition](https://modelcontextprotocol.io/specification/2026-07-28/schema#toolannotations) reserves `destructiveHint=false` for purely additive updates. Closing a ticket replaces an existing status, even if someone could reopen it later. Both sample servers now set the hint to true. A host still needs an independent permission check.
 
 ### Why a single decision can take two calls
 
 <!-- chapter 12 rounds -->
+
+A client advertises support for forms with `elicitation.form`. Without it, a valid close attempt in this example returns [`-32021`](https://modelcontextprotocol.io/specification/2026-07-28/schema#missingrequiredclientcapabilityerror) before anyone sees a form. A decline is a different outcome. Someone had the opportunity to answer. Keep credentials out of forms. For sensitive interactions the protocol specifies [URL mode](https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation).
 
 A [multi-round-trip request](https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/mrtr) lets the server ask for missing input in its response. Imagine the technician replaced the toner, but you still need a test print.
 
 1. The client calls `close_ticket` for `TCK-1002`. The server returns `input_required` with a confirmation form. The ticket remains open.
 2. You decline. The client repeats the original request with a **new JSON-RPC ID** and the decision in `inputResponses`. If the server supplied `requestState`, the client must return it unchanged.
 3. The server can finish the call with a refusal. The ticket should remain open and the form should have appeared exactly once.
+
+If the server omits `requestState`, leave it out of the retry. When a server relies on returned state for a decision, it must protect its integrity. Bind that state to the caller and proposed action, check its expiry and track consumption on the server if approval is single-use.
 
 What happens when the client forgets to attach your decision? Compare the requests in the animation.
 
@@ -190,6 +198,8 @@ With **stdio**, the host launches a child process. Requests arrive on standard i
 
 With **Streamable HTTP**, the client posts to one endpoint, `/mcp` here. A reply can arrive as JSON or a stream. For a July tool call, the protocol version, method and tool name in the headers must match the body. [Error `-32020`](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http) points to missing, malformed or inconsistent headers. The Python lab’s HTTP `421` means a different check failed. The requested host was outside its allowed list.
 
+Try one change at a time. With the same valid request, a disallowed `Origin` gets HTTP `403`. This protects the local endpoint from untrusted web origins. A valid Host and Origin establish neither an identity nor a right to read the ticket.
+
 ### Where should the server run?
 
 <!-- chapter 15 placement -->
@@ -225,7 +235,7 @@ In the [host examples](lab/), Claude Desktop uses `mcpServers`, VS Code uses `se
 The [MCP authorization flow](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) applies to protected HTTP connections. An access token is a credential and its **audience** identifies the intended service.
 
 1. An unauthenticated request can receive `401` and a reference to protected-resource metadata. The client uses the metadata to locate the authorization server.
-2. In the recording’s authorization code flow, the client uses PKCE to bind the exchange to the initiating client and identifies the MCP resource.
+2. The client sends the canonical MCP server URI as `resource` in both the authorization and token requests. Before redirecting, it saves the validated issuer with the PKCE verifier. Before exchanging the code, it checks any returned `iss` for an exact match and stops if an advertised `iss` is missing.
 3. The MCP server validates the token, including audience and expiry. It verifies the caller’s organization and permission for this operation. An invalid token calls for `401`. Insufficient scope can produce `403`.
 4. The ticket API needs its own credential. Forwarding the incoming token would present it to a different service. Keep tokens out of URLs and logs.
 

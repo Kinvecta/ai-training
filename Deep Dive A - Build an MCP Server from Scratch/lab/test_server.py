@@ -24,7 +24,10 @@ async def test_lists_tools_with_annotations(client: Client):
     assert set(tools) == {"get_ticket", "close_ticket"}
     assert tools["get_ticket"].annotations.read_only_hint is True
     assert tools["get_ticket"].output_schema is not None
-    assert "confirm" not in tools["close_ticket"].input_schema["properties"]
+    close = tools["close_ticket"]
+    assert close.annotations.read_only_hint is False
+    assert close.annotations.destructive_hint is True
+    assert "confirm" not in close.input_schema["properties"]
     print(tools["get_ticket"].input_schema)
     print(tools["get_ticket"].output_schema)
 
@@ -56,15 +59,27 @@ async def test_resource_and_prompt(client: Client):
     p = await client.get_prompt("triage_ticket", {"ticket_id": "TCK-1002"})
     assert "TCK-1002" in p.messages[0].content.text
     assert "Do not close" in p.messages[0].content.text
+    with pytest.raises(MCPError) as invalid:
+        await client.get_prompt("triage_ticket", {"ticket_id": "not a ticket ID"})
+    assert invalid.value.code == -32602
 
 
 @pytest.mark.anyio
 @pytest.mark.parametrize("mode", ["auto", "legacy"])
-async def test_close_requires_confirmation(mode, monkeypatch):
+async def test_close_requires_confirmation(mode, monkeypatch, caplog):
     """Only checked approval changes the status. A later decline must preserve it."""
     ticket_id = "TCK-1002"
     monkeypatch.setitem(TICKETS[ticket_id], "status", "open")
     arguments = {"ticket_id": ticket_id, "resolution": "Replaced toner"}
+    caplog.set_level("INFO", logger="ticket-desk")
+    if mode == "auto":
+        # Missing client support is different from a person declining the form.
+        async with Client(mcp, raise_exceptions=False) as unattended:
+            with pytest.raises(MCPError) as missing:
+                await unattended.call_tool("close_ticket", arguments)
+            assert missing.value.code == -32021
+            assert TICKETS[ticket_id]["status"] == "open"
+
     # Neither a malformed ID nor a well-formed but missing ticket should prompt.
     unexpected_prompts = []
 
@@ -98,6 +113,7 @@ async def test_close_requires_confirmation(mode, monkeypatch):
         async with Client(mcp, mode=mode, elicitation_callback=respond) as c:
             result = await c.call_tool("close_ticket", arguments)
             assert len(prompts) == 1 and ticket_id in prompts[0]
+            assert arguments["resolution"] in prompts[0]
             assert not result.is_error
             assert result.content[0].text.startswith(f"{ticket_id} {reply}")
             lookup = await c.call_tool("get_ticket", {"ticket_id": ticket_id})
@@ -108,3 +124,6 @@ async def test_close_requires_confirmation(mode, monkeypatch):
             assert resource_status == expected
             print(mode, answer.action, result.content[0].text,
                   f"get_ticket={tool_status} tickets://{ticket_id}={resource_status}")
+
+    assert caplog.messages.count(f"AUDIT close_ticket {ticket_id} status=closed") == 1
+    assert arguments["resolution"] not in caplog.text

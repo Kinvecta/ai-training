@@ -4,7 +4,7 @@ These exercises follow the lab in the video (build, inspect, break, fix) and go 
 
 Work in a copy of the lab directory or on a practice branch. The tests import `server.py`, so keep that filename. Review your changes with `git diff`. The shipped tests will tell you when you change the tool list, which is the point of exercise 4. All examples below are Python; the TypeScript equivalents are noted where they differ.
 
-Before you start: the virtual environment is active, `python -m pytest -q` passes, and `npx @modelcontextprotocol/inspector@2.19.0 --cli python server.py --method tools/list` prints two tools.
+Start in the [Python lab](README.md#python) folder. Check that the virtual environment is active, `python -m pytest -q` passes, and `npx @modelcontextprotocol/inspector@2.19.0 --cli --protocol-era modern python server.py --method tools/list` prints two tools.
 
 ## 1. Add a read-only search tool with a tight schema
 
@@ -26,8 +26,8 @@ Hints
 Check it
 
 ```bash
-npx @modelcontextprotocol/inspector@2.19.0 --cli python server.py --method tools/call --tool-name search_tickets --tool-arg query=printer
-npx @modelcontextprotocol/inspector@2.19.0 --cli python server.py --method tools/call --tool-name search_tickets --tool-arg "query='; DROP TABLE tickets; --"
+npx @modelcontextprotocol/inspector@2.19.0 --cli --protocol-era modern python server.py --method tools/call --tool-name search_tickets --tool-arg query=printer
+npx @modelcontextprotocol/inspector@2.19.0 --cli --protocol-era modern python server.py --method tools/call --tool-name search_tickets --tool-arg "query='; DROP TABLE tickets; --"
 ```
 
 The first call returns `TCK-1002`. The second is rejected by the schema with `isError: true`, and the Inspector exits with code 5.
@@ -84,32 +84,44 @@ async def test_search_is_read_only_and_tight():
 
 ## 3. Walk the decline path by hand
 
-The shipped tests already cover "no leaves the ticket open" in both protocol eras (`test_close_requires_confirmation`). Now see it as a person would.
+Start with a fresh server so the ticket is open. A decline preserves the current status. Compare this run with the [five attempts in the lab](README.md#check-the-result).
 
-1. Start the web Inspector: `npx @modelcontextprotocol/inspector@2.19.0 python server.py`, open the URL it prints and connect.
+1. Start `npx @modelcontextprotocol/inspector@2.19.0 --web --protocol-era modern python server.py`. Connect to Python in Servers and check that the Protocol panel shows MODERN.
 2. In the Tools tab, call `close_ticket` with `ticket_id=TCK-1002` and a resolution of at least five characters.
-3. A confirmation form appears. Decline it. The result says `TCK-1002 NOT closed: the user did not confirm.`
+3. Read the ID and proposed resolution in the form. Decline it. The result says `TCK-1002 NOT closed: the user did not confirm.`
 4. Call `get_ticket` with `TCK-1002` and confirm the status is still `open`.
-5. Call `close_ticket` again, check the box and accept. Now the status is `closed`, and the server's stderr (in the terminal where you started the Inspector) has an `AUDIT` line.
+5. Call `close_ticket` again, check the box and accept. Read the ticket and its resource again. Both should show `closed`. The application audit entry includes the ticket ID and status. The resolution stays out of that entry.
 
 Then reproduce the bug from the video. In `ts/server.ts`, comment out the three lines that check `view.kind === 'elicit' && view.action !== 'accept'`, run `npm test` from `ts/` and check that the test fails on the repeated prompt. The test now stops at a second request, before the SDK reaches its retry limit. Restore those lines and confirm the test passes. In Python the SDK resolver handles decline and cancel for you: `case _:` in `close_ticket` is the equivalent, and removing it would make every non-accept answer fall through to nothing, so keep it.
 
-Question: why does the CLI mode refuse `close_ticket`? Because the CLI does not declare the elicitation capability, so the server cannot ask a person, and the SDK refuses the call rather than guessing. That is the right default for anything unattended.
+**What if the client cannot display a form?** Try the Client without forms option in the [browser exercise](https://kinvecta.github.io/ai-training/sessions/a/playground/#ticket-form). Inspector 2.19.0 in CLI mode also lacks form support. Expect `-32021` and zero prompts. A decline takes one prompt.
 
 ## 4. Add a tool-list snapshot gate
 
 A changed tool description should fail the build until someone reviews it, like a firewall rule change. Build that gate twice: as a shell diff you could run in CI, and as a test.
 
-Shell version
+**Record a baseline.** Use the exact server files and SDK version you intend to test. After exercise 1 you should see three tools. The unmodified lab has two. Check the list before accepting either baseline.
 
 ```bash
-npx @modelcontextprotocol/inspector@2.19.0 --cli python server.py --method tools/list --format json | python -m json.tool > tools.snapshot.json
-git add tools.snapshot.json
-# later, in CI:
-npx @modelcontextprotocol/inspector@2.19.0 --cli python server.py --method tools/list --format json | python -m json.tool | diff -u tools.snapshot.json - && echo "tool list unchanged"
+npx @modelcontextprotocol/inspector@2.19.0 --cli --protocol-era modern python server.py --method tools/list --format json > tools.candidate.json &&
+  python -m json.tool tools.candidate.json
 ```
 
-Test version: write a test that lists the tools through the in-memory client, keeps only what matters (name, description, input schema, annotations), sorts by name, and compares it with a committed JSON file (use a different file name from the shell version, since the two formats differ). Create the baseline locally with `UPDATE_SNAPSHOT=1 python -m pytest -q -k tool_list_matches_snapshot`, review it and commit it with the test. A missing baseline must fail in CI.
+Review each tool and its schemas. If the candidate is correct, save and commit the reviewed baseline. Keep an existing baseline until you have reviewed the changes.
+
+```bash
+python -m json.tool tools.candidate.json > tools.snapshot.json &&
+  git add tools.snapshot.json
+```
+
+**Compare the next run.** This is the same check used in the example release workflow. A difference produces a diff and a nonzero exit status.
+
+```bash
+npx @modelcontextprotocol/inspector@2.19.0 --cli --protocol-era modern python server.py --method tools/list --format json |
+  python -m json.tool | diff -u tools.snapshot.json - && echo "tool list unchanged"
+```
+
+**Test version.** Save the solution below as `test_snapshot.py` beside `test_server.py`. This version compares selected fields, so it uses a separate baseline. Generate it with `UPDATE_SNAPSHOT=1 python -m pytest -q -k tool_list_matches_snapshot`, review it and commit it with the test. Run `python -m pytest -q -k tool_list_matches_snapshot` without the variable to check it. A missing baseline must fail in CI.
 
 Append `Training revision 2.` to the `get_ticket` docstring. Confirm that the comparison fails and identifies the changed description. Restore the original text and run the comparison again. A snapshot detects changes, even harmless ones. It takes a reviewer to decide whether they are appropriate.
 
@@ -138,7 +150,9 @@ def _tool_list_as_dict(tools):
             {
                 "name": t.name,
                 "description": t.description,
+                "title": t.title,
                 "inputSchema": t.input_schema,
+                "outputSchema": t.output_schema,
                 "annotations": t.annotations.model_dump(exclude_none=True) if t.annotations else None,
             }
             for t in tools
@@ -159,7 +173,7 @@ async def test_tool_list_matches_snapshot():
     )
 ```
 
-Note what the snapshot includes: the description and the input schema, because those are what the model reads and the SDK enforces. Changing either is a change-control event. The output schema and titles are worth including too once the list is stable.
+The snapshot covers the names, titles, descriptions, input and output schemas and annotations. It can catch a renamed field. A behavioral test still needs to check whether a lookup returns the right ticket.
 </details>
 
 ## 5. Review a tool definition like a reviewer
@@ -167,32 +181,37 @@ Note what the snapshot includes: the description and the input schema, because t
 No code for this one. Read `close_ticket` in both languages and answer:
 
 1. Why does `confirm` not appear in the model's input schema, and what would go wrong if it did?
-2. `destructive_hint` is `False` for `close_ticket`. Is that honest? What would a host be allowed to do with it either way?
-3. The resolution note is limited to 500 characters. Name one attack that limit makes harder, and one it does not stop.
-4. The audit line logs the resolution text verbatim. What would you change before shipping to a real ticket system?
+2. A reviewer proposes setting `destructiveHint` to false because staff can reopen a ticket. Does that argument fit the annotation?
+3. Why can a 500-character limit help a reviewer without establishing that the note is trustworthy?
+4. What does the audit entry prove? What evidence would you add for a real ticket service?
 
 <details>
 <summary>Suggested answers</summary>
 
 1. The SDK receives the response from the client (Python `Resolve`, TypeScript `inputResponses`). Exposing it as a tool argument would let the caller supply it directly. A client response alone cannot establish that a human approved the request.
-2. Closing a ticket is reversible in most systems, so `False` is defensible, but the host may do nothing with it either way: annotations are hints. Enforcement is the confirmation, the token audience check and the backend's own permissions.
-3. It caps how much injected text can be written into the ticket system (and shown to the next model that reads the ticket). It does not stop a short injected instruction, which is why results are treated as data and writes always need a person.
-4. Redact or length-limit secrets-looking strings before logging, include the verified caller identity from the token rather than anything model-supplied, and send audit lines to a log the server cannot alter.
+2. The [MCP schema](https://modelcontextprotocol.io/specification/2026-07-28/schema#toolannotations) reserves false for additive changes. Closing replaces a status, so both servers set the hint to true. A host still needs permission checks.
+3. The limit bounds the amount of text on screen. A short note can still contain misleading instructions. Check the facts against the record.
+4. The application records the ticket ID and new status without copying the resolution into the audit line. A real service should also record the verified actor, time, operation, prior version and outcome in a protected log. This example cannot establish who approved the change.
 </details>
 
 ## 6. Stretch: run it over HTTP and prove the Host check
 
-1. Start `uvicorn app:app --host 127.0.0.1 --port 8000`.
-2. Connect the Inspector CLI: `npx @modelcontextprotocol/inspector@2.19.0 --cli http://127.0.0.1:8000/mcp --transport http --method tools/list`.
-3. Send a forged Host header with curl and read the status code:
+Open two terminals in the Python lab folder with its virtual environment active. In the first, run the service with its default access settings.
 
 ```bash
-curl -s -o /dev/null -w "%{http_code}\n" -X POST http://127.0.0.1:8000/mcp \
-  -H "Host: evil.example" -H "Content-Type: application/json" \
-  -H "Accept: application/json, text/event-stream" \
-  -d '{"jsonrpc":"2.0","id":1,"method":"server/discover","params":{}}'
+uvicorn app:app --host 127.0.0.1 --port 8000
 ```
 
-Expect HTTP `421` and a successful tool list from the Inspector on the allowed loopback address. Keep the default allow-list. A successful Host check only validates the host header. This sample does not authenticate the caller.
+In the second, predict what happens if the same client sends a different Origin or Host. Run the [three checks](check_http.py) that also run inside the container in CI.
 
-When you are done, continue with [Deep Dive B](../../Deep%20Dive%20B%20-%20DevSecOps%20Containers%2C%20Scanning%20and%20CI-CD/), which puts this server in a hardened container and ships it through a pipeline with a tool-list gate like the one you just built.
+```bash
+python check_http.py
+```
+
+| Request | Expected result | What it establishes |
+|---|---|---|
+| Local `tools/list` | 200 and both ticket tools | The service can answer an MCP request. |
+| Change only Origin | 403 | The server rejects an unapproved web origin under the [HTTP transport rules](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http). |
+| Change only Host | 421 | The Python implementation rejects the unapproved host. |
+
+These checks establish how the local service handles HTTP. They cannot identify the user or authorize a ticket change. Stop the server with Ctrl+C before using port 8000 for [Deep Dive B](../../Deep%20Dive%20B%20-%20DevSecOps%20Containers%2C%20Scanning%20and%20CI-CD/).

@@ -223,6 +223,12 @@
   margin: 10px 0;
   background: #142f4d;
 }
+.mca .mca-proposal {
+  margin: .4rem 0;
+  color: #cee1fa;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 .mca .mca-form label {
   margin: 8px 0 12px;
 }
