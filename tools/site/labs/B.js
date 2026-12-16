@@ -81,8 +81,8 @@
       el("[role=status]").textContent =
         (sign.checked
           ? t(
-              "The signature verifies this build’s origin. ",
-              "La firma verifica el origen de esta compilación. ",
+              "The expected signer signed this digest. ",
+              "La firma de este digest corresponde al firmante esperado. ",
             )
           : "") +
         (mode === "copy"

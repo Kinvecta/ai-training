@@ -1,0 +1,66 @@
+{% set lab = 'A' if path == 'labs/a/' else 'B' %}
+{% set lesson_url = base ~ 'sessions/' ~ lab|lower ~ '/' %}
+<nav class="guide-jumps" aria-label="Lab {{ lab }} shortcuts">
+  <dl>
+    {% if lab == 'A' %}
+    <div>
+      <dt>Run one version</dt>
+      <dd>
+        <a href="{{ base }}labs/#setup">Get the code</a>
+        <a href="#python">Python</a>
+        <a href="#typescript">TypeScript</a>
+        <a href="#check-the-result">Check the result</a>
+      </dd>
+    </div>
+    <div>
+      <dt>Inspect the server</dt>
+      <dd>
+        <a href="#inspect-it-without-an-ai-app">Use the Inspector</a>
+        <a href="#connect-it-to-an-ai-app">Connect an AI app</a>
+        <a href="#troubleshooting">Troubleshooting</a>
+        <a href="#safety-notes">Safety notes</a>
+      </dd>
+    </div>
+    {% else %}
+    <div>
+      <dt>No Docker · 20 min</dt>
+      <dd>
+        <a href="#part-3-find-the-problems-12-min">Review the Dockerfile</a>
+        <a href="#part-4-triage-by-real-risk-8-min">Triage six findings</a>
+      </dd>
+    </div>
+    <div>
+      <dt>Full lab · 60–90 min</dt>
+      <dd>
+        <a href="{{ base }}labs/#setup">Get the code</a>
+        <a href="#what-you-need">Requirements</a>
+        <a href="#part-1-build-the-hardened-image-15-min">Build</a>
+        <a href="#part-2-scan-it-three-ways-15-min">Scan</a>
+        <a href="#part-5-sign-the-digest-and-read-the-pipeline-15-min">Review the pipeline</a>
+      </dd>
+    </div>
+    {% endif %}
+    <div>
+      <dt>Diagrams</dt>
+      <dd>
+        {% if lab == 'A' %}
+        <a href="#ticket-state">Ticket history</a>
+        <a href="#lookup-errors">Missing ticket</a>
+        {% else %}
+        <a href="#build-boundary">Build stages</a>
+        <a href="#release-evidence">Release evidence</a>
+        {% endif %}
+      </dd>
+    </div>
+    <div>
+      <dt>Resources</dt>
+      <dd>
+        <a href="{{ lesson_url }}playground/#{{ 'ticket-form' if lab == 'A' else 'lab-start' }}">Browser exercise</a>
+        <a href="{{ lesson_url }}">Deep Dive {{ lab }}</a>
+        <a href="{{ base }}labs/#{{ lab }}">All labs</a>
+        <a href="{{ source }}">Open on GitHub</a>
+      </dd>
+    </div>
+  </dl>
+</nav>
+<blockquote class="alert alert-warning">{{ warning|safe }}</blockquote>

@@ -1,0 +1,88 @@
+.page-labs .main { max-width: 940px; }
+.page-labs .content > h1 + p { max-width: 78ch; }
+.lab-brief {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
+  gap: 1.1rem 1.6rem;
+  align-items: center;
+  background: var(--panel);
+  border-radius: var(--r);
+  border: 1px solid #2b4059;
+  padding: clamp(16px, 2.5vw, 26px) clamp(16px, 2.5vw, 26px) .95rem;
+  margin: 0 0 1.35rem;
+}
+.lab-brief:target { border-color: var(--steel); }
+.lab-index { color: var(--gold); font: 700 .8rem/1.4 var(--mono); letter-spacing: .07em; text-transform: uppercase; }
+.lab-index span { white-space: nowrap; }
+.lab-intro h2 { margin: .65rem 0 .85rem; font-size: clamp(1.35rem, 2.3vw, 1.65rem); line-height: 1.18; letter-spacing: -.02em; }
+.lab-intro p { font-size: 1rem; line-height: 1.55; }
+.lab-intro .linkrow a { min-height: 40px; }
+.lab-links, .lab-routes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1.2rem;
+  align-items: baseline;
+  font-size: .89rem;
+}
+.lab-links a, .lab-routes a { text-underline-offset: .2em; text-decoration-color: #5f87be; padding-block: .2rem; }
+.lab-routes { grid-column: 1/-1; padding-top: .9rem; border-top: 1px solid var(--line); }
+.lab-routes a:last-child { margin-left: auto; }
+.lab-setup pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+.lab-sample {
+  padding: .95rem;
+  background: linear-gradient(145deg, #102846 0, #061327 75%);
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.lab-sample > figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem; margin-bottom: .75rem; }
+.lab-sample > figcaption span { font: 500 .8rem/1.3 var(--mono); color: var(--mint); }
+.lab-sample .lab-findings { font-size: .91rem; line-height: 1.42; min-height: 4.26em; }
+.lab-sample .lab-options button { font-size: .82rem; padding-inline: .32rem; }
+.wire-chart { display: block; width: 100%; max-width: 385px; margin: 1rem auto; overflow: visible; }
+.wire-chart text { text-anchor: middle; font: 600 13px var(--sans); fill: #e9f1ff; }
+.wire-head { fill: #1c3756; stroke: #43668e; }
+.wire-axis { stroke: #52739a; stroke-dasharray: 3 3; }
+.wire-steps path { fill: none; stroke: var(--steel); stroke-width: 1.6; marker-end: url(#tip-out); }
+.wire-steps .wire-reply { stroke: var(--gold); marker-end: url(#tip-in); }
+.wire-label text { font: 500 13px var(--mono); }
+.wire-label .wire-focus { fill: var(--gold); }
+.lab-sr { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .lab-exchange[data-lab-view="2"] .wire-reply,
+  .lab-exchange[data-lab-view="0"] .wire-reply { animation: draw-message .36s ease-out both; }
+  .lab-exchange[data-lab-view="1"] .wire-reply { animation: draw-answer .36s ease-out both; }
+  .lab-exchange .wire-steps .wire-reply:last-child { animation-delay: .24s; }
+  @keyframes draw-message { from { stroke-dasharray: 150; stroke-dashoffset: 150; } to { stroke-dasharray: 150; stroke-dashoffset: 0; } }
+  @keyframes draw-answer { from { stroke-dasharray: 150; stroke-dashoffset: 150; } to { stroke-dasharray: 150; stroke-dashoffset: 0; } }
+}
+@media (max-width: 800px) {
+  .lab-brief { grid-template-columns: minmax(0, 1fr); }
+  .lab-routes a:last-child { margin: 0; }
+}
+@media (max-width: 480px) {
+  .lab-brief { padding: .9rem; gap: .9rem; }
+  .lab-sample { padding: .75rem; }
+  .lab-routes strong { width: 100%; }
+  .lab-links, .lab-routes { gap: .15rem 1rem; }
+  .lab-sample { margin-inline: -.9rem; border-inline: 0; border-radius: 0; padding-inline: .65rem; }
+  .lab-sample .lab-options:not([hidden]) { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .lab-sample .lab-options button { padding-inline: .1rem; font-size: .8rem; }
+  .wire-chart text { font-size: 15px; }
+  .wire-label text { font-family: var(--mono); }
+  .lab-registry .wire-chart text { font-size: 16px; }
+  .lab-registry .package-id { font-size: 15px; }
+  .lab-index { font-size: .75rem; letter-spacing: .04em; }
+}
+.lab-registry .package-R, .lab-registry .package-S { color: #7993b1; }
+.lab-registry .pull-path { stroke: currentColor; fill: none; stroke-width: 2; stroke-dasharray: 4 5; }
+.lab-registry .wire-chart g > rect:not(.wire-head) { stroke: currentColor; fill: #112642; }
+.lab-registry .wire-chart .package-id { font-family: var(--mono); fill: #b7cae0; }
+.lab-registry[data-lab-view="0"] .package-R, .lab-registry[data-lab-view="2"] .package-R { color: var(--mint); }
+.lab-registry[data-lab-view="1"] .package-S { color: var(--gold); }
+.lab-registry:not([data-lab-view="1"]) .package-R .pull-path, .lab-registry[data-lab-view="1"] .package-S .pull-path { stroke-width: 3; stroke-dasharray: none; }
+.lab-registry:not([data-lab-view="1"]) .package-R rect, .lab-registry[data-lab-view="1"] .package-S rect { stroke-width: 2; }
+@media (prefers-reduced-motion: no-preference) {
+  .lab-registry:not([data-lab-view="1"]) .package-R .pull-path, .lab-registry[data-lab-view="1"] .package-S .pull-path { animation: draw-message .42s ease-out; }
+}

@@ -119,6 +119,10 @@ def get_ticket(ticket_id: TicketId) -> Ticket:
 
 Compara tres entradas. **`TCK-102`** incumple el patrón antes de que se ejecute la función. **`TCK-9999`** pasa la validación de formato, pero la herramienta informa que el registro no existe. **`TCK-1002`** devuelve los datos estructurados del ticket de la impresora. La herramienta puede informar un error sin detener el servidor.
 
+<!-- figure errors -->
+
+[Compara los errores de la herramienta y del recurso cuando falta el ticket](https://kinvecta.github.io/ai-training/es/sessions/a/#lookup-errors)
+
 ### Pregunta antes de cambiar un ticket
 
 <!-- chapter 11 confirm -->
@@ -203,6 +207,10 @@ El protocolo permite procesar solicitudes independientes. Los registros en memor
 Sigue los [pasos del Inspector](../../Deep%20Dive%20A%20-%20Build%20an%20MCP%20Server%20from%20Scratch/lab/) para listar las dos herramientas, leer un ticket conocido y probar uno inexistente. Para la confirmación usa la interfaz web o las pruebas. La línea de comandos del ejemplo no puede responder al formulario. Evita usar credenciales reales en equipos de práctica compartidos.
 
 Las pruebas de Python verifican el cierre en modo automático y en modo de compatibilidad. Para cada decisión, [test_server.py](../../Deep%20Dive%20A%20-%20Build%20an%20MCP%20Server%20from%20Scratch/lab/test_server.py) revisa cuántas veces aparece la pregunta, el mensaje, la consulta y el recurso JSON. Las dos lecturas usan interfaces distintas sobre los mismos datos. Una [comparación de la lista de herramientas](../../Deep%20Dive%20A%20-%20Build%20an%20MCP%20Server%20from%20Scratch/lab/exercises.md) detecta cambios de descripción que una consulta exitosa podría pasar por alto.
+
+<!-- figure state -->
+
+[Compara dos lecturas después de rechazar el cierre y reiniciar el servidor](https://kinvecta.github.io/ai-training/es/sessions/a/#ticket-state)
 
 ### Conecta una aplicación anfitriona
 

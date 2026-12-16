@@ -61,6 +61,9 @@ def reading_data(lesson, theme, es):
     return dict(jumps=jumps, activity=activity, worked=data.get("worked"))
 
 
+LAB_FIGURES = {"A": ("state", "errors"), "B": ("layers", "evidence")}
+
+
 def illustrate(html, lesson, env, t, es):
     # Replace GitHub links with live figures last so HTML parsing won't change SVG case.
     doc = BeautifulSoup(html, "html.parser")
@@ -73,6 +76,7 @@ def illustrate(html, lesson, env, t, es):
         if first
         else {"trace", "diagram", "tasks"}
     )
+    figures.update(LAB_FIGURES.get(key, ()))
     for marker in doc.find_all(string=lambda n: isinstance(n, Comment)):
         words = marker.strip().split()
         if not words:
@@ -107,7 +111,9 @@ def illustrate(html, lesson, env, t, es):
             if not fallback or not fallback.select_one(f'a[href*="{target}"]'):
                 raise ValueError(f"Missing GitHub link for {name} in {key}")
             fallback.decompose()
-            if name in ("diagram", "decisions"):
+            if name in LAB_FIGURES.get(key, ()):
+                template = f"technical/{name}.html"
+            elif name in ("diagram", "decisions"):
                 template = f"films/{key}.html"
             else:
                 template = ("lesson1/" if first else "reading/") + name + ".html"

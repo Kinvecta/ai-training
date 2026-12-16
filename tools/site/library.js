@@ -452,11 +452,12 @@
     const target = document.getElementById(hash.slice(1));
     const shared = /^#(clip-\d+|route-[1-5]|stages|finders|project|missions|task-[1-4]|worked|apply|compare|predict|browse|run-[0-3]|desk)$/.test(hash);
     let destination = target && (shared ||
-      target.matches(".reading-heading, #trace, #tasks, .film, .course-lab")) ? hash : "";
+      target.matches(".reading-heading, #trace, #tasks, .film, .course-lab, .lab-brief, .lab-guide, .lab-setup")) ? hash : "";
     if (document.querySelector(".reading") && hash === t("#chapters", "#cap%C3%ADtulos"))
       destination = t("#capítulos", "#chapters");
     for (const link of document.querySelectorAll(".topbar a[hreflang]"))
-      link.hash = currentActivity || activeLab || destination;
+      if (!document.body.classList.contains("page-lab"))
+        link.hash = currentActivity || activeLab || destination;
   }
   languageLinks();
   window.addEventListener("hashchange", languageLinks);

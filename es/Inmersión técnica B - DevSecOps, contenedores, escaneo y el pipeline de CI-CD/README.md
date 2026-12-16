@@ -99,6 +99,10 @@ El [Dockerfile del laboratorio](../../Deep%20Dive%20B%20-%20DevSecOps%20Containe
 | `USER 65532:65532` | El proceso inicia con un usuario y un grupo sin privilegios de administrador. Confirma que el despliegue conserve esa decisión. |
 | `HEALTHCHECK` | La comprobación TCP confirma que un proceso escucha en el puerto 8000. Para probar la aplicación, usa un cliente MCP que enumere las herramientas y consulte un ticket ficticio. |
 
+<!-- figure layers -->
+
+[Sigue los archivos desde la compilación hasta la ejecución](https://kinvecta.github.io/ai-training/es/sessions/b/#build-boundary)
+
 ### Cómo sustituir una llave sin reconstruir la imagen
 
 <!-- chapter 9 secrets -->
@@ -174,6 +178,10 @@ El [flujo comentado](../../Deep%20Dive%20B%20-%20DevSecOps%20Containers%2C%20Sca
 3. **Construcción, escaneo y firma.** Esta tarea solo puede ejecutarse tras enviar cambios a la rama principal y superar las dos revisiones anteriores. Escanea la imagen local antes de publicarla. Luego la publica, la descarga por el digest del registro y compara los identificadores locales para `linux/amd64`. Firma el digest, adjunta la SBOM y registra la procedencia.
 
 **¿Qué política se aplicó?** La diapositiva y el primer escaneo local de la parte 2 del laboratorio filtran las vulnerabilidades de gravedad alta o crítica que tienen solución. El flujo de GitHub Actions usa `ignore-unfixed: false`, así que incluye también las que carecen de solución. Ninguna de estas dos configuraciones aplica la política manual de EPSS y KEV de los seis hallazgos. El archivo termina con una verificación. Aún hacen falta los controles de admisión y las pruebas en preproducción.
+
+<!-- figure evidence -->
+
+[Compara las pruebas de dos digests antes de publicar](https://kinvecta.github.io/ai-training/es/sessions/b/#release-evidence)
 
 ### El escáner también es una dependencia
 

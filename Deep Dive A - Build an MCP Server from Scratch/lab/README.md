@@ -83,7 +83,7 @@ npm run typecheck
 | 4. Check the box and submit | `closed.` | `closed` |
 | 5. Decline a new request | `NOT closed` | `closed` |
 
-The reply describes one attempt. A refusal skips the write, so the ticket keeps its previous status. The checked approval in step 4 is the only change. It also shows that the test can detect a successful write.
+The reply describes one attempt. A refusal skips the write, so the ticket keeps its previous status. Checking the box and submitting is the only action that changes the ticket in this sequence. It also shows that the test can detect a successful write.
 
 <!-- lab-figure state -->
 
@@ -115,6 +115,12 @@ npx @modelcontextprotocol/inspector@2.19.0 --cli python server.py --method tools
 ```
 
 `TCK-9999` has the right format but no matching record. The lookup prints a readable `isError` result and exits with code 5. For the TypeScript server, run the same commands from `ts/` (after `npm ci`) with `npx tsx stdio.ts` in place of `python server.py`, or start `npm run http` and pass `http://127.0.0.1:3000/mcp --transport http` as the target. Add `--format json` when you want to pipe the result into `jq`.
+
+**Inspect the same ID two ways.** In the web Inspector, run `get_ticket` and read the `tickets://{ticket_id}` resource template for `TCK-1002`. Repeat with `TCK-9999`. Record which field tells you the request failed in each case.
+
+<!-- lab-figure errors -->
+
+Under the [July 2026 resource rules](https://modelcontextprotocol.io/specification/2026-07-28/server/resources), the missing resource produces JSON-RPC error `-32602`. Earlier versions of this exercise returned an empty object. A client could mistake that for a valid ticket with no priority. Check the error before reading any fields.
 
 `close_ticket` asks the person a question (elicitation). The CLI mode cannot answer questions, so it refuses that call; use the web UI, where a form appears, or the tests.
 

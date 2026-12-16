@@ -1,0 +1,40 @@
+{% from 'technical/controls.html' import controls, findings %}
+{% set cases = [
+  (t('Workflow alone','Solo el flujo'),t('Hold R. The example checks the signature and the signed software inventory (SBOM). It leaves the builder, source revision and scan report for a reviewer.', 'Detén R. El ejemplo comprueba la firma y el inventario de software firmado (SBOM). Falta revisar qué sistema generó la imagen, el commit de origen y el informe del escaneo.')),
+  (t('Report for S','Informe de S'),t('Hold R. A clean report for S cannot clear R. Request the report for the scanned image and confirm its link to R on this platform.', 'Detén R. Un informe sin hallazgos para S no sirve para aprobar R. Pide el informe de la imagen escaneada y confirma su relación con R en esta plataforma.')),
+  (t('Review complete','Revisión completa'),t('Ready for staging review under this example policy. Keep R pinned and run the service checks in staging. The sample workflow ends before deployment.', 'R puede pasar a la revisión en preproducción según esta política de ejemplo. Mantén fijo el digest R y prueba el servicio en ese entorno. El flujo de ejemplo termina antes del despliegue.'))
+] %}
+<figure id="release-evidence" class="lab-guide release-evidence" data-lab-view="0">
+  <figcaption>{{ t('Do all four records describe the same build?', '¿Los cuatro registros corresponden a la misma compilación?') }}</figcaption>
+  <p>{{ t('R and S stand for different digests. Start with the sample workflow, then inspect two possible handoffs to the release team.', 'R y S representan digests distintos. Revisa primero el flujo de ejemplo y luego dos posibles entregas al equipo de publicación.') }}</p>
+  {{ controls(t('Evidence supplied for R','Pruebas disponibles para R'), cases) }}
+  <div class="review-map">
+    <div class="review-image">
+      <svg width="46" height="44" viewBox="0 0 46 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+        <path d="M2 12L23 2 44 12 23 22Z M2 21L23 31 44 21M2 30L23 40 44 30"/>
+      </svg>
+      <b>ticket-desk@R</b>
+      <span>linux/amd64</span>
+    </div>
+    <div class="review-tree">
+      {% for label, check, results in [
+        (t('Signature','Firma'),t('Identity and issuer','Identidad y emisor'), [t('R · Verified','R · Verificada')]*3),
+        ('SBOM', t('Signed inventory','Inventario firmado'), [t('R · Verified','R · Verificado')]*3),
+        (t('Provenance','Procedencia'), t('Builder and commit','Sistema de compilación y commit'), [t('R · Unchecked','R · Sin revisar'),t('R · Reviewed','R · Revisada'),t('R · Reviewed','R · Revisada')]),
+        (t('Scan','Escaneo'), t('Report and platform','Informe y plataforma'), [t('Local only','Solo local'),t('S · Mismatch','S · No coincide'),t('R · Reviewed','R · Revisado')])
+      ] %}
+      <div class="review-row">
+        <b>{{ label }}</b><span>{{ check }}</span><strong data-values="{{ results|join('|') }}">{{ results[0] }}</strong>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {{ findings(cases) }}
+  <div class="lab-source">
+    {{ t('Compare the signature checks in', 'Compara la verificación de la firma en') }}
+    <a href="https://docs.sigstore.dev/cosign/verifying/verify/">Cosign</a>
+    {{ t('with the', 'con la') }}
+    <a href="https://slsa.dev/spec/v1.2/verifying-artifacts">{{ t('SLSA provenance checks', 'guía de procedencia de SLSA') }}</a>.
+    {{ t('A valid signature alone says nothing about the scan findings.', 'La firma por sí sola no revela qué encontró el escaneo.') }}
+  </div>
+</figure>

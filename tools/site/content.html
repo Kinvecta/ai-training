@@ -149,23 +149,7 @@
 <a href="{{ lesson.url }}playground/#predict">{{ t('Test the settings','Prueba las opciones') }}</a></section>
 {{ body|safe }}
 {% elif page == 'labs' %}
-<h1>{{ title }}</h1><p>{{ description }}</p>
-<h2>{{ t('Try it in your browser','Prueba desde el navegador') }}</h2>
-<p>{{ t('See what a declined ticket closure looks like or check which image a tag selects. You can do both before installing any tools.', 'Observa qué pasa al rechazar el cierre de un ticket o revisa qué imagen selecciona una etiqueta. Puedes probar ambos casos sin instalar herramientas.') }}</p>
-<p class="linkrow"><a href="{{ lessons[8].url }}playground/#ticket-form">{{ t('Review a ticket closure','Revisa el cierre de un ticket') }}</a>
-<a href="{{ lessons[9].url }}playground/#lab-start">{{ t('Follow an image tag','Sigue una etiqueta de imagen') }}</a></p>
-<h2>{{ t('Run the code','Ejecuta el código') }}</h2>
-<p>{{ t('Start in the root of a Git checkout so the build can identify its commit. If you need a copy, run these commands once, then follow the instructions for your lab.', 'Empieza en la raíz del repositorio de Git para que la compilación pueda identificar el commit. Si necesitas una copia, ejecuta estos comandos una vez y sigue las instrucciones del laboratorio que elijas.') }}</p>
-<pre><code class="language-bash">git clone https://github.com/Kinvecta/ai-training.git
-cd ai-training</code></pre>
-<blockquote class="alert alert-warning">{{ warning|safe }}</blockquote>
-{% for item in lessons[8:] %}
-<section class="sec" id="{{ item.key }}"><h2>{{ item.short }}</h2>
-<p>{{ item.intro }}</p>
-<p class="linkrow"><a href="{{ item.url }}">{{ item.label }}</a><a class="primary" href="{{ base }}labs/{{ item.key|lower }}/">{{ t('Lab','Laboratorio en inglés') }}</a>
-{% if item.key == 'A' %}<a href="{{ base }}labs/exercises/">{{ t('Exercises','Ejercicios en inglés') }}</a>
-{% else %}<a href="{{ base }}labs/research/">{{ t('Research brief','Investigación en inglés') }}</a>{% endif %}</p></section>
-{% endfor %}
+{% include 'technical/index.html' %}
 {% elif page == 'start' %}
 <h1>{{ title }}</h1><p>{{ description }}</p>
 {% include 'paths.html' %}
@@ -184,7 +168,9 @@ cd ai-training</code></pre>
 <button type="button">{{ t('Go','Ir') }} ↓</button>
 </div>
 {{ finder(t('Find a moment in the video','Busca un momento del video')) }}<p>{{ t('This transcript follows the 2026 recording. For corrections and updated exercises, see the','Esta transcripción corresponde a la grabación de 2026. Consulta las correcciones y los ejercicios actualizados en la') }} <a href="{{ lesson.url }}">{{ t('lesson notes','lección') }}</a>.</p>{% endif %}
-{% if page == 'lab' %}<p class="linkrow"><a href="{{ source }}">{{ t('Open on GitHub','Ver en GitHub') }}</a><a href="{{ home }}labs/">All labs</a></p><blockquote class="alert alert-warning">{{ warning|safe }}</blockquote>{% endif %}
+{% if path in ('labs/a/', 'labs/b/') %}
+{% include 'technical/nav.html' %}
+{% elif page == 'lab' %}<p class="linkrow"><a href="{{ source }}">{{ t('Open on GitHub','Ver en GitHub') }}</a><a href="{{ home }}labs/">All labs</a></p><blockquote class="alert alert-warning">{{ warning|safe }}</blockquote>{% endif %}
 {{ body|safe }}
 {% endif %}
 {% endblock %}

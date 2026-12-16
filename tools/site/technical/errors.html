@@ -1,0 +1,31 @@
+{% from 'technical/controls.html' import controls, findings %}
+{% set cases = [
+  ('TCK-1002', t('Both calls return a record. Compare the IDs before using the priority. A successful call for a different ticket would still be the wrong evidence.', 'Ambas llamadas devuelven un registro. Compara los ID antes de usar la prioridad. Una consulta exitosa de otro ticket tampoco serviría como prueba.')),
+  ('TCK-9999', t('The tool returns a result marked isError. The resource request fails at the JSON-RPC level. Neither response supplies a priority. Ask for the correct ticket ID.', 'La herramienta devuelve un resultado con isError. La solicitud del recurso falla en JSON-RPC. Ninguna respuesta indica la prioridad. Pide el ID correcto.'))
+] %}
+<figure class="lab-guide lookup-errors" id="lookup-errors" data-lab-view="1">
+  <figcaption>{{ t('One missing ticket, two kinds of error', 'Un ticket inexistente, dos tipos de error') }}</figcaption>
+  <p>{{ t('Both IDs have four digits. Compare the reply fields a client must inspect before reporting the priority.', 'Ambos ID tienen cuatro dígitos. Compara los campos que el cliente debe revisar antes de informar la prioridad.') }}</p>
+  {{ controls(t('ID to look up','ID que se va a consultar'), cases, 1) }}
+  <div class="lookup-pair">
+    {% for method, call, found, missing in [
+      ('tools/call', 'get_ticket', 'result.structuredContent', 'result.isError'),
+      ('resources/read', 'tickets://', 'result.contents', 'error.code')
+    ] %}
+    <div>
+      <span>{{ method }}</span>
+      <b>{{ call }}{{ ' · ' if loop.first else '' }}<span data-values="TCK-1002|TCK-9999">TCK-9999</span></b>
+      <div class="lookup-arrow" aria-hidden="true">↓</div>
+      <b data-values="{{ found }}|{{ missing }}">{{ missing }}</b>
+      <strong data-values="priority = low|{{ 'true' if loop.first else '-32602' }}">{{ 'true' if loop.first else '-32602' }}</strong>
+    </div>
+    {% endfor %}
+  </div>
+  {{ findings(cases, 1) }}
+  <div class="lab-source">
+    {{ t('The diagram shows selected fields. In this lab, parse the JSON text in the resource before reading priority. Compare the MCP rules for','El diagrama muestra campos seleccionados. En este laboratorio, interpreta el texto JSON del recurso antes de leer la prioridad. Compara las reglas de MCP para') }}
+    <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools">{{ t('tool results','resultados de herramientas') }}</a>
+    {{ t('and','y') }}
+    <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/resources#error-handling">{{ t('missing resources','recursos inexistentes') }}</a>.
+  </div>
+</figure>

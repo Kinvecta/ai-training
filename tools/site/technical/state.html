@@ -1,0 +1,41 @@
+{% from 'technical/controls.html' import controls, findings %}
+{% set cases = [
+  (t('1 · Decline','1 · Rechazar'),t('The tool returns “NOT closed”. No write occurred. Both interfaces still read open.', 'El resultado dice “NOT closed”. El servidor no modificó el ticket y ambas consultas devuelven open.')),
+  (t('2 · Confirm','2 · Confirmar'),t('Submit with confirm set to true. Both reads change to closed. You now know the test can detect a write.', 'Envía el formulario con confirm en true. Ambas lecturas cambian a closed. Ya comprobaste que la prueba detecta el cambio.')),
+  (t('3 · Decline again','3 · Volver a rechazar'),t('“NOT closed” describes the latest attempt to close the ticket. Declining leaves the previous write intact.', '“NOT closed” describe el nuevo intento de cierre. El rechazo conserva el cambio anterior y el ticket sigue cerrado.')),
+  (t('4 · Restart','4 · Reiniciar'),t('Each new server process loads the original tickets. Reading open here tells you nothing about the last refusal in the first process.', 'Cada proceso nuevo carga los tickets originales. Leer open aquí no te dice qué pasó cuando rechazaste el cierre en el proceso anterior.'))
+] %}
+<figure id="ticket-state" class="lab-guide ticket-history" data-lab-view="2">
+  <figcaption>{{ t('Can a declined request leave the ticket closed?', '¿Puede seguir cerrado el ticket si rechazas el cierre?') }}</figcaption>
+  <p>{{ t('Replay two refusals with an approval in between. Predict what both reads will show when the server restarts.', 'Compara dos rechazos con una aprobación entre ellos. Predice qué mostrarán las dos consultas al reiniciar el servidor.') }}</p>
+  {{ controls(t('Moment in the experiment', 'Momento del experimento'), cases, 2) }}
+  <div class="state-flow">
+    <div class="state-store">
+      <div class="memory-name">
+        <svg width="30" height="32" viewBox="0 0 30 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <ellipse cx="15" cy="6" rx="12" ry="4.5"/><path d="M3 6v19c0 6 24 6 24 0V6M3 15c0 6 24 6 24 0"/>
+        </svg>
+        <span data-values="{{ t('Process 1|Process 1|Process 1|Process 2', 'Proceso 1|Proceso 1|Proceso 1|Proceso 2') }}">{{ t('Process 1', 'Proceso 1') }}</span>
+      </div>
+      <div class="ticket-line"><b>TCK-1002</b><span data-values="{{ t('open|open|closed|initial data','open|open|closed|datos iniciales') }}">closed</span><span>→</span><strong data-values="open|closed|closed|open">closed</strong></div>
+      <small data-values="{{ t('No write|Saved|No write|Reloaded from source','Sin cambios|Cambio guardado|Sin cambios|Datos iniciales') }}">{{ t('No write','Sin cambios') }}</small>
+    </div>
+    <svg class="state-fork" viewBox="0 0 60 100" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 50H30 M60 23H42Q30 23 30 35V65Q30 77 42 77H60" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="30" cy="50" r="4" fill="currentColor"/>
+    </svg>
+    <div class="read-paths">
+      {% for label, method in [(t('Tool','Herramienta'), 'get_ticket'), (t('Resource','Recurso'), 'tickets://TCK-1002')] %}
+      <div>
+        <span>{{ label }}</span><b>{{ method }}</b>
+        <strong data-values="open|closed|closed|open">closed</strong>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {{ findings(cases, 2) }}
+  <div class="lab-source">{{ t('Both reads query the same in-memory record. The', 'Las dos consultas leen el mismo registro en memoria. El') }}
+    <a href="https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation">{{ t('MCP form response', 'resultado del formulario MCP') }}</a>
+    {{ t('reports a decision. The server code determines what persists.', 'indica la decisión. El código del servidor determina qué se conserva.') }}
+  </div>
+</figure>

@@ -119,6 +119,10 @@ def get_ticket(ticket_id: TicketId) -> Ticket:
 
 Compare three inputs. **`TCK-102`** fails the pattern before the function runs. **`TCK-9999`** passes the pattern but raises the tool error because the record is absent. **`TCK-1002`** returns a structured record for the printer ticket. The tool can report an error without ending the server process.
 
+<!-- figure errors -->
+
+[Compare tool and resource errors for a missing ticket](https://kinvecta.github.io/ai-training/sessions/a/#lookup-errors)
+
 ### Ask before changing a ticket
 
 <!-- chapter 11 confirm -->
@@ -203,6 +207,10 @@ The protocol can handle independent requests. The lab’s in-memory records stil
 Use the [Inspector steps](lab/) to list the two tools, read a known ticket and try a missing ID. For confirmation use the web interface or tests. The lab’s command-line walkthrough cannot answer the form. Keep real credentials out of a shared lab machine.
 
 The Python suite tests the close path in both automatic and legacy modes. For each decision, [test_server.py](lab/test_server.py) checks the prompt count, message, lookup and JSON resource. The two reads exercise different interfaces to the same data. A separate [tool-list comparison](lab/exercises.md) detects a changed description that a successful lookup might miss.
+
+<!-- figure state -->
+
+[Compare two reads after a decline and a restart](https://kinvecta.github.io/ai-training/sessions/a/#ticket-state)
 
 ### Connect a host
 

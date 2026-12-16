@@ -1,0 +1,34 @@
+{% from 'technical/controls.html' import controls, findings %}
+{% set cases = [
+  (t('Decline','Rechazar'), t('The client sends a refusal. The server stops after one prompt. TCK-1002 stays open.', 'El cliente envía el rechazo. El servidor deja de preguntar. TCK-1002 sigue abierto.')),
+  (t('Unchecked','Sin marcar'), t('The form was accepted with the box unchecked (confirm = false). The server skips the write. TCK-1002 stays open.', 'Se aceptó el formulario sin marcar la casilla (confirm = false). El servidor conserva el estado abierto de TCK-1002.')),
+  (t('Checked','Con marca'), t('The client submits the checked box, confirm = true. The server writes closed. Read TCK-1002 again to verify the change.', 'Se envió el formulario con la casilla marcada (confirm = true). El servidor guarda closed. Vuelve a consultar TCK-1002 para verificarlo.'))
+] %}
+<figure class="lab-sample lab-exchange" data-lab-view="1">
+  <figcaption>{{ t('Close TCK-1002?', '¿Cerrar TCK-1002?') }} <span>{{ t('Starts open','Inicia abierto') }}</span></figcaption>
+  {{ controls(t('Form response','Respuesta al formulario'), cases, 1) }}
+  <svg viewBox="0 0 360 166" aria-hidden="true" class="wire-chart">
+    <defs>
+      <marker id="tip-out" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#8fb4e8"/></marker>
+      <marker id="tip-in" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#ffc400"/></marker>
+    </defs>
+    {% for x, name in [(38,t('Person','Persona')), (177,t('Client','Cliente')), (319,t('Server','Servidor'))] %}
+      <rect x="{{ x - 37 }}" width="74" y="1" height="25" rx="5" class="wire-head"/>
+      <text x="{{ x }}" y="18">{{ name }}</text>
+      <path d="M{{ x }} 27V162" class="wire-axis"/>
+    {% endfor %}
+    <g class="wire-steps">
+      <path d="M178 49H317"/><path d="M318 76H179"/><path d="M176 103H40"/>
+      <path class="wire-reply" d="M39 130H175"/><path class="wire-reply" d="M178 157H317"/>
+    </g>
+    <g class="wire-label">
+      <text x="248" y="44">close_ticket</text>
+      <text x="248" y="71">input_required</text>
+      <text x="108" y="98">{{ t('Close ticket?', '¿Cerrar ticket?') }}</text>
+      <text x="108" y="125" class="wire-focus" data-values="{{ t('Decline|Unchecked|Checked','Rechazo|Sin marcar|Con marca') }}">{{ t('Unchecked','Sin marcar') }}</text>
+      <text x="248" y="152" class="wire-focus" data-values="decline|confirm=false|confirm=true">confirm=false</text>
+    </g>
+  </svg>
+  <span class="lab-sr">{{ t('The client calls close_ticket. The server asks for input. The client shows the person a form and returns their answer.', 'El cliente llama a close_ticket. El servidor pide datos. El cliente muestra un formulario a la persona y envía su respuesta.') }}</span>
+  {{ findings(cases, 1) }}
+</figure>

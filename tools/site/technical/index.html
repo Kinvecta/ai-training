@@ -1,0 +1,51 @@
+<h1>{{ title }}</h1>
+<p>{{ t('Build a ticket service, then review the image you plan to ship. Start with either simulation. You only need the', 'Construye un servicio de tickets y revisa la imagen que vas a publicar. Empieza con cualquier simulación. Solo necesitas el') }}
+<a href="#setup">{{ t('source code', 'código fuente') }}</a> {{ t('for the hands-on labs.', 'para ejecutar los laboratorios. Las guías de código están en inglés.') }}</p>
+{% for item in lessons[8:] %}
+{% set a = item.key == 'A' %}
+{% set guide = base ~ 'labs/' ~ item.key|lower ~ '/' %}
+<section class="lab-brief" id="{{ item.key }}">
+  <div class="lab-intro">
+    <div class="lab-index">{{ item.label }} · <span>{{ '30 min' if a else '60–90 min' }}</span></div>
+    <h2>{{ item.short if a else t('DevSecOps for Containers and CI/CD','DevSecOps, contenedores, escaneo y CI/CD') }}</h2>
+    {% if a %}
+    <p>{{ t('A technician submits a form to close a printer ticket. Was the change saved? Trace the Model Context Protocol (MCP) messages, then compare the tool result with the ticket resource.', 'Una técnica envía el formulario para cerrar un ticket de impresora. ¿Se guardó el cambio? Sigue los mensajes del protocolo de contexto de modelos (MCP) y compara el resultado de la herramienta con el recurso.') }}</p>
+    {% else %}
+    <p>{{ t('A new build takes over the stable tag after testing. Which image would production pull? Trace the reference, then check which scan and signature belong to your release.', 'Una compilación nueva recibe la etiqueta stable después de las pruebas. ¿Qué imagen llegaría a producción? Sigue la referencia y verifica qué escaneo y firma corresponden a tu versión.') }}</p>
+    {% endif %}
+    <p class="linkrow">
+      <a class="primary" href="{{ guide }}">{{ t('Open lab','Guía') }} {{ item.key }}{{ t('',' en inglés') }} <span aria-hidden="true">→</span></a>
+      <a href="{{ item.url }}playground/#{{ 'ticket-form' if a else 'lab-start' }}">{{ t('Try in browser','Simulador') }}</a>
+    </p>
+    <div class="lab-links">
+      <a href="{{ item.url }}">{{ t('Lesson','Lección') }} {{ item.key }}</a>
+      {% if a %}<a href="{{ base }}labs/exercises/">{{ t('Exercises','Ejercicios en inglés') }}</a>
+      {% else %}<a href="{{ base }}labs/research/">{{ t('Research brief','Informe en inglés') }}</a>{% endif %}
+    </div>
+  </div>
+  {% if a %}{% include 'technical/exchange.html' %}{% else %}{% include 'technical/registry.html' %}{% endif %}
+  <div class="lab-routes">
+    {% if a %}
+    <strong>{{ t('Run one version','Ejecuta una versión') }}</strong>
+    <a href="{{ guide }}#python">Python</a>
+    <a href="{{ guide }}#typescript">TypeScript</a>
+    <a href="{{ guide }}#check-the-result">{{ t('Compare both reads','Compara las lecturas') }}</a>
+    {% else %}
+    <strong>{{ t('Without Docker · 20 min','Sin Docker · 20 min') }}</strong>
+    <a href="{{ guide }}#part-3-find-the-problems-12-min">{{ t('Inspect the Dockerfile','Revisa el Dockerfile') }}</a>
+    <a href="{{ guide }}#part-4-triage-by-real-risk-8-min">{{ t('Prioritize six findings','Prioriza seis hallazgos') }}</a>
+    {% endif %}
+    <a href="#setup">{{ t('Get the code','Descarga el código') }}</a>
+  </div>
+</section>
+{% endfor %}
+<section class="lab-setup" id="setup">
+  <h2>{{ t('Get the code','Descarga el código') }}</h2>
+  <blockquote class="alert alert-warning">{{ warning|safe }}</blockquote>
+  <p>{{ t('Use a Git checkout so you can record the source commit. If you already have one, start at its root. Otherwise run these commands once.', 'Usa una copia de Git para poder registrar el commit de origen. Si ya tienes una, empieza en la raíz del repositorio. Si te falta, ejecuta estos comandos una sola vez.') }}</p>
+  <pre><code class="language-bash">git clone https://github.com/Kinvecta/ai-training.git
+cd ai-training</code></pre>
+  <p><a href="{{ base }}labs/a/">{{ t('Lab A','Laboratorio A') }}</a> · {{ t('Change into the lab folder before choosing Python or TypeScript.', 'Entra a la carpeta del laboratorio antes de elegir Python o TypeScript.') }}</p>
+  <pre><code class="language-bash">cd "Deep Dive A - Build an MCP Server from Scratch/lab"</code></pre>
+  <p><a href="{{ base }}labs/b/#what-you-need">{{ t('Lab B','Laboratorio B') }}</a> · {{ t('Start at the repository root. The build uses the Python service from A. You can use the finished files even if you skipped A.', 'Empieza en la raíz del repositorio. La compilación usa el servicio de Python de A. Puedes usar los archivos completos aunque no hayas hecho el laboratorio A.') }}</p>
+</section>

@@ -1,0 +1,21 @@
+{# All alternatives remain readable on paper and without scripting. #}
+{% macro controls(label, rows, active=0) %}
+<div class="lab-options" role="group" aria-label="{{ label }}" hidden>
+  {% for button, answer in rows %}
+  <button type="button" aria-pressed="{{ 'true' if loop.index0 == active else 'false' }}">{{ button }}</button>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{% macro findings(rows, active=0) %}
+<div class="lab-findings" aria-live="polite" aria-atomic="true">
+  {% for button, answer in rows %}
+  <p{% if loop.index0 != active %} hidden{% endif %}><strong>{{ button }}.</strong> {{ answer }}</p>
+  {% endfor %}
+</div>
+<noscript>
+  {% for button, answer in rows if button != rows[active][0] %}
+  <p><strong>{{ button }}.</strong> {{ answer }}</p>
+  {% endfor %}
+</noscript>
+{% endmacro %}
