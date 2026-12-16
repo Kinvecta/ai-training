@@ -26,9 +26,9 @@
     "problems": [
       [
         "Identify the missing operation",
-        "A host loads the triage_ticket prompt for TCK-1001, then lists two tools. The model calls the issue urgent. Neither a ticket resource nor a lookup result appears in the trace. How would you verify the priority?",
+        "A host loads the triage_ticket prompt for TCK-1001, then lists two tools. Suppose the list has ttlMs = 300000. A minute later the model calls the issue urgent. Neither a ticket resource nor a lookup result appears in the trace. How would you verify the priority?",
         "Separate instructions for finding a fact from a returned field containing it.",
-        "The prompt supplies instructions and the list describes operations. Neither returns the ticket. Request get_ticket for TCK-1001 and check that the structured result has the same ID and priority high. Only then can the report cite the recorded priority."
+        "The five-minute hint covers the tool list. Neither the list nor the prompt returns the ticket. Request get_ticket for TCK-1001 and check that the structured result has the same ID and priority high. Only then can the report cite the recorded priority."
       ],
       [
         "Test the boundary of a schema",
@@ -90,9 +90,9 @@
     "problems": [
       [
         "Identifica la operación que falta",
-        "La aplicación carga el prompt triage_ticket para TCK-1001 y lista dos herramientas. El modelo dice que el caso es urgente. En la traza no aparece el recurso del ticket ni el resultado de una consulta. ¿Cómo verificarías la prioridad?",
+        "La aplicación carga el prompt triage_ticket para TCK-1001 y lista dos herramientas. Supón que la lista indica ttlMs = 300000. Al minuto, el modelo dice que el caso es urgente. En la traza no aparece el recurso del ticket ni el resultado de una consulta. ¿Cómo verificarías la prioridad?",
         "Distingue las instrucciones para buscar el dato del campo que lo contiene.",
-        "El prompt da instrucciones y la lista describe operaciones. Ninguno devuelve el ticket. Pide get_ticket para TCK-1001 y verifica que el resultado estructurado tenga el mismo ID y prioridad high (alta). Así puedes citar la prioridad registrada en el reporte."
+        "Los cinco minutos corresponden a la lista de herramientas. Ni la lista ni el prompt devuelven el ticket. Pide get_ticket para TCK-1001 y verifica que el resultado estructurado tenga el mismo ID y prioridad high (alta). Así puedes citar la prioridad registrada en el reporte."
       ],
       [
         "Prueba los límites del esquema",

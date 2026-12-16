@@ -81,6 +81,10 @@ MCP usa mensajes JSON-RPC. En la revisión de julio, cada solicitud lleva metada
 
 Si el servidor devuelve el [error `-32022`](https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning), compara las versiones que admite con las del cliente. Reintenta solo si hay una versión compatible con ambos. El laboratorio de Python también prueba un cliente que usa el saludo inicial anterior.
 
+**Seis mensajes, tres preguntas.** En el video, `server/discover` pregunta qué versiones y capacidades admite el servidor. La segunda solicitud, `tools/list`, devuelve dos definiciones de herramientas y una indicación para la caché. Solo la tercera, `tools/call` con `get_ticket`, devuelve el ticket solicitado. Cada solicitud tiene su propia respuesta.
+
+Supón que la lista incluye un valor de [`ttlMs`](https://modelcontextprotocol.io/specification/2026-07-28/server/utilities/caching) de 300,000 milisegundos. Divide entre 1,000 para obtener 300 segundos, es decir, cinco minutos. Con el mismo contexto de autorización y sin una invalidación previa, el cliente puede reutilizar esa lista hasta que venza. Cuando vuelva a necesitarla después del vencimiento, la pedirá de nuevo. Este dato no indica cuándo cambió el ticket. Los cinco minutos son un ejemplo para el ejercicio. El laboratorio descargable no fija ese intervalo.
+
 ## Elige una implementación del laboratorio
 
 <!-- chapter 9 setup -->

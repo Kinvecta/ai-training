@@ -105,6 +105,22 @@ async function test(key, lab, es) {
       assert.equal(await lab.locator(".result").getAttribute("data-good"),"true");
       break;
     }
+    case "a": {
+      for (const s of [0,119,120,299,300,360]) {
+        await field("elapsed").fill(String(s));
+        for (const i of [0,1]) {
+          await choose("request",i);
+          const list = await lab.locator("[data-list]").innerText();
+          assert.equal(list.includes(" · "),s<300);
+          if (s<300) assert.ok(list.endsWith((300-s)+" s"));
+          const record = await lab.locator("[data-record]").innerText();
+          assert.equal(/Closed|Cerrado/.test(record),i===1 && s>=120);
+          if (!i) assert.ok(record.endsWith("0:00"));
+          assert.equal(await lab.locator(".result").getAttribute("data-good"),String(i===1 || s===0));
+        }
+      }
+      break;
+    }
     default: throw Error("Missing study test for " + key);
   }
 }
